@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Real Sano Walk｜栃木県佐野市 3D街歩きブラウザゲーム</title>
+    <meta
+      name="description"
+      content="国土地理院の基盤地図情報・標高データとOpenStreetMapで栃木県佐野市の中心市街地（佐野駅・市役所・例幣使街道・佐野厄除け大師・城山公園）を再現したスマホ対応3D散策ゲーム。"
+    />
+    <meta name="theme-color" content="#1a212b" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a212b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f2b63d' font-family='sans-serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="app-viewport">
+      <div id="boot-progress" aria-hidden="true">
+        <div id="boot-progress-bar"></div>
+      </div>
+
+      <canvas id="game-canvas" aria-label="栃木県佐野市 3D街歩き画面"></canvas>
+
+      <!-- Top-Left: Title & Live 2D Real-Map Minimap -->
+      <header id="hud-top-left">
+        <div class="brand-lockup">
+          <h1 class="brand-title">Real Sano Walk</h1>
+          <span class="brand-sub">TOCHIGI / SANO CENTRAL</span>
+        </div>
+
+        <section id="minimap-card" aria-label="現在地ミニマップ（タップで縮尺切替）">
+          <canvas id="minimap-canvas" width="152" height="132"></canvas>
+          <div id="minimap-location">佐野駅南口 駅前通り</div>
+        </section>
+      </header>
+
+      <!-- Top-Right: Clock & Optional Desktop Key Hints -->
+      <aside id="hud-top-right">
+        <div id="hud-clock" aria-live="polite">16:20</div>
+        <div class="desktop-key-hints">
+          ドラッグ: 見渡す ／ WASD: 歩く ／ Shift: 走る ／ Space: ジャンプ
+        </div>
+      </aside>
+
+      <div id="hud-toast" role="status" aria-live="polite"></div>
+
+      <!-- Bottom-Left: Dedicated Walking Lever ONLY (歩くレバーは左下) -->
+      <nav id="hud-bottom-left" aria-label="移動レバー">
+        <div id="walk-lever-zone" role="slider" aria-label="歩くレバー">
+          <div id="walk-lever-base">
+            <span class="lever-tick up"></span>
+            <span class="lever-tick down"></span>
+            <span class="lever-tick left"></span>
+            <span class="lever-tick right"></span>
+            <div id="walk-lever-knob">
+              <span id="walk-lever-label">歩く</span>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Bottom-Right: ALL Other Actions & Menus (そのほかは右下) -->
+      <nav id="hud-bottom-right" aria-label="アクションとメニュー操作">
+        <div class="action-cluster">
+          <button type="button" id="btn-sprint" class="round-action-btn secondary" aria-label="走る切替">
+            走る
+          </button>
+          <button type="button" id="btn-pose" class="round-action-btn secondary" aria-label="人物を見る・ポーズ">
+            ポーズ
+          </button>
+          <button type="button" id="btn-jump" class="round-action-btn primary" aria-label="ジャンプ">
+            ジャンプ
+          </button>
+        </div>
+
+        <div class="utility-dock">
+          <button type="button" id="btn-dest" class="dock-pill-btn highlight">行き先</button>
+          <button type="button" id="btn-time" class="dock-pill-btn">
+            <span id="btn-time-label">昼</span>
+          </button>
+          <button type="button" id="btn-audio" class="dock-pill-btn">
+            <span id="btn-audio-label">音 オフ</span>
+          </button>
+          <button type="button" id="btn-settings" class="dock-pill-btn">設定</button>
+        </div>
+      </nav>
+
+      <!-- Fast-Travel Destination Modal -->
+      <div id="modal-destinations" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dest-sheet-title">
+        <div class="sheet-panel">
+          <div class="sheet-header">
+            <h2 id="dest-sheet-title" class="sheet-title">行き先を選ぶ（佐野市中心部）</h2>
+            <button type="button" id="btn-close-dest" class="sheet-close-btn">閉じる</button>
+          </div>
+          <div id="destinations-list" class="dest-grid"></div>
+        </div>
+      </div>
+
+      <!-- Settings & Attribution Modal -->
+      <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-sheet-title">
+        <div class="sheet-panel">
+          <div class="sheet-header">
+            <h2 id="settings-sheet-title" class="sheet-title">設定・表示オプション</h2>
+            <button type="button" id="btn-close-settings" class="sheet-close-btn">閉じる</button>
+          </div>
+
+          <div class="setting-row">
+            <span class="setting-label">時間帯・ライティング</span>
+            <div class="segmented-group">
+              <button type="button" class="seg-btn is-selected" data-time-mode="day">昼 (16:20)</button>
+              <button type="button" class="seg-btn" data-time-mode="dusk">夕 (17:25)</button>
+              <button type="button" class="seg-btn" data-time-mode="night">夜 (19:45)</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <span class="setting-label">描画クオリティ（スマホ動作最適化）</span>
+            <div class="segmented-group">
+              <button type="button" class="seg-btn" data-quality="low">軽量</button>
+              <button type="button" class="seg-btn is-selected" data-quality="medium">標準</button>
+              <button type="button" class="seg-btn" data-quality="high">高精細</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <span class="setting-label">通行人・車の表示</span>
+            <div class="segmented-group">
+              <button type="button" class="seg-btn" data-crowd="off">オフ</button>
+              <button type="button" class="seg-btn is-selected" data-crowd="low">控えめ</button>
+              <button type="button" class="seg-btn" data-crowd="normal">標準</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <span class="setting-label">左上ミニマップ</span>
+            <div class="segmented-group">
+              <button type="button" id="btn-toggle-minimap" class="seg-btn is-selected">表示中</button>
+            </div>
+          </div>
+
+          <p class="credit-note">
+            出典：国土地理院 基盤地図情報（最適化ベクトルタイル・5m/10m標高タイル）および OpenStreetMap contributors。<br />
+            ※街並みの一般店舗看板（佐野らーめん・いもフライ等）はすべて架空の演出名称です。
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
