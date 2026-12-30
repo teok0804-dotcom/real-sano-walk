@@ -1,10 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap');
 
 :root {
-  --surface-hud: hsla(216, 18%, 12%, 0.76);
-  --surface-hud-strong: hsla(216, 20%, 11%, 0.90);
-  --surface-btn: hsla(215, 16%, 18%, 0.78);
-  --surface-btn-hover: hsla(215, 16%, 25%, 0.88);
+  --surface-hud: hsla(216, 18%, 12%, 0.78);
+  --surface-hud-strong: hsla(216, 20%, 11%, 0.92);
+  --surface-btn: hsla(215, 16%, 18%, 0.80);
+  --surface-btn-hover: hsla(215, 16%, 25%, 0.90);
   --border-subtle: hsla(210, 18%, 88%, 0.16);
   --border-strong: hsla(210, 20%, 92%, 0.30);
   --text-primary: hsl(38, 28%, 95%);
@@ -81,7 +81,7 @@ body {
   transition: width 0.28s ease;
 }
 
-/* ---------------- Top-Left: Brand + 2D Real-Map Minimap ---------------- */
+/* ---------------- Top-Left: Brand + 2D Real-Map Minimap + Live POI Card ---------------- */
 #hud-top-left {
   position: fixed;
   top: calc(10px + env(safe-area-inset-top, 0px));
@@ -89,7 +89,8 @@ body {
   z-index: 20;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  align-items: flex-start;
+  gap: 6px;
   pointer-events: none;
 }
 
@@ -101,7 +102,7 @@ body {
 
 .brand-title {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-weight: 900;
   line-height: 1.12;
   letter-spacing: 0.02em;
@@ -109,10 +110,10 @@ body {
 }
 
 .brand-sub {
-  font-size: 0.66rem;
+  font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.80);
 }
 
 #minimap-card {
@@ -145,14 +146,145 @@ body {
 
 #minimap-location {
   padding: 4px 7px;
-  font-size: 0.65rem;
+  font-size: 0.63rem;
   font-weight: 700;
   line-height: 1.25;
   color: var(--text-primary);
-  background: rgba(12, 15, 20, 0.78);
+  background: rgba(12, 15, 20, 0.80);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Live Proximity Real Shop Promotion Card (compact, max-width 210px on mobile portrait) */
+#poi-spot-card {
+  --poi-accent: #e8a832;
+  pointer-events: auto;
+  width: 196px;
+  max-width: 210px;
+  padding: 7px 9px 7px 10px;
+  background: hsla(216, 22%, 11%, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--poi-accent);
+  border-radius: 10px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
+  cursor: pointer;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+#poi-spot-card:active {
+  transform: scale(0.98);
+}
+
+#poi-spot-card.is-hidden {
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  display: none;
+}
+
+.poi-spot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: 3px;
+}
+
+.poi-cat-pill {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.56rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #ffffff;
+  background: var(--poi-accent);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.poi-dist-badge {
+  font-size: 0.59rem;
+  font-weight: 700;
+  color: rgba(255, 232, 168, 0.94);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.poi-spot-name {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 900;
+  line-height: 1.28;
+  color: #fffaf0;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.poi-spot-addr {
+  margin: 1px 0 3px;
+  font-size: 0.58rem;
+  font-weight: 500;
+  color: rgba(208, 216, 228, 0.84);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.poi-spot-addr.is-empty {
+  display: none;
+}
+
+.poi-spot-desc {
+  margin: 0;
+  font-size: 0.60rem;
+  line-height: 1.38;
+  color: rgba(235, 238, 242, 0.90);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.poi-spot-desc.is-empty {
+  display: none;
+}
+
+.poi-spot-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding-top: 3px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.poi-spot-hint {
+  font-size: 0.54rem;
+  font-weight: 700;
+  color: rgba(190, 200, 214, 0.78);
+}
+
+.poi-spot-dir-btn {
+  appearance: none;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffe299;
+  font-family: var(--font-ui);
+  font-size: 0.55rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.poi-spot-dir-btn:active {
+  background: rgba(240, 178, 56, 0.30);
 }
 
 /* ---------------- Top-Right: Clock & Attribution ---------------- */
@@ -175,7 +307,7 @@ body {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border-subtle);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
@@ -185,7 +317,7 @@ body {
   display: none;
   padding: 4px 9px;
   border-radius: 7px;
-  background: rgba(14, 18, 24, 0.62);
+  background: rgba(14, 18, 24, 0.64);
   border: 1px solid var(--border-subtle);
   font-size: 0.68rem;
   color: var(--text-secondary);
@@ -194,7 +326,7 @@ body {
 /* Toast Notification (centered cleanly above bottom controls so it never touches top-left minimap) */
 #hud-toast {
   position: fixed;
-  bottom: calc(142px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(138px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%) translateY(8px);
   z-index: 35;
@@ -202,14 +334,14 @@ body {
   border-radius: 999px;
   background: var(--surface-hud-strong);
   border: 1px solid var(--border-strong);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--text-primary);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.22s ease, transform 0.22s ease;
   white-space: nowrap;
-  max-width: calc(100vw - 32px);
+  max-width: calc(100vw - 28px);
   overflow: hidden;
   text-overflow: ellipsis;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
@@ -223,8 +355,8 @@ body {
 /* ---------------- Bottom-Left: Analog Walking Lever ONLY (歩くレバー) ---------------- */
 #hud-bottom-left {
   position: fixed;
-  left: calc(14px + env(safe-area-inset-left, 0px));
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: calc(12px + env(safe-area-inset-left, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   z-index: 25;
   display: flex;
   flex-direction: column;
@@ -232,8 +364,8 @@ body {
 }
 
 #walk-lever-zone {
-  width: 118px;
-  height: 118px;
+  width: 108px;
+  height: 108px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -243,8 +375,8 @@ body {
 
 #walk-lever-base {
   position: relative;
-  width: 108px;
-  height: 108px;
+  width: 100px;
+  height: 100px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, rgba(15, 19, 26, 0.72) 100%);
   backdrop-filter: blur(8px);
@@ -275,8 +407,8 @@ body {
 .lever-tick.right { right: 8px; top: 50%; transform: translateY(-50%); }
 
 #walk-lever-knob {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #ffffff 0%, #cfd6df 72%, #9aa4b2 100%);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.48);
@@ -287,7 +419,7 @@ body {
 }
 
 #walk-lever-label {
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   font-weight: 900;
   color: #1a2029;
   letter-spacing: 0.02em;
@@ -309,7 +441,7 @@ body {
 .action-cluster {
   display: flex;
   align-items: flex-end;
-  gap: 8px;
+  gap: 7px;
 }
 
 .round-action-btn {
@@ -328,6 +460,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 1px;
   cursor: pointer;
   touch-action: manipulation;
   box-shadow: 0 5px 16px rgba(0, 0, 0, 0.36);
@@ -345,13 +478,27 @@ body {
 .round-action-btn.secondary {
   width: 48px;
   height: 48px;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
+}
+
+.round-action-btn.view-toggle-btn {
+  width: 52px;
+  height: 52px;
+  font-size: 0.61rem;
+  border-color: rgba(245, 200, 96, 0.56);
+  background: hsla(215, 22%, 20%, 0.88);
+}
+
+.btn-eye-icon {
+  width: 17px;
+  height: 17px;
+  display: block;
 }
 
 .round-action-btn.primary {
-  width: 58px;
-  height: 58px;
-  font-size: 0.66rem;
+  width: 56px;
+  height: 56px;
+  font-size: 0.64rem;
   letter-spacing: -0.02em;
   background: hsla(214, 18%, 22%, 0.88);
   border-color: rgba(255, 255, 255, 0.38);
@@ -366,8 +513,8 @@ body {
 .utility-dock {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px;
+  gap: 3px;
+  padding: 3px;
   border-radius: 12px;
   background: var(--surface-hud);
   backdrop-filter: blur(10px);
@@ -382,9 +529,9 @@ body {
   background: transparent;
   color: var(--text-primary);
   font-family: var(--font-ui);
-  font-size: 0.70rem;
+  font-size: 0.67rem;
   font-weight: 700;
-  padding: 7px 9px;
+  padding: 6px 8px;
   min-height: 34px;
   border-radius: 8px;
   cursor: pointer;
@@ -402,8 +549,9 @@ body {
 }
 
 .dock-pill-btn.highlight {
-  background: rgba(255, 255, 255, 0.11);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(240, 178, 56, 0.16);
+  border-color: rgba(240, 178, 56, 0.34);
+  color: #ffeaad;
 }
 
 .dock-pill-btn.is-active {
@@ -411,19 +559,19 @@ body {
   color: var(--accent-amber-ink);
 }
 
-/* ---------------- Bottom-Sheet Modals (行き先を選ぶ / 設定) ---------------- */
+/* ---------------- Bottom-Sheet Modals (お店・行き先 / 設定) ---------------- */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: rgba(8, 11, 16, 0.52);
+  background: rgba(8, 11, 16, 0.54);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 12px;
-  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  padding: 10px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
 }
 
 .modal-backdrop.hidden {
@@ -432,27 +580,51 @@ body {
 
 .sheet-panel {
   width: 100%;
-  max-width: 430px;
-  max-height: 80dvh;
+  max-width: 450px;
+  max-height: 82dvh;
   overflow-y: auto;
   background: var(--surface-hud-strong);
   border: 1px solid var(--border-strong);
   border-radius: 16px;
-  padding: 16px;
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+  padding: 14px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.56);
+}
+
+.sheet-panel-dir {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 10px;
 }
 
 .sheet-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.sheet-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
 }
 
 .sheet-title {
   margin: 0;
   font-size: 0.96rem;
   font-weight: 900;
+  white-space: nowrap;
+}
+
+.sheet-count {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
 }
 
 .sheet-close-btn {
@@ -461,24 +633,72 @@ body {
   background: rgba(255, 255, 255, 0.08);
   color: var(--text-primary);
   font-family: var(--font-ui);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   padding: 5px 11px;
   border-radius: 8px;
   cursor: pointer;
+  flex-shrink: 0;
+}
+
+.filter-chip-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+  scrollbar-width: none;
+}
+
+.filter-chip-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-chip-btn {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-chip-btn.is-selected {
+  background: var(--accent-amber);
+  color: var(--accent-amber-ink);
+  border-color: #ffe299;
 }
 
 .dest-grid {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
+  overflow-y: auto;
+  padding-right: 2px;
+  padding-bottom: 6px;
+}
+
+.dest-section-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: rgba(255, 224, 152, 0.90);
+  padding: 6px 2px 1px;
 }
 
 .dest-item-btn {
   appearance: none;
   width: 100%;
   text-align: left;
-  padding: 11px 13px;
+  padding: 9px 11px;
   border-radius: 11px;
   border: 1px solid var(--border-subtle);
   background: rgba(255, 255, 255, 0.05);
@@ -487,8 +707,18 @@ body {
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.dest-item-btn.is-area-card {
+  background: rgba(240, 178, 56, 0.08);
+  border-color: rgba(240, 178, 56, 0.24);
+}
+
+.dest-item-btn.is-highlighted {
+  background: rgba(240, 178, 56, 0.18);
+  border-color: var(--accent-amber);
 }
 
 .dest-item-btn:hover,
@@ -497,13 +727,61 @@ body {
   border-color: var(--accent-amber);
 }
 
-.dest-item-title {
-  font-size: 0.86rem;
+.dest-item-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 1px;
+  min-width: 0;
+}
+
+.dest-cat-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.58rem;
   font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dest-cat-badge.is-area {
+  background: #d99726;
+  color: #211606;
+}
+
+.dest-item-addr {
+  font-size: 0.62rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dest-item-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .dest-item-sub {
-  font-size: 0.71rem;
+  font-size: 0.68rem;
+  line-height: 1.38;
+  color: var(--text-secondary);
+}
+
+.dest-item-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dest-empty-note {
+  padding: 20px 8px;
+  text-align: center;
+  font-size: 0.74rem;
   color: var(--text-secondary);
 }
 
@@ -560,16 +838,30 @@ body {
 /* ---------------- Responsive Breakpoints ---------------- */
 @media (min-width: 768px) {
   .brand-title {
-    font-size: 1.25rem;
+    font-size: 1.22rem;
   }
 
   #minimap-card {
-    width: 152px;
+    width: 156px;
   }
 
   #minimap-canvas {
-    width: 152px;
-    height: 132px;
+    width: 156px;
+    height: 136px;
+  }
+
+  #poi-spot-card {
+    width: 238px;
+    max-width: 256px;
+    padding: 9px 11px;
+  }
+
+  .poi-spot-name {
+    font-size: 0.84rem;
+  }
+
+  .poi-spot-desc {
+    font-size: 0.66rem;
   }
 
   #walk-lever-zone {
@@ -588,15 +880,21 @@ body {
     font-size: 0.74rem;
   }
 
+  .round-action-btn.view-toggle-btn {
+    width: 58px;
+    height: 58px;
+    font-size: 0.68rem;
+  }
+
   .round-action-btn.primary {
     width: 64px;
     height: 64px;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
   }
 
   .dock-pill-btn {
-    font-size: 0.76rem;
-    padding: 8px 12px;
+    font-size: 0.75rem;
+    padding: 8px 11px;
   }
 
   .modal-backdrop {
@@ -610,24 +908,69 @@ body {
   }
 }
 
+/* Ultra-compact mobile (360x780 & <= 375px): preserve >= 36px clearance between lever & right cluster */
 @media (max-width: 375px) {
+  #hud-bottom-left {
+    left: calc(10px + env(safe-area-inset-left, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
   #walk-lever-zone {
-    width: 106px;
-    height: 106px;
+    width: 100px;
+    height: 100px;
   }
 
   #walk-lever-base {
-    width: 98px;
-    height: 98px;
+    width: 92px;
+    height: 92px;
   }
 
   #walk-lever-knob {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
+  }
+
+  #hud-bottom-right {
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    gap: 6px;
+  }
+
+  .action-cluster {
+    gap: 6px;
+  }
+
+  .round-action-btn.secondary {
+    width: 44px;
+    height: 44px;
+    font-size: 0.62rem;
+  }
+
+  .round-action-btn.view-toggle-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 0.58rem;
+  }
+
+  .round-action-btn.primary {
+    width: 52px;
+    height: 52px;
+    font-size: 0.60rem;
+  }
+
+  .utility-dock {
+    padding: 3px;
+    gap: 2px;
   }
 
   .dock-pill-btn {
-    font-size: 0.66rem;
-    padding: 6px 7px;
+    font-size: 0.62rem;
+    padding: 6px 6px;
+    min-height: 32px;
+  }
+
+  #poi-spot-card {
+    width: 186px;
+    max-width: 204px;
   }
 }

@@ -105,10 +105,14 @@ export class TerrainSystem {
 
       const macro = fbm2D(wx * 0.018, wz * 0.018);
       const micro = fbm2D(wx * 0.075 + 4.1, wz * 0.075 - 2.7);
+      const patch = fbm2D(wx * 0.0085 + 11.3, wz * 0.0085 - 7.9);
 
-      // Base urban concrete tone with gentle warm/cool district shift
+      // Base urban concrete/asphalt tone with subtle warm/cool block weathering
       const oldTownMix = THREE.MathUtils.smoothstep(wz, 210, 340) * (1.0 - THREE.MathUtils.smoothstep(wx, 40, 180));
-      cTmp.copy(cUrbanCool).lerp(cUrbanWarm, oldTownMix * 0.72 + (macro - 0.5) * 0.25);
+      cTmp.copy(cUrbanCool).lerp(cUrbanWarm, THREE.MathUtils.clamp(oldTownMix * 0.68 + (macro - 0.5) * 0.34 + (patch - 0.5) * 0.22, 0, 1));
+      // Subtle weathered concrete/soil patch modulation on open city lots
+      const urbanWeath = 0.89 + 0.14 * patch + 0.08 * macro;
+      cTmp.multiplyScalar(urbanWeath);
 
       // Station South Exit forecourt & City Hall plaza concrete brighten slightly
       const distStation = Math.hypot(wx - (-2), wz - 4);
@@ -117,7 +121,8 @@ export class TerrainSystem {
       const cityHallMix = 1.0 - THREE.MathUtils.smoothstep(distCityHall, 16, 38);
       const plazaMix = Math.max(stationMix, cityHallMix) * 0.65;
       if (plazaMix > 0.001) {
-        cTmp.lerp(cPlazaPave, plazaMix);
+        cParkTmp.copy(cPlazaPave).multiplyScalar(0.94 + 0.10 * micro);
+        cTmp.lerp(cParkTmp, plazaMix);
       }
 
       // Lush Shiroyama Castle Hill greenery & mossy slope strata (North hill)
@@ -126,10 +131,15 @@ export class TerrainSystem {
       const parkMask = Math.max(hillMaskZ * hillMaskH, (1.0 - THREE.MathUtils.smoothstep(wz, -235, -180)) * THREE.MathUtils.smoothstep(wy, 0.8, 3.0) * 0.65);
 
       if (parkMask > 0.001) {
-        // Multi-tone MapSynth-inspired Japanese cedar & moss palette
+        // Multi-tone MapSynth-inspired Japanese cedar & moss palette with macro variation
         const ridgeSun = THREE.MathUtils.clamp((wy - 10.0) / 11.0, 0, 1);
-        cParkTmp.copy(cParkMoss).lerp(cParkGrass, THREE.MathUtils.clamp(0.35 + macro * 0.65, 0, 1));
-        cParkTmp.lerp(cParkSunGrass, ridgeSun * 0.48 * micro);
+        const foliageBlend = THREE.MathUtils.clamp(0.28 + macro * 0.54 + (patch - 0.5) * 0.32, 0, 1);
+        cParkTmp.copy(cParkMoss).lerp(cParkGrass, foliageBlend);
+        cParkTmp.lerp(cParkSunGrass, ridgeSun * 0.52 * (0.45 + 0.55 * micro));
+
+        // Subtle dry leaf / damp soil undertone across flat park glades
+        const soilMix = THREE.MathUtils.smoothstep(patch, 0.58, 0.86) * (1.0 - THREE.MathUtils.smoothstep(slope, 0.18, 0.42)) * 0.28;
+        cParkTmp.lerp(cTempleBorder, soilMix);
 
         // Exposed rocky earth / mossy stone wall hint on steeper hillsides
         const rockMix = THREE.MathUtils.smoothstep(slope, 0.22, 0.52);
@@ -148,22 +158,23 @@ export class TerrainSystem {
       const distTemple = Math.hypot(wx - (-635), wz - 580);
       const templeMix = 1.0 - THREE.MathUtils.smoothstep(distTemple, 62, 102);
       if (templeMix > 0.001) {
-        const gravelTone = 0.88 + 0.16 * micro;
+        const gravelTone = 0.86 + 0.14 * micro + 0.08 * (patch - 0.5);
         cParkTmp.copy(cTempleGravel).multiplyScalar(gravelTone);
         const edgeMix = THREE.MathUtils.smoothstep(distTemple, 48, 86);
         cParkTmp.lerp(cTempleBorder, edgeMix * 0.55);
         cTmp.lerp(cParkTmp, templeMix);
       }
 
-      // Magotaro Park small green pocket (-162, 97)
+      // Magotaro Park small green pocket (-162, 97) with natural mottled grass tone
       const distMagotaro = Math.hypot(wx - (-162), wz - 97);
       const magotaroMix = (1.0 - THREE.MathUtils.smoothstep(distMagotaro, 14, 28)) * 0.82;
       if (magotaroMix > 0.001) {
-        cTmp.lerp(cParkGrass, magotaroMix);
+        cParkTmp.copy(cParkMoss).lerp(cParkGrass, 0.45 + 0.45 * macro).lerp(cParkSunGrass, 0.22 * patch);
+        cTmp.lerp(cParkTmp, magotaroMix);
       }
 
       // Subtle micro-variation so large flat ground stays organic
-      const shade = 0.91 + 0.16 * micro;
+      const shade = 0.90 + 0.15 * micro + 0.06 * (macro - 0.5);
       colors[i * 3 + 0] = cTmp.r * shade;
       colors[i * 3 + 1] = cTmp.g * shade;
       colors[i * 3 + 2] = cTmp.b * shade;
@@ -189,6 +200,7 @@ export class TerrainSystem {
   buildMountainBackdrop() {
     const group = new THREE.Group();
     group.name = 'TochigiMountainHorizon';
+    group.userData.skipGtao = true;
 
     const layers = [
       {
@@ -342,6 +354,7 @@ export class TerrainSystem {
       const mesh = new THREE.Mesh(geom, mat);
       mesh.renderOrder = renderOrder;
       mesh.name = cfg.name;
+      mesh.userData.skipGtao = true;
       group.add(mesh);
     }
 

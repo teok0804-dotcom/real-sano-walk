@@ -6,10 +6,10 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <title>Real Sano Walk｜栃木県佐野市 3D街歩きブラウザゲーム</title>
+    <title>Real Sano Walk｜栃木県佐野市 3D街歩き＆実在店舗ガイド</title>
     <meta
       name="description"
-      content="国土地理院の基盤地図情報・標高データとOpenStreetMapで栃木県佐野市の中心市街地（佐野駅・市役所・例幣使街道・佐野厄除け大師・城山公園）を再現したスマホ対応3D散策ゲーム。"
+      content="国土地理院の基盤地図情報・標高データとOpenStreetMapで栃木県佐野市の中心市街地（佐野駅・市役所・例幣使街道・佐野厄除け大師・城山公園）と実在のお店・名所を再現したスマホ対応3D街歩きガイド。"
     />
     <meta name="theme-color" content="#1a212b" />
     <link
@@ -26,24 +26,39 @@
 
       <canvas id="game-canvas" aria-label="栃木県佐野市 3D街歩き画面"></canvas>
 
-      <!-- Top-Left: Title & Live 2D Real-Map Minimap -->
+      <!-- Top-Left: Title, Live 2D Real-Map Minimap & Proximity Shop Card -->
       <header id="hud-top-left">
         <div class="brand-lockup">
           <h1 class="brand-title">Real Sano Walk</h1>
           <span class="brand-sub">TOCHIGI / SANO CENTRAL</span>
         </div>
 
-        <section id="minimap-card" aria-label="現在地ミニマップ（タップで縮尺切替）">
+        <section id="minimap-card" aria-label="現在地ミニマップ（タップで詳細・広域切替）">
           <canvas id="minimap-canvas" width="152" height="132"></canvas>
           <div id="minimap-location">佐野駅南口 駅前通り</div>
         </section>
+
+        <!-- Live Proximity Real Shop Promotion Card (within 28m) -->
+        <article id="poi-spot-card" class="is-hidden" aria-live="polite" aria-label="近くのお店・名所ガイド">
+          <div class="poi-spot-top">
+            <span id="poi-spot-cat" class="poi-cat-pill">佐野らーめん</span>
+            <span id="poi-spot-dist" class="poi-dist-badge">12m</span>
+          </div>
+          <h2 id="poi-spot-name" class="poi-spot-name"></h2>
+          <p id="poi-spot-addr" class="poi-spot-addr"></p>
+          <p id="poi-spot-desc" class="poi-spot-desc"></p>
+          <div class="poi-spot-footer">
+            <span class="poi-spot-hint">タップで注目</span>
+            <button type="button" id="poi-spot-open-dir" class="poi-spot-dir-btn">一覧で見る</button>
+          </div>
+        </article>
       </header>
 
       <!-- Top-Right: Clock & Optional Desktop Key Hints -->
       <aside id="hud-top-right">
         <div id="hud-clock" aria-live="polite">16:20</div>
         <div class="desktop-key-hints">
-          ドラッグ: 見渡す ／ WASD: 歩く ／ Shift: 走る ／ Space: ジャンプ
+          ドラッグ: 見渡す ／ WASD: 歩く ／ V: 目線切替 ／ Shift: 走る ／ Space: ジャンプ
         </div>
       </aside>
 
@@ -67,11 +82,27 @@
       <!-- Bottom-Right: ALL Other Actions & Menus (そのほかは右下) -->
       <nav id="hud-bottom-right" aria-label="アクションとメニュー操作">
         <div class="action-cluster">
+          <button
+            type="button"
+            id="btn-view"
+            class="round-action-btn secondary view-toggle-btn"
+            aria-label="目線カメラ（1人称・3人称）切替"
+            aria-pressed="false"
+          >
+            <svg class="btn-eye-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <circle cx="12" cy="12" r="3" fill="currentColor" />
+            </svg>
+            <span id="btn-view-label">目線</span>
+          </button>
           <button type="button" id="btn-sprint" class="round-action-btn secondary" aria-label="走る切替">
             走る
-          </button>
-          <button type="button" id="btn-pose" class="round-action-btn secondary" aria-label="人物を見る・ポーズ">
-            ポーズ
           </button>
           <button type="button" id="btn-jump" class="round-action-btn primary" aria-label="ジャンプ">
             ジャンプ
@@ -79,24 +110,28 @@
         </div>
 
         <div class="utility-dock">
-          <button type="button" id="btn-dest" class="dock-pill-btn highlight">行き先</button>
-          <button type="button" id="btn-time" class="dock-pill-btn">
+          <button type="button" id="btn-dest" class="dock-pill-btn highlight">お店・行き先</button>
+          <button type="button" id="btn-time" class="dock-pill-btn" aria-label="時間帯切替">
             <span id="btn-time-label">昼</span>
           </button>
-          <button type="button" id="btn-audio" class="dock-pill-btn">
-            <span id="btn-audio-label">音 オフ</span>
+          <button type="button" id="btn-audio" class="dock-pill-btn" aria-label="音声オン・オフ">
+            <span id="btn-audio-label">音</span>
           </button>
           <button type="button" id="btn-settings" class="dock-pill-btn">設定</button>
         </div>
       </nav>
 
-      <!-- Fast-Travel Destination Modal -->
+      <!-- Real Shop & Fast-Travel Directory Modal -->
       <div id="modal-destinations" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dest-sheet-title">
-        <div class="sheet-panel">
+        <div class="sheet-panel sheet-panel-dir">
           <div class="sheet-header">
-            <h2 id="dest-sheet-title" class="sheet-title">行き先を選ぶ（佐野市中心部）</h2>
+            <div class="sheet-title-wrap">
+              <h2 id="dest-sheet-title" class="sheet-title">お店・行き先を選ぶ</h2>
+              <span id="dest-count-label" class="sheet-count">主要エリア 5件</span>
+            </div>
             <button type="button" id="btn-close-dest" class="sheet-close-btn">閉じる</button>
           </div>
+          <div id="dest-filter-bar" class="filter-chip-bar" role="tablist" aria-label="カテゴリ絞り込み"></div>
           <div id="destinations-list" class="dest-grid"></div>
         </div>
       </div>
@@ -107,6 +142,13 @@
           <div class="sheet-header">
             <h2 id="settings-sheet-title" class="sheet-title">設定・表示オプション</h2>
             <button type="button" id="btn-close-settings" class="sheet-close-btn">閉じる</button>
+          </div>
+
+          <div class="setting-row">
+            <span class="setting-label">カメラ・記念撮影</span>
+            <div class="segmented-group">
+              <button type="button" id="btn-pose" class="seg-btn">人物カメラ＆ポーズ</button>
+            </div>
           </div>
 
           <div class="setting-row">
@@ -145,7 +187,7 @@
 
           <p class="credit-note">
             出典：国土地理院 基盤地図情報（最適化ベクトルタイル・5m/10m標高タイル）および OpenStreetMap contributors。<br />
-            ※街並みの一般店舗看板（佐野らーめん・いもフライ等）はすべて架空の演出名称です。
+            ※実在店舗・施設情報は公開情報をもとに佐野市の街歩き紹介として構成しています。最新の営業時間等は各公式サイトをご確認ください。
           </p>
         </div>
       </div>

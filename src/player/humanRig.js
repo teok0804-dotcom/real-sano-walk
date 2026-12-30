@@ -45,25 +45,37 @@ export class ProceduralHumanRig {
 
   _buildContactShadow() {
     const shadowCanvas = document.createElement('canvas');
-    shadowCanvas.width = 64;
-    shadowCanvas.height = 64;
+    shadowCanvas.width = 128;
+    shadowCanvas.height = 128;
     const sctx = shadowCanvas.getContext('2d');
-    const grad = sctx.createRadialGradient(32, 32, 4, 32, 32, 30);
-    grad.addColorStop(0, 'rgba(0, 0, 0, 0.48)');
-    grad.addColorStop(0.62, 'rgba(0, 0, 0, 0.19)');
-    grad.addColorStop(1, 'rgba(0, 0, 0, 0.0)');
+    const grad = sctx.createRadialGradient(64, 64, 6, 64, 64, 60);
+    grad.addColorStop(0.0, 'rgba(12, 15, 20, 0.52)');
+    grad.addColorStop(0.45, 'rgba(12, 15, 20, 0.28)');
+    grad.addColorStop(0.76, 'rgba(12, 15, 20, 0.10)');
+    grad.addColorStop(1.0, 'rgba(12, 15, 20, 0.0)');
     sctx.fillStyle = grad;
-    sctx.fillRect(0, 0, 64, 64);
+    sctx.fillRect(0, 0, 128, 128);
 
     const shadowTex = new THREE.CanvasTexture(shadowCanvas);
-    const shadowGeom = new THREE.PlaneGeometry(0.92, 0.92);
+    const shadowGeom = new THREE.CircleGeometry(0.43, 24);
     shadowGeom.rotateX(-Math.PI / 2);
 
     this.contactShadow = new THREE.Mesh(
       shadowGeom,
-      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
+      new THREE.MeshBasicMaterial({
+        map: shadowTex,
+        transparent: true,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -4,
+        polygonOffsetUnits: -4,
+      })
     );
-    this.contactShadow.position.y = 0.025;
+    this.contactShadow.name = 'ProtagonistContactShadow';
+    this.contactShadow.position.y = 0.018;
+    this.contactShadow.scale.set(1.0, 1.0, 0.86);
+    this.contactShadow.renderOrder = 3;
+    this.contactShadow.userData.skipGtao = true;
     this.root.add(this.contactShadow);
   }
 
@@ -404,10 +416,10 @@ export class ProceduralHumanRig {
       const armAmp = isRunning ? 0.72 : 0.38 * moveAmt;
       const elbowBase = isRunning ? -0.95 : -0.22;
       armL.shoulder.rotation.x = s * armAmp;
-      armL.shoulder.rotation.z = 0.05;
+      armL.shoulder.rotation.z = 0.015;
       armL.elbow.rotation.x = elbowBase;
       armR.shoulder.rotation.x = -s * armAmp;
-      armR.shoulder.rotation.z = -0.05;
+      armR.shoulder.rotation.z = -0.015;
       armR.elbow.rotation.x = elbowBase;
     } else {
       const breath = Math.sin(this.idleTime) * 0.012;
@@ -420,14 +432,14 @@ export class ProceduralHumanRig {
       legL.knee.rotation.x = 0.03;
       legR.hip.rotation.x = 0;
       legR.knee.rotation.x = 0.03;
-      armL.shoulder.rotation.x = 0.02;
-      armL.shoulder.rotation.z = 0.06;
-      armL.elbow.rotation.x = -0.14;
+      armL.shoulder.rotation.x = -0.03;
+      armL.shoulder.rotation.z = 0.02;
+      armL.elbow.rotation.x = -0.22;
       const wave = Math.sin(this.idleTime * 4.5) * 0.32;
-      armR.shoulder.rotation.x = THREE.MathUtils.lerp(-0.02, 0.0, this.poseBlend);
+      armR.shoulder.rotation.x = THREE.MathUtils.lerp(-0.03, 0.0, this.poseBlend);
       armR.shoulder.rotation.y = THREE.MathUtils.lerp(0.0, 0.45, this.poseBlend);
-      armR.shoulder.rotation.z = THREE.MathUtils.lerp(-0.04, -1.55, this.poseBlend);
-      armR.elbow.rotation.x = THREE.MathUtils.lerp(-0.14, 0.25, this.poseBlend);
+      armR.shoulder.rotation.z = THREE.MathUtils.lerp(-0.02, -1.55, this.poseBlend);
+      armR.elbow.rotation.x = THREE.MathUtils.lerp(-0.22, 0.25, this.poseBlend);
       armR.elbow.rotation.z = THREE.MathUtils.lerp(0, -1.35 + wave, this.poseBlend);
     }
   }
@@ -504,11 +516,11 @@ export class ProceduralHumanRig {
       this._updateGnmSkeleton(safeDt, moveAmt, verticalVel, s, c);
     }
 
-    // Scale ground contact shadow subtly with jump height
+    // Scale ground contact shadow subtly with jump height (keep oval proportions)
     const airH = Math.max(0, heightAboveGround || 0);
     const sScale = THREE.MathUtils.clamp(1.0 - airH * 0.22, 0.42, 1.0);
-    this.contactShadow.scale.set(sScale, sScale, sScale);
-    this.contactShadow.position.y = -airH + 0.025;
+    this.contactShadow.scale.set(sScale, 1.0, sScale * 0.86);
+    this.contactShadow.position.y = -airH + 0.018;
 
     return footstepTriggered;
   }
@@ -516,33 +528,34 @@ export class ProceduralHumanRig {
   _updateGnmSkeleton(dt, moveAmt, verticalVel, s, c) {
     // Responsive slerp keeps steady walk/run crisp while smoothing mode transitions
     const boneAlpha = 1 - Math.exp(-dt * (this.airBlend > 0.2 ? 14 : 18));
-    const breath = Math.sin(this.idleTime) * 0.015;
+    const breath = Math.sin(this.idleTime) * 0.016;
+    const weightShift = Math.sin(this.idleTime * 0.42);
     const land = this.landCompression;
 
     // ---------------------------------------------------------
     // 1. IDLE / STANDING BASE + FRIENDLY WAVE POSE
     // ---------------------------------------------------------
-    let hipX = 0;
-    let hipY = breath * 0.25 - land * 0.085;
+    let hipX = weightShift * 0.012;
+    let hipY = breath * 0.28 - land * 0.085;
     let hipZ = 0;
     let hipRx = land * 0.08;
-    let hipRy = THREE.MathUtils.lerp(Math.sin(this.idleTime * 0.45) * 0.02, -0.09, this.poseBlend);
-    let hipRz = Math.sin(this.idleTime * 0.45) * 0.008;
+    let hipRy = THREE.MathUtils.lerp(weightShift * 0.028, -0.09, this.poseBlend);
+    let hipRz = weightShift * 0.016;
 
-    let spine1Rx = breath * 0.4 + land * 0.06;
-    let spine2Rx = breath * 0.7 + land * 0.06;
-    let spine3Rx = breath * 0.5 + land * 0.04;
+    let spine1Rx = breath * 0.45 + land * 0.06;
+    let spine2Rx = breath * 0.78 + land * 0.06;
+    let spine3Rx = breath * 0.55 + land * 0.04;
     let spine1Ry = THREE.MathUtils.lerp(0, 0.04, this.poseBlend);
-    let spine2Ry = THREE.MathUtils.lerp(Math.sin(this.idleTime * 0.5) * 0.015, 0.06, this.poseBlend);
-    let spine3Ry = THREE.MathUtils.lerp(Math.sin(this.idleTime * 0.5) * 0.018, 0.06, this.poseBlend);
-    let spine1Rz = 0;
-    let spine2Rz = 0;
+    let spine2Ry = THREE.MathUtils.lerp(Math.sin(this.idleTime * 0.5) * 0.018, 0.06, this.poseBlend);
+    let spine3Ry = THREE.MathUtils.lerp(Math.sin(this.idleTime * 0.5) * 0.022, 0.06, this.poseBlend);
+    let spine1Rz = -weightShift * 0.010;
+    let spine2Rz = -weightShift * 0.008;
     let spine3Rz = 0;
 
     let neckRx = THREE.MathUtils.lerp(0, -0.03, this.poseBlend);
-    let neckRy = THREE.MathUtils.lerp(Math.sin(this.idleTime * 0.36) * 0.05, 0.04, this.poseBlend);
-    let headRx = THREE.MathUtils.lerp(-0.01 + breath * 0.3, -0.05, this.poseBlend);
-    let headRy = THREE.MathUtils.lerp(Math.sin(this.idleTime * 0.36) * 0.08, 0.08, this.poseBlend);
+    let neckRy = THREE.MathUtils.lerp(Math.sin(this.idleTime * 0.36) * 0.055, 0.04, this.poseBlend);
+    let headRx = THREE.MathUtils.lerp(-0.01 + breath * 0.35, -0.05, this.poseBlend);
+    let headRy = THREE.MathUtils.lerp(Math.sin(this.idleTime * 0.36) * 0.09, 0.08, this.poseBlend);
     let headRz = THREE.MathUtils.lerp(0, -0.06, this.poseBlend);
 
     // Slight natural knee softness + landing compression
@@ -553,28 +566,28 @@ export class ProceduralHumanRig {
     let kneeRRx = 0.04 + land * 0.52;
     let footRRx = -0.01 - land * 0.24;
 
-    // Relaxed natural standing arms & softly sloped shoulders
+    // Relaxed natural standing arms (~0.18 rad closer to torso than A-pose, clears wool coat by ~2.7cm)
     let shLRx = 0;
     let shLRy = 0;
-    let shLRz = -0.11 + breath * 0.25;
-    let armLRx = 0.03;
+    let shLRz = -0.11 + breath * 0.28;
+    let armLRx = -0.08 + breath * 0.20;
     let armLRy = 0;
-    let armLRz = 0.07 + breath * 0.2;
-    let elLRx = -0.22;
+    let armLRz = -0.11 + breath * 0.16;
+    let elLRx = -0.34 - breath * 0.18;
     let elLRz = 0;
     let handLRx = -0.05;
     let handLRz = 0;
 
-    // Right arm blends cleanly into a relaxed friendly wave (~51 deg out/down upper arm, soft forearm sway)
+    // Right arm symmetric rest posture, blending smoothly into friendly wave when posing
     const waveCycle = Math.sin(this.idleTime * 3.2);
     const waveLag = Math.sin(this.idleTime * 3.2 - 0.55);
     let shRRx = 0;
     let shRRy = THREE.MathUtils.lerp(0, 0.14, this.poseBlend);
-    let shRRz = THREE.MathUtils.lerp(0.11 - breath * 0.25, 0.02, this.poseBlend);
-    let armRRx = THREE.MathUtils.lerp(0.02, 0.0, this.poseBlend);
+    let shRRz = THREE.MathUtils.lerp(0.11 - breath * 0.28, 0.02, this.poseBlend);
+    let armRRx = THREE.MathUtils.lerp(-0.08 - breath * 0.16, 0.0, this.poseBlend);
     let armRRy = THREE.MathUtils.lerp(0.0, 0.45, this.poseBlend);
-    let armRRz = THREE.MathUtils.lerp(-0.07 - breath * 0.2, -0.72, this.poseBlend);
-    let elRRx = THREE.MathUtils.lerp(-0.22, 0.36, this.poseBlend);
+    let armRRz = THREE.MathUtils.lerp(0.11 - breath * 0.16, -0.72, this.poseBlend);
+    let elRRx = THREE.MathUtils.lerp(-0.34 - breath * 0.16, 0.36, this.poseBlend);
     let elRRz = THREE.MathUtils.lerp(0, -1.78 + waveCycle * 0.26, this.poseBlend);
     let handRRx = -0.05;
     let handRRz = THREE.MathUtils.lerp(0, waveLag * 0.20, this.poseBlend);
@@ -654,27 +667,30 @@ export class ProceduralHumanRig {
         Math.max(0, rightVel) * 0.10;
       const gFootRRx = -(gLegRRx + gKneeRRx) * 0.72 + desiredFootR * m;
 
-      // Arms counter-swing opposite legs (left leg fwd -> right arm fwd!)
-      const armAmp = THREE.MathUtils.lerp(0.38, 0.78, r) * m;
-      const elbowBase = THREE.MathUtils.lerp(-0.22, -1.02, r);
+      // Arms counter-swing opposite legs (left leg fwd -> right arm fwd!), tucked naturally beside coat
+      const armAmp = THREE.MathUtils.lerp(0.36, 0.78, r) * m;
+      const armBiasX = THREE.MathUtils.lerp(-0.06, 0.0, r) * m;
+      const elbowBase = THREE.MathUtils.lerp(-0.30, -1.02, r);
       const elbowPump = THREE.MathUtils.lerp(0.22, 0.28, r);
-      const armOut = THREE.MathUtils.lerp(0.085, 0.13, r);
+      const armOutBase = THREE.MathUtils.lerp(-0.075, -0.015, r);
+      const backClearL = Math.max(0, leftSwing) * THREE.MathUtils.lerp(0.055, 0.02, r) * m;
+      const backClearR = Math.max(0, -leftSwing) * THREE.MathUtils.lerp(0.055, 0.02, r) * m;
 
       const gShLRx = leftSwing * 0.04 * m;
       const gShLRy = -leftSwing * 0.05 * m;
-      const gShLRz = -0.09 + 0.015 * r;
-      const gArmLRx = leftSwing * armAmp;
+      const gShLRz = -0.10 + 0.015 * r;
+      const gArmLRx = leftSwing * armAmp + armBiasX;
       const gArmLRy = 0;
-      const gArmLRz = armOut;
+      const gArmLRz = armOutBase + backClearL;
       const gElLRx = elbowBase - Math.max(0, -leftSwing) * elbowPump * m;
       const gHandLRx = -0.06;
 
       const gShRRx = -leftSwing * 0.04 * m;
       const gShRRy = -leftSwing * 0.05 * m;
-      const gShRRz = 0.09 - 0.015 * r;
-      const gArmRRx = -leftSwing * armAmp;
+      const gShRRz = 0.10 - 0.015 * r;
+      const gArmRRx = -leftSwing * armAmp + armBiasX;
       const gArmRRy = 0;
-      const gArmRRz = -armOut;
+      const gArmRRz = -(armOutBase + backClearR);
       const gElRRx = elbowBase - Math.max(0, leftSwing) * elbowPump * m;
       const gHandRRx = -0.06;
 

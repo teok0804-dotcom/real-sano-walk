@@ -5,6 +5,7 @@ import { CityChunkManager } from './world/cityManager.js';
 import { SanoLandmarks } from './world/landmarks.js';
 import { StreetPropsAndLife } from './world/propsAndLife.js';
 import { AtmosphereSystem } from './world/atmosphere.js';
+import { createPostProcessPipeline, detectSoftwareWebGL } from './world/postProcess.js';
 import { CharacterController } from './player/characterController.js';
 import { ProceduralAudioSystem } from './audio/audio.js';
 import { MinimapRenderer } from './ui/minimap.js';
@@ -20,35 +21,60 @@ async function bootRealSanoWalk() {
   const canvas = document.getElementById('game-canvas');
   const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || window.innerWidth < 768;
 
+  // Pre-detect software WebGL (SwiftShader / llvmpipe) before creating main WebGLRenderer
+  // so 4x CPU MSAA is avoided on headless software rasterizers while kept on real GPUs.
+  let isSoftwarePrecheck = false;
+  try {
+    const probeCanvas = document.createElement('canvas');
+    const probeGl = probeCanvas.getContext('webgl2') || probeCanvas.getContext('webgl');
+    if (probeGl) {
+      const dbg = probeGl.getExtension('WEBGL_debug_renderer_info');
+      const rStr = `${probeGl.getParameter(probeGl.RENDERER) || ''} ${
+        dbg ? probeGl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '' : ''
+      }`;
+      isSoftwarePrecheck = /SwiftShader|llvmpipe|Software|Basic Render/i.test(rStr);
+      probeGl.getExtension('WEBGL_lose_context')?.loseContext();
+    }
+  } catch {
+    // Ignore probe errors
+  }
+
   const renderer = new THREE.WebGLRenderer({
     canvas,
-    antialias: !isMobile,
+    antialias: !isSoftwarePrecheck,
     powerPreference: 'high-performance',
   });
+  const isSoftwareRenderer = isSoftwarePrecheck || detectSoftwareWebGL(renderer);
+
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.06;
+  renderer.toneMappingExposure = 1.04;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = isSoftwareRenderer ? THREE.BasicShadowMap : THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.25, 3200);
+  const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.35, 2800);
 
   let currentQuality = 'medium';
-  let pixelRatioCap = isMobile ? 1.35 : 1.75;
+  let pixelRatioCap = isSoftwareRenderer ? 0.72 : isMobile ? 1.35 : 1.5;
   const getMaxAllowedPixelRatio = () => Math.min(window.devicePixelRatio || 1, pixelRatioCap);
   let effectivePixelRatio = getMaxAllowedPixelRatio();
+  let postProcess = null;
   const applyRendererSize = () => {
     const w = window.innerWidth;
     const h = window.innerHeight;
     camera.aspect = w / Math.max(1, h);
     camera.updateProjectionMatrix();
     const maxPr = getMaxAllowedPixelRatio();
-    effectivePixelRatio = currentQuality === 'medium'
-      ? THREE.MathUtils.clamp(effectivePixelRatio, 0.85, maxPr)
-      : maxPr;
+    effectivePixelRatio =
+      currentQuality === 'medium' && !isSoftwareRenderer
+        ? THREE.MathUtils.clamp(effectivePixelRatio, 0.85, maxPr)
+        : maxPr;
     renderer.setPixelRatio(effectivePixelRatio);
     renderer.setSize(w, h, false);
+    if (postProcess) {
+      postProcess.setSize(w, h, effectivePixelRatio);
+    }
   };
   const handleResize = () => {
     effectivePixelRatio = getMaxAllowedPixelRatio();
@@ -76,16 +102,29 @@ async function bootRealSanoWalk() {
 
   // Initialize World Systems
   const materials = createWorldMaterials();
-  const atmosphere = new AtmosphereSystem(scene, materials.sharedUniforms, renderer);
+  const atmosphere = new AtmosphereSystem(scene, materials.sharedUniforms, renderer, {
+    shadowMapSize: isSoftwareRenderer ? 1024 : 1536,
+    shadowFrustumHalf: isSoftwareRenderer ? 30 : 35,
+  });
+  atmosphere.setShadowsEnabled(true);
+
   const terrain = new TerrainSystem(terrainData);
   scene.add(terrain.buildGroundMesh(materials.groundMaterial));
   scene.add(terrain.buildMountainBackdrop());
 
-  const cityManager = new CityChunkManager(scene, terrain, materials, meta);
-  if (isMobile) cityManager.setViewRadius(2);
+  postProcess = createPostProcessPipeline(renderer, scene, camera, currentQuality, {
+    isSoftwareRenderer,
+  });
+  postProcess.setSize(window.innerWidth, window.innerHeight, effectivePixelRatio);
 
+  const cityManager = new CityChunkManager(scene, terrain, materials, meta);
+  cityManager.setViewRadius(isSoftwareRenderer ? 1 : 2);
+
+  meta.pois = minimapData.pois || [];
   const landmarks = new SanoLandmarks(scene, terrain, cityManager, meta);
   const propsAndLife = new StreetPropsAndLife(scene, terrain, materials, meta);
+  cityManager.onChunkLoaded = (key, data) => propsAndLife.onChunkLoaded(key, data);
+  cityManager.onChunkUnloaded = (key) => propsAndLife.onChunkUnloaded(key);
   const audio = new ProceduralAudioSystem();
 
   // Initialize Character at Sano Station South Exit Plaza (first destination)
@@ -104,7 +143,7 @@ async function bootRealSanoWalk() {
     meta.destinations
   );
 
-  // Adaptive resolution governor state (rolling 1.5s frame-time window in 'medium' mode)
+  // Adaptive resolution governor & GTAO circuit-breaker state (rolling 1.5s window)
   let govAccumSec = 0;
   let govFrames = 0;
   let govLastFps = 60;
@@ -124,19 +163,33 @@ async function bootRealSanoWalk() {
     meta,
     onQualityChange: (quality) => {
       currentQuality = quality;
-      if (quality === 'low') {
+      if (isSoftwareRenderer) {
+        // Software WebGL (SwiftShader/llvmpipe): single-pass rendering + fast 1-tap BasicShadowMap
+        pixelRatioCap = quality === 'low' ? 0.65 : quality === 'high' ? 0.82 : 0.72;
+        renderer.shadowMap.enabled = quality !== 'low';
+        renderer.shadowMap.type = THREE.BasicShadowMap;
+        atmosphere.setShadowMapSize(1024);
+        atmosphere.setShadowsEnabled(quality !== 'low');
+        cityManager.setViewRadius(quality === 'high' ? 2 : 1);
+      } else if (quality === 'low') {
         pixelRatioCap = 0.85;
+        renderer.shadowMap.enabled = false;
         atmosphere.setShadowsEnabled(false);
         cityManager.setViewRadius(1);
       } else if (quality === 'medium') {
         pixelRatioCap = isMobile ? 1.35 : 1.5;
+        renderer.shadowMap.enabled = true;
+        atmosphere.setShadowMapSize(1536);
         atmosphere.setShadowsEnabled(true);
         cityManager.setViewRadius(2);
       } else {
         pixelRatioCap = 2.0;
+        renderer.shadowMap.enabled = true;
+        atmosphere.setShadowMapSize(2048);
         atmosphere.setShadowsEnabled(true);
         cityManager.setViewRadius(3);
       }
+      postProcess?.setQuality(quality);
       resetGovernor();
       handleResize();
       cityManager.updateStreaming(character.position.x, character.position.z);
@@ -148,11 +201,18 @@ async function bootRealSanoWalk() {
     meta,
     character,
     atmosphere,
+    postProcess,
     cityManager,
     propsAndLife,
     hud,
     getRenderStats: () => ({
       quality: currentQuality,
+      isSoftwareRenderer,
+      isComposerActive: Boolean(postProcess?.isComposerActive),
+      gtaoEnabled: Boolean(postProcess?.isGtaoEnabled),
+      shadowMapEnabled: Boolean(renderer.shadowMap.enabled),
+      loadedChunks: cityManager.loadedChunks.size,
+      queuedChunks: cityManager._streamingQueue?.length ?? 0,
       effectivePixelRatio: Number(effectivePixelRatio.toFixed(2)),
       pixelRatioCap,
       rollingFps: Number(govLastFps.toFixed(1)),
@@ -164,13 +224,43 @@ async function bootRealSanoWalk() {
     progressWrap?.classList.add('done');
   }, 180);
 
-  // Main 60fps Game Loop
+  // Main 60fps Game Loop with compositor-friendly frame pacing
   const clock = new THREE.Clock();
   let streamTimer = 0;
   let lastPerfMs = performance.now();
+  let softwareFrameCount = 0;
+  let lastUserActivityMs = performance.now();
+  if (isSoftwareRenderer) {
+    const bumpActivity = () => {
+      lastUserActivityMs = performance.now();
+    };
+    window.addEventListener('keydown', bumpActivity, { passive: true });
+    window.addEventListener('keyup', bumpActivity, { passive: true });
+    window.addEventListener('pointerdown', bumpActivity, { passive: true });
+    window.addEventListener('pointermove', bumpActivity, { passive: true });
+    window.addEventListener('click', bumpActivity, { passive: true });
+  }
+
+  const scheduleNextFrame = (rawFrameSec) => {
+    if (isSoftwareRenderer) {
+      softwareFrameCount += 1;
+      const idleMs = performance.now() - lastUserActivityMs;
+      const delayMs = softwareFrameCount <= 12 || idleMs < 1400 ? 115 : 380;
+      setTimeout(() => requestAnimationFrame(animate), delayMs);
+    } else if (rawFrameSec > 0.065) {
+      setTimeout(() => requestAnimationFrame(animate), 18);
+    } else {
+      requestAnimationFrame(animate);
+    }
+  };
 
   function animate() {
-    requestAnimationFrame(animate);
+    if (document.hidden) {
+      lastPerfMs = performance.now();
+      clock.getDelta();
+      setTimeout(animate, 350);
+      return;
+    }
     const nowMs = performance.now();
     const rawFrameSec = Math.min(Math.max((nowMs - lastPerfMs) * 0.001, 0), 0.25);
     lastPerfMs = nowMs;
@@ -182,8 +272,9 @@ async function bootRealSanoWalk() {
     atmosphere.update(dt, character.position);
 
     const nightMix = atmosphere.nightMix;
+    const duskMix = atmosphere.duskMix;
     materials.signageMaterial.emissiveIntensity = THREE.MathUtils.lerp(0.18, 0.92, nightMix);
-    landmarks.update(dt, nightMix);
+    landmarks.update(dt, nightMix, character.position);
     propsAndLife.update(dt, nightMix, character.position);
     minimap.update(character.position, character.cameraYaw, character.characterYaw);
 
@@ -192,35 +283,43 @@ async function bootRealSanoWalk() {
       streamTimer = 0;
       cityManager.updateStreaming(character.position.x, character.position.z);
     }
+    cityManager.tickStreamingQueue();
 
-    // Smooth adaptive pixel-ratio governor in 'medium' (auto) mode
-    if (currentQuality === 'medium' && rawFrameSec > 0) {
+    // Rolling FPS governor ('medium' DPR scaling) & 'high' GTAO safety circuit-breaker
+    if (rawFrameSec > 0 && (currentQuality === 'medium' || currentQuality === 'high')) {
       govAccumSec += rawFrameSec;
       govFrames += 1;
       if (govAccumSec >= 1.5) {
         const avgFps = govFrames / govAccumSec;
+        const windowSec = govAccumSec;
         govLastFps = avgFps;
         govAccumSec = 0;
         govFrames = 0;
 
-        const maxPr = getMaxAllowedPixelRatio();
-        let nextPr = effectivePixelRatio;
-        if (avgFps < 48 && effectivePixelRatio > 0.85) {
-          nextPr = Math.max(0.85, effectivePixelRatio - 0.10);
-        } else if (avgFps >= 56 && effectivePixelRatio < maxPr) {
-          nextPr = Math.min(maxPr, effectivePixelRatio + 0.08);
-        }
-        if (Math.abs(nextPr - effectivePixelRatio) >= 0.02) {
-          effectivePixelRatio = nextPr;
-          applyRendererSize();
+        if (currentQuality === 'high') {
+          postProcess.checkSafety(avgFps, windowSec);
+        } else if (!isSoftwareRenderer) {
+          const maxPr = getMaxAllowedPixelRatio();
+          let nextPr = effectivePixelRatio;
+          if (avgFps < 48 && effectivePixelRatio > 0.85) {
+            nextPr = Math.max(0.85, effectivePixelRatio - 0.10);
+          } else if (avgFps >= 56 && effectivePixelRatio < maxPr) {
+            nextPr = Math.min(maxPr, effectivePixelRatio + 0.08);
+          }
+          if (Math.abs(nextPr - effectivePixelRatio) >= 0.02) {
+            effectivePixelRatio = nextPr;
+            applyRendererSize();
+          }
         }
       }
     }
 
-    renderer.render(scene, camera);
+    postProcess.update(nightMix, duskMix, dt);
+    postProcess.render();
+    scheduleNextFrame(rawFrameSec);
   }
 
-  animate();
+  requestAnimationFrame(animate);
 }
 
 bootRealSanoWalk().catch((err) => {

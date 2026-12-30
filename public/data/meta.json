@@ -14,20 +14,30 @@
   "chunkSize": 200.0,
   "stats": {
     "buildings": 6523,
-    "roads": 1148,
-    "signboards": 160,
+    "roads": 1149,
+    "signboards": 320,
+    "poiSigns": 91,
+    "pois": 110,
+    "parking": 10,
     "intersections": 27,
-    "chunks": 64
+    "chunks": 64,
+    "ekimaeHeightStats": {
+      "count": 78,
+      "avg": 6.59,
+      "p50": 6.9,
+      "p90": 10.35,
+      "max": 17.8
+    }
   },
   "destinations": [
     {
       "id": "sano_station",
       "name": "佐野駅南口 駅前通り",
       "subtitle": "橋上駅舎・ペデストリアンデッキと駅前ロータリー",
-      "x": -5.0,
-      "z": 18.0,
-      "yaw": -0.06,
-      "y": -0.35
+      "x": -10.2,
+      "z": 33.5,
+      "yaw": 0.02,
+      "y": -0.56
     },
     {
       "id": "city_hall",
@@ -2743,29 +2753,47 @@
     },
     {
       "hero": "sano_station",
-      "name": "sano_station",
+      "name": "JR・東武 佐野駅（橋上駅舎）",
       "cx": -2.78,
       "cz": -62.29,
       "y": 0.1,
-      "h": 5.8,
+      "h": 12.5,
       "area": 1597.9
     },
     {
-      "hero": "sano_station",
-      "name": "sano_station",
-      "cx": 44.29,
-      "cz": -74.45,
-      "y": 0.37,
-      "h": 5.8,
-      "area": 485.6
+      "hero": "ntt_sano",
+      "name": "NTT東日本 佐野ビル（電波塔ランドマーク）",
+      "cx": -23.1,
+      "cz": 397.08,
+      "y": -1.91,
+      "h": 16.5,
+      "area": 1431.6
+    },
+    {
+      "hero": "bussankan",
+      "name": "佐野市観光物産会館",
+      "cx": -611.62,
+      "cz": 482.28,
+      "y": -2.29,
+      "h": 7.1,
+      "area": 934.1
+    },
+    {
+      "hero": "shiroyama_kinenkan",
+      "name": "万葉の里・城山記念館",
+      "cx": -4.68,
+      "cz": -186.37,
+      "y": 15.99,
+      "h": 3.4,
+      "area": 608.8
     },
     {
       "hero": "yakuyoke_temple",
-      "name": "佐野厄除け大師",
+      "name": "佐野厄除け大師 本堂（惣宗寺）",
       "cx": -684.15,
       "cz": 589.67,
       "y": -2.21,
-      "h": 13.5,
+      "h": 6.8,
       "area": 442.9
     },
     {
@@ -2779,21 +2807,39 @@
     },
     {
       "hero": "sano_station",
-      "name": "sano_station",
+      "name": "佐野駅前交流プラザ ぱるぽーと",
       "cx": 12.46,
       "cz": -31.81,
       "y": 0.42,
-      "h": 12.5,
+      "h": 9.0,
       "area": 360.0
     },
     {
-      "hero": "sano_station",
-      "name": "sano_station",
-      "cx": 20.84,
-      "cz": -97.88,
-      "y": 3.44,
-      "h": 5.8,
-      "area": 337.7
+      "hero": "daishi_reimeiden",
+      "name": "daishi_reimeiden",
+      "cx": -661.52,
+      "cz": 643.02,
+      "y": -2.79,
+      "h": 10.9,
+      "area": 267.0
+    },
+    {
+      "hero": "araiya_honmachi",
+      "name": "araiya_honmachi",
+      "cx": -459.27,
+      "cz": 275.16,
+      "y": -1.73,
+      "h": 8.0,
+      "area": 218.1
+    },
+    {
+      "hero": "daishi_toshogu",
+      "name": "佐野東照宮（唐門・拝殿・本殿）",
+      "cx": -684.15,
+      "cz": 555.34,
+      "y": -2.31,
+      "h": 3.4,
+      "area": 186.5
     },
     {
       "hero": "yakuyoke_temple",
@@ -2805,22 +2851,67 @@
       "area": 182.3
     },
     {
-      "hero": "sano_station",
-      "name": "sano_station",
-      "cx": -20.41,
-      "cz": -72.07,
-      "y": 0.99,
-      "h": 5.8,
-      "area": 82.9
+      "hero": "araiya_honmachi",
+      "name": "araiya_honmachi",
+      "cx": -458.83,
+      "cz": 261.02,
+      "y": -1.62,
+      "h": 8.0,
+      "area": 129.9
     },
     {
-      "hero": "sano_station",
-      "name": "sano_station",
-      "cx": 19.3,
-      "cz": -53.07,
-      "y": 0.11,
-      "h": 5.8,
-      "area": 22.6
+      "hero": "shiroyama_kitademaru",
+      "name": "北出丸 展望あずまや（東屋）",
+      "cx": 38.86,
+      "cz": -449.25,
+      "y": 14.37,
+      "h": 3.4,
+      "area": 113.5
+    },
+    {
+      "hero": "daishi_sanmon",
+      "name": "佐野厄除け大師 山門",
+      "cx": -630.54,
+      "cz": 534.73,
+      "y": -2.56,
+      "h": 3.4,
+      "area": 60.2
+    },
+    {
+      "hero": "daishi_bell_tower",
+      "name": "金銅大梵鐘（鐘楼堂）",
+      "cx": -631.31,
+      "cz": 603.24,
+      "y": -2.58,
+      "h": 3.4,
+      "area": 43.1
+    },
+    {
+      "hero": "yakuyoke_temple",
+      "name": "yakuyoke_temple",
+      "cx": -672.39,
+      "cz": 581.83,
+      "y": -2.25,
+      "h": 7.8,
+      "area": 42.0
+    },
+    {
+      "hero": "yakuyoke_temple",
+      "name": "yakuyoke_temple",
+      "cx": -671.82,
+      "cz": 597.47,
+      "y": -2.23,
+      "h": 7.8,
+      "area": 39.3
+    },
+    {
+      "hero": "sano_church",
+      "name": "sano_church",
+      "cx": -105.36,
+      "cz": 573.04,
+      "y": -2.6,
+      "h": 7.0,
+      "area": 33.0
     },
     {
       "hero": "sano_station",
@@ -2830,6 +2921,24 @@
       "y": 0.35,
       "h": 5.8,
       "area": 20.2
+    },
+    {
+      "hero": "daishi_toshogu",
+      "name": "daishi_toshogu",
+      "cx": -675.52,
+      "cz": 551.02,
+      "y": -2.35,
+      "h": 9.1,
+      "area": 15.6
+    },
+    {
+      "hero": "daishi_toshogu",
+      "name": "daishi_toshogu",
+      "cx": -675.88,
+      "cz": 561.07,
+      "y": -2.31,
+      "h": 9.1,
+      "area": 14.4
     },
     {
       "hero": "yakuyoke_temple",
@@ -2848,15 +2957,6 @@
       "y": 0.42,
       "h": 5.8,
       "area": 10.1
-    },
-    {
-      "hero": "sano_station",
-      "name": "sano_station",
-      "cx": 11.3,
-      "cz": -12.09,
-      "y": 0.13,
-      "h": 5.8,
-      "area": 9.9
     },
     {
       "hero": "sano_station",
@@ -2892,449 +2992,513 @@
       "cz": -3,
       "key": "-5_-3",
       "bCount": 7,
-      "rCount": 1
+      "rCount": 1,
+      "pCount": 0
     },
     {
       "cx": -5,
       "cz": -2,
       "key": "-5_-2",
       "bCount": 1,
-      "rCount": 7
+      "rCount": 7,
+      "pCount": 1
     },
     {
       "cx": -5,
       "cz": -1,
       "key": "-5_-1",
       "bCount": 8,
-      "rCount": 0
+      "rCount": 0,
+      "pCount": 0
     },
     {
       "cx": -5,
       "cz": 0,
       "key": "-5_0",
       "bCount": 9,
-      "rCount": 2
+      "rCount": 2,
+      "pCount": 0
     },
     {
       "cx": -5,
       "cz": 1,
       "key": "-5_1",
       "bCount": 0,
-      "rCount": 10
+      "rCount": 10,
+      "pCount": 0
     },
     {
       "cx": -5,
       "cz": 2,
       "key": "-5_2",
       "bCount": 0,
-      "rCount": 5
+      "rCount": 5,
+      "pCount": 0
     },
     {
       "cx": -5,
       "cz": 3,
       "key": "-5_3",
       "bCount": 0,
-      "rCount": 4
+      "rCount": 4,
+      "pCount": 0
     },
     {
       "cx": -4,
       "cz": -3,
       "key": "-4_-3",
       "bCount": 100,
-      "rCount": 10
+      "rCount": 10,
+      "pCount": 0
     },
     {
       "cx": -4,
       "cz": -2,
       "key": "-4_-2",
       "bCount": 148,
-      "rCount": 40
+      "rCount": 40,
+      "pCount": 0
     },
     {
       "cx": -4,
       "cz": -1,
       "key": "-4_-1",
       "bCount": 105,
-      "rCount": 25
+      "rCount": 25,
+      "pCount": 0
     },
     {
       "cx": -4,
       "cz": 0,
       "key": "-4_0",
       "bCount": 104,
-      "rCount": 9
+      "rCount": 9,
+      "pCount": 0
     },
     {
       "cx": -4,
       "cz": 1,
       "key": "-4_1",
       "bCount": 156,
-      "rCount": 19
+      "rCount": 19,
+      "pCount": 0
     },
     {
       "cx": -4,
       "cz": 2,
       "key": "-4_2",
       "bCount": 115,
-      "rCount": 17
+      "rCount": 17,
+      "pCount": 0
     },
     {
       "cx": -4,
       "cz": 3,
       "key": "-4_3",
       "bCount": 95,
-      "rCount": 13
+      "rCount": 13,
+      "pCount": 1
     },
     {
       "cx": -4,
       "cz": 4,
       "key": "-4_4",
       "bCount": 34,
-      "rCount": 5
+      "rCount": 5,
+      "pCount": 1
     },
     {
       "cx": -3,
       "cz": -3,
       "key": "-3_-3",
       "bCount": 79,
-      "rCount": 12
+      "rCount": 12,
+      "pCount": 0
     },
     {
       "cx": -3,
       "cz": -2,
       "key": "-3_-2",
       "bCount": 183,
-      "rCount": 34
+      "rCount": 34,
+      "pCount": 0
     },
     {
       "cx": -3,
       "cz": -1,
       "key": "-3_-1",
       "bCount": 128,
-      "rCount": 21
+      "rCount": 21,
+      "pCount": 0
     },
     {
       "cx": -3,
       "cz": 0,
       "key": "-3_0",
       "bCount": 157,
-      "rCount": 37
+      "rCount": 37,
+      "pCount": 0
     },
     {
       "cx": -3,
       "cz": 1,
       "key": "-3_1",
       "bCount": 161,
-      "rCount": 8
+      "rCount": 8,
+      "pCount": 0
     },
     {
       "cx": -3,
       "cz": 2,
       "key": "-3_2",
       "bCount": 159,
-      "rCount": 5
+      "rCount": 5,
+      "pCount": 0
     },
     {
       "cx": -3,
       "cz": 3,
       "key": "-3_3",
       "bCount": 182,
-      "rCount": 28
+      "rCount": 28,
+      "pCount": 2
     },
     {
       "cx": -3,
       "cz": 4,
       "key": "-3_4",
       "bCount": 49,
-      "rCount": 11
+      "rCount": 11,
+      "pCount": 1
     },
     {
       "cx": -2,
       "cz": -4,
       "key": "-2_-4",
       "bCount": 0,
-      "rCount": 1
+      "rCount": 1,
+      "pCount": 0
     },
     {
       "cx": -2,
       "cz": -3,
       "key": "-2_-3",
       "bCount": 43,
-      "rCount": 10
+      "rCount": 10,
+      "pCount": 0
     },
     {
       "cx": -2,
       "cz": -2,
       "key": "-2_-2",
       "bCount": 235,
-      "rCount": 41
+      "rCount": 41,
+      "pCount": 0
     },
     {
       "cx": -2,
       "cz": -1,
       "key": "-2_-1",
       "bCount": 129,
-      "rCount": 20
+      "rCount": 20,
+      "pCount": 0
     },
     {
       "cx": -2,
       "cz": 0,
       "key": "-2_0",
       "bCount": 172,
-      "rCount": 48
+      "rCount": 48,
+      "pCount": 0
     },
     {
       "cx": -2,
       "cz": 1,
       "key": "-2_1",
       "bCount": 167,
-      "rCount": 9
+      "rCount": 9,
+      "pCount": 0
     },
     {
       "cx": -2,
       "cz": 2,
       "key": "-2_2",
       "bCount": 166,
-      "rCount": 11
+      "rCount": 11,
+      "pCount": 0
     },
     {
       "cx": -2,
       "cz": 3,
       "key": "-2_3",
       "bCount": 175,
-      "rCount": 23
+      "rCount": 23,
+      "pCount": 0
     },
     {
       "cx": -2,
       "cz": 4,
       "key": "-2_4",
       "bCount": 19,
-      "rCount": 7
+      "rCount": 7,
+      "pCount": 0
     },
     {
       "cx": -1,
       "cz": -3,
       "key": "-1_-3",
       "bCount": 108,
-      "rCount": 20
+      "rCount": 20,
+      "pCount": 0
     },
     {
       "cx": -1,
       "cz": -2,
       "key": "-1_-2",
       "bCount": 138,
-      "rCount": 30
+      "rCount": 30,
+      "pCount": 0
     },
     {
       "cx": -1,
       "cz": -1,
       "key": "-1_-1",
       "bCount": 92,
-      "rCount": 18
+      "rCount": 18,
+      "pCount": 0
     },
     {
       "cx": -1,
       "cz": 0,
       "key": "-1_0",
       "bCount": 140,
-      "rCount": 51
+      "rCount": 52,
+      "pCount": 0
     },
     {
       "cx": -1,
       "cz": 1,
       "key": "-1_1",
       "bCount": 106,
-      "rCount": 22
+      "rCount": 22,
+      "pCount": 1
     },
     {
       "cx": -1,
       "cz": 2,
       "key": "-1_2",
       "bCount": 163,
-      "rCount": 10
+      "rCount": 10,
+      "pCount": 0
     },
     {
       "cx": -1,
       "cz": 3,
       "key": "-1_3",
       "bCount": 144,
-      "rCount": 23
+      "rCount": 23,
+      "pCount": 0
     },
     {
       "cx": -1,
       "cz": 4,
       "key": "-1_4",
       "bCount": 27,
-      "rCount": 3
+      "rCount": 3,
+      "pCount": 0
     },
     {
       "cx": 0,
       "cz": -3,
       "key": "0_-3",
       "bCount": 68,
-      "rCount": 25
+      "rCount": 25,
+      "pCount": 0
     },
     {
       "cx": 0,
       "cz": -2,
       "key": "0_-2",
       "bCount": 53,
-      "rCount": 22
+      "rCount": 22,
+      "pCount": 0
     },
     {
       "cx": 0,
       "cz": -1,
       "key": "0_-1",
       "bCount": 104,
-      "rCount": 30
+      "rCount": 30,
+      "pCount": 1
     },
     {
       "cx": 0,
       "cz": 0,
       "key": "0_0",
       "bCount": 212,
-      "rCount": 51
+      "rCount": 51,
+      "pCount": 0
     },
     {
       "cx": 0,
       "cz": 1,
       "key": "0_1",
       "bCount": 146,
-      "rCount": 13
+      "rCount": 13,
+      "pCount": 0
     },
     {
       "cx": 0,
       "cz": 2,
       "key": "0_2",
       "bCount": 147,
-      "rCount": 9
+      "rCount": 9,
+      "pCount": 0
     },
     {
       "cx": 0,
       "cz": 3,
       "key": "0_3",
       "bCount": 145,
-      "rCount": 20
+      "rCount": 20,
+      "pCount": 0
     },
     {
       "cx": 0,
       "cz": 4,
       "key": "0_4",
       "bCount": 31,
-      "rCount": 8
+      "rCount": 8,
+      "pCount": 0
     },
     {
       "cx": 1,
       "cz": -3,
       "key": "1_-3",
       "bCount": 125,
-      "rCount": 28
+      "rCount": 28,
+      "pCount": 0
     },
     {
       "cx": 1,
       "cz": -2,
       "key": "1_-2",
       "bCount": 206,
-      "rCount": 30
+      "rCount": 30,
+      "pCount": 0
     },
     {
       "cx": 1,
       "cz": -1,
       "key": "1_-1",
       "bCount": 106,
-      "rCount": 19
+      "rCount": 19,
+      "pCount": 1
     },
     {
       "cx": 1,
       "cz": 0,
       "key": "1_0",
       "bCount": 162,
-      "rCount": 48
+      "rCount": 48,
+      "pCount": 0
     },
     {
       "cx": 1,
       "cz": 1,
       "key": "1_1",
       "bCount": 204,
-      "rCount": 29
+      "rCount": 29,
+      "pCount": 0
     },
     {
       "cx": 1,
       "cz": 2,
       "key": "1_2",
       "bCount": 139,
-      "rCount": 26
+      "rCount": 26,
+      "pCount": 0
     },
     {
       "cx": 1,
       "cz": 3,
       "key": "1_3",
       "bCount": 124,
-      "rCount": 15
+      "rCount": 15,
+      "pCount": 0
     },
     {
       "cx": 1,
       "cz": 4,
       "key": "1_4",
       "bCount": 63,
-      "rCount": 19
+      "rCount": 19,
+      "pCount": 0
     },
     {
       "cx": 2,
       "cz": -3,
       "key": "2_-3",
       "bCount": 49,
-      "rCount": 6
+      "rCount": 6,
+      "pCount": 1
     },
     {
       "cx": 2,
       "cz": -2,
       "key": "2_-2",
       "bCount": 86,
-      "rCount": 17
+      "rCount": 17,
+      "pCount": 0
     },
     {
       "cx": 2,
       "cz": -1,
       "key": "2_-1",
       "bCount": 88,
-      "rCount": 13
+      "rCount": 13,
+      "pCount": 0
     },
     {
       "cx": 2,
       "cz": 0,
       "key": "2_0",
       "bCount": 66,
-      "rCount": 12
+      "rCount": 12,
+      "pCount": 0
     },
     {
       "cx": 2,
       "cz": 1,
       "key": "2_1",
       "bCount": 88,
-      "rCount": 14
+      "rCount": 14,
+      "pCount": 0
     },
     {
       "cx": 2,
       "cz": 2,
       "key": "2_2",
       "bCount": 56,
-      "rCount": 13
+      "rCount": 13,
+      "pCount": 0
     },
     {
       "cx": 2,
       "cz": 3,
       "key": "2_3",
       "bCount": 35,
-      "rCount": 10
+      "rCount": 10,
+      "pCount": 0
     },
     {
       "cx": 2,
       "cz": 4,
       "key": "2_4",
       "bCount": 16,
-      "rCount": 1
+      "rCount": 1,
+      "pCount": 0
     }
   ],
-  "attribution": "出典：国土地理院 基盤地図情報（ベクトルタイル・標高タイル）・OpenStreetMap contributors"
+  "attribution": "出典：国土地理院 基盤地図情報（ベクトルタイル・標高タイル・写真）・OpenStreetMap contributors"
 }

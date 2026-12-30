@@ -1,0 +1,6055 @@
+{
+  "bbox": {
+    "lat_min": 36.3075,
+    "lat_max": 36.3215,
+    "lon_min": 139.5695,
+    "lon_max": 139.5865
+  },
+  "source": "https://overpass.private.coffee/api/interpreter",
+  "cache_file": "/home/antigravity/sano-walk/scripts/.cache/osm_sano_full.json",
+  "summary": {
+    "total_elements": 66213,
+    "by_type": {
+      "node": 60367,
+      "way": 5819,
+      "relation": 27
+    },
+    "tag_key_counts": {
+      "building": 4667,
+      "highway": 382,
+      "name": 198,
+      "amenity": 61,
+      "railway": 43,
+      "addr:*": 18,
+      "landuse": 15,
+      "power": 11,
+      "leisure": 8,
+      "shop": 7,
+      "natural": 7,
+      "tourism": 4,
+      "building:levels": 4,
+      "brand": 2,
+      "craft": 1,
+      "historic": 1,
+      "office": 1
+    },
+    "specific_counts": {
+      "highway=traffic_signals": 26,
+      "amenity=parking": 20,
+      "power=tower": 4
+    },
+    "named_pois_count": 109,
+    "named_pois_by_primary_tag": {
+      "amenity": 32,
+      "railway": 27,
+      "place": 21,
+      "building": 12,
+      "shop": 6,
+      "tourism": 4,
+      "leisure": 3,
+      "craft": 1,
+      "historic": 1,
+      "office": 1,
+      "man_made": 1
+    },
+    "parking_count": 20,
+    "parking_total_area_m2": 23623.8,
+    "railways_count": 43,
+    "parks_and_leisure_count": 7,
+    "traffic_signals_count": 26,
+    "trees_count": 0,
+    "power_poles_count": 0,
+    "rich_buildings_count": 39
+  },
+  "named_pois": [
+    {
+      "id": 448900949,
+      "type": "way",
+      "name": "栃木銀行",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=bank",
+      "lat": 36.312726,
+      "lon": 139.57816,
+      "x_m": -70.89,
+      "z_m": 385.46,
+      "area_m2": 440.4,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "bank",
+        "building": "yes",
+        "name": "栃木銀行"
+      }
+    },
+    {
+      "id": 6302743417,
+      "type": "node",
+      "name": "タピオカのお店EMMA 佐野店",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=cafe",
+      "lat": 36.313774,
+      "lon": 139.578961,
+      "x_m": 0.98,
+      "z_m": 269.15,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "タピオカ",
+        "name": "タピオカのお店EMMA 佐野店"
+      }
+    },
+    {
+      "id": 536788915,
+      "type": "way",
+      "name": "レップ・カフェ",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=cafe",
+      "lat": 36.31558,
+      "lon": 139.579861,
+      "x_m": 81.68,
+      "z_m": 68.81,
+      "area_m2": 45.8,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": {
+        "addr:block_number": "661",
+        "addr:city": "佐野市",
+        "addr:neighbourhood": "若松町",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県"
+      },
+      "tags": {
+        "addr:block_number": "661",
+        "addr:city": "佐野市",
+        "addr:neighbourhood": "若松町",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "amenity": "cafe",
+        "building": "restaurant",
+        "name": "レップ・カフェ"
+      }
+    },
+    {
+      "id": 450070923,
+      "type": "way",
+      "name": "佐野市観光物産会館",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=community_centre",
+      "lat": 36.311853,
+      "lon": 139.572127,
+      "x_m": -611.97,
+      "z_m": 482.32,
+      "area_m2": 927.8,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "community_centre",
+        "building": "yes",
+        "name": "佐野市観光物産会館"
+      }
+    },
+    {
+      "id": 6557045248,
+      "type": "node",
+      "name": "えづら歯科クリニック",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=dentist",
+      "lat": 36.31793,
+      "lon": 139.574099,
+      "x_m": -435.1,
+      "z_m": -191.94,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "dentist",
+        "healthcare": "dentist",
+        "name": "えづら歯科クリニック"
+      }
+    },
+    {
+      "id": 734091958,
+      "type": "way",
+      "name": "勝本歯科医院",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=dentist",
+      "lat": 36.310444,
+      "lon": 139.578111,
+      "x_m": -75.24,
+      "z_m": 638.71,
+      "area_m2": 357.1,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": {
+        "addr:city": "佐野市",
+        "addr:postcode": "327-0007",
+        "addr:province": "栃木県",
+        "addr:quarter": "金吹町"
+      },
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:postcode": "327-0007",
+        "addr:province": "栃木県",
+        "addr:quarter": "金吹町",
+        "amenity": "dentist",
+        "building": "yes",
+        "healthcare": "dentist",
+        "name": "勝本歯科医院"
+      }
+    },
+    {
+      "id": 540105183,
+      "type": "way",
+      "name": "新井歯科医院",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=dentist",
+      "lat": 36.314579,
+      "lon": 139.579993,
+      "x_m": 93.55,
+      "z_m": 179.83,
+      "area_m2": 194.2,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "681",
+        "addr:postcode": "327-0022",
+        "addr:province": "栃木県",
+        "addr:quarter": "高砂町"
+      },
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "681",
+        "addr:postcode": "327-0022",
+        "addr:province": "栃木県",
+        "addr:quarter": "高砂町",
+        "amenity": "dentist",
+        "building": "yes",
+        "healthcare": "dentist",
+        "name": "新井歯科医院"
+      }
+    },
+    {
+      "id": 6557045249,
+      "type": "node",
+      "name": "医療法人社団 江面医院",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=doctors",
+      "lat": 36.31775,
+      "lon": 139.574,
+      "x_m": -443.99,
+      "z_m": -171.98,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "doctors",
+        "healthcare": "doctor",
+        "name": "医療法人社団 江面医院"
+      }
+    },
+    {
+      "id": 6332438769,
+      "type": "node",
+      "name": "土屋小児科",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=doctors",
+      "lat": 36.312659,
+      "lon": 139.581814,
+      "x_m": 256.86,
+      "z_m": 392.97,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "doctors",
+        "healthcare": "doctor",
+        "name": "土屋小児科"
+      }
+    },
+    {
+      "id": 450921158,
+      "type": "way",
+      "name": "洗心幼稚園",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=kindergarten",
+      "lat": 36.314792,
+      "lon": 139.585029,
+      "x_m": 545.3,
+      "z_m": 156.27,
+      "area_m2": 442.9,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "kindergarten",
+        "building": "yes",
+        "name": "洗心幼稚園"
+      }
+    },
+    {
+      "id": 448900960,
+      "type": "way",
+      "name": "さのまるの家",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=marketplace",
+      "lat": 36.313176,
+      "lon": 139.578053,
+      "x_m": -80.46,
+      "z_m": 335.53,
+      "area_m2": 589.2,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "marketplace",
+        "building": "retail",
+        "name": "さのまるの家"
+      }
+    },
+    {
+      "id": 6332414050,
+      "type": "node",
+      "name": "カワチ薬品",
+      "name_en": null,
+      "brand": "カワチ薬品",
+      "category": "amenity=pharmacy",
+      "lat": 36.317052,
+      "lon": 139.575662,
+      "x_m": -294.91,
+      "z_m": -94.5,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "pharmacy",
+        "brand": "カワチ薬品",
+        "brand:wikidata": "Q11295397",
+        "dispensing": "yes",
+        "healthcare": "pharmacy",
+        "name": "カワチ薬品"
+      }
+    },
+    {
+      "id": 77889922,
+      "type": "way",
+      "name": "佐野厄除け大師",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=place_of_worship",
+      "lat": 36.310878,
+      "lon": 139.571835,
+      "x_m": -638.19,
+      "z_m": 590.55,
+      "area_m2": 22529.1,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "佐野厄除け大師",
+        "religion": "buddhist",
+        "wikidata": "Q608747",
+        "wikipedia": "ja:惣宗寺"
+      }
+    },
+    {
+      "id": 541802626,
+      "type": "way",
+      "name": "孫太郎神社",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=place_of_worship",
+      "lat": 36.315309,
+      "lon": 139.577246,
+      "x_m": -152.85,
+      "z_m": 98.82,
+      "area_m2": 600.9,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": {
+        "addr:city": "佐野市",
+        "addr:postcode": "327-0021",
+        "addr:province": "栃木県",
+        "addr:quarter": "伊賀町"
+      },
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:postcode": "327-0021",
+        "addr:province": "栃木県",
+        "addr:quarter": "伊賀町",
+        "amenity": "place_of_worship",
+        "building": "temple",
+        "denomination": "法相宗",
+        "name": "孫太郎神社",
+        "religion": "shinto",
+        "wikidata": "Q135260218"
+      }
+    },
+    {
+      "id": 450919060,
+      "type": "way",
+      "name": "日向寺観音堂",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=place_of_worship",
+      "lat": 36.314898,
+      "lon": 139.586501,
+      "x_m": 677.33,
+      "z_m": 144.45,
+      "area_m2": 259.6,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "日向寺観音堂",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "id": 6942949951,
+      "type": "node",
+      "name": "朝日森天満宮",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=place_of_worship",
+      "lat": 36.321116,
+      "lon": 139.573778,
+      "x_m": -463.92,
+      "z_m": -545.49,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "朝日森天満宮",
+        "religion": "buddhist",
+        "wikidata": "Q11517551",
+        "wikipedia": "ja:朝日森天満宮"
+      }
+    },
+    {
+      "id": 4478173711,
+      "type": "node",
+      "name": "浄泉寺",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=place_of_worship",
+      "lat": 36.31433,
+      "lon": 139.585295,
+      "x_m": 569.14,
+      "z_m": 207.5,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "浄泉寺",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "id": 4469941346,
+      "type": "node",
+      "name": "観音寺",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=place_of_worship",
+      "lat": 36.311267,
+      "lon": 139.572622,
+      "x_m": -567.61,
+      "z_m": 547.35,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "観音寺",
+        "religion": "buddhist",
+        "wikidata": "Q135217827"
+      }
+    },
+    {
+      "id": 450919032,
+      "type": "way",
+      "name": "佐野堀米郵便局",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=post_office",
+      "lat": 36.321132,
+      "lon": 139.584799,
+      "x_m": 524.64,
+      "z_m": -547.27,
+      "area_m2": 247.5,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "post_office",
+        "building": "yes",
+        "name": "佐野堀米郵便局"
+      }
+    },
+    {
+      "id": 541798270,
+      "type": "way",
+      "name": "東進衛星予備校 佐野駅前",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=prep_school",
+      "lat": 36.314315,
+      "lon": 139.579064,
+      "x_m": 10.24,
+      "z_m": 209.15,
+      "area_m2": 160.4,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "64",
+        "addr:postcode": "327-0022",
+        "addr:province": "栃木県",
+        "addr:quarter": "高砂町"
+      },
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "64",
+        "addr:postcode": "327-0022",
+        "addr:province": "栃木県",
+        "addr:quarter": "高砂町",
+        "amenity": "prep_school",
+        "building": "yes",
+        "name": "東進衛星予備校 佐野駅前"
+      }
+    },
+    {
+      "id": 6332428585,
+      "type": "node",
+      "name": "ちゃこや",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=pub",
+      "lat": 36.315786,
+      "lon": 139.576003,
+      "x_m": -264.33,
+      "z_m": 45.94,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "pub",
+        "name": "ちゃこや"
+      }
+    },
+    {
+      "id": 536788246,
+      "type": "way",
+      "name": "手打ちそばくりた",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=restaurant",
+      "lat": 36.315795,
+      "lon": 139.579086,
+      "x_m": 12.16,
+      "z_m": 44.95,
+      "area_m2": 101.1,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": {
+        "addr:block_number": "164",
+        "addr:city": "佐野市",
+        "addr:neighbourhood": "若松町",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県"
+      },
+      "tags": {
+        "addr:block_number": "164",
+        "addr:city": "佐野市",
+        "addr:neighbourhood": "若松町",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "soba",
+        "cuisine:ja": "蕎麦",
+        "name": "手打ちそばくりた"
+      }
+    },
+    {
+      "id": 540103632,
+      "type": "way",
+      "name": "日光軒",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=restaurant",
+      "lat": 36.316081,
+      "lon": 139.578034,
+      "x_m": -82.19,
+      "z_m": 13.22,
+      "area_m2": 110.9,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "138",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "addr:quarter": "若松町"
+      },
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "138",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "addr:quarter": "若松町",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "ラーメン屋",
+        "name": "日光軒"
+      }
+    },
+    {
+      "id": 536789399,
+      "type": "way",
+      "name": "矢沢本店",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=restaurant",
+      "lat": 36.315885,
+      "lon": 139.580727,
+      "x_m": 159.38,
+      "z_m": 35.01,
+      "area_m2": 89.6,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": {
+        "addr:block_number": "353",
+        "addr:city": "佐野市",
+        "addr:housenumber": "1",
+        "addr:neighbourhood": "若松町",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県"
+      },
+      "tags": {
+        "addr:block_number": "353",
+        "addr:city": "佐野市",
+        "addr:housenumber": "1",
+        "addr:neighbourhood": "若松町",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "うなぎ",
+        "name": "矢沢本店"
+      }
+    },
+    {
+      "id": 448899087,
+      "type": "way",
+      "name": "豊丸水産",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=restaurant",
+      "lat": 36.316438,
+      "lon": 139.579553,
+      "x_m": 54.12,
+      "z_m": -26.41,
+      "area_m2": 212.7,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "restaurant",
+        "building": "yes",
+        "name": "豊丸水産"
+      }
+    },
+    {
+      "id": 321399618,
+      "type": "way",
+      "name": "佐野市立 佐野小学校",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=school",
+      "lat": 36.31062,
+      "lon": 139.581148,
+      "x_m": 197.12,
+      "z_m": 619.2,
+      "area_m2": 17594.5,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "school",
+        "name": "佐野市立 佐野小学校",
+        "wikidata": "Q11385004",
+        "wikipedia": "ja:佐野市立佐野小学校"
+      }
+    },
+    {
+      "id": 321399617,
+      "type": "way",
+      "name": "佐野市立 天明小学校",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=school",
+      "lat": 36.308921,
+      "lon": 139.57657,
+      "x_m": -213.5,
+      "z_m": 807.69,
+      "area_m2": 17159.4,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "school",
+        "name": "佐野市立 天明小学校"
+      }
+    },
+    {
+      "id": 345643335,
+      "type": "way",
+      "name": "佐野市立城東中学校",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=school",
+      "lat": 36.319307,
+      "lon": 139.580189,
+      "x_m": 111.17,
+      "z_m": -344.76,
+      "area_m2": 20277.5,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "school",
+        "name": "佐野市立城東中学校"
+      }
+    },
+    {
+      "id": 321399619,
+      "type": "way",
+      "name": "栃木県立 佐野東高等学校",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=school",
+      "lat": 36.310651,
+      "lon": 139.583368,
+      "x_m": 396.24,
+      "z_m": 615.77,
+      "area_m2": 30248.4,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "school",
+        "name": "栃木県立 佐野東高等学校",
+        "note": "旧佐野女子高",
+        "wikidata": "Q11535223",
+        "wikipedia": "ja:栃木県立佐野東高等学校"
+      }
+    },
+    {
+      "id": 345643334,
+      "type": "way",
+      "name": "栃木県立佐野高等学校",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=school",
+      "lat": 36.32057,
+      "lon": 139.574936,
+      "x_m": -360.01,
+      "z_m": -484.87,
+      "area_m2": 41489.8,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "school",
+        "name": "栃木県立佐野高等学校"
+      }
+    },
+    {
+      "id": 8929073418,
+      "type": "node",
+      "name": "おばな湯(廃業)",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=shower",
+      "lat": 36.310478,
+      "lon": 139.573037,
+      "x_m": -530.35,
+      "z_m": 634.97,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "shower",
+        "name": "おばな湯(廃業)"
+      }
+    },
+    {
+      "id": 448899086,
+      "type": "way",
+      "name": "佐野市役所",
+      "name_en": null,
+      "brand": null,
+      "category": "amenity=townhall",
+      "lat": 36.314361,
+      "lon": 139.578332,
+      "x_m": -55.43,
+      "z_m": 204.09,
+      "area_m2": 2926.3,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "amenity": "townhall",
+        "building": "yes",
+        "name": "佐野市役所"
+      }
+    },
+    {
+      "id": 538623985,
+      "type": "way",
+      "name": "てら岡（有）駅前物件情報センター",
+      "name_en": null,
+      "brand": null,
+      "category": "building=house",
+      "lat": 36.316093,
+      "lon": 139.579596,
+      "x_m": 57.93,
+      "z_m": 11.89,
+      "area_m2": 89.5,
+      "building_levels": "2",
+      "roof_shape": null,
+      "addr": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "147",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "addr:quarter": "若松町"
+      },
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "147",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "addr:quarter": "若松町",
+        "building": "house",
+        "building:levels": "2",
+        "name": "てら岡（有）駅前物件情報センター"
+      }
+    },
+    {
+      "id": 730977661,
+      "type": "way",
+      "name": "神の家　God",
+      "name_en": null,
+      "brand": null,
+      "category": "building=house",
+      "lat": 36.311268,
+      "lon": 139.585953,
+      "x_m": 628.14,
+      "z_m": 547.32,
+      "area_m2": 152.1,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "building": "house",
+        "name": "神の家　God"
+      }
+    },
+    {
+      "id": 655498753,
+      "type": "way",
+      "name": "野代酒屋",
+      "name_en": null,
+      "brand": null,
+      "category": "building=retail",
+      "lat": 36.31867,
+      "lon": 139.583279,
+      "x_m": 388.27,
+      "z_m": -274.03,
+      "area_m2": 270.1,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "building": "retail",
+        "name": "野代酒屋"
+      }
+    },
+    {
+      "id": 541801798,
+      "type": "way",
+      "name": "iPhoneDoctor(アイフォンドクター)佐野駅前店",
+      "name_en": null,
+      "brand": null,
+      "category": "building=shop",
+      "lat": 36.314833,
+      "lon": 139.578136,
+      "x_m": -73.02,
+      "z_m": 151.65,
+      "area_m2": 56.2,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "6",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "addr:quarter": "若松町"
+      },
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "6",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "addr:quarter": "若松町",
+        "building": "shop",
+        "name": "iPhoneDoctor(アイフォンドクター)佐野駅前店"
+      }
+    },
+    {
+      "id": 450070889,
+      "type": "way",
+      "name": "佐野厄除け大師",
+      "name_en": null,
+      "brand": null,
+      "category": "building=temple",
+      "lat": 36.310585,
+      "lon": 139.571457,
+      "x_m": -672.09,
+      "z_m": 623.05,
+      "area_m2": 1239.7,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "building": "temple",
+        "name": "佐野厄除け大師"
+      }
+    },
+    {
+      "id": 450070921,
+      "type": "way",
+      "name": "佐野厄除け大師",
+      "name_en": null,
+      "brand": null,
+      "category": "building=temple",
+      "lat": 36.310884,
+      "lon": 139.571325,
+      "x_m": -683.96,
+      "z_m": 589.93,
+      "area_m2": 459.7,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "building": "temple",
+        "name": "佐野厄除け大師"
+      }
+    },
+    {
+      "id": 448900974,
+      "type": "way",
+      "name": "NTT佐野ビル",
+      "name_en": null,
+      "brand": null,
+      "category": "building=yes",
+      "lat": 36.31261,
+      "lon": 139.578688,
+      "x_m": -23.5,
+      "z_m": 398.4,
+      "area_m2": 1255.4,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "building": "yes",
+        "name": "NTT佐野ビル"
+      }
+    },
+    {
+      "id": 737199548,
+      "type": "way",
+      "name": "マンション",
+      "name_en": null,
+      "brand": null,
+      "category": "building=yes",
+      "lat": 36.31936,
+      "lon": 139.57772,
+      "x_m": -110.31,
+      "z_m": -350.67,
+      "area_m2": 381.4,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "building": "yes",
+        "name": "マンション"
+      }
+    },
+    {
+      "id": 448899094,
+      "type": "way",
+      "name": "佐野合同自動車",
+      "name_en": null,
+      "brand": null,
+      "category": "building=yes",
+      "lat": 36.316318,
+      "lon": 139.579549,
+      "x_m": 53.72,
+      "z_m": -13.08,
+      "area_m2": 271.6,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "building": "yes",
+        "name": "佐野合同自動車"
+      }
+    },
+    {
+      "id": 527029896,
+      "type": "way",
+      "name": "早稲田ゼミ　佐野駅前校",
+      "name_en": null,
+      "brand": null,
+      "category": "building=yes",
+      "lat": 36.315515,
+      "lon": 139.579083,
+      "x_m": 11.97,
+      "z_m": 75.99,
+      "area_m2": 389.1,
+      "building_levels": "2",
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "building": "yes",
+        "building:levels": "2",
+        "name": "早稲田ゼミ　佐野駅前校"
+      }
+    },
+    {
+      "id": 540103717,
+      "type": "way",
+      "name": "進学塾QUALIER",
+      "name_en": null,
+      "brand": null,
+      "category": "building=yes",
+      "lat": 36.313579,
+      "lon": 139.577694,
+      "x_m": -112.65,
+      "z_m": 290.86,
+      "area_m2": 112.1,
+      "building_levels": "2",
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "building": "yes",
+        "building:levels": "2",
+        "name": "進学塾QUALIER"
+      }
+    },
+    {
+      "id": 6240880372,
+      "type": "node",
+      "name": "電波塔",
+      "name_en": null,
+      "brand": null,
+      "category": "building=yes",
+      "lat": 36.312086,
+      "lon": 139.580582,
+      "x_m": 146.39,
+      "z_m": 456.46,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "building": "yes",
+        "name": "電波塔"
+      }
+    },
+    {
+      "id": 6332429832,
+      "type": "node",
+      "name": "岩佐写真館",
+      "name_en": null,
+      "brand": null,
+      "category": "craft=photographer",
+      "lat": 36.31583,
+      "lon": 139.575344,
+      "x_m": -323.49,
+      "z_m": 41.01,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": {
+        "addr:city": "佐野市",
+        "addr:province": "栃木県",
+        "addr:quarter": "伊賀町"
+      },
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:province": "栃木県",
+        "addr:quarter": "伊賀町",
+        "craft": "photographer",
+        "name": "岩佐写真館"
+      }
+    },
+    {
+      "id": 10182281850,
+      "type": "node",
+      "name": "佐野町道路元標",
+      "name_en": null,
+      "brand": null,
+      "category": "historic=memorial",
+      "lat": 36.313529,
+      "lon": 139.578351,
+      "x_m": -53.72,
+      "z_m": 296.38,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stele",
+        "name": "佐野町道路元標",
+        "note": "道路元標"
+      }
+    },
+    {
+      "id": 956028383,
+      "type": "way",
+      "name": "孫太郎公園",
+      "name_en": null,
+      "brand": null,
+      "category": "leisure=park",
+      "lat": 36.315332,
+      "lon": 139.577132,
+      "x_m": -163.05,
+      "z_m": 96.33,
+      "area_m2": 1343.3,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "leisure": "park",
+        "name": "孫太郎公園"
+      }
+    },
+    {
+      "id": 956028730,
+      "type": "way",
+      "name": "駅南公園",
+      "name_en": null,
+      "brand": null,
+      "category": "leisure=park",
+      "lat": 36.314348,
+      "lon": 139.580984,
+      "x_m": 182.42,
+      "z_m": 205.49,
+      "area_m2": 1489.5,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "leisure": "park",
+        "name": "駅南公園"
+      }
+    },
+    {
+      "id": 467874064,
+      "type": "way",
+      "name": "佐野東高校グラウンド",
+      "name_en": null,
+      "brand": null,
+      "category": "leisure=pitch",
+      "lat": 36.312627,
+      "lon": 139.586281,
+      "x_m": 657.56,
+      "z_m": 396.49,
+      "area_m2": 9053.5,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "leisure": "pitch",
+        "name": "佐野東高校グラウンド",
+        "sport": "multi"
+      }
+    },
+    {
+      "id": 1174482656,
+      "type": "way",
+      "name": "大橋",
+      "name_en": null,
+      "brand": null,
+      "category": "man_made=bridge",
+      "lat": 36.313612,
+      "lon": 139.569801,
+      "x_m": -820.61,
+      "z_m": 287.14,
+      "area_m2": 558.1,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "layer": "1",
+        "man_made": "bridge",
+        "name": "大橋"
+      }
+    },
+    {
+      "id": 450919044,
+      "type": "way",
+      "name": "佐野税務署",
+      "name_en": null,
+      "brand": null,
+      "category": "office=government",
+      "lat": 36.319812,
+      "lon": 139.578695,
+      "x_m": -22.87,
+      "z_m": -400.75,
+      "area_m2": 416.2,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "building": "yes",
+        "government": "tax",
+        "name": "佐野税務署",
+        "office": "government"
+      }
+    },
+    {
+      "id": 1108891363,
+      "type": "node",
+      "name": "佐野市",
+      "name_en": "Sano",
+      "brand": null,
+      "category": "place=city",
+      "lat": 36.314412,
+      "lon": 139.578429,
+      "x_m": -46.73,
+      "z_m": 198.41,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "KSJ2:CN2": "佐野市",
+        "KSJ2:PRN": "栃木県",
+        "name": "佐野市",
+        "name:ar": "سانو، توتشيغي",
+        "name:de": "Sano",
+        "name:en": "Sano",
+        "name:es": "Sano",
+        "name:fr": "Sano",
+        "name:id": "Sano",
+        "name:ja": "佐野市",
+        "name:ja-Hira": "さのし",
+        "name:ja-Latn": "Sano-shi",
+        "name:ko": "사노시",
+        "name:pl": "Sano",
+        "name:ru": "Сано",
+        "name:th": "ซาโนะ",
+        "name:uk": "Сано",
+        "name:zh": "佐野市",
+        "name:zh-Hant": "佐野市",
+        "note": "National-Land Numerical Information (Administrative area) 2009, MLIT Japan",
+        "note:ja": "国土数値情報（行政区域データ）平成21年 国土交通省",
+        "place": "city",
+        "population": "117521",
+        "population:date": "2017",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N03.html",
+        "start_date": "1943-04-01",
+        "wikidata": "Q646912",
+        "wikipedia": "ja:佐野市"
+      }
+    },
+    {
+      "id": 8793918375,
+      "type": "node",
+      "name": "万町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.313853,
+      "lon": 139.576684,
+      "x_m": -203.25,
+      "z_m": 260.43,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "万町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793919643,
+      "type": "node",
+      "name": "上台町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.308623,
+      "lon": 139.579605,
+      "x_m": 58.75,
+      "z_m": 840.77,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "上台町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793919631,
+      "type": "node",
+      "name": "久保町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.317657,
+      "lon": 139.584439,
+      "x_m": 492.35,
+      "z_m": -161.67,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "久保町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793919641,
+      "type": "node",
+      "name": "亀井町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.312351,
+      "lon": 139.580546,
+      "x_m": 143.16,
+      "z_m": 427.1,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "亀井町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793919667,
+      "type": "node",
+      "name": "伊賀町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.3155,
+      "lon": 139.576412,
+      "x_m": -227.65,
+      "z_m": 77.67,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "伊賀町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793918381,
+      "type": "node",
+      "name": "大和町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.312633,
+      "lon": 139.575878,
+      "x_m": -275.55,
+      "z_m": 395.81,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "大和町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793918416,
+      "type": "node",
+      "name": "大町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.314626,
+      "lon": 139.570691,
+      "x_m": -740.81,
+      "z_m": 174.66,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "大町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793919617,
+      "type": "node",
+      "name": "大祝町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.309592,
+      "lon": 139.575365,
+      "x_m": -321.56,
+      "z_m": 733.25,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "大祝町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793919653,
+      "type": "node",
+      "name": "大蔵町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.315085,
+      "lon": 139.573069,
+      "x_m": -527.51,
+      "z_m": 123.72,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "大蔵町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793918405,
+      "type": "node",
+      "name": "天明町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.312114,
+      "lon": 139.570233,
+      "x_m": -781.89,
+      "z_m": 453.4,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "天明町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793918406,
+      "type": "node",
+      "name": "天神町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.320191,
+      "lon": 139.572807,
+      "x_m": -551.01,
+      "z_m": -442.86,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "天神町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793919670,
+      "type": "node",
+      "name": "朝日町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.31614,
+      "lon": 139.573019,
+      "x_m": -531.99,
+      "z_m": 6.66,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "朝日町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793918390,
+      "type": "node",
+      "name": "本町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.313837,
+      "lon": 139.574778,
+      "x_m": -374.22,
+      "z_m": 262.21,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "本町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793919676,
+      "type": "node",
+      "name": "相生町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.314003,
+      "lon": 139.582933,
+      "x_m": 357.26,
+      "z_m": 243.79,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "相生町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793918374,
+      "type": "node",
+      "name": "若松町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.31892,
+      "lon": 139.579138,
+      "x_m": 16.86,
+      "z_m": -301.82,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "若松町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793919648,
+      "type": "node",
+      "name": "金井上町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.3112,
+      "lon": 139.572531,
+      "x_m": -575.76,
+      "z_m": 554.82,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "金井上町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793919647,
+      "type": "node",
+      "name": "金吹町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.310085,
+      "lon": 139.57995,
+      "x_m": 89.7,
+      "z_m": 678.54,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "金吹町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793919646,
+      "type": "node",
+      "name": "金屋下町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.311021,
+      "lon": 139.580784,
+      "x_m": 164.5,
+      "z_m": 574.68,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "金屋下町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793919645,
+      "type": "node",
+      "name": "金屋仲町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.311314,
+      "lon": 139.57679,
+      "x_m": -193.75,
+      "z_m": 542.17,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "金屋仲町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 8793918415,
+      "type": "node",
+      "name": "高砂町",
+      "name_en": null,
+      "brand": null,
+      "category": "place=quarter",
+      "lat": 36.313823,
+      "lon": 139.579201,
+      "x_m": 22.51,
+      "z_m": 263.76,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "高砂町",
+        "place": "quarter"
+      }
+    },
+    {
+      "id": 1504657821,
+      "type": "node",
+      "name": "中学校前踏切",
+      "name_en": null,
+      "brand": null,
+      "category": "railway=level_crossing",
+      "lat": 36.316485,
+      "lon": 139.575109,
+      "x_m": -344.48,
+      "z_m": -31.68,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "中学校前踏切",
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 1489291664,
+      "type": "node",
+      "name": "例幣使街道踏切",
+      "name_en": null,
+      "brand": null,
+      "category": "railway=level_crossing",
+      "lat": 36.316803,
+      "lon": 139.58485,
+      "x_m": 529.18,
+      "z_m": -66.97,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "例幣使街道踏切",
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 4055843085,
+      "type": "node",
+      "name": "例幣使街道踏切",
+      "name_en": null,
+      "brand": null,
+      "category": "railway=level_crossing",
+      "lat": 36.316762,
+      "lon": 139.584851,
+      "x_m": 529.33,
+      "z_m": -62.35,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "例幣使街道踏切",
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 1453378423,
+      "type": "node",
+      "name": "吉水街道踏切",
+      "name_en": null,
+      "brand": null,
+      "category": "railway=level_crossing",
+      "lat": 36.316358,
+      "lon": 139.570981,
+      "x_m": -714.81,
+      "z_m": -17.52,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "吉水街道踏切",
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 1453378424,
+      "type": "node",
+      "name": "大門踏切",
+      "name_en": null,
+      "brand": null,
+      "category": "railway=level_crossing",
+      "lat": 36.316432,
+      "lon": 139.573544,
+      "x_m": -484.89,
+      "z_m": -25.7,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "大門踏切",
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 2460075767,
+      "type": "node",
+      "name": "葛生街道踏切",
+      "name_en": null,
+      "brand": null,
+      "category": "railway=level_crossing",
+      "lat": 36.316543,
+      "lon": 139.576369,
+      "x_m": -231.49,
+      "z_m": -38.08,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "葛生街道踏切",
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 24371136,
+      "type": "way",
+      "name": "両毛線",
+      "name_en": "Ryomo Line",
+      "brand": null,
+      "category": "railway=rail",
+      "lat": 36.317164,
+      "lon": 139.589794,
+      "x_m": 972.67,
+      "z_m": -106.93,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "KSJ2:LIN": "両毛線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "両毛線",
+        "name:en": "Ryomo Line",
+        "name:ja": "両毛線",
+        "name:ja_rm": "Ryōmō-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年 国土交通省",
+        "operator": "東日本旅客鉄道",
+        "operator:ja": "東日本旅客鉄道",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "main",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 24371159,
+      "type": "way",
+      "name": "両毛線",
+      "name_en": "Ryomo Line",
+      "brand": null,
+      "category": "railway=rail",
+      "lat": 36.318384,
+      "lon": 139.595646,
+      "x_m": 1497.57,
+      "z_m": -242.32,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "両毛線",
+        "name:en": "Ryomo Line",
+        "name:ja": "両毛線",
+        "name:ja_rm": "Ryōmō-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "operator": "東日本旅客鉄道",
+        "operator:ja": "東日本旅客鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "main",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 403436306,
+      "type": "way",
+      "name": "両毛線",
+      "name_en": "Ryomo Line",
+      "brand": null,
+      "category": "railway=rail",
+      "lat": 36.316308,
+      "lon": 139.569294,
+      "x_m": -866.11,
+      "z_m": -11.96,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "KSJ2:LIN": "両毛線",
+        "bridge": "yes",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "両毛線",
+        "name:en": "Ryomo Line",
+        "name:ja": "両毛線",
+        "name:ja_rm": "Ryōmō-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東日本旅客鉄道",
+        "operator:ja": "東日本旅客鉄道",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "main",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 403436307,
+      "type": "way",
+      "name": "両毛線",
+      "name_en": "Ryomo Line",
+      "brand": null,
+      "category": "railway=rail",
+      "lat": 36.316452,
+      "lon": 139.573832,
+      "x_m": -459.04,
+      "z_m": -27.99,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "KSJ2:LIN": "両毛線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "両毛線",
+        "name:en": "Ryomo Line",
+        "name:ja": "両毛線",
+        "name:ja_rm": "Ryōmō-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年 国土交通省",
+        "operator": "東日本旅客鉄道",
+        "operator:ja": "東日本旅客鉄道",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "main",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 1569370698,
+      "type": "way",
+      "name": "両毛線",
+      "name_en": "Ryomo Line",
+      "brand": null,
+      "category": "railway=rail",
+      "lat": 36.316587,
+      "lon": 139.577606,
+      "x_m": -120.54,
+      "z_m": -43.0,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "KSJ2:LIN": "両毛線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "両毛線",
+        "name:en": "Ryomo Line",
+        "name:ja": "両毛線",
+        "name:ja_rm": "Ryōmō-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年 国土交通省",
+        "operator": "東日本旅客鉄道",
+        "operator:ja": "東日本旅客鉄道",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "main",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 1569370699,
+      "type": "way",
+      "name": "両毛線",
+      "name_en": "Ryomo Line",
+      "brand": null,
+      "category": "railway=rail",
+      "lat": 36.316643,
+      "lon": 139.577593,
+      "x_m": -121.68,
+      "z_m": -49.11,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "両毛線",
+        "name:en": "Ryomo Line",
+        "name:ja": "両毛線",
+        "name:ja_rm": "Ryōmō-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "operator": "東日本旅客鉄道",
+        "operator:ja": "東日本旅客鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "main",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 79170714,
+      "type": "way",
+      "name": "東武佐野線",
+      "name_en": "Tōbu Sano Line",
+      "brand": null,
+      "category": "railway=rail",
+      "lat": 36.32122,
+      "lon": 139.577445,
+      "x_m": -134.99,
+      "z_m": -557.09,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "東武佐野線",
+        "name:en": "Tōbu Sano Line",
+        "name:ja": "東武佐野線",
+        "name:ja-Hira": "とうぶさのせん",
+        "name:ja-Latn": "Tōbu Sano-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東武鉄道",
+        "operator:en": "Tobu Railway",
+        "operator:ja": "東武鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "branch",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 79170723,
+      "type": "way",
+      "name": "東武佐野線",
+      "name_en": "Tōbu Sano Line",
+      "brand": null,
+      "category": "railway=rail",
+      "lat": 36.317102,
+      "lon": 139.581713,
+      "x_m": 247.84,
+      "z_m": -100.08,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "東武佐野線",
+        "name:en": "Tōbu Sano Line",
+        "name:ja": "東武佐野線",
+        "name:ja-Hira": "とうぶさのせん",
+        "name:ja-Latn": "Tōbu Sano-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東武鉄道",
+        "operator:en": "Tobu Railway",
+        "operator:ja": "東武鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "branch",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 79170732,
+      "type": "way",
+      "name": "東武佐野線",
+      "name_en": "Tōbu Sano Line",
+      "brand": null,
+      "category": "railway=rail",
+      "lat": 36.316928,
+      "lon": 139.579625,
+      "x_m": 60.54,
+      "z_m": -80.76,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "東武佐野線",
+        "name:en": "Tōbu Sano Line",
+        "name:ja": "東武佐野線",
+        "name:ja-Hira": "とうぶさのせん",
+        "name:ja-Latn": "Tōbu Sano-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東武鉄道",
+        "operator:en": "Tobu Railway",
+        "operator:ja": "東武鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "branch",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 135625467,
+      "type": "way",
+      "name": "東武佐野線",
+      "name_en": "Tōbu Sano Line",
+      "brand": null,
+      "category": "railway=rail",
+      "lat": 36.317738,
+      "lon": 139.584777,
+      "x_m": 522.69,
+      "z_m": -170.65,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "bridge": "yes",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "layer": "1",
+        "name": "東武佐野線",
+        "name:en": "Tōbu Sano Line",
+        "name:ja": "東武佐野線",
+        "name:ja-Hira": "とうぶさのせん",
+        "name:ja-Latn": "Tōbu Sano-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東武鉄道",
+        "operator:en": "Tobu Railway",
+        "operator:ja": "東武鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "branch",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 135625469,
+      "type": "way",
+      "name": "東武佐野線",
+      "name_en": "Tōbu Sano Line",
+      "brand": null,
+      "category": "railway=rail",
+      "lat": 36.310133,
+      "lon": 139.583663,
+      "x_m": 422.73,
+      "z_m": 673.19,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "東武佐野線",
+        "name:en": "Tōbu Sano Line",
+        "name:ja": "東武佐野線",
+        "name:ja-Hira": "とうぶさのせん",
+        "name:ja-Latn": "Tōbu Sano-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東武鉄道",
+        "operator:en": "Tobu Railway",
+        "operator:ja": "東武鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "branch",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 135625472,
+      "type": "way",
+      "name": "東武佐野線",
+      "name_en": "Tōbu Sano Line",
+      "brand": null,
+      "category": "railway=rail",
+      "lat": 36.317388,
+      "lon": 139.585835,
+      "x_m": 617.53,
+      "z_m": -131.82,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "東武佐野線",
+        "name:en": "Tōbu Sano Line",
+        "name:ja": "東武佐野線",
+        "name:ja-Hira": "とうぶさのせん",
+        "name:ja-Latn": "Tōbu Sano-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東武鉄道",
+        "operator:en": "Tobu Railway",
+        "operator:ja": "東武鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "branch",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 403211424,
+      "type": "way",
+      "name": "東武佐野線",
+      "name_en": "Tōbu Sano Line",
+      "brand": null,
+      "category": "railway=rail",
+      "lat": 36.317017,
+      "lon": 139.579859,
+      "x_m": 81.55,
+      "z_m": -90.67,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "東武佐野線",
+        "name:en": "Tōbu Sano Line",
+        "name:ja": "東武佐野線",
+        "name:ja-Hira": "とうぶさのせん",
+        "name:ja-Latn": "Tōbu Sano-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東武鉄道",
+        "operator:en": "Tobu Railway",
+        "operator:ja": "東武鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "branch",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 864494591,
+      "type": "way",
+      "name": "東武佐野線",
+      "name_en": "Tōbu Sano Line",
+      "brand": null,
+      "category": "railway=rail",
+      "lat": 36.31769,
+      "lon": 139.583737,
+      "x_m": 429.34,
+      "z_m": -165.3,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "東武佐野線",
+        "name:en": "Tōbu Sano Line",
+        "name:ja": "東武佐野線",
+        "name:ja-Hira": "とうぶさのせん",
+        "name:ja-Latn": "Tōbu Sano-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東武鉄道",
+        "operator:en": "Tobu Railway",
+        "operator:ja": "東武鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "branch",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 864494594,
+      "type": "way",
+      "name": "東武佐野線",
+      "name_en": "Tōbu Sano Line",
+      "brand": null,
+      "category": "railway=rail",
+      "lat": 36.317028,
+      "lon": 139.577722,
+      "x_m": -110.15,
+      "z_m": -91.84,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "東武佐野線",
+        "name:en": "Tōbu Sano Line",
+        "name:ja": "東武佐野線",
+        "name:ja-Hira": "とうぶさのせん",
+        "name:ja-Latn": "Tōbu Sano-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東武鉄道",
+        "operator:en": "Tobu Railway",
+        "operator:ja": "東武鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "branch",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 3729515013,
+      "type": "node",
+      "name": "佐野",
+      "name_en": "Sano",
+      "brand": null,
+      "category": "railway=station",
+      "lat": 36.316672,
+      "lon": 139.578983,
+      "x_m": 2.92,
+      "z_m": -52.35,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "KSJ2:RAS": "eb03_8595",
+        "KSJ2:STN": "佐野",
+        "KSJ2:segment": "eb02_18333",
+        "contact:website": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=752",
+        "name": "佐野",
+        "name:en": "Sano",
+        "name:ja": "佐野",
+        "name:ja-Latn": "Sano",
+        "name:ko": "사노",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年 国土交通省",
+        "public_transport": "station",
+        "railway": "station",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "wikidata": "Q7418881",
+        "wikipedia": "ja:佐野駅"
+      }
+    },
+    {
+      "id": 8062667109,
+      "type": "node",
+      "name": "佐野",
+      "name_en": "Sano",
+      "brand": null,
+      "category": "railway=station",
+      "lat": 36.316867,
+      "lon": 139.579062,
+      "x_m": 10.04,
+      "z_m": -74.02,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "KSJ2:RAS": "eb03_8595",
+        "KSJ2:STN": "佐野",
+        "KSJ2:segment": "eb02_18333",
+        "name": "佐野",
+        "name:en": "Sano",
+        "name:ja": "佐野",
+        "name:ja_rm": "Sano",
+        "name:ko": "사노",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "public_transport": "station",
+        "railway": "station",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "wikidata": "Q7418881",
+        "wikipedia": "ja:佐野駅"
+      }
+    },
+    {
+      "id": 264415153,
+      "type": "node",
+      "name": "佐野",
+      "name_en": "Sano",
+      "brand": null,
+      "category": "railway=stop",
+      "lat": 36.316624,
+      "lon": 139.578988,
+      "x_m": 3.39,
+      "z_m": -47.08,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "local_ref": "1",
+        "name": "佐野",
+        "name:en": "Sano",
+        "name:ja": "佐野",
+        "name:ja-Latn": "Sano",
+        "name:ko": "사노",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "train": "yes"
+      }
+    },
+    {
+      "id": 925035652,
+      "type": "node",
+      "name": "佐野",
+      "name_en": "Sano",
+      "brand": null,
+      "category": "railway=stop",
+      "lat": 36.316913,
+      "lon": 139.579062,
+      "x_m": 10.04,
+      "z_m": -79.06,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "KSJ2:RAS": "eb03_8595",
+        "KSJ2:STN": "佐野",
+        "KSJ2:segment": "eb02_18333",
+        "name": "佐野",
+        "name:en": "Sano",
+        "name:ja": "佐野",
+        "name:ja_rm": "Sano",
+        "name:ko": "사노",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "train": "yes",
+        "wikidata": "Q7418881",
+        "wikipedia": "ja:佐野駅"
+      }
+    },
+    {
+      "id": 4055843080,
+      "type": "node",
+      "name": "佐野",
+      "name_en": "Sano",
+      "brand": null,
+      "category": "railway=stop",
+      "lat": 36.316719,
+      "lon": 139.578977,
+      "x_m": 2.46,
+      "z_m": -57.62,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "local_ref": "2",
+        "name": "佐野",
+        "name:en": "Sano",
+        "name:ja": "佐野",
+        "name:ja-Latn": "Sano",
+        "name:ko": "사노",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "train": "yes"
+      }
+    },
+    {
+      "id": 4055843089,
+      "type": "node",
+      "name": "佐野",
+      "name_en": "Sano",
+      "brand": null,
+      "category": "railway=stop",
+      "lat": 36.316813,
+      "lon": 139.579066,
+      "x_m": 10.4,
+      "z_m": -68.02,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "KSJ2:RAS": "eb03_8595",
+        "KSJ2:STN": "佐野",
+        "KSJ2:segment": "eb02_18333",
+        "name": "佐野",
+        "name:en": "Sano",
+        "name:ja": "佐野",
+        "name:ja_rm": "Sano",
+        "name:ko": "사노",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "train": "yes",
+        "wikidata": "Q7418881",
+        "wikipedia": "ja:佐野駅"
+      }
+    },
+    {
+      "id": 536787368,
+      "type": "way",
+      "name": "永楽屋書店",
+      "name_en": null,
+      "brand": null,
+      "category": "shop=books",
+      "lat": 36.315799,
+      "lon": 139.578052,
+      "x_m": -80.54,
+      "z_m": 44.46,
+      "area_m2": 259.5,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "栃木県佐野市若松町76",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県"
+      },
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "栃木県佐野市若松町76",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "building": "retail",
+        "name": "永楽屋書店",
+        "shop": "books"
+      }
+    },
+    {
+      "id": 540103351,
+      "type": "way",
+      "name": "ライオン堂キ・レ・イ",
+      "name_en": null,
+      "brand": null,
+      "category": "shop=chemist",
+      "lat": 36.315726,
+      "lon": 139.579079,
+      "x_m": 11.54,
+      "z_m": 52.6,
+      "area_m2": 90.7,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "163",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "addr:quarter": "若松町"
+      },
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "163",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "addr:quarter": "若松町",
+        "building": "yes",
+        "name": "ライオン堂キ・レ・イ",
+        "shop": "chemist"
+      }
+    },
+    {
+      "id": 527029317,
+      "type": "way",
+      "name": "セブン-イレブン",
+      "name_en": "Seven-Eleven",
+      "brand": "7 ELEVEN",
+      "category": "shop=convenience",
+      "lat": 36.315855,
+      "lon": 139.578616,
+      "x_m": -30.0,
+      "z_m": 38.34,
+      "area_m2": 130.4,
+      "building_levels": "1",
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "brand": "7 ELEVEN",
+        "building": "yes",
+        "building:levels": "1",
+        "name": "セブン-イレブン",
+        "name:en": "Seven-Eleven",
+        "name:ja": "セブン-イレブン",
+        "name:ja-Hira": "せぶん-いれぶん",
+        "name:ja-Latn": "Sebun-Irebun",
+        "shop": "convenience"
+      }
+    },
+    {
+      "id": 5059609203,
+      "type": "node",
+      "name": "セブンイレブン",
+      "name_en": "Seven-Eleven Sano Honcho",
+      "brand": null,
+      "category": "shop=convenience",
+      "lat": 36.313708,
+      "lon": 139.574865,
+      "x_m": -366.41,
+      "z_m": 276.51,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "セブンイレブン",
+        "name:en": "Seven-Eleven Sano Honcho",
+        "name:ja": "セブン-イレブン佐野本町店",
+        "shop": "convenience",
+        "website": "https://www.sej.co.jp/"
+      }
+    },
+    {
+      "id": 541803107,
+      "type": "way",
+      "name": "安藤美容院",
+      "name_en": null,
+      "brand": null,
+      "category": "shop=hairdresser",
+      "lat": 36.309944,
+      "lon": 139.576216,
+      "x_m": -245.24,
+      "z_m": 694.2,
+      "area_m2": 89.4,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": {
+        "addr:city": "佐野市",
+        "addr:province": "栃木県"
+      },
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:province": "栃木県",
+        "building": "yes",
+        "name": "安藤美容院",
+        "shop": "hairdresser"
+      }
+    },
+    {
+      "id": 540102286,
+      "type": "way",
+      "name": "（有）飯野商店",
+      "name_en": null,
+      "brand": null,
+      "category": "shop=yes",
+      "lat": 36.315759,
+      "lon": 139.579257,
+      "x_m": 27.49,
+      "z_m": 48.97,
+      "area_m2": 129.9,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "162",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "addr:quarter": "若松町"
+      },
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "162",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "addr:quarter": "若松町",
+        "building": "yes",
+        "name": "（有）飯野商店",
+        "shop": "yes"
+      }
+    },
+    {
+      "id": 448899074,
+      "type": "way",
+      "name": "サンルート",
+      "name_en": null,
+      "brand": null,
+      "category": "tourism=hotel",
+      "lat": 36.315814,
+      "lon": 139.574756,
+      "x_m": -376.2,
+      "z_m": 42.84,
+      "area_m2": 1243.3,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": {
+        "addr:province": "栃木県"
+      },
+      "tags": {
+        "addr:province": "栃木県",
+        "building": "yes",
+        "name": "サンルート",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "id": 540100545,
+      "type": "way",
+      "name": "ホテルセレクトイン佐野駅前",
+      "name_en": null,
+      "brand": null,
+      "category": "tourism=hotel",
+      "lat": 36.314882,
+      "lon": 139.580065,
+      "x_m": 100.04,
+      "z_m": 146.23,
+      "area_m2": 533.9,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "656",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "addr:quarter": "若松町"
+      },
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "656",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "addr:quarter": "若松町",
+        "building": "hotel",
+        "name": "ホテルセレクトイン佐野駅前",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "id": 4458711414,
+      "type": "node",
+      "name": "佐野駅前交流プラザぱるぽーと",
+      "name_en": null,
+      "brand": null,
+      "category": "tourism=information",
+      "lat": 36.316484,
+      "lon": 139.579124,
+      "x_m": 15.63,
+      "z_m": -31.56,
+      "area_m2": 0.0,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "name": "佐野駅前交流プラザぱるぽーと",
+        "tourism": "information"
+      }
+    },
+    {
+      "id": 448900958,
+      "type": "way",
+      "name": "人間国宝田村耕一陶芸館",
+      "name_en": null,
+      "brand": null,
+      "category": "tourism=museum",
+      "lat": 36.313187,
+      "lon": 139.578629,
+      "x_m": -28.77,
+      "z_m": 334.39,
+      "area_m2": 276.1,
+      "building_levels": null,
+      "roof_shape": null,
+      "addr": null,
+      "tags": {
+        "building": "yes",
+        "name": "人間国宝田村耕一陶芸館",
+        "tourism": "museum"
+      }
+    }
+  ],
+  "parking": [
+    {
+      "id": 4478191594,
+      "type": "node",
+      "lat": 36.31611,
+      "lon": 139.578541,
+      "x_m": -36.65,
+      "z_m": 9.94,
+      "area_m2": 0.0,
+      "name": null,
+      "parking": null,
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 0,
+      "pts_latlon": []
+    },
+    {
+      "id": 6887549631,
+      "type": "node",
+      "lat": 36.32149,
+      "lon": 139.579326,
+      "x_m": 33.75,
+      "z_m": -587.02,
+      "area_m2": 0.0,
+      "name": null,
+      "parking": null,
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 0,
+      "pts_latlon": []
+    },
+    {
+      "id": 6887568487,
+      "type": "node",
+      "lat": 36.321318,
+      "lon": 139.5816,
+      "x_m": 237.71,
+      "z_m": -567.96,
+      "area_m2": 0.0,
+      "name": null,
+      "parking": null,
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 0,
+      "pts_latlon": []
+    },
+    {
+      "id": 450070937,
+      "type": "way",
+      "lat": 36.31114,
+      "lon": 139.572076,
+      "x_m": -616.55,
+      "z_m": 561.47,
+      "area_m2": 1230.7,
+      "name": null,
+      "parking": null,
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 7,
+      "pts_latlon": [
+        [
+          36.311317,
+          139.571916
+        ],
+        [
+          36.310939,
+          139.571919
+        ],
+        [
+          36.310938,
+          139.572226
+        ],
+        [
+          36.311368,
+          139.572226
+        ],
+        [
+          36.311369,
+          139.572107
+        ],
+        [
+          36.311315,
+          139.572068
+        ],
+        [
+          36.311317,
+          139.571916
+        ]
+      ]
+    },
+    {
+      "id": 532863143,
+      "type": "way",
+      "lat": 36.317371,
+      "lon": 139.579757,
+      "x_m": 72.39,
+      "z_m": -129.92,
+      "area_m2": 1180.9,
+      "name": null,
+      "parking": null,
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 8,
+      "pts_latlon": [
+        [
+          36.317524,
+          139.5796
+        ],
+        [
+          36.31753,
+          139.579864
+        ],
+        [
+          36.317506,
+          139.579962
+        ],
+        [
+          36.31724,
+          139.579972
+        ],
+        [
+          36.317229,
+          139.579509
+        ],
+        [
+          36.317369,
+          139.579504
+        ],
+        [
+          36.317371,
+          139.579606
+        ],
+        [
+          36.317524,
+          139.5796
+        ]
+      ]
+    },
+    {
+      "id": 666570248,
+      "type": "way",
+      "lat": 36.31373,
+      "lon": 139.578268,
+      "x_m": -61.17,
+      "z_m": 274.04,
+      "area_m2": 2482.9,
+      "name": null,
+      "parking": null,
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 9,
+      "pts_latlon": [
+        [
+          36.313505,
+          139.577962
+        ],
+        [
+          36.313493,
+          139.578323
+        ],
+        [
+          36.313542,
+          139.578418
+        ],
+        [
+          36.313549,
+          139.578433
+        ],
+        [
+          36.313795,
+          139.578637
+        ],
+        [
+          36.313845,
+          139.578661
+        ],
+        [
+          36.313918,
+          139.578672
+        ],
+        [
+          36.31393,
+          139.577975
+        ],
+        [
+          36.313505,
+          139.577962
+        ]
+      ]
+    },
+    {
+      "id": 668169571,
+      "type": "way",
+      "lat": 36.317114,
+      "lon": 139.582844,
+      "x_m": 349.25,
+      "z_m": -101.45,
+      "area_m2": 8030.9,
+      "name": null,
+      "parking": null,
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 13,
+      "pts_latlon": [
+        [
+          36.317603,
+          139.583453
+        ],
+        [
+          36.317217,
+          139.583496
+        ],
+        [
+          36.316866,
+          139.583521
+        ],
+        [
+          36.316805,
+          139.581978
+        ],
+        [
+          36.316809,
+          139.581817
+        ],
+        [
+          36.31695,
+          139.581809
+        ],
+        [
+          36.317135,
+          139.582328
+        ],
+        [
+          36.317163,
+          139.582347
+        ],
+        [
+          36.317198,
+          139.58236
+        ],
+        [
+          36.317345,
+          139.58264
+        ],
+        [
+          36.317451,
+          139.582899
+        ],
+        [
+          36.317538,
+          139.583168
+        ],
+        [
+          36.317603,
+          139.583453
+        ]
+      ]
+    },
+    {
+      "id": 735373723,
+      "type": "way",
+      "lat": 36.321654,
+      "lon": 139.584302,
+      "x_m": 480.06,
+      "z_m": -605.18,
+      "area_m2": 1999.0,
+      "name": null,
+      "parking": null,
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 9,
+      "pts_latlon": [
+        [
+          36.322039,
+          139.584047
+        ],
+        [
+          36.32157,
+          139.58413
+        ],
+        [
+          36.321558,
+          139.583991
+        ],
+        [
+          36.321451,
+          139.584004
+        ],
+        [
+          36.321458,
+          139.584601
+        ],
+        [
+          36.321811,
+          139.584555
+        ],
+        [
+          36.321821,
+          139.584173
+        ],
+        [
+          36.322034,
+          139.584133
+        ],
+        [
+          36.322039,
+          139.584047
+        ]
+      ]
+    },
+    {
+      "id": 735373724,
+      "type": "way",
+      "lat": 36.321543,
+      "lon": 139.583685,
+      "x_m": 424.74,
+      "z_m": -592.89,
+      "area_m2": 725.5,
+      "name": null,
+      "parking": null,
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 6,
+      "pts_latlon": [
+        [
+          36.32159,
+          139.583393
+        ],
+        [
+          36.321607,
+          139.583698
+        ],
+        [
+          36.321622,
+          139.583966
+        ],
+        [
+          36.321496,
+          139.583982
+        ],
+        [
+          36.321465,
+          139.583397
+        ],
+        [
+          36.32159,
+          139.583393
+        ]
+      ]
+    },
+    {
+      "id": 735373728,
+      "type": "way",
+      "lat": 36.321335,
+      "lon": 139.584366,
+      "x_m": 485.76,
+      "z_m": -569.8,
+      "area_m2": 607.8,
+      "name": null,
+      "parking": null,
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 7,
+      "pts_latlon": [
+        [
+          36.321443,
+          139.584345
+        ],
+        [
+          36.321328,
+          139.584341
+        ],
+        [
+          36.321332,
+          139.584006
+        ],
+        [
+          36.321277,
+          139.584002
+        ],
+        [
+          36.321258,
+          139.58457
+        ],
+        [
+          36.32144,
+          139.584573
+        ],
+        [
+          36.321443,
+          139.584345
+        ]
+      ]
+    },
+    {
+      "id": 735373928,
+      "type": "way",
+      "lat": 36.320733,
+      "lon": 139.583776,
+      "x_m": 432.85,
+      "z_m": -503.04,
+      "area_m2": 1047.6,
+      "name": null,
+      "parking": null,
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 7,
+      "pts_latlon": [
+        [
+          36.320856,
+          139.583427
+        ],
+        [
+          36.320853,
+          139.584004
+        ],
+        [
+          36.320426,
+          139.584012
+        ],
+        [
+          36.320431,
+          139.583921
+        ],
+        [
+          36.320719,
+          139.583919
+        ],
+        [
+          36.320717,
+          139.583425
+        ],
+        [
+          36.320856,
+          139.583427
+        ]
+      ]
+    },
+    {
+      "id": 737552277,
+      "type": "way",
+      "lat": 36.31002,
+      "lon": 139.571515,
+      "x_m": -666.91,
+      "z_m": 685.7,
+      "area_m2": 1398.5,
+      "name": null,
+      "parking": null,
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 7,
+      "pts_latlon": [
+        [
+          36.310193,
+          139.571295
+        ],
+        [
+          36.310166,
+          139.571718
+        ],
+        [
+          36.309855,
+          139.571758
+        ],
+        [
+          36.309836,
+          139.571588
+        ],
+        [
+          36.309877,
+          139.571566
+        ],
+        [
+          36.309891,
+          139.571273
+        ],
+        [
+          36.310193,
+          139.571295
+        ]
+      ]
+    },
+    {
+      "id": 737552311,
+      "type": "way",
+      "lat": 36.308751,
+      "lon": 139.572015,
+      "x_m": -622.02,
+      "z_m": 826.56,
+      "area_m2": 621.7,
+      "name": null,
+      "parking": null,
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 7,
+      "pts_latlon": [
+        [
+          36.308886,
+          139.571926
+        ],
+        [
+          36.308755,
+          139.571936
+        ],
+        [
+          36.30875,
+          139.571857
+        ],
+        [
+          36.308613,
+          139.571879
+        ],
+        [
+          36.308655,
+          139.572163
+        ],
+        [
+          36.308905,
+          139.57211
+        ],
+        [
+          36.308886,
+          139.571926
+        ]
+      ]
+    },
+    {
+      "id": 738376948,
+      "type": "way",
+      "lat": 36.309073,
+      "lon": 139.572444,
+      "x_m": -583.55,
+      "z_m": 790.83,
+      "area_m2": 160.1,
+      "name": null,
+      "parking": "surface",
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 8,
+      "pts_latlon": [
+        [
+          36.309134,
+          139.57238
+        ],
+        [
+          36.309134,
+          139.572395
+        ],
+        [
+          36.309139,
+          139.572509
+        ],
+        [
+          36.309042,
+          139.572515
+        ],
+        [
+          36.309041,
+          139.572477
+        ],
+        [
+          36.309002,
+          139.572479
+        ],
+        [
+          36.308998,
+          139.572388
+        ],
+        [
+          36.309134,
+          139.57238
+        ]
+      ]
+    },
+    {
+      "id": 738376969,
+      "type": "way",
+      "lat": 36.308721,
+      "lon": 139.572797,
+      "x_m": -551.91,
+      "z_m": 829.94,
+      "area_m2": 82.6,
+      "name": null,
+      "parking": "surface",
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 6,
+      "pts_latlon": [
+        [
+          36.308735,
+          139.572705
+        ],
+        [
+          36.308753,
+          139.572881
+        ],
+        [
+          36.308709,
+          139.572885
+        ],
+        [
+          36.308704,
+          139.572879
+        ],
+        [
+          36.308689,
+          139.572714
+        ],
+        [
+          36.308735,
+          139.572705
+        ]
+      ]
+    },
+    {
+      "id": 738377984,
+      "type": "way",
+      "lat": 36.310208,
+      "lon": 139.573068,
+      "x_m": -527.58,
+      "z_m": 664.94,
+      "area_m2": 257.4,
+      "name": null,
+      "parking": "surface",
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 5,
+      "pts_latlon": [
+        [
+          36.310241,
+          139.572926
+        ],
+        [
+          36.310268,
+          139.573198
+        ],
+        [
+          36.310176,
+          139.573213
+        ],
+        [
+          36.310147,
+          139.572937
+        ],
+        [
+          36.310241,
+          139.572926
+        ]
+      ]
+    },
+    {
+      "id": 738407283,
+      "type": "way",
+      "lat": 36.320993,
+      "lon": 139.584877,
+      "x_m": 531.63,
+      "z_m": -531.84,
+      "area_m2": 468.1,
+      "name": null,
+      "parking": null,
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 8,
+      "pts_latlon": [
+        [
+          36.320904,
+          139.584741
+        ],
+        [
+          36.32089,
+          139.584921
+        ],
+        [
+          36.320966,
+          139.584923
+        ],
+        [
+          36.320972,
+          139.585064
+        ],
+        [
+          36.321074,
+          139.585064
+        ],
+        [
+          36.321058,
+          139.584724
+        ],
+        [
+          36.320944,
+          139.584721
+        ],
+        [
+          36.320904,
+          139.584741
+        ]
+      ]
+    },
+    {
+      "id": 738411727,
+      "type": "way",
+      "lat": 36.321513,
+      "lon": 139.585305,
+      "x_m": 570.03,
+      "z_m": -589.57,
+      "area_m2": 245.6,
+      "name": null,
+      "parking": null,
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 8,
+      "pts_latlon": [
+        [
+          36.321584,
+          139.585382
+        ],
+        [
+          36.321572,
+          139.58519
+        ],
+        [
+          36.321489,
+          139.585195
+        ],
+        [
+          36.321483,
+          139.585273
+        ],
+        [
+          36.321426,
+          139.585284
+        ],
+        [
+          36.321447,
+          139.58541
+        ],
+        [
+          36.321512,
+          139.585394
+        ],
+        [
+          36.321584,
+          139.585382
+        ]
+      ]
+    },
+    {
+      "id": 738439643,
+      "type": "way",
+      "lat": 36.321303,
+      "lon": 139.581571,
+      "x_m": 235.14,
+      "z_m": -566.26,
+      "area_m2": 1817.2,
+      "name": null,
+      "parking": null,
+      "surface": null,
+      "access": null,
+      "fee": null,
+      "capacity": null,
+      "pts_count": 9,
+      "pts_latlon": [
+        [
+          36.321457,
+          139.581323
+        ],
+        [
+          36.321067,
+          139.581323
+        ],
+        [
+          36.32102,
+          139.581501
+        ],
+        [
+          36.32115,
+          139.58152
+        ],
+        [
+          36.321157,
+          139.581618
+        ],
+        [
+          36.321232,
+          139.581665
+        ],
+        [
+          36.321227,
+          139.581878
+        ],
+        [
+          36.321496,
+          139.581884
+        ],
+        [
+          36.321457,
+          139.581323
+        ]
+      ]
+    },
+    {
+      "id": 750721557,
+      "type": "way",
+      "lat": 36.318498,
+      "lon": 139.569762,
+      "x_m": -824.12,
+      "z_m": -254.98,
+      "area_m2": 1267.3,
+      "name": null,
+      "parking": "surface",
+      "surface": "gravel",
+      "access": "permissive",
+      "fee": null,
+      "capacity": null,
+      "pts_count": 6,
+      "pts_latlon": [
+        [
+          36.318677,
+          139.569594
+        ],
+        [
+          36.318308,
+          139.569592
+        ],
+        [
+          36.318308,
+          139.569923
+        ],
+        [
+          36.318635,
+          139.569938
+        ],
+        [
+          36.318699,
+          139.569876
+        ],
+        [
+          36.318677,
+          139.569594
+        ]
+      ]
+    }
+  ],
+  "railways": [
+    {
+      "id": 264415153,
+      "type": "node",
+      "railway": "stop",
+      "name": "佐野",
+      "operator": null,
+      "lat": 36.316624,
+      "lon": 139.578988,
+      "x_m": 3.39,
+      "z_m": -47.08,
+      "pts_count": 0,
+      "tags": {
+        "local_ref": "1",
+        "name": "佐野",
+        "name:en": "Sano",
+        "name:ja": "佐野",
+        "name:ja-Latn": "Sano",
+        "name:ko": "사노",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "train": "yes"
+      }
+    },
+    {
+      "id": 925034971,
+      "type": "node",
+      "railway": "switch",
+      "name": null,
+      "operator": null,
+      "lat": 36.31754,
+      "lon": 139.582967,
+      "x_m": 360.33,
+      "z_m": -148.72,
+      "pts_count": 0,
+      "tags": {
+        "railway": "switch"
+      }
+    },
+    {
+      "id": 925035652,
+      "type": "node",
+      "railway": "stop",
+      "name": "佐野",
+      "operator": null,
+      "lat": 36.316913,
+      "lon": 139.579062,
+      "x_m": 10.04,
+      "z_m": -79.06,
+      "pts_count": 0,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "KSJ2:RAS": "eb03_8595",
+        "KSJ2:STN": "佐野",
+        "KSJ2:segment": "eb02_18333",
+        "name": "佐野",
+        "name:en": "Sano",
+        "name:ja": "佐野",
+        "name:ja_rm": "Sano",
+        "name:ko": "사노",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "train": "yes",
+        "wikidata": "Q7418881",
+        "wikipedia": "ja:佐野駅"
+      }
+    },
+    {
+      "id": 1453378388,
+      "type": "node",
+      "railway": "level_crossing",
+      "name": null,
+      "operator": null,
+      "lat": 36.309448,
+      "lon": 139.582495,
+      "x_m": 317.99,
+      "z_m": 749.23,
+      "pts_count": 0,
+      "tags": {
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 1453378423,
+      "type": "node",
+      "railway": "level_crossing",
+      "name": "吉水街道踏切",
+      "operator": null,
+      "lat": 36.316358,
+      "lon": 139.570981,
+      "x_m": -714.81,
+      "z_m": -17.52,
+      "pts_count": 0,
+      "tags": {
+        "name": "吉水街道踏切",
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 1453378424,
+      "type": "node",
+      "railway": "level_crossing",
+      "name": "大門踏切",
+      "operator": null,
+      "lat": 36.316432,
+      "lon": 139.573544,
+      "x_m": -484.89,
+      "z_m": -25.7,
+      "pts_count": 0,
+      "tags": {
+        "name": "大門踏切",
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 1453378429,
+      "type": "node",
+      "railway": "level_crossing",
+      "name": null,
+      "operator": null,
+      "lat": 36.316712,
+      "lon": 139.581757,
+      "x_m": 251.75,
+      "z_m": -56.78,
+      "pts_count": 0,
+      "tags": {
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 1489291664,
+      "type": "node",
+      "railway": "level_crossing",
+      "name": "例幣使街道踏切",
+      "operator": null,
+      "lat": 36.316803,
+      "lon": 139.58485,
+      "x_m": 529.18,
+      "z_m": -66.97,
+      "pts_count": 0,
+      "tags": {
+        "name": "例幣使街道踏切",
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 1504644483,
+      "type": "node",
+      "railway": "level_crossing",
+      "name": null,
+      "operator": null,
+      "lat": 36.308281,
+      "lon": 139.579276,
+      "x_m": 29.27,
+      "z_m": 878.78,
+      "pts_count": 0,
+      "tags": {
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 1504657821,
+      "type": "node",
+      "railway": "level_crossing",
+      "name": "中学校前踏切",
+      "operator": null,
+      "lat": 36.316485,
+      "lon": 139.575109,
+      "x_m": -344.48,
+      "z_m": -31.68,
+      "pts_count": 0,
+      "tags": {
+        "name": "中学校前踏切",
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 2460075698,
+      "type": "node",
+      "railway": "level_crossing",
+      "name": null,
+      "operator": null,
+      "lat": 36.307759,
+      "lon": 139.578379,
+      "x_m": -51.26,
+      "z_m": 936.69,
+      "pts_count": 0,
+      "tags": {
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 2460075767,
+      "type": "node",
+      "railway": "level_crossing",
+      "name": "葛生街道踏切",
+      "operator": null,
+      "lat": 36.316543,
+      "lon": 139.576369,
+      "x_m": -231.49,
+      "z_m": -38.08,
+      "pts_count": 0,
+      "tags": {
+        "name": "葛生街道踏切",
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 2460075774,
+      "type": "node",
+      "railway": "level_crossing",
+      "name": null,
+      "operator": null,
+      "lat": 36.317814,
+      "lon": 139.576431,
+      "x_m": -225.94,
+      "z_m": -179.06,
+      "pts_count": 0,
+      "tags": {
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 2460075785,
+      "type": "node",
+      "railway": "level_crossing",
+      "name": null,
+      "operator": null,
+      "lat": 36.319002,
+      "lon": 139.575953,
+      "x_m": -268.85,
+      "z_m": -310.89,
+      "pts_count": 0,
+      "tags": {
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 2460075823,
+      "type": "node",
+      "railway": "level_crossing",
+      "name": null,
+      "operator": null,
+      "lat": 36.320864,
+      "lon": 139.576626,
+      "x_m": -208.47,
+      "z_m": -517.56,
+      "pts_count": 0,
+      "tags": {
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 3729515013,
+      "type": "node",
+      "railway": "station",
+      "name": "佐野",
+      "operator": null,
+      "lat": 36.316672,
+      "lon": 139.578983,
+      "x_m": 2.92,
+      "z_m": -52.35,
+      "pts_count": 0,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "KSJ2:RAS": "eb03_8595",
+        "KSJ2:STN": "佐野",
+        "KSJ2:segment": "eb02_18333",
+        "contact:website": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=752",
+        "name": "佐野",
+        "name:en": "Sano",
+        "name:ja": "佐野",
+        "name:ja-Latn": "Sano",
+        "name:ko": "사노",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年 国土交通省",
+        "public_transport": "station",
+        "railway": "station",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "wikidata": "Q7418881",
+        "wikipedia": "ja:佐野駅"
+      }
+    },
+    {
+      "id": 4055842940,
+      "type": "node",
+      "railway": "level_crossing",
+      "name": null,
+      "operator": null,
+      "lat": 36.310004,
+      "lon": 139.584285,
+      "x_m": 478.53,
+      "z_m": 687.56,
+      "pts_count": 0,
+      "tags": {
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 4055842950,
+      "type": "node",
+      "railway": "level_crossing",
+      "name": null,
+      "operator": null,
+      "lat": 36.310562,
+      "lon": 139.585312,
+      "x_m": 570.7,
+      "z_m": 625.58,
+      "pts_count": 0,
+      "tags": {
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 4055843072,
+      "type": "node",
+      "railway": "switch",
+      "name": null,
+      "operator": null,
+      "lat": 36.316562,
+      "lon": 139.576628,
+      "x_m": -208.28,
+      "z_m": -40.14,
+      "pts_count": 0,
+      "tags": {
+        "railway": "switch"
+      }
+    },
+    {
+      "id": 4055843080,
+      "type": "node",
+      "railway": "stop",
+      "name": "佐野",
+      "operator": null,
+      "lat": 36.316719,
+      "lon": 139.578977,
+      "x_m": 2.46,
+      "z_m": -57.62,
+      "pts_count": 0,
+      "tags": {
+        "local_ref": "2",
+        "name": "佐野",
+        "name:en": "Sano",
+        "name:ja": "佐野",
+        "name:ja-Latn": "Sano",
+        "name:ko": "사노",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "train": "yes"
+      }
+    },
+    {
+      "id": 4055843085,
+      "type": "node",
+      "railway": "level_crossing",
+      "name": "例幣使街道踏切",
+      "operator": null,
+      "lat": 36.316762,
+      "lon": 139.584851,
+      "x_m": 529.33,
+      "z_m": -62.35,
+      "pts_count": 0,
+      "tags": {
+        "name": "例幣使街道踏切",
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 4055843089,
+      "type": "node",
+      "railway": "stop",
+      "name": "佐野",
+      "operator": null,
+      "lat": 36.316813,
+      "lon": 139.579066,
+      "x_m": 10.4,
+      "z_m": -68.02,
+      "pts_count": 0,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "KSJ2:RAS": "eb03_8595",
+        "KSJ2:STN": "佐野",
+        "KSJ2:segment": "eb02_18333",
+        "name": "佐野",
+        "name:en": "Sano",
+        "name:ja": "佐野",
+        "name:ja_rm": "Sano",
+        "name:ko": "사노",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "train": "yes",
+        "wikidata": "Q7418881",
+        "wikipedia": "ja:佐野駅"
+      }
+    },
+    {
+      "id": 4055843106,
+      "type": "node",
+      "railway": "level_crossing",
+      "name": null,
+      "operator": null,
+      "lat": 36.316962,
+      "lon": 139.577679,
+      "x_m": -114.02,
+      "z_m": -84.54,
+      "pts_count": 0,
+      "tags": {
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 4055843124,
+      "type": "node",
+      "railway": "level_crossing",
+      "name": null,
+      "operator": null,
+      "lat": 36.317041,
+      "lon": 139.581772,
+      "x_m": 253.08,
+      "z_m": -93.36,
+      "pts_count": 0,
+      "tags": {
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 4057752230,
+      "type": "node",
+      "railway": "level_crossing",
+      "name": null,
+      "operator": null,
+      "lat": 36.316673,
+      "lon": 139.581754,
+      "x_m": 251.49,
+      "z_m": -52.51,
+      "pts_count": 0,
+      "tags": {
+        "railway": "level_crossing"
+      }
+    },
+    {
+      "id": 8062667109,
+      "type": "node",
+      "railway": "station",
+      "name": "佐野",
+      "operator": null,
+      "lat": 36.316867,
+      "lon": 139.579062,
+      "x_m": 10.04,
+      "z_m": -74.02,
+      "pts_count": 0,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "KSJ2:RAS": "eb03_8595",
+        "KSJ2:STN": "佐野",
+        "KSJ2:segment": "eb02_18333",
+        "name": "佐野",
+        "name:en": "Sano",
+        "name:ja": "佐野",
+        "name:ja_rm": "Sano",
+        "name:ko": "사노",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "public_transport": "station",
+        "railway": "station",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "wikidata": "Q7418881",
+        "wikipedia": "ja:佐野駅"
+      }
+    },
+    {
+      "id": 24371136,
+      "type": "way",
+      "railway": "rail",
+      "name": "両毛線",
+      "operator": "東日本旅客鉄道",
+      "lat": 36.317164,
+      "lon": 139.589794,
+      "x_m": 972.67,
+      "z_m": -106.93,
+      "pts_count": 14,
+      "tags": {
+        "KSJ2:LIN": "両毛線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "両毛線",
+        "name:en": "Ryomo Line",
+        "name:ja": "両毛線",
+        "name:ja_rm": "Ryōmō-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年 国土交通省",
+        "operator": "東日本旅客鉄道",
+        "operator:ja": "東日本旅客鉄道",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "main",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 24371159,
+      "type": "way",
+      "railway": "rail",
+      "name": "両毛線",
+      "operator": "東日本旅客鉄道",
+      "lat": 36.318384,
+      "lon": 139.595646,
+      "x_m": 1497.57,
+      "z_m": -242.32,
+      "pts_count": 25,
+      "tags": {
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "両毛線",
+        "name:en": "Ryomo Line",
+        "name:ja": "両毛線",
+        "name:ja_rm": "Ryōmō-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "operator": "東日本旅客鉄道",
+        "operator:ja": "東日本旅客鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "main",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 79170714,
+      "type": "way",
+      "railway": "rail",
+      "name": "東武佐野線",
+      "operator": "東武鉄道",
+      "lat": 36.32122,
+      "lon": 139.577445,
+      "x_m": -134.99,
+      "z_m": -557.09,
+      "pts_count": 32,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "東武佐野線",
+        "name:en": "Tōbu Sano Line",
+        "name:ja": "東武佐野線",
+        "name:ja-Hira": "とうぶさのせん",
+        "name:ja-Latn": "Tōbu Sano-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東武鉄道",
+        "operator:en": "Tobu Railway",
+        "operator:ja": "東武鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "branch",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 79170723,
+      "type": "way",
+      "railway": "rail",
+      "name": "東武佐野線",
+      "operator": "東武鉄道",
+      "lat": 36.317102,
+      "lon": 139.581713,
+      "x_m": 247.84,
+      "z_m": -100.08,
+      "pts_count": 12,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "東武佐野線",
+        "name:en": "Tōbu Sano Line",
+        "name:ja": "東武佐野線",
+        "name:ja-Hira": "とうぶさのせん",
+        "name:ja-Latn": "Tōbu Sano-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東武鉄道",
+        "operator:en": "Tobu Railway",
+        "operator:ja": "東武鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "branch",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 79170732,
+      "type": "way",
+      "railway": "rail",
+      "name": "東武佐野線",
+      "operator": "東武鉄道",
+      "lat": 36.316928,
+      "lon": 139.579625,
+      "x_m": 60.54,
+      "z_m": -80.76,
+      "pts_count": 2,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "東武佐野線",
+        "name:en": "Tōbu Sano Line",
+        "name:ja": "東武佐野線",
+        "name:ja-Hira": "とうぶさのせん",
+        "name:ja-Latn": "Tōbu Sano-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東武鉄道",
+        "operator:en": "Tobu Railway",
+        "operator:ja": "東武鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "branch",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 135625467,
+      "type": "way",
+      "railway": "rail",
+      "name": "東武佐野線",
+      "operator": "東武鉄道",
+      "lat": 36.317738,
+      "lon": 139.584777,
+      "x_m": 522.69,
+      "z_m": -170.65,
+      "pts_count": 2,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "bridge": "yes",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "layer": "1",
+        "name": "東武佐野線",
+        "name:en": "Tōbu Sano Line",
+        "name:ja": "東武佐野線",
+        "name:ja-Hira": "とうぶさのせん",
+        "name:ja-Latn": "Tōbu Sano-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東武鉄道",
+        "operator:en": "Tobu Railway",
+        "operator:ja": "東武鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "branch",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 135625469,
+      "type": "way",
+      "railway": "rail",
+      "name": "東武佐野線",
+      "operator": "東武鉄道",
+      "lat": 36.310133,
+      "lon": 139.583663,
+      "x_m": 422.73,
+      "z_m": 673.19,
+      "pts_count": 22,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "東武佐野線",
+        "name:en": "Tōbu Sano Line",
+        "name:ja": "東武佐野線",
+        "name:ja-Hira": "とうぶさのせん",
+        "name:ja-Latn": "Tōbu Sano-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東武鉄道",
+        "operator:en": "Tobu Railway",
+        "operator:ja": "東武鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "branch",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 135625472,
+      "type": "way",
+      "railway": "rail",
+      "name": "東武佐野線",
+      "operator": "東武鉄道",
+      "lat": 36.317388,
+      "lon": 139.585835,
+      "x_m": 617.53,
+      "z_m": -131.82,
+      "pts_count": 8,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "東武佐野線",
+        "name:en": "Tōbu Sano Line",
+        "name:ja": "東武佐野線",
+        "name:ja-Hira": "とうぶさのせん",
+        "name:ja-Latn": "Tōbu Sano-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東武鉄道",
+        "operator:en": "Tobu Railway",
+        "operator:ja": "東武鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "branch",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 403211424,
+      "type": "way",
+      "railway": "rail",
+      "name": "東武佐野線",
+      "operator": "東武鉄道",
+      "lat": 36.317017,
+      "lon": 139.579859,
+      "x_m": 81.55,
+      "z_m": -90.67,
+      "pts_count": 21,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "東武佐野線",
+        "name:en": "Tōbu Sano Line",
+        "name:ja": "東武佐野線",
+        "name:ja-Hira": "とうぶさのせん",
+        "name:ja-Latn": "Tōbu Sano-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東武鉄道",
+        "operator:en": "Tobu Railway",
+        "operator:ja": "東武鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "branch",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 403436306,
+      "type": "way",
+      "railway": "rail",
+      "name": "両毛線",
+      "operator": "東日本旅客鉄道",
+      "lat": 36.316308,
+      "lon": 139.569294,
+      "x_m": -866.11,
+      "z_m": -11.96,
+      "pts_count": 2,
+      "tags": {
+        "KSJ2:LIN": "両毛線",
+        "bridge": "yes",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "両毛線",
+        "name:en": "Ryomo Line",
+        "name:ja": "両毛線",
+        "name:ja_rm": "Ryōmō-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東日本旅客鉄道",
+        "operator:ja": "東日本旅客鉄道",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "main",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 403436307,
+      "type": "way",
+      "railway": "rail",
+      "name": "両毛線",
+      "operator": "東日本旅客鉄道",
+      "lat": 36.316452,
+      "lon": 139.573832,
+      "x_m": -459.04,
+      "z_m": -27.99,
+      "pts_count": 7,
+      "tags": {
+        "KSJ2:LIN": "両毛線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "両毛線",
+        "name:en": "Ryomo Line",
+        "name:ja": "両毛線",
+        "name:ja_rm": "Ryōmō-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年 国土交通省",
+        "operator": "東日本旅客鉄道",
+        "operator:ja": "東日本旅客鉄道",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "main",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 448899078,
+      "type": "way",
+      "railway": "platform",
+      "name": null,
+      "operator": null,
+      "lat": 36.316662,
+      "lon": 139.578654,
+      "x_m": -26.51,
+      "z_m": -51.26,
+      "pts_count": 5,
+      "tags": {
+        "area": "yes",
+        "public_transport": "platform",
+        "railway": "platform",
+        "ref": "1;2"
+      }
+    },
+    {
+      "id": 448899092,
+      "type": "way",
+      "railway": "platform",
+      "name": null,
+      "operator": null,
+      "lat": 36.316861,
+      "lon": 139.5792,
+      "x_m": 22.43,
+      "z_m": -73.33,
+      "pts_count": 5,
+      "tags": {
+        "area": "yes",
+        "public_transport": "platform",
+        "railway": "platform"
+      }
+    },
+    {
+      "id": 864494591,
+      "type": "way",
+      "railway": "rail",
+      "name": "東武佐野線",
+      "operator": "東武鉄道",
+      "lat": 36.31769,
+      "lon": 139.583737,
+      "x_m": 429.34,
+      "z_m": -165.3,
+      "pts_count": 8,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "東武佐野線",
+        "name:en": "Tōbu Sano Line",
+        "name:ja": "東武佐野線",
+        "name:ja-Hira": "とうぶさのせん",
+        "name:ja-Latn": "Tōbu Sano-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東武鉄道",
+        "operator:en": "Tobu Railway",
+        "operator:ja": "東武鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "branch",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 864494594,
+      "type": "way",
+      "railway": "rail",
+      "name": "東武佐野線",
+      "operator": "東武鉄道",
+      "lat": 36.317028,
+      "lon": 139.577722,
+      "x_m": -110.15,
+      "z_m": -91.84,
+      "pts_count": 10,
+      "tags": {
+        "KSJ2:LIN": "佐野線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "東武佐野線",
+        "name:en": "Tōbu Sano Line",
+        "name:ja": "東武佐野線",
+        "name:ja-Hira": "とうぶさのせん",
+        "name:ja-Latn": "Tōbu Sano-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年　国土交通省",
+        "operator": "東武鉄道",
+        "operator:en": "Tobu Railway",
+        "operator:ja": "東武鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "branch",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 1569370698,
+      "type": "way",
+      "railway": "rail",
+      "name": "両毛線",
+      "operator": "東日本旅客鉄道",
+      "lat": 36.316587,
+      "lon": 139.577606,
+      "x_m": -120.54,
+      "z_m": -43.0,
+      "pts_count": 3,
+      "tags": {
+        "KSJ2:LIN": "両毛線",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "両毛線",
+        "name:en": "Ryomo Line",
+        "name:ja": "両毛線",
+        "name:ja_rm": "Ryōmō-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "note:ja": "国土数値情報（鉄道データ）平成19年 国土交通省",
+        "operator": "東日本旅客鉄道",
+        "operator:ja": "東日本旅客鉄道",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "main",
+        "voltage": "1500"
+      }
+    },
+    {
+      "id": 1569370699,
+      "type": "way",
+      "railway": "rail",
+      "name": "両毛線",
+      "operator": "東日本旅客鉄道",
+      "lat": 36.316643,
+      "lon": 139.577593,
+      "x_m": -121.68,
+      "z_m": -49.11,
+      "pts_count": 4,
+      "tags": {
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1067",
+        "name": "両毛線",
+        "name:en": "Ryomo Line",
+        "name:ja": "両毛線",
+        "name:ja_rm": "Ryōmō-sen",
+        "note": "National-Land Numerical Information (Railway) 2007, MLIT Japan",
+        "operator": "東日本旅客鉄道",
+        "operator:ja": "東日本旅客鉄道",
+        "railway": "rail",
+        "source": "KSJ2",
+        "source_ref": "http://nlftp.mlit.go.jp/ksj/jpgis/datalist/KsjTmplt-N02-v1_1.html",
+        "usage": "main",
+        "voltage": "1500"
+      }
+    }
+  ],
+  "parks_and_leisure": [
+    {
+      "id": 467874064,
+      "type": "way",
+      "leisure": "pitch",
+      "landuse": null,
+      "name": "佐野東高校グラウンド",
+      "lat": 36.312627,
+      "lon": 139.586281,
+      "x_m": 657.56,
+      "z_m": 396.49,
+      "area_m2": 9053.5,
+      "pts_count": 12,
+      "tags": {
+        "leisure": "pitch",
+        "name": "佐野東高校グラウンド",
+        "sport": "multi"
+      }
+    },
+    {
+      "id": 738377974,
+      "type": "way",
+      "leisure": null,
+      "landuse": "forest",
+      "name": null,
+      "lat": 36.310034,
+      "lon": 139.572448,
+      "x_m": -583.19,
+      "z_m": 684.22,
+      "area_m2": 1224.2,
+      "pts_count": 27,
+      "tags": {
+        "landuse": "forest",
+        "source": "GSImaps/seamlessphoto"
+      }
+    },
+    {
+      "id": 738377978,
+      "type": "way",
+      "leisure": null,
+      "landuse": "forest",
+      "name": null,
+      "lat": 36.310554,
+      "lon": 139.571158,
+      "x_m": -698.94,
+      "z_m": 626.55,
+      "area_m2": 2610.2,
+      "pts_count": 42,
+      "tags": {
+        "landuse": "forest",
+        "source": "GSImaps/seamlessphoto"
+      }
+    },
+    {
+      "id": 738419710,
+      "type": "way",
+      "leisure": "park",
+      "landuse": null,
+      "name": null,
+      "lat": 36.31234,
+      "lon": 139.582139,
+      "x_m": 286.02,
+      "z_m": 428.37,
+      "area_m2": 195.5,
+      "pts_count": 5,
+      "tags": {
+        "leisure": "park"
+      }
+    },
+    {
+      "id": 738423811,
+      "type": "way",
+      "leisure": null,
+      "landuse": "commercial",
+      "name": null,
+      "lat": 36.313032,
+      "lon": 139.582665,
+      "x_m": 333.24,
+      "z_m": 351.49,
+      "area_m2": 150.3,
+      "pts_count": 6,
+      "tags": {
+        "landuse": "commercial"
+      }
+    },
+    {
+      "id": 956028383,
+      "type": "way",
+      "leisure": "park",
+      "landuse": null,
+      "name": "孫太郎公園",
+      "lat": 36.315332,
+      "lon": 139.577132,
+      "x_m": -163.05,
+      "z_m": 96.33,
+      "area_m2": 1343.3,
+      "pts_count": 6,
+      "tags": {
+        "leisure": "park",
+        "name": "孫太郎公園"
+      }
+    },
+    {
+      "id": 956028730,
+      "type": "way",
+      "leisure": "park",
+      "landuse": null,
+      "name": "駅南公園",
+      "lat": 36.314348,
+      "lon": 139.580984,
+      "x_m": 182.42,
+      "z_m": 205.49,
+      "area_m2": 1489.5,
+      "pts_count": 5,
+      "tags": {
+        "leisure": "park",
+        "name": "駅南公園"
+      }
+    }
+  ],
+  "traffic_signals": [
+    {
+      "id": 539950215,
+      "lat": 36.313223,
+      "lon": 139.584322,
+      "x_m": 481.82,
+      "z_m": 330.32,
+      "tags": {
+        "highway": "traffic_signals",
+        "junction": "yes",
+        "noname": "yes"
+      }
+    },
+    {
+      "id": 699789858,
+      "lat": 36.313527,
+      "lon": 139.575018,
+      "x_m": -352.72,
+      "z_m": 296.63,
+      "tags": {
+        "highway": "traffic_signals",
+        "name": "本町",
+        "name:en": "Honcho"
+      }
+    },
+    {
+      "id": 699789859,
+      "lat": 36.313406,
+      "lon": 139.578454,
+      "x_m": -44.52,
+      "z_m": 310.08,
+      "tags": {
+        "highway": "traffic_signals",
+        "name": "佐野駅入口",
+        "name:en": "Sanoeki iriguchi"
+      }
+    },
+    {
+      "id": 699789911,
+      "lat": 36.315972,
+      "lon": 139.57886,
+      "x_m": -8.09,
+      "z_m": 25.34,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 915554197,
+      "lat": 36.312378,
+      "lon": 139.577349,
+      "x_m": -143.56,
+      "z_m": 424.08,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 915554199,
+      "lat": 36.313266,
+      "lon": 139.582113,
+      "x_m": 283.69,
+      "z_m": 325.6,
+      "tags": {
+        "highway": "traffic_signals",
+        "name": "佐野東高校入口",
+        "name:en": "Entrance to Sano High School"
+      }
+    },
+    {
+      "id": 915554222,
+      "lat": 36.311602,
+      "lon": 139.570703,
+      "x_m": -739.73,
+      "z_m": 510.17,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 915554264,
+      "lat": 36.312344,
+      "lon": 139.578391,
+      "x_m": -50.17,
+      "z_m": 427.84,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 915554286,
+      "lat": 36.311429,
+      "lon": 139.574893,
+      "x_m": -363.9,
+      "z_m": 529.44,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 915554324,
+      "lat": 36.312475,
+      "lon": 139.574958,
+      "x_m": -358.03,
+      "z_m": 413.36,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 1453363843,
+      "lat": 36.310266,
+      "lon": 139.578248,
+      "x_m": -62.99,
+      "z_m": 658.5,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 1453363844,
+      "lat": 36.310314,
+      "lon": 139.577202,
+      "x_m": -156.77,
+      "z_m": 653.18,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 1453363849,
+      "lat": 36.311178,
+      "lon": 139.582006,
+      "x_m": 274.12,
+      "z_m": 557.3,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 1453363851,
+      "lat": 36.311295,
+      "lon": 139.57832,
+      "x_m": -56.52,
+      "z_m": 544.3,
+      "tags": {
+        "highway": "traffic_signals",
+        "name": "金屋仲町"
+      }
+    },
+    {
+      "id": 1453363852,
+      "lat": 36.311333,
+      "lon": 139.577297,
+      "x_m": -148.27,
+      "z_m": 540.05,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 1453363855,
+      "lat": 36.312421,
+      "lon": 139.576244,
+      "x_m": -242.71,
+      "z_m": 419.36,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 1453363858,
+      "lat": 36.312626,
+      "lon": 139.570726,
+      "x_m": -737.69,
+      "z_m": 396.61,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 1453363860,
+      "lat": 36.313485,
+      "lon": 139.576276,
+      "x_m": -239.85,
+      "z_m": 301.31,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 1453363861,
+      "lat": 36.3137,
+      "lon": 139.570754,
+      "x_m": -735.12,
+      "z_m": 277.38,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 1453363876,
+      "lat": 36.315906,
+      "lon": 139.576353,
+      "x_m": -232.96,
+      "z_m": 32.57,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 1453378395,
+      "lat": 36.310419,
+      "lon": 139.574829,
+      "x_m": -369.67,
+      "z_m": 641.51,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 1453378459,
+      "lat": 36.3175,
+      "lon": 139.575166,
+      "x_m": -339.38,
+      "z_m": -144.26,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 1453378483,
+      "lat": 36.318972,
+      "lon": 139.584757,
+      "x_m": 520.89,
+      "z_m": -307.57,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 1453378484,
+      "lat": 36.319024,
+      "lon": 139.575245,
+      "x_m": -332.29,
+      "z_m": -313.42,
+      "tags": {
+        "highway": "traffic_signals",
+        "name": "天神町",
+        "name:en": "Tenjincho",
+        "name:ja": "天神町",
+        "name:ja-Hira": "てんじんちょう",
+        "traffic_signals": "signal"
+      }
+    },
+    {
+      "id": 1504657813,
+      "lat": 36.313442,
+      "lon": 139.577408,
+      "x_m": -138.35,
+      "z_m": 306.04,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    },
+    {
+      "id": 2084612020,
+      "lat": 36.313351,
+      "lon": 139.579746,
+      "x_m": 71.44,
+      "z_m": 316.11,
+      "tags": {
+        "highway": "traffic_signals"
+      }
+    }
+  ],
+  "trees": [],
+  "power_poles": [],
+  "rich_buildings": [
+    {
+      "id": 6240880372,
+      "type": "node",
+      "name": "電波塔",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.312086,
+      "lon": 139.580582,
+      "x_m": 146.39,
+      "z_m": 456.46,
+      "area_m2": 0.0,
+      "tags": {
+        "building": "yes",
+        "name": "電波塔"
+      }
+    },
+    {
+      "id": 448899074,
+      "type": "way",
+      "name": "サンルート",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.315814,
+      "lon": 139.574756,
+      "x_m": -376.2,
+      "z_m": 42.84,
+      "area_m2": 1243.3,
+      "tags": {
+        "addr:province": "栃木県",
+        "building": "yes",
+        "name": "サンルート",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "id": 448899086,
+      "type": "way",
+      "name": "佐野市役所",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.314361,
+      "lon": 139.578332,
+      "x_m": -55.43,
+      "z_m": 204.09,
+      "area_m2": 2926.3,
+      "tags": {
+        "amenity": "townhall",
+        "building": "yes",
+        "name": "佐野市役所"
+      }
+    },
+    {
+      "id": 448899087,
+      "type": "way",
+      "name": "豊丸水産",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.316438,
+      "lon": 139.579553,
+      "x_m": 54.12,
+      "z_m": -26.41,
+      "area_m2": 212.7,
+      "tags": {
+        "amenity": "restaurant",
+        "building": "yes",
+        "name": "豊丸水産"
+      }
+    },
+    {
+      "id": 448899094,
+      "type": "way",
+      "name": "佐野合同自動車",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.316318,
+      "lon": 139.579549,
+      "x_m": 53.72,
+      "z_m": -13.08,
+      "area_m2": 271.6,
+      "tags": {
+        "building": "yes",
+        "name": "佐野合同自動車"
+      }
+    },
+    {
+      "id": 448900949,
+      "type": "way",
+      "name": "栃木銀行",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.312726,
+      "lon": 139.57816,
+      "x_m": -70.89,
+      "z_m": 385.46,
+      "area_m2": 440.4,
+      "tags": {
+        "amenity": "bank",
+        "building": "yes",
+        "name": "栃木銀行"
+      }
+    },
+    {
+      "id": 448900958,
+      "type": "way",
+      "name": "人間国宝田村耕一陶芸館",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.313187,
+      "lon": 139.578629,
+      "x_m": -28.77,
+      "z_m": 334.39,
+      "area_m2": 276.1,
+      "tags": {
+        "building": "yes",
+        "name": "人間国宝田村耕一陶芸館",
+        "tourism": "museum"
+      }
+    },
+    {
+      "id": 448900960,
+      "type": "way",
+      "name": "さのまるの家",
+      "brand": null,
+      "building": "retail",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.313176,
+      "lon": 139.578053,
+      "x_m": -80.46,
+      "z_m": 335.53,
+      "area_m2": 589.2,
+      "tags": {
+        "amenity": "marketplace",
+        "building": "retail",
+        "name": "さのまるの家"
+      }
+    },
+    {
+      "id": 448900974,
+      "type": "way",
+      "name": "NTT佐野ビル",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.31261,
+      "lon": 139.578688,
+      "x_m": -23.5,
+      "z_m": 398.4,
+      "area_m2": 1255.4,
+      "tags": {
+        "building": "yes",
+        "name": "NTT佐野ビル"
+      }
+    },
+    {
+      "id": 450070889,
+      "type": "way",
+      "name": "佐野厄除け大師",
+      "brand": null,
+      "building": "temple",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.310585,
+      "lon": 139.571457,
+      "x_m": -672.09,
+      "z_m": 623.05,
+      "area_m2": 1239.7,
+      "tags": {
+        "building": "temple",
+        "name": "佐野厄除け大師"
+      }
+    },
+    {
+      "id": 450070921,
+      "type": "way",
+      "name": "佐野厄除け大師",
+      "brand": null,
+      "building": "temple",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.310884,
+      "lon": 139.571325,
+      "x_m": -683.96,
+      "z_m": 589.93,
+      "area_m2": 459.7,
+      "tags": {
+        "building": "temple",
+        "name": "佐野厄除け大師"
+      }
+    },
+    {
+      "id": 450070923,
+      "type": "way",
+      "name": "佐野市観光物産会館",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.311853,
+      "lon": 139.572127,
+      "x_m": -611.97,
+      "z_m": 482.32,
+      "area_m2": 927.8,
+      "tags": {
+        "amenity": "community_centre",
+        "building": "yes",
+        "name": "佐野市観光物産会館"
+      }
+    },
+    {
+      "id": 450919032,
+      "type": "way",
+      "name": "佐野堀米郵便局",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.321132,
+      "lon": 139.584799,
+      "x_m": 524.64,
+      "z_m": -547.27,
+      "area_m2": 247.5,
+      "tags": {
+        "amenity": "post_office",
+        "building": "yes",
+        "name": "佐野堀米郵便局"
+      }
+    },
+    {
+      "id": 450919044,
+      "type": "way",
+      "name": "佐野税務署",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.319812,
+      "lon": 139.578695,
+      "x_m": -22.87,
+      "z_m": -400.75,
+      "area_m2": 416.2,
+      "tags": {
+        "building": "yes",
+        "government": "tax",
+        "name": "佐野税務署",
+        "office": "government"
+      }
+    },
+    {
+      "id": 450919060,
+      "type": "way",
+      "name": "日向寺観音堂",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.314898,
+      "lon": 139.586501,
+      "x_m": 677.33,
+      "z_m": 144.45,
+      "area_m2": 259.6,
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "日向寺観音堂",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "id": 450921158,
+      "type": "way",
+      "name": "洗心幼稚園",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.314792,
+      "lon": 139.585029,
+      "x_m": 545.3,
+      "z_m": 156.27,
+      "area_m2": 442.9,
+      "tags": {
+        "amenity": "kindergarten",
+        "building": "yes",
+        "name": "洗心幼稚園"
+      }
+    },
+    {
+      "id": 527029317,
+      "type": "way",
+      "name": "セブン-イレブン",
+      "brand": "7 ELEVEN",
+      "building": "yes",
+      "levels": "1",
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.315855,
+      "lon": 139.578616,
+      "x_m": -30.0,
+      "z_m": 38.34,
+      "area_m2": 130.4,
+      "tags": {
+        "brand": "7 ELEVEN",
+        "building": "yes",
+        "building:levels": "1",
+        "name": "セブン-イレブン",
+        "name:en": "Seven-Eleven",
+        "name:ja": "セブン-イレブン",
+        "name:ja-Hira": "せぶん-いれぶん",
+        "name:ja-Latn": "Sebun-Irebun",
+        "shop": "convenience"
+      }
+    },
+    {
+      "id": 527029896,
+      "type": "way",
+      "name": "早稲田ゼミ　佐野駅前校",
+      "brand": null,
+      "building": "yes",
+      "levels": "2",
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.315515,
+      "lon": 139.579083,
+      "x_m": 11.97,
+      "z_m": 75.99,
+      "area_m2": 389.1,
+      "tags": {
+        "building": "yes",
+        "building:levels": "2",
+        "name": "早稲田ゼミ　佐野駅前校"
+      }
+    },
+    {
+      "id": 532863356,
+      "type": "way",
+      "name": null,
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.315869,
+      "lon": 139.57969,
+      "x_m": 66.4,
+      "z_m": 36.78,
+      "area_m2": 108.1,
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "amenity": "police",
+        "building": "yes"
+      }
+    },
+    {
+      "id": 536787368,
+      "type": "way",
+      "name": "永楽屋書店",
+      "brand": null,
+      "building": "retail",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.315799,
+      "lon": 139.578052,
+      "x_m": -80.54,
+      "z_m": 44.46,
+      "area_m2": 259.5,
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "栃木県佐野市若松町76",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "building": "retail",
+        "name": "永楽屋書店",
+        "shop": "books"
+      }
+    },
+    {
+      "id": 536788246,
+      "type": "way",
+      "name": "手打ちそばくりた",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.315795,
+      "lon": 139.579086,
+      "x_m": 12.16,
+      "z_m": 44.95,
+      "area_m2": 101.1,
+      "tags": {
+        "addr:block_number": "164",
+        "addr:city": "佐野市",
+        "addr:neighbourhood": "若松町",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "soba",
+        "cuisine:ja": "蕎麦",
+        "name": "手打ちそばくりた"
+      }
+    },
+    {
+      "id": 536788915,
+      "type": "way",
+      "name": "レップ・カフェ",
+      "brand": null,
+      "building": "restaurant",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.31558,
+      "lon": 139.579861,
+      "x_m": 81.68,
+      "z_m": 68.81,
+      "area_m2": 45.8,
+      "tags": {
+        "addr:block_number": "661",
+        "addr:city": "佐野市",
+        "addr:neighbourhood": "若松町",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "amenity": "cafe",
+        "building": "restaurant",
+        "name": "レップ・カフェ"
+      }
+    },
+    {
+      "id": 536789399,
+      "type": "way",
+      "name": "矢沢本店",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.315885,
+      "lon": 139.580727,
+      "x_m": 159.38,
+      "z_m": 35.01,
+      "area_m2": 89.6,
+      "tags": {
+        "addr:block_number": "353",
+        "addr:city": "佐野市",
+        "addr:housenumber": "1",
+        "addr:neighbourhood": "若松町",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "うなぎ",
+        "name": "矢沢本店"
+      }
+    },
+    {
+      "id": 538623985,
+      "type": "way",
+      "name": "てら岡（有）駅前物件情報センター",
+      "brand": null,
+      "building": "house",
+      "levels": "2",
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.316093,
+      "lon": 139.579596,
+      "x_m": 57.93,
+      "z_m": 11.89,
+      "area_m2": 89.5,
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "147",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "addr:quarter": "若松町",
+        "building": "house",
+        "building:levels": "2",
+        "name": "てら岡（有）駅前物件情報センター"
+      }
+    },
+    {
+      "id": 540100545,
+      "type": "way",
+      "name": "ホテルセレクトイン佐野駅前",
+      "brand": null,
+      "building": "hotel",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.314882,
+      "lon": 139.580065,
+      "x_m": 100.04,
+      "z_m": 146.23,
+      "area_m2": 533.9,
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "656",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "addr:quarter": "若松町",
+        "building": "hotel",
+        "name": "ホテルセレクトイン佐野駅前",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "id": 540102286,
+      "type": "way",
+      "name": "（有）飯野商店",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.315759,
+      "lon": 139.579257,
+      "x_m": 27.49,
+      "z_m": 48.97,
+      "area_m2": 129.9,
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "162",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "addr:quarter": "若松町",
+        "building": "yes",
+        "name": "（有）飯野商店",
+        "shop": "yes"
+      }
+    },
+    {
+      "id": 540103351,
+      "type": "way",
+      "name": "ライオン堂キ・レ・イ",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.315726,
+      "lon": 139.579079,
+      "x_m": 11.54,
+      "z_m": 52.6,
+      "area_m2": 90.7,
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "163",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "addr:quarter": "若松町",
+        "building": "yes",
+        "name": "ライオン堂キ・レ・イ",
+        "shop": "chemist"
+      }
+    },
+    {
+      "id": 540103632,
+      "type": "way",
+      "name": "日光軒",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.316081,
+      "lon": 139.578034,
+      "x_m": -82.19,
+      "z_m": 13.22,
+      "area_m2": 110.9,
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "138",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "addr:quarter": "若松町",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "ラーメン屋",
+        "name": "日光軒"
+      }
+    },
+    {
+      "id": 540103717,
+      "type": "way",
+      "name": "進学塾QUALIER",
+      "brand": null,
+      "building": "yes",
+      "levels": "2",
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.313579,
+      "lon": 139.577694,
+      "x_m": -112.65,
+      "z_m": 290.86,
+      "area_m2": 112.1,
+      "tags": {
+        "building": "yes",
+        "building:levels": "2",
+        "name": "進学塾QUALIER"
+      }
+    },
+    {
+      "id": 540105183,
+      "type": "way",
+      "name": "新井歯科医院",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.314579,
+      "lon": 139.579993,
+      "x_m": 93.55,
+      "z_m": 179.83,
+      "area_m2": 194.2,
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "681",
+        "addr:postcode": "327-0022",
+        "addr:province": "栃木県",
+        "addr:quarter": "高砂町",
+        "amenity": "dentist",
+        "building": "yes",
+        "healthcare": "dentist",
+        "name": "新井歯科医院"
+      }
+    },
+    {
+      "id": 541798270,
+      "type": "way",
+      "name": "東進衛星予備校 佐野駅前",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.314315,
+      "lon": 139.579064,
+      "x_m": 10.24,
+      "z_m": 209.15,
+      "area_m2": 160.4,
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "64",
+        "addr:postcode": "327-0022",
+        "addr:province": "栃木県",
+        "addr:quarter": "高砂町",
+        "amenity": "prep_school",
+        "building": "yes",
+        "name": "東進衛星予備校 佐野駅前"
+      }
+    },
+    {
+      "id": 541801798,
+      "type": "way",
+      "name": "iPhoneDoctor(アイフォンドクター)佐野駅前店",
+      "brand": null,
+      "building": "shop",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.314833,
+      "lon": 139.578136,
+      "x_m": -73.02,
+      "z_m": 151.65,
+      "area_m2": 56.2,
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:housenumber": "6",
+        "addr:postcode": "327-0846",
+        "addr:province": "栃木県",
+        "addr:quarter": "若松町",
+        "building": "shop",
+        "name": "iPhoneDoctor(アイフォンドクター)佐野駅前店"
+      }
+    },
+    {
+      "id": 541802626,
+      "type": "way",
+      "name": "孫太郎神社",
+      "brand": null,
+      "building": "temple",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.315309,
+      "lon": 139.577246,
+      "x_m": -152.85,
+      "z_m": 98.82,
+      "area_m2": 600.9,
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:postcode": "327-0021",
+        "addr:province": "栃木県",
+        "addr:quarter": "伊賀町",
+        "amenity": "place_of_worship",
+        "building": "temple",
+        "denomination": "法相宗",
+        "name": "孫太郎神社",
+        "religion": "shinto",
+        "wikidata": "Q135260218"
+      }
+    },
+    {
+      "id": 541803107,
+      "type": "way",
+      "name": "安藤美容院",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.309944,
+      "lon": 139.576216,
+      "x_m": -245.24,
+      "z_m": 694.2,
+      "area_m2": 89.4,
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:province": "栃木県",
+        "building": "yes",
+        "name": "安藤美容院",
+        "shop": "hairdresser"
+      }
+    },
+    {
+      "id": 655498753,
+      "type": "way",
+      "name": "野代酒屋",
+      "brand": null,
+      "building": "retail",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.31867,
+      "lon": 139.583279,
+      "x_m": 388.27,
+      "z_m": -274.03,
+      "area_m2": 270.1,
+      "tags": {
+        "building": "retail",
+        "name": "野代酒屋"
+      }
+    },
+    {
+      "id": 727625376,
+      "type": "way",
+      "name": null,
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.316233,
+      "lon": 139.577182,
+      "x_m": -158.63,
+      "z_m": -3.68,
+      "area_m2": 528.4,
+      "tags": {
+        "building": "yes",
+        "shop": "stationery"
+      }
+    },
+    {
+      "id": 730977661,
+      "type": "way",
+      "name": "神の家　God",
+      "brand": null,
+      "building": "house",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.311268,
+      "lon": 139.585953,
+      "x_m": 628.14,
+      "z_m": 547.32,
+      "area_m2": 152.1,
+      "tags": {
+        "building": "house",
+        "name": "神の家　God"
+      }
+    },
+    {
+      "id": 734091958,
+      "type": "way",
+      "name": "勝本歯科医院",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.310444,
+      "lon": 139.578111,
+      "x_m": -75.24,
+      "z_m": 638.71,
+      "area_m2": 357.1,
+      "tags": {
+        "addr:city": "佐野市",
+        "addr:postcode": "327-0007",
+        "addr:province": "栃木県",
+        "addr:quarter": "金吹町",
+        "amenity": "dentist",
+        "building": "yes",
+        "healthcare": "dentist",
+        "name": "勝本歯科医院"
+      }
+    },
+    {
+      "id": 737199548,
+      "type": "way",
+      "name": "マンション",
+      "brand": null,
+      "building": "yes",
+      "levels": null,
+      "roof_shape": null,
+      "roof_colour": null,
+      "building_colour": null,
+      "building_material": null,
+      "lat": 36.31936,
+      "lon": 139.57772,
+      "x_m": -110.31,
+      "z_m": -350.67,
+      "area_m2": 381.4,
+      "tags": {
+        "building": "yes",
+        "name": "マンション"
+      }
+    }
+  ]
+}
