@@ -251,6 +251,11 @@ export class CharacterController {
       }
     }
 
+    const customY = this.cityManager?.customSurfaceHeightFn?.(x, z);
+    if (Number.isFinite(customY)) {
+      return Math.max(customY, maxRoadOff >= 0 ? baseY + maxRoadOff : -Infinity);
+    }
+
     // Road openings take priority over neighboring sidewalks at intersections
     if (maxRoadOff >= 0) return baseY + maxRoadOff;
     if (maxSwOff >= 0) return baseY + maxSwOff;

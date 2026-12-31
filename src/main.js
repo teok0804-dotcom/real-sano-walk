@@ -2,7 +2,10 @@ import * as THREE from 'three';
 import { TerrainSystem } from './world/terrain.js';
 import { createWorldMaterials } from './world/materials.js';
 import { CityChunkManager } from './world/cityManager.js';
+import { SanoStationPlaza } from './world/stationPlaza.js';
 import { SanoLandmarks } from './world/landmarks.js';
+import { EkimaeCorridorHeroes } from './world/corridorEkimae.js';
+import { ReiheishiCorridorHeroes } from './world/corridorReiheishi.js';
 import { StreetPropsAndLife } from './world/propsAndLife.js';
 import { AtmosphereSystem } from './world/atmosphere.js';
 import { createPostProcessPipeline, detectSoftwareWebGL } from './world/postProcess.js';
@@ -12,6 +15,7 @@ import { MinimapRenderer } from './ui/minimap.js';
 import { HudController } from './ui/hud.js';
 
 async function bootRealSanoWalk() {
+  const urlParams = new URLSearchParams(window.location.search);
   const progressWrap = document.getElementById('boot-progress');
   const progressBar = document.getElementById('boot-progress-bar');
   const setProgress = (pct) => {
@@ -53,7 +57,9 @@ async function bootRealSanoWalk() {
   renderer.shadowMap.type = isSoftwareRenderer ? THREE.BasicShadowMap : THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.35, 2800);
+  const qFov = Number(urlParams.get('fov'));
+  const initialFov = Number.isFinite(qFov) && qFov >= 28 && qFov <= 95 ? qFov : 56;
+  const camera = new THREE.PerspectiveCamera(initialFov, window.innerWidth / window.innerHeight, 0.35, 2800);
 
   let currentQuality = 'medium';
   let pixelRatioCap = isSoftwareRenderer ? 0.72 : isMobile ? 1.35 : 1.5;
@@ -107,6 +113,10 @@ async function bootRealSanoWalk() {
     shadowFrustumHalf: isSoftwareRenderer ? 30 : 35,
   });
   atmosphere.setShadowsEnabled(true);
+  const qTod = urlParams.get('tod');
+  if (qTod === 'day' || qTod === 'dusk' || qTod === 'night') {
+    atmosphere.setPreset?.(qTod);
+  }
 
   const terrain = new TerrainSystem(terrainData);
   scene.add(terrain.buildGroundMesh(materials.groundMaterial));
@@ -118,20 +128,45 @@ async function bootRealSanoWalk() {
   postProcess.setSize(window.innerWidth, window.innerHeight, effectivePixelRatio);
 
   const cityManager = new CityChunkManager(scene, terrain, materials, meta);
-  cityManager.setViewRadius(isSoftwareRenderer ? 1 : 2);
+  const qVr = Number(urlParams.get('vr'));
+  const allowOverrideVr = !isSoftwareRenderer || urlParams.get('forceVr') === '1';
+  cityManager.setViewRadius(
+    allowOverrideVr && Number.isFinite(qVr) && qVr >= 1 && qVr <= 3
+      ? Math.round(qVr)
+      : isSoftwareRenderer
+        ? 1
+        : 2
+  );
 
   meta.pois = minimapData.pois || [];
+  // Register all custom hero building IDs BEFORE loadInitialAround so zero generic boxes overlap
+  const stationPlaza = new SanoStationPlaza(scene, terrain, cityManager, meta);
   const landmarks = new SanoLandmarks(scene, terrain, cityManager, meta);
+  const ekimaeHeroes = new EkimaeCorridorHeroes(scene, terrain, cityManager, meta);
+  const reiheishiHeroes = new ReiheishiCorridorHeroes(scene, terrain, cityManager, meta);
   const propsAndLife = new StreetPropsAndLife(scene, terrain, materials, meta);
   cityManager.onChunkLoaded = (key, data) => propsAndLife.onChunkLoaded(key, data);
   cityManager.onChunkUnloaded = (key) => propsAndLife.onChunkUnloaded(key);
   const audio = new ProceduralAudioSystem();
 
-  // Initialize Character at Sano Station South Exit Plaza (first destination)
+  // Initialize Character at Sano Station South Exit Plaza (or optional URL camera query params)
   const character = new CharacterController(scene, camera, terrain, cityManager, audio);
   const spawn = meta.destinations[0];
-  await cityManager.loadInitialAround(spawn.x, spawn.z);
-  character.teleportTo(spawn.x, spawn.z, spawn.yaw ?? 0);
+  const qX = urlParams.has('x') ? Number(urlParams.get('x')) : NaN;
+  const qZ = urlParams.has('z') ? Number(urlParams.get('z')) : NaN;
+  const qYaw = urlParams.has('yaw') ? Number(urlParams.get('yaw')) : NaN;
+  const qPitch = urlParams.has('pitch') ? Number(urlParams.get('pitch')) : NaN;
+  const qMode = urlParams.get('mode');
+  const startX = Number.isFinite(qX) ? qX : spawn.x;
+  const startZ = Number.isFinite(qZ) ? qZ : spawn.z;
+  const startYaw = Number.isFinite(qYaw) ? qYaw : (spawn.yaw ?? 0);
+  const startPitch = Number.isFinite(qPitch) ? qPitch : null;
+
+  await cityManager.loadInitialAround(startX, startZ);
+  if (qMode === 'first' || qMode === 'third') {
+    character.setCameraMode(qMode);
+  }
+  character.teleportTo(startX, startZ, startYaw, startPitch);
 
   setProgress(90);
 
@@ -203,6 +238,10 @@ async function bootRealSanoWalk() {
     atmosphere,
     postProcess,
     cityManager,
+    stationPlaza,
+    landmarks,
+    ekimaeHeroes,
+    reiheishiHeroes,
     propsAndLife,
     hud,
     getRenderStats: () => ({
@@ -211,6 +250,8 @@ async function bootRealSanoWalk() {
       isComposerActive: Boolean(postProcess?.isComposerActive),
       gtaoEnabled: Boolean(postProcess?.isGtaoEnabled),
       shadowMapEnabled: Boolean(renderer.shadowMap.enabled),
+      drawCalls: renderer.info?.render?.calls ?? 0,
+      triangles: renderer.info?.render?.triangles ?? 0,
       loadedChunks: cityManager.loadedChunks.size,
       queuedChunks: cityManager._streamingQueue?.length ?? 0,
       effectivePixelRatio: Number(effectivePixelRatio.toFixed(2)),
@@ -245,7 +286,8 @@ async function bootRealSanoWalk() {
     if (isSoftwareRenderer) {
       softwareFrameCount += 1;
       const idleMs = performance.now() - lastUserActivityMs;
-      const delayMs = softwareFrameCount <= 12 || idleMs < 1400 ? 115 : 380;
+      const queueBusy = (cityManager._streamingQueue?.length ?? 0) > 0 && softwareFrameCount <= 16;
+      const delayMs = softwareFrameCount <= 4 || queueBusy || idleMs < 650 ? 95 : 420;
       setTimeout(() => requestAnimationFrame(animate), delayMs);
     } else if (rawFrameSec > 0.065) {
       setTimeout(() => requestAnimationFrame(animate), 18);
@@ -274,7 +316,10 @@ async function bootRealSanoWalk() {
     const nightMix = atmosphere.nightMix;
     const duskMix = atmosphere.duskMix;
     materials.signageMaterial.emissiveIntensity = THREE.MathUtils.lerp(0.18, 0.92, nightMix);
+    stationPlaza.update(dt, nightMix, character.position);
     landmarks.update(dt, nightMix, character.position);
+    ekimaeHeroes.update(dt, nightMix, character.position);
+    reiheishiHeroes.update(dt, nightMix, character.position);
     propsAndLife.update(dt, nightMix, character.position);
     minimap.update(character.position, character.cameraYaw, character.characterYaw);
 

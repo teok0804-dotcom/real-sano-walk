@@ -1,0 +1,648 @@
+{
+  "metadata": {
+    "zone": "sano_station_plaza",
+    "zone_ja": "JR・東武 佐野駅（南口・自由通路・ホーム・北口）／佐野駅前交流プラザ『ぱるぽーと』／佐野駅南口駅前広場（ロータリー・噴水・モニュメント群）",
+    "source_coordinate_system": {
+      "origin_lat": 36.31620,
+      "origin_lon": 139.57895,
+      "meters_per_lat": 110963.6,
+      "meters_per_lon": "cos(36.31620 deg) * 111319.49",
+      "axis_convention": "+X = East, -X = West, +Z = South (toward 駅前通り/City Hall), -Z = North (toward 城山公園), +Y = Up (meters)",
+      "note_ortho_registration": "GSI z18 aerial ortho tiles (ortho18/) show a ~3–5m east shift relative to OSM/PLATEAU coordinates in public/data/chunks_core.json (e.g., OSM fountain node n4478191612 projects to x=-9.69, z=8.99 while raw ortho places it near x=-4.4, z=9.0). All world coordinates below are aligned strictly to chunks_core.json / OSM building & road coordinates so hero geometry registers cleanly with neighboring buildings, tracks, and 駅前通り."
+    },
+    "chunks_covered": ["-1_-1", "0_-1", "-1_0", "0_0"],
+    "photos_inspected_via_view_file": [
+      "scripts/.cache/townphoto/t05501.jpg",
+      "scripts/.cache/townphoto/t05502.jpg",
+      "scripts/.cache/townphoto/t05503.jpg",
+      "scripts/.cache/townphoto/t05504.jpg",
+      "scripts/.cache/townphoto/t05505.jpg",
+      "scripts/.cache/townphoto/t05506.jpg",
+      "scripts/.cache/townphoto/t05507.jpg",
+      "scripts/.cache/townphoto/t05508.jpg",
+      "scripts/.cache/townphoto/t05509.jpg",
+      "scripts/.cache/townphoto/t05510.jpg",
+      "scripts/.cache/townphoto/t05511.jpg",
+      "scripts/.cache/townphoto/t05512.jpg",
+      "scripts/.cache/townphoto/t05513.jpg",
+      "scripts/.cache/townphoto/t05514.jpg",
+      "scripts/.cache/townphoto/t05515.jpg",
+      "scripts/.cache/townphoto/t05516.jpg",
+      "scripts/.cache/townphoto/t05517.jpg",
+      "scripts/.cache/townphoto/t05518.jpg",
+      "scripts/.cache/townphoto/t05519.jpg",
+      "scripts/.cache/townphoto/t05520.jpg",
+      "scripts/.cache/townphoto/t05521.jpg",
+      "scripts/.cache/townphoto/t05522.jpg",
+      "scripts/.cache/townphoto/t05523.jpg",
+      "scripts/.cache/townphoto/t05524.jpg",
+      "scripts/.cache/townphoto/t05605.jpg",
+      "scripts/.cache/townphoto/t05614.jpg",
+      "scripts/.cache/townphoto/t05701.jpg",
+      "scripts/.cache/townphoto/t05702.jpg",
+      "scripts/.cache/townphoto/t05802.jpg",
+      "scripts/.cache/wikimedia/JREast-Ryomo-line-Sano-station-entrance-shiroyamakoenguchi-20210921-104839.jpg",
+      "scripts/.cache/wikimedia/JR_East_Tobu_Railway_Sano_Station_Shiroyama_Park_Exit.jpg",
+      "scripts/.cache/wikimedia/Sano-eki-1.jpg",
+      "scripts/.cache/wikimedia/_JR_20260314-P1080989.jpg",
+      "scripts/.cache/wikimedia/Sano_Shiroyama_Park.JPG"
+    ],
+    "ortho_composites_inspected": [
+      "station_ortho_grid.jpg (GSI z18 tiles 232709..232711 × 102654..102656)",
+      "station_ortho_blds.jpg (ortho with chunks_core.json building ID overlay)",
+      "plaza_ortho_zoom.jpg (3x zoom, 5m grid over south plaza & rotary)"
+    ],
+    "missing_files_note": "t05525.jpg does not exist in scripts/.cache/townphoto/ (sano5.html stops at t05524.jpg). t05523.jpg shows Horigome Station (1 stop north on Tobu Sano Line) and is excluded from Sano Station geometry."
+  },
+  "critical_corrections_vs_current_landmarks_js": [
+    "REMOVE fabricated elevated '南口ペデストリアンデッキ' (x=-2, z=-18) and its west staircase (-16.4..-24.4). Real Sano Station South Exit opens DIRECTLY at ground level via a wide dark-granite open staircase + left-side escalator beneath multi-tier cantilevered canopies (t05501, t05504, t05524).",
+    "REBUILD 'ぱるぽーと' (id=135) completely: remove generic brown brick cladding (texPalportBrick) and blue-teal fascia sign. Real 'ぱるぽーと' is CRISP OFF-WHITE (#f0f2ee) in 3 distinct volumes: (A) 2F glass-grid cube w/ rooftop white pipe railing + 1F colonnade + grey vertical blue-text totem, (B) 3F white shaft w/ iconic patina mint-green curved barrel-vaulted copper roof (#74b8a1, かまぼこ型緑青アーチ屋根), (C) 2F east wing w/ low curved mint-green roof and 'ゆめぽけっと' 2F ribbon windows (t05501, t05504, t05505, t05507).",
+    "ADD missing central circular black-granite & white-stone 'おしどり' water fountain (OSM n4478191612) w/ verdigris-bronze ribbed umbrella pedestal, twin mandarin duck sculptures, water spray arcs, and east overflow spillway (t05501, t05502, t05503).",
+    "REPLACE generic single-pole flowerbed clock at (8.5, 4) with real tall twin-post brushed stainless-steel Katakuri clock tower ('認証30周年記念 国際ソロプチミスト佐野') featuring green openwork vine lattice + 3 sculpted pink Katakuri flowers + solar-panel/weather-vane finial, placed NE of the fountain near (0.8, -1.8) (t05501, t05503, t05504, t05508).",
+    "ADD missing Double Concentric Stainless-Steel Circular Ring Monument on its polished black-granite plinth at the south edge of the fountain island (-8.4, 19.8) framing 駅前通り straight south (t05701), plus east triple-slit concrete screen wall + curved stainless arc (t05501, t05502).",
+    "REBUILD North Exit ('城山公園口') at (-12.7, -108.0): remove fabricated east staircase & elevator tower at (4.5, -101.6). Real North Exit connects AT GRADE onto Shiroyama Park hill with a curved barrel-arch lower metal canopy, asymmetric winged upper roof, glass/louver side walls, and '佐野駅自由通路 / 城山公園口 Exit' white fascia sign with diagonal green/red stripes (_JR_20260314-P1080989.jpg).",
+    "ADD missing West Exchange Plaza ('交流広場', x=-57..-24.5, z=-39.7..-17.7) with mint-teal surface, terracotta circular brick medallion, benches, black rail fence, and 1F curved-roof public restroom (id=4432, fix height from 6.98m down to 3.6m) (t05509, t05510).",
+    "ADD missing 3 dark-bronze curved-top public phone booths ('公衆電話'), 3 angled map lecterns, freestanding '佐野市観光案内' map board, 'せせらぎ・小さな池' stepped granite pyramid stream, '司馬遼太郎 この国のかたち' red-granite stele, and curved cantilevered perforated-metal taxi shelter along the east rotary curb (t05504, t05506, t05507, t05511, t05512).",
+    "COVER stray road segment in chunks_core.json (ck=-1_0: 駅前通り [-7.8, 4.0] -> [-7.89, 28.02], width=15.0) which erroneously runs straight through the fountain! Raise continuous granite plaza & circular fountain island at y = terrainY + 0.16m cleanly over z=-14..22."
+  ],
+  "custom_hero_buildings": [
+    {
+      "key": "sano_station_main",
+      "chunk": "-1_-1",
+      "b_id": 6,
+      "suppress_fragment_ids": [5246, 6183, 6381, 6427, 6460],
+      "name": "JR・東武 佐野駅（橋上駅舎・自由通路 南口／北口城山公園口）",
+      "footprint_bounds": { "xMin": -16.31, "xMax": 19.42, "zMin": -107.96, "zMax": -20.30 },
+      "base_y_south": 0.10,
+      "bridge_floor_y": 5.60,
+      "photo_refs": ["t05501", "t05503", "t05504", "t05508", "t05509", "t05513", "t05514", "t05515", "t05516", "t05517", "t05518", "t05521", "t05522", "t05524", "_JR_20260314-P1080989.jpg", "JR_East_Tobu_Railway_Sano_Station_Shiroyama_Park_Exit.jpg"],
+      "sub_parts": {
+        "south_exit_wing": {
+          "label_ja": "佐野駅自由通路 南口",
+          "center_x": -8.85,
+          "width_m": 8.50,
+          "x_range": [-13.10, -4.60],
+          "z_range": [-41.65, -20.30],
+          "canopy_south_overhang_z": -18.10,
+          "height_top_m": 10.80,
+          "left_elevator_core": {
+            "x_range": [-16.31, -13.06],
+            "z_range": [-36.01, -20.60],
+            "height_m": 9.30,
+            "wall_hex": "#eef0ec",
+            "facade_notes": "Crisp white paneled solid block flanking west side of stairs. 1F recessed double-leaf silver elevator lobby door facing south (+Z) at (-14.7, -20.6). Small horizontal rectangular slit window high on east/south return (t05503, t05504)."
+          },
+          "multi_tier_canopy": {
+            "tier_1_lowest": { "y_bottom": 4.85, "y_top": 5.25, "x_range": [-13.70, -4.00], "z_front": -18.10, "fascia_hex": "#c4cacf", "soffit_hex": "#9aa2a9", "details": "3 recessed circular warm-white LED downlights aligned across underside soffit (t05524)." },
+            "tier_2_mid": { "y_bottom": 6.05, "y_top": 6.42, "x_range": [-13.45, -4.25], "z_front": -19.20, "fascia_hex": "#767f86", "soffit_hex": "#8c949b" },
+            "tier_3_upper": { "y_bottom": 7.15, "y_top": 7.48, "x_range": [-13.25, -4.45], "z_front": -20.20, "fascia_hex": "#889098", "soffit_hex": "#a4acb2" },
+            "curved_wing_roof": { "shape": "asymmetric_barrel_wing_sloped_up_east", "y_west_eave": 8.80, "y_peak": 10.80, "y_east_eave": 10.40, "x_range": [-13.60, -4.10], "z_range": [-32.00, -21.00], "roof_hex": "#b7bfc6", "fascia_hex": "#6f777f", "notes": "Standing-seam silver-grey curved wing roof clearly visible rising rightward in t05501, t05503, t05504." }
+          },
+          "signage": {
+            "south_front_fascia": {
+              "center": [-8.85, 4.48, -18.85],
+              "size_m": [4.90, 0.68, 0.16],
+              "bg_hex": "#f2f4f5",
+              "frame_hex": "#2a2e32",
+              "text": "佐野駅自由通路   南口 / Exit",
+              "accent_stripes": "diagonal green stripes (#2f7a53) on far left; diagonal crimson-rose stripes (#b84552) dividing text and '南口 Exit'"
+            },
+            "south_reverse_hanging_exit_sign": {
+              "center": [-8.85, 4.30, -20.00],
+              "size_m": [4.20, 0.64, 0.14],
+              "facing": "-Z (visible walking out south, t05508)",
+              "left_panel": { "bg_hex": "#c88a1e", "text": "南口 South Exit", "text_hex": "#1a1a1a" },
+              "right_panel": { "bg_hex": "#e8eaec", "text": "バス Bus  |  TAXI タクシー", "text_hex": "#1d2226" }
+            },
+            "column_elevator_sign": {
+              "x": -12.75,
+              "y": 2.35,
+              "z": -19.20,
+              "text": "← エレベーター Elevator",
+              "bg_hex": "#f2f3f2",
+              "icon_hex": "#2a3038"
+            }
+          },
+          "open_staircase": {
+            "x_range": [-10.05, -4.85],
+            "width_m": 5.20,
+            "z_bottom": -20.40,
+            "z_top": -31.80,
+            "y_bottom": 0.10,
+            "y_top": 5.60,
+            "steps_count": 30,
+            "bottom_4_steps_hex": "#a8a9a6",
+            "upper_treads_hex": "#54585c",
+            "risers_hex": "#3b3e42",
+            "handrails": "Brushed stainless tubular handrails on both sides + central double dividing rail"
+          },
+          "left_escalator": {
+            "x_range": [-12.35, -10.35],
+            "width_m": 2.00,
+            "z_bottom": -20.40,
+            "z_top": -31.80,
+            "casing_hex": "#2a2e33",
+            "deck_hex": "#adb4ba",
+            "handrail_hex": "#181a1c",
+            "safety_bollards": "Pair of cylindrical brushed steel U-bar bollards guarding bottom entry (t05524)"
+          },
+          "side_curtain_walls": {
+            "columns": "Cylindrical brushed silver steel columns (dia 0.34m, #c1c7cc) spaced every ~3.0m along both east and west flanks",
+            "glazing": "Full-height pale blue-grey glass (#7e96a8, metalness 0.5, roughness 0.12) in 3 horizontal tiers × 4 vertical bays",
+            "mullions_hex": "#cfd4d8"
+          }
+        },
+        "bridge_concourse_and_jr_hall": {
+          "north_south_corridor": {
+            "x_range": [-16.31, -7.17],
+            "z_range": [-107.96, -20.30],
+            "floor_y": 5.60,
+            "roof_peak_y": 10.60,
+            "wall_hex": "#eceee9",
+            "roof_shape": "shallow_barrel_vault",
+            "roof_hex": "#b7bfc6",
+            "west_wall_brise_soleil": "Full-height vertical-mullion glass curtain wall (bay ~2.2m) topped along entire length by projecting horizontal aluminum sun-louver awnings (#c2c8cd) (t05522)"
+          },
+          "jr_elevated_hall": {
+            "x_range": [-6.21, 18.21],
+            "z_range": [-82.90, -41.65],
+            "floor_y": 5.60,
+            "wall_top_y": 11.40,
+            "wall_hex": "#eceee9",
+            "roof_hex": "#d4d8da",
+            "roof_detail": "Flat standing-seam metal roof with central rectangular skylight grid centered near (x=3, z=-58) visible on ortho",
+            "south_facing_jr_sign": {
+              "center": [-1.80, 8.20, -41.55],
+              "size_m": [6.50, 1.45],
+              "notes": "Visible through gap between South Exit canopy and ぱるぽーと in t05501, t05504, t05524! Crisp green JR logo square (#008542) + bold green/dark 'JR 佐野駅' lettering on bright white ribbed cladding."
+            },
+            "east_wall_tobu_sign": {
+              "notes": "On Tobu transfer spur east of north bridge (id=156, z=-97.9): pale silver-blue cladding with blue 'TOBU 佐野駅 Sano Station' signage (t05516)."
+            }
+          },
+          "interior_details_visible_through_glass": {
+            "jr_gate_sign_hex": "#008542",
+            "jr_gate_label": "JR↓ 佐野駅 入口 Sano Station Entrance",
+            "tobu_gate_sign_hex": "#213f78",
+            "tobu_gate_label": "TOBU 東武線のりば Tōbu Line",
+            "directional_hanging_sign": "Amber-gold (#d4931a) '北口・城山公園口方面' + white '東武線 / JR線'"
+          }
+        },
+        "north_exit_shiroyama_koenguchi": {
+          "label_ja": "佐野駅自由通路 城山公園口",
+          "center_x": -12.70,
+          "z_face": -107.96,
+          "width_m": 8.60,
+          "ground_level_connection": "AT GRADE directly onto elevated Shiroyama Park hill apron (~y=5.6–6.0m). NO big exterior staircase or separate elevator tower!",
+          "lower_arched_canopy": {
+            "shape": "sweeping_barrel_arch_over_entry",
+            "width_m": 10.60,
+            "depth_m": 4.20,
+            "y_edge": 2.95,
+            "y_crown": 4.25,
+            "above_exit_floor_m": true,
+            "roof_hex": "#9fa7b0",
+            "fascia_hex": "#6a7178",
+            "soffit_hex": "#7f878f"
+          },
+          "upper_winged_roof": {
+            "shape": "asymmetric_slanted_cantilever_wing_rising_east",
+            "width_m": 10.20,
+            "y_west_eave": 4.40,
+            "y_east_eave": 5.95,
+            "above_exit_floor_m": true,
+            "roof_hex": "#9fa7b0",
+            "fascia_hex": "#6e757c"
+          },
+          "signage": {
+            "center_above_arch": [-12.70, 4.55, -108.40],
+            "size_m": [4.95, 0.72, 0.16],
+            "bg_hex": "#f2f4f5",
+            "text": "佐野駅自由通路   城山公園口 / Exit",
+            "accent_stripes": "diagonal green left stripes (#2f7a53) + diagonal pink-red divider stripes (#b84552) matching South Exit sign (_JR_20260314-P1080989.jpg)"
+          },
+          "forecourt": {
+            "apron_paver_hex": "#b99f8c",
+            "green_mat_hex": "#66866a",
+            "wheel_stop_barrier": "Single brushed stainless U-bar pipe rail (~2.2m wide × 0.85m high) mounted on twin tapered grey concrete blocks centered in front of the entry apron"
+          }
+        }
+      }
+    },
+    {
+      "key": "palport_exchange_plaza",
+      "chunk": "0_-1",
+      "b_id": 135,
+      "name": "佐野駅前交流プラザ『ぱるぽーと』",
+      "footprint_bounds": { "xMin": -0.07, "xMax": 24.71, "zMin": -39.61, "zMax": -23.90 },
+      "cx": 12.46,
+      "cz": -31.81,
+      "base_y": 0.42,
+      "photo_refs": ["t05501", "t05504", "t05505", "t05507", "t05511", "t05524"],
+      "color_palette": {
+        "primary_wall": "#eff1ed",
+        "secondary_panel_grey_green": "#d3dcd6",
+        "aluminum_mullion": "#f4f5f4",
+        "reflective_glass": "#7d93a3",
+        "copper_patina_mint_roof": "#74b8a1",
+        "copper_patina_seam_dark": "#56947e",
+        "eave_fascia_mint_slate": "#5f8276",
+        "canopy_silver": "#c7cdd1",
+        "totem_grey": "#9aa1a6",
+        "totem_text_blue": "#1f6fb2"
+      },
+      "three_distinct_wings": [
+        {
+          "wing_id": "west_glass_cube",
+          "label": "2F Protruding White Grid-Framed Glass Cube (多目的ホール・観光案内所)",
+          "x_range": [-0.07, 9.00],
+          "z_range": [-38.89, -24.38],
+          "wall_height_m": 7.60,
+          "roof_shape": "flat_with_white_tubular_railing",
+          "rooftop_railing": { "height_m": 1.15, "color_hex": "#e8eceb", "style": "vertical tubular steel pickets at 0.14m spacing" },
+          "curtain_wall_grid": {
+            "south_face": "4 columns × 3 horizontal rows of crisp white aluminum frames; light reflective blue-grey glazing with pale vertical blinds visible inside",
+            "west_face": "5 columns × 3 horizontal rows spanning upper cube, plus vertical silver-sage (#cfd8d2) metallic panel bay adjacent to South Exit stairs (t05504, t05524)"
+          },
+          "ground_floor_colonnade_canopy": {
+            "y_height": 3.25,
+            "projection_south_z": -21.80,
+            "projection_west_x": -1.60,
+            "thickness_m": 0.24,
+            "color_hex": "#c9cfd3",
+            "columns": "Slender round white/silver steel pillars (dia 0.18m) spaced ~2.8m along south & west canopy rim",
+            "entrance": "Recessed 1F sliding double glass automatic doors on south face ('観光案内所・らーめんミニ博物館')"
+          },
+          "vertical_totem_sign": {
+            "position_xz": [2.25, -21.25],
+            "size_m": [0.58, 2.85, 0.22],
+            "bg_hex": "#9aa1a6",
+            "text_hex": "#1f6fb2",
+            "text_vertical": "佐野駅前交流プラザ ぱるぽーと",
+            "photo_ref": "t05504, t05509"
+          }
+        },
+        {
+          "wing_id": "center_barrel_vault_tower",
+          "label": "3F White Tower w/ Iconic Mint-Green Copper Barrel-Vault Roof",
+          "x_range": [9.00, 16.40],
+          "z_range": [-39.30, -23.90],
+          "wall_height_m": 10.20,
+          "vault_crown_height_m": 11.90,
+          "iconic_roof": {
+            "shape": "curved_barrel_vault_NS_axis (かまぼこ型緑青アーチ屋根)",
+            "curve_direction": "arches East-West across tower width, ridge runs North-South",
+            "overhang_m": 0.85,
+            "roof_hex": "#74b8a1",
+            "standing_seam_hex": "#56947e",
+            "fascia_hex": "#5f8276",
+            "soffit_hex": "#eef0ec",
+            "south_tympanum": "Semicircular white gable wall under the green arch containing 3 fan-arranged arched clerestory windows (t05504, t05507)"
+          },
+          "grid_window_bay": {
+            "south_face": "Full-height recessed central bay spanning 1F–3F, crisp white aluminum grid 3 columns × 5 rows showing interior staircase/railings through clear glass (t05505)",
+            "side_downpipes": "Two dark grey rainwater downpipes (#4e5459) flanking left & right edges of the window shaft"
+          }
+        },
+        {
+          "wing_id": "east_mint_roof_wing",
+          "label": "2F White East Wing (子育て支援まちなかプラザ ゆめぽけっと)",
+          "x_range": [16.40, 24.71],
+          "z_range": [-39.61, -25.10],
+          "wall_eave_height_m": 7.10,
+          "roof_ridge_height_m": 8.35,
+          "roof": {
+            "shape": "shallow_curved_slope_east_overhang_hipped_gable",
+            "roof_hex": "#74b8a1",
+            "fascia_hex": "#5f8276",
+            "overhang_m": 0.65,
+            "notes": "Low gently-curved mint-green patina standing-seam roof matching center tower (t05507)"
+          },
+          "windows_and_entrance": {
+            "2f_south": "Continuous 5-bay horizontal ribbon window at y=4.6..6.1m with colorful blue-outline decals '子育て支援まちなかプラザ ゆめぽけっと' (t05505)",
+            "1f_south": "Right-side recessed double glass automatic entrance alcove + left vertical twin window beside 'ORIXレンタカー' banner spot (t05505)",
+            "east_wall": "Three crisp rectangular 2F casement windows + 1F glazed side entry overlooking rotary taxi bay (t05507)"
+          }
+        }
+      ]
+    }
+  ],
+  "south_plaza_and_rotary_elements": {
+    "continuous_plaza_paving": {
+      "coverage_note": "Raise plaza & central fountain island cleanly to terrainY + 0.16m with granite curb skirt, covering the erroneous chunks_core.json road segment [-7.8, 4.0] -> [-7.89, 28.02] so ZERO asphalt appears inside the fountain!",
+      "south_exit_apron_bounds": { "x_range": [-25.0, 28.0], "z_range": [-24.0, -11.5] },
+      "fountain_island_center": [-8.40, 9.00],
+      "fountain_island_radius_m": 11.20,
+      "fountain_island_south_flat_edge_z": 20.60,
+      "two_tone_paving_colors": {
+        "light_beige_stone": "#c7c3b8",
+        "cool_slate_grey_paver": "#7b8289",
+        "terracotta_pink_accent_bands": "#b0857c",
+        "band_width_m": 0.65,
+        "pattern": "Concentric circular light-beige apron immediately around fountain, swept outward by cool slate-grey arc sectors bordered with terracotta-pink paver stripes (t05501, t05502)",
+        "tactile_paving": "#e2b622 (continuous yellow Braille strips across South Exit stair base toward crosswalk & west to 交流広場, t05508, t05509)"
+      },
+      "rotary_roadway": {
+        "surface_hex": "#636260",
+        "surface_type": "smooth warm medium-grey asphalt",
+        "north_lane_z": [-11.5, -2.2],
+        "east_loop_x": [12.0, 26.5],
+        "west_dropoff_bay_x": [-42.0, -25.0],
+        "block_paved_aprons": "Checkerboard two-tone interlocking pavers (#6e7278 / #989ca2) lining east taxi pull-in bay (t05507)",
+        "granite_crosswalk": {
+          "x_range": [-12.80, -4.00],
+          "z_range": [-11.50, -2.20],
+          "style": "Alternating dark charcoal granite (#4d5156) and pale silver-grey granite (#bcbec0) bars, width 0.45m each (t05504, t05508)"
+        },
+        "granite_bollards": {
+          "shape": "slightly tapered square grey granite post with recessed horizontal slot light near top",
+          "size_m": [0.24, 0.86, 0.24],
+          "color_hex": "#8c9094",
+          "placement": "Lining north and south edges of granite crosswalk + east rotary curb (t05504, t05508)"
+        }
+      }
+    },
+    "central_fountain_oshidori": {
+      "name": "佐野駅南口 駅前広場 大噴水（おしどり像）",
+      "osm_node_ref": "n4478191612 (raw OSM projected x=-9.69, z=8.99)",
+      "center_xz": [-8.40, 9.00],
+      "alignment_rationale": "Aligned straight along sightline from South Exit stairwell (-8.85, -20.3) through Ring Monument (-8.40, 19.8) directly down 駅前通り (-7.89), matching t05508 and t05701.",
+      "photo_refs": ["t05501", "t05502", "t05503", "t05508"],
+      "outer_basin": {
+        "diameter_m": 10.00,
+        "radius_m": 5.00,
+        "base_wall_height_m": 0.56,
+        "base_wall_hex": "#b7bcc0",
+        "base_wall_texture": "light grey bush-hammered granite w/ 6 small rectangular maintenance plaques",
+        "coping_rim_hex": "#1d2227",
+        "coping_rim_width_m": 0.42,
+        "coping_rim_style": "glossy polished black-granite overhanging double-stepped ring",
+        "east_overflow_spillway": "Stepped black-granite weir cutout on east-southeast rim (+X side, visible far right of t05501) cascading water sheet into flush grated trough"
+      },
+      "water_pool": {
+        "water_y_above_plaza": 0.46,
+        "color_hex": "#6fa8a6",
+        "bottom_tile_hex": "#4f7e7f",
+        "animation": "gentle concentric ripples + sparkling water-sheet waterfall arcs"
+      },
+      "central_sculpture_pedestal": {
+        "submerged_plinth_radius_m": 1.65,
+        "submerged_plinth_height_m": 0.36,
+        "plaque_text": "おしどり",
+        "pedestal_height_m": 1.75,
+        "upper_bowl_radius_m": 1.85,
+        "material_hex": "#2d423e",
+        "material_desc": "dark verdigris-patina bronze umbrella-shaped basin supported by 8 flared curved ribbed buttress struts (t05503)",
+        "twin_birds_sculpture": {
+          "species": "Oshidori / Mandarin ducks (佐野市の鳥 おしどり)",
+          "count": 2,
+          "composition": "Left duck standing taller facing right-east; right duck seated/crouched beside it (t05503)",
+          "material_hex": "#35403d",
+          "total_apex_height_above_plaza_m": 3.15
+        },
+        "water_sprays": "360-degree curtain of arching parabolic water jets overflowing gracefully from the 8 fluted spout notches around the umbrella basin rim back into the pool"
+      }
+    },
+    "katakuri_clock_tower": {
+      "name": "花時計モニュメント（認証30周年記念 国際ソロプチミスト佐野）",
+      "position_xz": [0.80, -1.80],
+      "facing": "North-South axis (double-sided clock face legible from both South Exit stairs and fountain plaza)",
+      "photo_refs": ["t05501", "t05502", "t05503", "t05504", "t05508"],
+      "dimensions": {
+        "post_spacing_m": 0.96,
+        "post_diameter_m": 0.22,
+        "total_height_m": 6.65,
+        "clock_center_y_m": 5.85,
+        "clock_diameter_m": 1.24
+      },
+      "materials": {
+        "twin_posts_hex": "#afb7bd",
+        "posts_finish": "brushed stainless steel cylinders",
+        "clock_housing_hex": "#9fa8ae",
+        "clock_dial_hex": "#f2f2ee",
+        "clock_numerals_hands_hex": "#1a1e24",
+        "finial": "Small angled black photovoltaic solar panel above clock housing + tiny bird/arrow weather vane finial (t05504)",
+        "center_floral_lattice": {
+          "y_range": [2.75, 5.10],
+          "frame_hex": "#456157",
+          "description": "Openwork patina-green metal vine/stem/leaf relief panel spanning between the twin posts",
+          "katakuri_flowers": "3 sculpted dusty-pink nodding Katakuri lily blooms (かたくりの花, #d47fa0) arranged vertically down center (t05503, t05504)"
+        },
+        "commemorative_plaque": {
+          "y_center": 1.95,
+          "size_m": [1.10, 0.42, 0.06],
+          "bg_hex": "#b7bec4",
+          "text": "認証30周年記念 / 国際ソロプチミスト佐野"
+        }
+      }
+    },
+    "double_concentric_ring_monument": {
+      "name": "二重円形リングモニュメント（駅前通りフレーム）",
+      "position_xz": [-8.40, 19.80],
+      "orientation": "Plane runs East-West so opening frames N-S sightline straight down 駅前通り to City Hall",
+      "photo_refs": ["t05701", "t05501", "t05502"],
+      "dimensions": {
+        "plinth_width_m": 5.60,
+        "plinth_depth_m": 0.90,
+        "plinth_height_m": 0.65,
+        "outer_ring_diameter_m": 4.90,
+        "inner_ring_diameter_m": 4.50,
+        "ring_tube_thickness_m": 0.10,
+        "side_cheek_piers": "Low chamfered grey stone/concrete cheek blocks flanking the left and right ends of the plinth (t05701 edges)"
+      },
+      "materials": {
+        "plinth_hex": "#1d2226",
+        "plinth_finish": "polished black granite",
+        "rings_hex": "#c4cbd1",
+        "rings_finish": "brushed stainless steel"
+      }
+    },
+    "east_slit_concrete_screen_walls": {
+      "description": "Board-formed stepped grey concrete screen walls with 3 tall vertical slit openings and a sweeping brushed-stainless quarter-circle ring arc framing the east edge of the fountain island (visible right side of t05501 & center-back of t05502)",
+      "position_xz": [2.20, 10.50],
+      "wall_hex": "#9a9e9f",
+      "height_m": 1.75,
+      "arc_hex": "#bfc6cc",
+      "photo_refs": ["t05501", "t05502"]
+    },
+    "stepped_planters_and_pine": {
+      "nw_planter_with_pine": {
+        "x_range": [-21.50, -13.20],
+        "z_range": [-1.80, 9.50],
+        "wall_hex": "#9c9fa1",
+        "wall_style": "horizontally scored stepped concrete retaining walls (h=0.55..1.35m)",
+        "hero_tree": "Sculpted cloud-pruned Japanese black pine (松) at (-16.8, -0.5) framing South Exit stairs in t05501 & t05503",
+        "shrubs": "Low trimmed reddish-bronze nandina/satsuki shrubs (#6e4a2b / #3f5c35)"
+      },
+      "ne_planter": {
+        "x_range": [-2.20, 3.80],
+        "z_range": [-2.20, 4.50],
+        "wall_hex": "#9c9fa1",
+        "shrubs": "Low trimmed warm-orange/green hedge bordering Katakuri clock tower (t05501, t05504)"
+      }
+    },
+    "shiba_ryotaro_monument": {
+      "name": "司馬遼太郎『この国のかたち』文学碑",
+      "position_xz": [-19.50, 12.80],
+      "facing": "West/Southwest toward rotary drop-off bay (t05512)",
+      "base_hex": "#1f2326",
+      "stele_hex": "#7f4f45",
+      "stele_size_m": [1.35, 0.92, 0.22],
+      "text_heading": "この国のかたち  司馬遼太郎",
+      "photo_ref": "t05512"
+    },
+    "east_pond_and_rock_stream": {
+      "name": "駅前広場 せせらぎ・小さな池",
+      "x_range": [3.50, 13.50],
+      "z_range": [1.50, 14.50],
+      "photo_ref": "t05511",
+      "features": [
+        "Naturalistic rocky brook/pond with mossy boulders and clear dark water",
+        "4-tier stepped grey granite pyramid monument block (base ~1.6m, height ~1.4m)",
+        "Half-submerged polished pink-granite sphere (~0.65m dia)",
+        "Dark charcoal textured concrete arched portal wall (#4a4e52) w/ twin half-dome sconce lamps"
+      ]
+    },
+    "phone_booths_and_map_stands": {
+      "public_phone_booths": {
+        "count": 3,
+        "center_xz": [7.50, -14.20],
+        "orientation": "Row facing South (+Z) in front of ぱるぽーと (t05504)",
+        "material_hex": "#3d342c",
+        "roof_shape": "twin_curved_barrel_arch_canopy",
+        "size_each_m": [0.95, 2.25, 0.95],
+        "glass_tint": "#90a4b0",
+        "photo_ref": "t05504"
+      },
+      "angled_tourist_lecterns": {
+        "east_cluster_xz": [4.20, -14.20],
+        "east_cluster_count": 3,
+        "west_cluster_xz": [-16.20, -14.80],
+        "west_cluster_count": 2,
+        "size_each_m": [0.95, 1.05, 0.65],
+        "body_hex": "#5f6468",
+        "photo_refs": ["t05504", "t05508"]
+      },
+      "large_area_map_billboard": {
+        "name": "佐野市観光案内 JR・東武佐野駅周辺案内図",
+        "position_xz": [27.50, -24.50],
+        "size_m": [3.80, 2.15, 0.16],
+        "bg_hex": "#f0f2f0",
+        "header_accent_hex": "#287a74",
+        "photo_refs": ["t05506", "t05507"]
+      },
+      "outlet_bus_sign": {
+        "position_xz": [-13.60, -14.50],
+        "text": "SANO PREMIUM OUTLETS バス乗り場 ←",
+        "photo_ref": "t05508"
+      }
+    },
+    "east_taxi_shelter": {
+      "name": "タクシー・バス乗場シェルター",
+      "osm_taxi_ref": "n4478191497 (19.20, 9.54)",
+      "position_xz": [29.00, -11.50],
+      "length_m": 12.00,
+      "width_m": 2.90,
+      "height_m": 3.15,
+      "orientation_yaw_rad": -0.25,
+      "photo_ref": "t05507",
+      "structure": "Cantilevered curved perforated-metal/translucent polycarbonate canopy (#bfc7cd) supported by twin curved tubular steel arch ribs (#727a82) on single row of thick curb posts, flanked by grey square stone bollards with embedded lamp slots"
+    },
+    "plaza_lamps_and_bins": {
+      "inverted_cone_lamps": {
+        "pole_height_m": 4.60,
+        "pole_hex": "#5d6369",
+        "head_style": "4 slim angled struts holding a frosted white inverted-cone lens & flat circular metal disc cap (Ø 0.85m)",
+        "photo_refs": ["t05504", "t05508", "t05510"]
+      },
+      "granite_waste_bins": {
+        "size_m": [0.78, 0.96, 0.56],
+        "color_hex": "#8c9094",
+        "hood_hex": "#5a5e62",
+        "photo_refs": ["t05501", "t05503", "t05504"]
+      }
+    },
+    "west_exchange_plaza_koryu_hiroba": {
+      "name": "交流広場（南口西オープン広場）",
+      "x_range": [-57.00, -22.00],
+      "z_range": [-39.70, -17.70],
+      "photo_refs": ["t05509", "t05510"],
+      "ortho_verified": "Clear mint-teal plaza visible on station_ortho_grid.jpg immediately west of South Exit stairwell",
+      "surface": {
+        "main_mint_teal_hex": "#7eb8aa",
+        "diagonal_line_hex": "#54857a",
+        "tan_brick_border_hex": "#b69682",
+        "terracotta_medallion": {
+          "center_xz": [-24.50, -28.00],
+          "radius_m": 4.50,
+          "color_hex": "#c9806e",
+          "pattern": "concentric radial terracotta brick pavers (t05510)"
+        }
+      },
+      "furniture": {
+        "north_fence": "Black vertical-picket steel railway fence running along z=-39.7",
+        "benches": "5 warm wooden-slat park benches w/ dark steel armrests along north fence facing south onto square (t05510)"
+      }
+    },
+    "railway_platforms_and_canopies": {
+      "jr_ryomo_line_platform": {
+        "chunks": ["-1_-1", "0_-1"],
+        "west_canopy_b_id": 70,
+        "east_canopy_b_id": 79,
+        "platform_y": 1.15,
+        "canopy_height_m": 4.65,
+        "roof_style": "CRISP CORRUGATED FOLDED-PLATE / SAWTOOTH STEEL ROOF (zigzag profile visible in t05519!)",
+        "roof_hex": "#c9cfd5",
+        "fascia_hex": "#7a8187",
+        "tactile_strip_hex": "#e2b622",
+        "platform_sign": "Yellow JR sign '1 両毛線 桐生・高崎方面 | 栃木・小山方面 両毛線 2' (t05521)",
+        "catenary": "Galvanized grey H-steel overhead catenary gantries & messenger wires (t05519, t05520)"
+      },
+      "tobu_sano_line_platform": {
+        "chunk": "0_-1",
+        "corridor_canopy_b_id": 156,
+        "platform_sign_color": "#213f78",
+        "notes": "East side of bridge concourse; white-with-royal-blue-stripe Tobu 8000-series train visible in t05520"
+      }
+    }
+  },
+  "building_id_overrides": [
+    { "chunk": "-1_-1", "id": 6, "action": "custom_hero", "hero_key": "sano_station_main", "name": "JR・東武 佐野駅（橋上駅舎）" },
+    { "chunk": "0_-1", "id": 135, "action": "custom_hero", "hero_key": "palport_exchange_plaza", "name": "佐野駅前交流プラザ ぱるぽーと" },
+    { "chunk": "-1_-1", "id": 5246, "action": "suppress", "reason": "Part of South Exit stairwell canopy modeled inside sano_station_main" },
+    { "chunk": "-1_-1", "id": 6183, "action": "suppress", "reason": "Part of South Exit stairwell footprint modeled inside sano_station_main" },
+    { "chunk": "-1_-1", "id": 6381, "action": "suppress", "reason": "Part of South Exit stairwell footprint modeled inside sano_station_main" },
+    { "chunk": "-1_-1", "id": 6427, "action": "suppress", "reason": "Part of South Exit stairwell footprint modeled inside sano_station_main" },
+    { "chunk": "0_-1", "id": 6460, "action": "suppress", "reason": "Part of South Exit stairwell east flank modeled inside sano_station_main" },
+    { "chunk": "0_-1", "id": 6195, "action": "suppress", "reason": "Replaced by custom bronze phone booths & taxi shelter on south plaza apron" },
+    { "chunk": "-1_-1", "id": 70, "name": "JR両毛線ホーム西上屋", "levels": 1, "h": 4.65, "roof_shape": "sawtooth_folded_canopy", "roof_hex": "#c9cfd5", "wall_hex": "#7a8187", "photo": "t05519,t05522" },
+    { "chunk": "0_-1", "id": 79, "name": "JR・東武東上屋", "levels": 1, "h": 4.65, "roof_shape": "sawtooth_folded_canopy", "roof_hex": "#c9cfd5", "wall_hex": "#7a8187", "photo": "t05519,t05520" },
+    { "chunk": "0_-1", "id": 156, "name": "東武佐野線ホーム・連絡通路", "levels": 1, "h": 4.80, "roof_shape": "flat_canopy", "roof_hex": "#cfd5db", "wall_hex": "#dde3e8", "sign": "TOBU 佐野駅 Sano Station", "photo": "t05516,t05520" },
+    { "chunk": "-1_-1", "id": 2797, "name": "佐野駅北西設備棟", "levels": 1, "h": 3.20, "roof_shape": "flat", "roof_hex": "#9aa0a6", "wall_hex": "#d8dcde", "photo": "t05519" },
+    { "chunk": "-1_-1", "id": 4432, "name": "佐野駅南口西 公衆トイレ", "levels": 1, "h": 3.60, "roof_shape": "barrel_vault_metal", "roof_hex": "#8c9399", "wall_hex": "#cfd2d4", "note": "Fix height from chunks_core 6.98m down to real 1F 3.6m pavilion (t05510 far left)", "photo": "t05510" },
+    { "chunk": "-1_-1", "id": 441, "name": "南口西 2F住宅店舗（交番対岸ではない西側建物）", "levels": 2, "h": 6.90, "roof_shape": "hipped", "roof_hex": "#4a4845", "wall_hex": "#dbd0a6", "note": "Warm yellow-cream hipped roof building w/ vending machines visible far left of t05509", "photo": "t05509" },
+    { "chunk": "-1_-1", "id": 4168, "name": "南口西自転車置場", "levels": 1, "h": 2.75, "roof_shape": "canopy", "roof_hex": "#8d9399" },
+    { "chunk": "-1_-1", "id": 4169, "name": "南口西自転車置場", "levels": 1, "h": 2.75, "roof_shape": "canopy", "roof_hex": "#8d9399" },
+    { "chunk": "-1_-1", "id": 4170, "name": "南口西自転車置場", "levels": 1, "h": 2.75, "roof_shape": "canopy", "roof_hex": "#8d9399" },
+    { "chunk": "-1_-1", "id": 4171, "name": "南口西自転車置場", "levels": 1, "h": 2.75, "roof_shape": "canopy", "roof_hex": "#8d9399" },
+    { "chunk": "-1_-1", "id": 4195, "name": "南口西自転車置場", "levels": 1, "h": 2.75, "roof_shape": "canopy", "roof_hex": "#8d9399" },
+    { "chunk": "-1_-1", "id": 4196, "name": "南口西自転車置場", "levels": 1, "h": 2.75, "roof_shape": "canopy", "roof_hex": "#8d9399" },
+    { "chunk": "-1_-1", "id": 4242, "name": "南口西自転車置場", "levels": 1, "h": 2.75, "roof_shape": "canopy", "roof_hex": "#8d9399" },
+    { "chunk": "-1_-1", "id": 4256, "name": "南口西自転車置場", "levels": 1, "h": 2.75, "roof_shape": "canopy", "roof_hex": "#8d9399" },
+    { "chunk": "0_-1", "id": 348, "name": "豊丸水産 佐野駅南口店", "levels": 2, "h": 6.90, "roof_shape": "gabled", "roof_hex": "#4a4e52", "wall_hex": "#d9d2c4", "photo": "t05501,t05502" },
+    { "chunk": "0_-1", "id": 266, "name": "佐野合同自動車（タクシー営業所）", "levels": 2, "h": 8.40, "roof_shape": "gabled", "roof_hex": "#525558", "wall_hex": "#e2ded5", "note": "Prominent gable facing fountain across east rotary lane in t05501 & t05502", "photo": "t05501,t05502" },
+    { "chunk": "0_0", "id": 3171, "name": "てら岡（有）駅前物件情報センター", "levels": 2, "h": 6.40, "roof_shape": "gabled", "roof_hex": "#484d52", "wall_hex": "#e6e8e4", "sign": "てら岡不動産 (blue on white wall sign)", "photo": "t05502" },
+    { "chunk": "0_0", "id": 1009, "name": "（有）飯野商店 / KAIRIN予備校ビル", "levels": 4, "h": 13.40, "roof_shape": "flat", "roof_hex": "#8a8c90", "wall_hex": "#b895a0", "sign": "KAIRIN予備校 (green rooftop box sign #1f6b56)", "photo": "t05502" },
+    { "chunk": "0_0", "id": 1492, "name": "佐野警察署 佐野駅前交番", "levels": 2, "h": 6.60, "roof_shape": "flat", "roof_hex": "#9fa3a6", "wall_hex": "#dedcd6", "sign": "KOBAN 佐野駅前交番", "note": "Detailed facade spec also in photo_spec_taisho_shiroyama.json" },
+    { "chunk": "-1_0", "id": 555, "name": "セブン-イレブン 佐野駅前店", "levels": 1, "h": 3.55, "roof_shape": "flat", "roof_hex": "#c9c6be", "wall_hex": "#eceae3", "sign": "7-ELEVEN + tall white pole 7&i sign behindレンタサイクル", "photo": "t05508,t05701,t05702" },
+    { "chunk": "0_0", "id": 1862, "name": "手打ちそば くりた", "levels": 3, "h": 10.70, "roof_shape": "curved_gable_arch", "roof_hex": "#c8c5c0", "wall_hex": "#dcd8d2", "note": "Full hero spec in photo_spec_ekimae.json", "photo": "t05701" }
+  ],
+  "contextual_notes": {
+    "far_background_landmarks_visible": [
+      "Far NW behind 交流広場 & JR tracks: tall ~8–9F white RC apartment tower visible in t05509, t05510, t05519.",
+      "Far North inside Shiroyama Park (above North Exit): green-hipped-roof '万葉の里・城山記念館' pavilion and dark kawara-roofed wooden bell tower '鐘楼' visible in t05518 (detailed in photo_spec_taisho_shiroyama.json).",
+      "Far South down 駅前通り: Sano City Hall 7F seismic-isolated tower centered on axis in t05508 and t05701 (detailed in photo_spec_cityhall_takasago.json)."
+    ],
+    "road_data_bug_flagged": "chunks_core.json ck=-1_0 contains an erroneous segment of 駅前通り: pts=[[-7.8, 4.0], [-7.89, 28.02]], width=15.0, which bisects the real-world central circular fountain island. Builder MUST cover this span with the continuous granite South Plaza & fountain island slab (y = terrainY + 0.16m) OR remove the segment during data rebuild."
+  }
+}

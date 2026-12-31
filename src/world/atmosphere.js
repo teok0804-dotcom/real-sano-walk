@@ -7,30 +7,30 @@ const PRESETS = {
     clock: '15:40',
     nightMix: 0.0,
     duskMix: 0.0,
-    skyTop: new THREE.Color('#7d97b2'),
-    skyMid: new THREE.Color('#b6c6d6'),
-    skyHorizon: new THREE.Color('#e8ecf0'),
-    skyGround: new THREE.Color('#666769'),
-    hazeColor: new THREE.Color('#eef1f4'),
-    fogColor: new THREE.Color('#dde3e9'),
-    fogDensity: 0.00095,
-    hemiSky: new THREE.Color('#d8e2ec'),
-    hemiGround: new THREE.Color('#44484f'),
-    hemiIntensity: 1.05,
-    sunColor: new THREE.Color('#fff5e4'),
-    sunDiscColor: new THREE.Color('#fffaf0'),
-    sunIntensity: 2.15,
+    skyTop: new THREE.Color('#1f5da8'),
+    skyMid: new THREE.Color('#5694da'),
+    skyHorizon: new THREE.Color('#cde1f6'),
+    skyGround: new THREE.Color('#8a857b'),
+    hazeColor: new THREE.Color('#dbe9f7'),
+    fogColor: new THREE.Color('#d2e1f0'),
+    fogDensity: 0.00062,
+    hemiSky: new THREE.Color('#d4e6fa'),
+    hemiGround: new THREE.Color('#5d5a54'),
+    hemiIntensity: 1.18,
+    sunColor: new THREE.Color('#fff8ec'),
+    sunDiscColor: new THREE.Color('#fffdf5'),
+    sunIntensity: 2.32,
     sunOffset: new THREE.Vector3(-56, 66, 40),
     sunDiscSize: 0.9986,
-    sunHaloPower: 14.0,
+    sunHaloPower: 16.0,
     sunGlowStrength: 0.26,
-    cloudColor: new THREE.Color('#f7faff'),
-    cloudMid: new THREE.Color('#b5c6d8'),
-    cloudShade: new THREE.Color('#7d92a9'),
-    cloudOpacity: 0.90,
-    cloudCoverage: 0.60,
-    fillIntensity: 0.08,
-    envIntensity: 0.68,
+    cloudColor: new THREE.Color('#ffffff'),
+    cloudMid: new THREE.Color('#e2ebf5'),
+    cloudShade: new THREE.Color('#a6bad0'),
+    cloudOpacity: 0.76,
+    cloudCoverage: 0.32,
+    fillIntensity: 0.22,
+    envIntensity: 0.95,
   },
   dusk: {
     id: 'dusk',
@@ -108,55 +108,57 @@ function createProceduralEnvCanvas(preset) {
   canvas.height = h;
   const ctx = canvas.getContext('2d');
 
-  // Vertical gradient: zenith -> mid sky -> bright urban horizon -> asphalt bounce
+  // Vertical gradient: zenith -> mid sky -> bright urban horizon -> warm plaza/asphalt bounce
   const grad = ctx.createLinearGradient(0, 0, 0, h);
   grad.addColorStop(0.0, `#${preset.skyTop.getHexString()}`);
-  grad.addColorStop(0.26, `#${preset.skyMid.getHexString()}`);
-  grad.addColorStop(0.48, `#${preset.skyHorizon.getHexString()}`);
-  grad.addColorStop(0.505, preset.id === 'night' ? '#4a4658' : preset.id === 'dusk' ? '#705248' : '#9aa0a6');
-  grad.addColorStop(0.58, preset.id === 'night' ? '#363440' : preset.id === 'dusk' ? '#4c403c' : '#585b60');
-  grad.addColorStop(0.75, preset.id === 'night' ? '#252630' : preset.id === 'dusk' ? '#342c2a' : '#3e4146');
-  grad.addColorStop(1.0, preset.id === 'night' ? '#1b1d26' : '#2d2f33');
+  grad.addColorStop(0.24, `#${preset.skyMid.getHexString()}`);
+  grad.addColorStop(0.47, `#${preset.skyHorizon.getHexString()}`);
+  grad.addColorStop(0.505, preset.id === 'night' ? '#4a4658' : preset.id === 'dusk' ? '#705248' : '#c6c2b8');
+  grad.addColorStop(0.58, preset.id === 'night' ? '#363440' : preset.id === 'dusk' ? '#4c403c' : '#9a9489');
+  grad.addColorStop(0.75, preset.id === 'night' ? '#252630' : preset.id === 'dusk' ? '#342c2a' : '#767168');
+  grad.addColorStop(1.0, preset.id === 'night' ? '#1b1d26' : preset.id === 'dusk' ? '#2d2f33' : '#5c5750');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
 
-  // Soft overcast / layered stratocumulus cloud deck in upper hemisphere
+  // Distinct fair-weather white cumulus puffs on clear blue sky (keeps blue upper hemisphere dominant for silver/steel reflections)
   if (preset.id === 'day') {
-    // Broad luminous stratocumulus bands across upper sky for crisp car/glass reflections
-    for (let i = 0; i < 42; i++) {
-      const h1 = Math.sin(i * 78.233 + 1.3) * 43758.5453;
-      const h2 = Math.sin(i * 39.425 + 4.7) * 24634.6345;
+    for (let i = 0; i < 16; i++) {
+      const h1 = Math.sin(i * 78.233 + 1.7) * 43758.5453;
+      const h2 = Math.sin(i * 39.425 + 4.3) * 24634.6345;
       const f1 = h1 - Math.floor(h1);
       const f2 = h2 - Math.floor(h2);
       const cx = f1 * w;
-      const cy = 14 + f2 * 96;
-      const rx = 44 + (i % 6) * 20;
-      const ry = 9 + (i % 4) * 5;
+      const cy = 24 + f2 * 76;
+      const rx = 18 + (i % 4) * 9;
+      const ry = 7 + (i % 3) * 4;
 
-      // Subtle cloud-base depth (#7d92a9)
-      ctx.fillStyle = 'rgba(125, 146, 169, 0.46)';
+      // Cool sky-blue-grey cumulus underside (#a6bad0)
+      ctx.fillStyle = 'rgba(166, 186, 208, 0.44)';
       ctx.beginPath();
-      ctx.ellipse(cx, cy + 3.5, rx * 1.04, ry, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy + 3, rx * 0.96, ry * 0.85, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Mid stratocumulus belly (#b5c6d8)
-      ctx.fillStyle = 'rgba(181, 198, 216, 0.48)';
+      // Soft bright cloud midtone (#e2ebf5)
+      ctx.fillStyle = 'rgba(226, 235, 245, 0.72)';
       ctx.beginPath();
-      ctx.ellipse(cx - 4, cy + 1, rx * 0.94, ry * 0.9, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx - 3, cy + 0.5, rx * 0.88, ry * 0.84, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Bright silver-white upper cloud rim (#f7faff)
-      ctx.fillStyle = i % 3 === 0 ? 'rgba(247, 250, 255, 0.68)' : 'rgba(235, 241, 248, 0.54)';
+      // Crisp sunlit white cumulus puffs (#ffffff)
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
       ctx.beginPath();
-      ctx.ellipse(cx + 3, cy - 1.5, rx * 0.84, ry * 0.72, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx + 2, cy - 2, rx * 0.68, ry * 0.74, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(cx - rx * 0.28, cy - 1, rx * 0.42, ry * 0.58, 0, 0, Math.PI * 2);
       ctx.fill();
     }
-    // Bright luminous horizon band right above the city silhouette
-    const hGlow = ctx.createLinearGradient(0, 92, 0, 130);
-    hGlow.addColorStop(0.0, 'rgba(232, 236, 240, 0.0)');
-    hGlow.addColorStop(1.0, 'rgba(232, 236, 240, 0.62)');
+    // Crisp clear sky-blue horizon mist band right above the city silhouette
+    const hGlow = ctx.createLinearGradient(0, 94, 0, 129);
+    hGlow.addColorStop(0.0, 'rgba(205, 225, 246, 0.0)');
+    hGlow.addColorStop(1.0, 'rgba(219, 233, 247, 0.56)');
     ctx.fillStyle = hGlow;
-    ctx.fillRect(0, 92, w, 38);
+    ctx.fillRect(0, 94, w, 35);
   } else {
     const cloudCount = preset.id === 'night' ? 14 : 26;
     for (let i = 0; i < cloudCount; i++) {
@@ -191,7 +193,7 @@ function createProceduralEnvCanvas(preset) {
       ? 'rgba(24, 34, 54, 0.65)'
       : preset.id === 'dusk'
         ? 'rgba(92, 66, 78, 0.45)'
-        : 'rgba(130, 142, 156, 0.46)';
+        : 'rgba(148, 174, 204, 0.36)';
   ctx.beginPath();
   ctx.moveTo(0, 130);
   for (let x = 0; x <= w; x += 8) {
@@ -203,13 +205,13 @@ function createProceduralEnvCanvas(preset) {
   ctx.closePath();
   ctx.fill();
 
-  // Mid-ground multi-building urban skyline band (crisp dark silhouettes for daytime reflections)
+  // Mid-ground multi-building urban skyline band (sunlit urban blue-grey silhouettes in daytime so metals stay silvery-blue)
   const midBldgColor =
     preset.id === 'night'
       ? 'rgba(16, 21, 32, 0.88)'
       : preset.id === 'dusk'
         ? 'rgba(56, 44, 52, 0.70)'
-        : 'rgba(72, 80, 90, 0.78)';
+        : 'rgba(132, 146, 162, 0.58)';
   for (let x = 0; x < w; x += 10) {
     const hash = Math.sin(x * 12.9898 + 2.1) * 43758.5453;
     const f = hash - Math.floor(hash);
@@ -221,20 +223,20 @@ function createProceduralEnvCanvas(preset) {
     // Subtle sunlit roof cornice reflection on top edge
     ctx.fillStyle =
       preset.id === 'day'
-        ? 'rgba(228, 234, 240, 0.42)'
+        ? 'rgba(246, 250, 255, 0.65)'
         : preset.id === 'dusk'
           ? 'rgba(255, 178, 118, 0.28)'
           : 'rgba(92, 118, 158, 0.18)';
     ctx.fillRect(x, 128 - bh, bw, 1.5);
   }
 
-  // Foreground low-rise streetfront building row with high-contrast facade silhouettes
+  // Foreground low-rise streetfront building row (sunlit concrete/ivory/warm-beige tones for realistic daytime metallic horizon reflections)
   const fgBldgColors =
     preset.id === 'night'
       ? ['#101520', '#161c29', '#121824']
       : preset.id === 'dusk'
         ? ['#3b2f35', '#4a3a3d', '#332b34']
-        : ['#363c44', '#464d56', '#2e343b'];
+        : ['#949ba4', '#aba59b', '#818892'];
   for (let x = 0; x < w; x += 14) {
     const hash = Math.sin(x * 27.43 + 9.7) * 43758.5453;
     const f = hash - Math.floor(hash);
@@ -247,7 +249,7 @@ function createProceduralEnvCanvas(preset) {
     // Crisp horizontal storefront / floor window band reflection
     ctx.fillStyle =
       preset.id === 'day'
-        ? 'rgba(208, 219, 230, 0.40)'
+        ? 'rgba(218, 236, 255, 0.65)'
         : preset.id === 'dusk'
           ? 'rgba(255, 204, 134, 0.45)'
           : 'rgba(255, 208, 130, 0.65)';
@@ -282,9 +284,9 @@ function createProceduralEnvCanvas(preset) {
   const haloR = preset.id === 'dusk' ? 92 : preset.id === 'day' ? 104 : 72;
   const sunGrad = ctx.createRadialGradient(u, v, 2, u, v, haloR);
   if (preset.id === 'day') {
-    sunGrad.addColorStop(0.0, 'rgba(255, 252, 244, 0.86)');
-    sunGrad.addColorStop(0.24, 'rgba(240, 242, 244, 0.42)');
-    sunGrad.addColorStop(1.0, 'rgba(224, 232, 240, 0.0)');
+    sunGrad.addColorStop(0.0, 'rgba(255, 253, 246, 0.96)');
+    sunGrad.addColorStop(0.22, 'rgba(232, 242, 255, 0.46)');
+    sunGrad.addColorStop(1.0, 'rgba(180, 212, 248, 0.0)');
   } else if (preset.id === 'dusk') {
     sunGrad.addColorStop(0.0, 'rgba(255, 234, 184, 0.98)');
     sunGrad.addColorStop(0.24, 'rgba(255, 152, 80, 0.66)');
@@ -297,12 +299,14 @@ function createProceduralEnvCanvas(preset) {
   ctx.fillStyle = sunGrad;
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle asphalt ground reflection texture (curb/road bounce + lamp sheen at dusk/night)
+  // Subtle warm sunlit plaza/asphalt ground bounce (keeps canopy soffits and curved steel undersides luminous instead of muddy black)
   if (preset.id === 'day') {
-    ctx.fillStyle = 'rgba(195, 202, 210, 0.14)';
-    ctx.fillRect(0, 140, w, 12);
-    ctx.fillStyle = 'rgba(34, 38, 44, 0.30)';
-    ctx.fillRect(0, 154, w, 34);
+    const gBand = ctx.createLinearGradient(0, 134, 0, 200);
+    gBand.addColorStop(0.0, 'rgba(226, 218, 202, 0.30)');
+    gBand.addColorStop(0.45, 'rgba(176, 170, 158, 0.16)');
+    gBand.addColorStop(1.0, 'rgba(128, 122, 114, 0.0)');
+    ctx.fillStyle = gBand;
+    ctx.fillRect(0, 134, w, 66);
   } else {
     const gBand = ctx.createLinearGradient(0, 134, 0, 176);
     gBand.addColorStop(0.0, preset.id === 'night' ? 'rgba(255, 182, 98, 0.26)' : 'rgba(255, 146, 78, 0.28)');
@@ -442,57 +446,57 @@ export class AtmosphereSystem {
           float h = dir.y;
           float hClamped = clamp(h, 0.0, 1.0);
 
-          // 3-stop atmospheric sky gradient (luminous horizon mist -> pale celeste mid -> muted slate-celeste zenith)
-          vec3 col = mix(uHorizonColor, uMidColor, smoothstep(0.0, 0.30, hClamped));
-          col = mix(col, uTopColor, smoothstep(0.18, 0.80, hClamped));
+          // 3-stop atmospheric sky gradient (luminous horizon mist -> clear cerulean mid -> deep zenith blue)
+          vec3 col = mix(uHorizonColor, uMidColor, smoothstep(0.0, 0.28, hClamped));
+          col = mix(col, uTopColor, smoothstep(0.15, 0.72, hClamped));
 
           // Soft directional Mie haze near horizon toward sun/moon
           vec3 sunDir = normalize(uSunDir);
           float sunDot = max(dot(dir, sunDir), 0.0);
-          float horizonBand = pow(1.0 - hClamped, 3.8);
-          col = mix(col, uHazeColor, horizonBand * (0.22 + 0.30 * pow(sunDot, 2.0)));
+          float horizonBand = pow(1.0 - hClamped, 4.2);
+          col = mix(col, uHazeColor, horizonBand * (0.20 + 0.28 * pow(sunDot, 2.2)));
 
-          // Layered stratocumulus deck + high soft cirrus veil visible down to street-level pitch (+3°..+12°+)
+          // Distinct fair-weather cumulus puffs + delicate sparse cirrus visible down to street-level pitch
           float cloudOcclusion = 0.0;
           if (h > 0.012) {
-            vec2 cloudUv = dir.xz / (max(dir.y, 0.03) + 0.14) * 0.55;
+            vec2 cloudUv = dir.xz / (max(dir.y, 0.03) + 0.16) * 0.62;
             vec2 uvLow = cloudUv + vec2(uTime * 0.0038, uTime * 0.0014);
             vec2 uvHigh = cloudUv * 1.65 + vec2(uTime * 0.0022, -uTime * 0.0009);
 
-            // Multi-scale stratocumulus density: broad banks + fine billow edge detail
+            // Multi-scale cumulus density: sculpted puffy banks + crisp billow edge detail
             float lowShape = skyFbm(uvLow);
             float lowDetail = skyFbm(uvLow * 2.35 - vec2(uTime * 0.0018, 0.0));
             float lowWisp = skyNoise(uvLow * 5.2 + vec2(1.7, -2.9));
             float lowDensity = lowShape * 0.64 + lowDetail * 0.28 + lowWisp * 0.08;
 
-            // Directional shading sample toward sun for authentic cloud-base depth vs silver-white rims
+            // Directional shading sample toward sun for authentic sunlit white tops vs soft sky-blue undersides
             float sunShape = skyFbm(uvLow + sunDir.xz * 0.22);
             float sunDetail = skyNoise(uvLow * 2.35 + sunDir.xz * 0.18 - vec2(uTime * 0.0018, 0.0));
             float sunSample = sunShape * 0.72 + sunDetail * 0.28;
 
-            float edgeLow = mix(0.62, 0.37, clamp(uCloudCoverage, 0.0, 1.0));
-            float lowMask = smoothstep(edgeLow, edgeLow + 0.18, lowDensity);
-            float coreDepth = smoothstep(edgeLow + 0.08, edgeLow + 0.32, lowDensity);
+            float edgeLow = mix(0.61, 0.38, clamp(uCloudCoverage, 0.0, 1.0));
+            float lowMask = smoothstep(edgeLow, edgeLow + 0.11, lowDensity);
+            float coreDepth = smoothstep(edgeLow + 0.05, edgeLow + 0.20, lowDensity);
 
-            // Soft upper altostratus/cirrus layer bridging gaps subtly without washing out contrast
+            // Delicate sparse high cirrus wisps without washing out the clear blue sky
             float highShape = skyFbm(uvHigh + vec2(3.7, -1.9));
-            float highMask = smoothstep(edgeLow + 0.08, edgeLow + 0.34, highShape) * 0.32;
+            float highMask = smoothstep(edgeLow + 0.10, edgeLow + 0.30, highShape) * 0.16;
 
-            float zenithOpen = 1.0 - smoothstep(0.70, 1.0, h) * 0.34;
-            float horizonFade = smoothstep(0.025, 0.19, dir.y);
+            float zenithOpen = 1.0 - smoothstep(0.72, 1.0, h) * 0.28;
+            float horizonFade = smoothstep(0.02, 0.14, dir.y);
             float sunRim = pow(sunDot, 3.6) * 0.34;
 
-            // Crisp shaded slate-blue cloud undersides vs luminous bright sunlit tops
-            float edgeBand = lowMask * (1.0 - smoothstep(0.22, 0.88, coreDepth));
-            float slopeLight = (lowDensity - sunSample) * 2.85;
-            float lightTerm = clamp(0.42 + slopeLight - coreDepth * 0.44 + sunRim + edgeBand * 0.24, 0.0, 1.0);
+            // Crisp sunlit white cumulus tops/billows with clean cool blue-grey undersides
+            float edgeBand = lowMask * (1.0 - smoothstep(0.18, 0.85, coreDepth));
+            float slopeLight = (lowDensity - sunSample) * 3.1;
+            float lightTerm = clamp(0.62 + slopeLight - coreDepth * 0.24 + sunRim * 0.85 + edgeBand * 0.28, 0.0, 1.0);
 
-            vec3 lowCol = mix(uCloudShade, uCloudMid, smoothstep(0.0, 0.48, lightTerm));
-            lowCol = mix(lowCol, uCloudColor, smoothstep(0.44, 0.90, lightTerm));
-            lowCol = mix(lowCol, uCloudColor, edgeBand * (0.16 + sunRim * 0.65));
+            vec3 lowCol = mix(uCloudShade, uCloudMid, smoothstep(0.0, 0.42, lightTerm));
+            lowCol = mix(lowCol, uCloudColor, smoothstep(0.36, 0.78, lightTerm));
+            lowCol = mix(lowCol, uCloudColor, edgeBand * (0.28 + sunRim * 0.55));
 
-            // Blend high soft veil first, then main stratocumulus cloud deck
-            col = mix(col, mix(uCloudMid, uCloudColor, 0.82), highMask * horizonFade * uCloudOpacity * 0.62);
+            // Blend delicate cirrus wisps first, then distinct fair-weather cumulus puffs
+            col = mix(col, mix(uCloudMid, uCloudColor, 0.90), highMask * horizonFade * uCloudOpacity * 0.42);
             float lowAlpha = lowMask * horizonFade * zenithOpen * uCloudOpacity;
             col = mix(col, lowCol, lowAlpha);
             cloudOcclusion = lowAlpha;

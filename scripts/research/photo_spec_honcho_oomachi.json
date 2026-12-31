@@ -1,0 +1,1104 @@
+{
+  "metadata": {
+    "zone": "honcho_oomachi_reiheishi",
+    "title": "本町・大町・日光例幣使街道（県道67号 西〜中央区間）1:1 写真実測設計図",
+    "surveyor": "survey-honcho-oomachi",
+    "coordinate_system": {
+      "origin_lat": 36.3162,
+      "origin_lon": 139.57895,
+      "bounds": { "xMin": -820.7, "xMax": 470.9, "zMin": -510.4, "zMax": 821.1 },
+      "street_corridor_x_range": [-795, -240],
+      "street_corridor_z_center_approx": "z=301.3 (x=-240) -> z=296.6 (x=-352.7) -> z=277.4 (x=-735.1)"
+    },
+    "archetype_ref": "scripts/research/photo_spec_archetypes.md",
+    "boundary_note": "Overlap IDs near eastern boundary (x > -340: 45, 212, 409, 458, 721, 955, 1841, 1879) are coordinated with photo_spec_yorozucho_tono.json; see data_bugs_found for bldgId 1260 vs 1841 (小沼呉服店).",
+    "photos_viewed_count": 44,
+    "photo_sources": {
+      "sano11_html": [
+        "t051101.jpg", "t051102.jpg", "t051103.jpg", "t051104.jpg", "t051105.jpg",
+        "t051106.jpg", "t051107.jpg", "t051108.jpg", "t051109.jpg", "t051110.jpg",
+        "t051111.jpg", "t051112.jpg", "t051113.jpg", "t051114.jpg", "t051115.jpg",
+        "t051116.jpg", "t051117.jpg", "t051118.jpg"
+      ],
+      "sano12_html": [
+        "t051201.jpg", "t051202.jpg", "t051203.jpg", "t051204.jpg", "t051205.jpg",
+        "t051206.jpg", "t051207.jpg", "t051208.jpg", "t051209.jpg", "t051210.jpg",
+        "t051211.jpg", "t051212.jpg", "t051213.jpg", "t051214.jpg", "t051215.jpg",
+        "t051216.jpg", "t051217.jpg", "t051218.jpg", "t051219.jpg", "t051220.jpg",
+        "t051221.jpg"
+      ],
+      "sano10_sano4_cross_ref": [
+        "t051013.jpg", "t051014.jpg", "t051015.jpg", "t05417.jpg"
+      ],
+      "wikimedia": [
+        "Sano_Shinkin_Bank_Head_Office.JPG"
+      ],
+      "ortho_verification_overlays": [
+        "honcho_east.png", "honcho_west.png", "oomachi_east.png", "oomachi_west.png",
+        "library_myoonji.png", "otake_kakuni.png", "araiya_zoom.png"
+      ]
+    },
+    "limitations_note": "No direct ground-level photos of 太田家住宅 (id=1986), 蔵和紙カフェ カクニ (id=2616), or 内藤せんべい (id=803) exist in .cache/townphoto or .cache/wikimedia; their overrides retain verified GIS footprint/roof data and regional black-plaster/machiya typology tagged confidence='ortho_plus_poi_context'."
+  },
+  "data_bugs_found": [
+    {
+      "poi_id": "araiya_honcho",
+      "name": "味噌まんじゅう 新井屋 佐野本町店",
+      "current_bldgId": 902,
+      "actual_bldgId": 3080,
+      "rear_annex_bldgId": 2141,
+      "evidence": "t051113.jpg, t051114.jpg, t051115.jpg, t051116.jpg, araiya_zoom.png. The carved stone pillar '星宮神社 参道' stands directly against 新井屋's SE corner facing the narrow N-S alley (x≈-428) immediately west of 佐野信用金庫 本店 (id=60). Polygon 3080 (-437.26, 282.60) is that exact corner hirairi building (roofYaw=0.011, ridge E-W parallel to 例幣使街道); polygon 2141 (-437.44, 274.87) is its rear annex; polygon 902 (-448.25, 277.68) is the adjacent dark 2F machiya immediately west of 新井屋 (geocoder drifted ~11–22m west)."
+    },
+    {
+      "poi_id": "sano_shinkin_hq",
+      "name": "佐野信用金庫 本店",
+      "current_bldgId": 60,
+      "issue": "height_and_wall_color_wrong",
+      "current": { "levels": 3, "h": 10.7, "wallHex": "#e2dfd7" },
+      "actual": { "levels": 5, "h": 19.0, "wallHex": "#c8bbc0" },
+      "evidence": "t051114.jpg, Sano_Shinkin_Bank_Head_Office.JPG. Actual HQ is a 5-story pinkish-grey/dusty-lavender ceramic mosaic tile RC tower with crisp white horizontal spandrels, blue-tinted ribbon windows, and a 2-story cylindrical corner rotunda on the SE corner."
+    },
+    {
+      "poi_id": "ashikaga_bank_sano",
+      "name": "足利銀行 佐野支店（本町旧店舗）",
+      "current_bldgId": 45,
+      "issue": "misclassified_as_1f_residential_and_poi_relocated",
+      "current": { "style": "residential", "levels": 1, "h": 3.8, "poi_xz": [151.5, 362.3] },
+      "actual": { "archId": 6, "levels": 2, "h": 9.2, "street_xz": [-326.0, 269.5] },
+      "evidence": "t051101.jpg, t051102.jpg, t051104.jpg, honcho_east.png. Confirmed with photo_spec_yorozucho_tono.json: polygon 45 directly across from 大坂屋本店 (id=721) is the iconic 2F white precast vertical-fin Ashikaga Bank building (bank later moved to Takasago-cho 2808 in the 2010s)."
+    },
+    {
+      "poi_id": "konuma_gofuku",
+      "name": "小沼呉服店（明治21年建築）",
+      "current_bldgId": 1841,
+      "actual_bldgId": 1260,
+      "evidence": "t051014.jpg, honcho_east.png. Polygon 1841 (-283.72, 259.49) is a rear house 25m north off the road; the actual street-facing dark timber 2F machiya with long white noren and mini-roofed protruding signboard is polygon 1260 (-284.44, 285.71)."
+    },
+    {
+      "poi_id": "nipponkoa_sano_bldg",
+      "name": "日本興亜佐野ビル（損保ジャパン佐野ビル）",
+      "current_bldgId": 232,
+      "issue": "missing_poi_and_severely_underheight",
+      "current": { "levels": 2, "h": 6.9, "wallHex": "#dad5cb", "name": null },
+      "actual": { "levels": 5, "h": 19.5, "wallHex": "#7d3c36" },
+      "evidence": "t051117.jpg, t051203.jpg, t051206.jpg, t051210.jpg, oomachi_east.png. Tallest landmark in 大町! A 5-story deep red-brown brick-tile office building with recessed dark horizontal window bands and rooftop fenced mechanical unit."
+    },
+    {
+      "poi_id": "sano_library",
+      "name": "佐野市立図書館（佐野館）",
+      "current_bldgId": 124,
+      "actual_bldgId": 5,
+      "evidence": "t051204.jpg, library_myoonji.png. Polygon 124 (-599.6, 118.4) is a temple hall inside a graveyard 75m north; the real massive 51.8×40.4m 2-story warm peach-terracotta horizontal-tile library directly north of 図書館入口 is polygon 5 (-592.29, 198.44), currently unnamed 4F grey office."
+    },
+    {
+      "poi_id": "myoonji_temple",
+      "name": "天満山 妙音寺 本堂",
+      "current_bldgId": 676,
+      "actual_bldgId": 145,
+      "evidence": "t051209.jpg, library_myoonji.png. Polygon 676 is a small ancillary house west of the gate; the large dark brown tiled main hall roof visible straight north through the 天満山 accordion gate is polygon 145 (-655.19, 169.76, 18.9×21.8m)."
+    },
+    {
+      "poi_id": "ikuseikan_kindergarten",
+      "name": "妙音寺学園 育成館幼稚園",
+      "current_bldgId": 89,
+      "issue": "underheight_and_misclassified_residential",
+      "current": { "levels": 1, "h": 3.8, "style": "residential" },
+      "actual": { "levels": 2, "h": 8.6, "archId": 11 },
+      "evidence": "t051209.jpg, t051210.jpg, oomachi_east.png. Modern 2F white concrete kindergarten with curved dark-brown vertical wooden slat louver screen, circular porthole windows, and cantilevered white canopy."
+    },
+    {
+      "poi_id": "cherry_cake_omachi",
+      "name": "ケーキの店 チェリー",
+      "current_bldgId": 4150,
+      "actual_bldgId": 2273,
+      "evidence": "t051202.jpg, oomachi_east.png. Polygon 4150 (-529.0, 247.5) is a rear backyard house 25m north of the road; the actual street-front red-brown brick 2F bakery with 3 pointed-arch louvered windows and green-striped curved awning is polygon 2273 (-539.91, 275.61, currently misclassified canopy lv=1 h=2.6)."
+    },
+    {
+      "poi_id": "donguri_omachi",
+      "name": "喫茶 どんぐり（Café どんぐり）",
+      "current_bldgId": 3536,
+      "actual_bldgId": 219,
+      "carport_wing_bldgId": 3028,
+      "evidence": "t051201.jpg, t051202.jpg, oomachi_east.png. Polygon 219 (-546.09, 306.01, 14.9×21.5m) set behind open parking matches the wide 2F blush-pink cafe with stair tower; polygon 3028 (-533.09, 302.85) is its flat-roofed street-edge carport wing."
+    },
+    {
+      "poi_id": "tochigi_info_center",
+      "name": "栃木情報センター・みちのく研修センター",
+      "current_bldgId": 674,
+      "issue": "underheight",
+      "current": { "levels": 2, "h": 6.9, "roof": "hipped" },
+      "actual": { "levels": 4, "h": 15.2, "roof": "flat" },
+      "evidence": "t051212.jpg, t051214.jpg, oomachi_west.png. SE corner of Ohashi intersection is a crisp 4-story white RC office building with a pale sky-blue 1F band and a black vertical 新井屋 billboard ('直進300M左') on its west corner."
+    },
+    {
+      "poi_id": "akasaka_fishing",
+      "name": "アカサカ釣具",
+      "current_bldgId": 177,
+      "duplicate_bldgId": 334,
+      "evidence": "t051215.jpg, oomachi_west.png. Polygons 177 (2F, -770.5, 258.7) and 334 (3F, -773.5, 258.4) overlap completely. Real building is a 2F white gabled tackle shop with forest-green roof trim & curved awning; suppress 334 or style identically at 2F h=7.8 so it does not poke through 177."
+    }
+  ],
+  "custom_hero_buildings": [
+    {
+      "key": "araiya_honcho_hero",
+      "name": "味噌まんじゅう 新井屋 佐野本町店",
+      "address": "栃木県佐野市本町2942",
+      "bldgId": 3080,
+      "rear_annex_bldgId": 2141,
+      "pos": { "cx": -437.26, "cz": 282.60, "y": -1.63 },
+      "footprint_m": { "width_ew": 11.7, "depth_ns": 7.1 },
+      "frontEdgeDir": "south",
+      "roof_orientation": "hirairi (ridge E-W parallel to 例幣使街道, roofYaw=0.011)",
+      "photo_refs": ["t051113.jpg", "t051114.jpg", "t051115.jpg", "t051116.jpg"],
+      "exact_architecture": {
+        "archetype": "kura_machiya (archId: 4)",
+        "levels": 2,
+        "height_m": 7.4,
+        "main_roof": {
+          "shape": "gabled",
+          "material": "heavy いぶし瓦 (本瓦葺き)",
+          "hex": "#3a3d42",
+          "pitch_deg": 28,
+          "ridge": "thick stacked 棟瓦 ridge with prominent sculpted grey-white 鬼瓦 at east gable peak",
+          "eave_overhang_m": 0.65,
+          "exposed_gable_wall": "east gable wall faces 星宮神社 参道 — weathered dark charcoal-grey plaster (#4f5156) framed by dark timber corner posts"
+        },
+        "second_floor": {
+          "wall_hex": "#322e2b",
+          "finish": "dark aged 黒漆喰 / timber fascia behind roof-mounted signboard",
+          "windows": "recessed dark timber sliding shutters mostly obscured by the main signboard"
+        },
+        "main_roof_signboard": {
+          "placement": "mounted leaning slightly back on top of the 1F 下屋庇 eave, spanning ~7.2m wide × ~1.65m tall centered on south facade",
+          "board_hex": "#2f1f18",
+          "border_hex": "#1d1410",
+          "text_color": "#f4f2ec",
+          "accent_seal_hex": "#a82d26",
+          "text_top_line": "心楽し 新井屋の",
+          "text_main_line": "(林) 味噌まんじゅう",
+          "logo": "circled 林 ('丸に林') brush crest on left of main line; small red square seal at bottom-right corner",
+          "lighting": "small gooseneck/hooded LED uplights mounted along lower frame edge"
+        },
+        "first_floor_eave_geya": {
+          "projection_m": 1.15,
+          "full_width": true,
+          "roof_hex": "#383b40",
+          "tile_type": "いぶし瓦 tiled 下屋庇 with dark espresso wooden fascia board (#2a201b)",
+          "downspout": "black copper-cup rain chain (鎖樋) hanging vertically at west end"
+        },
+        "noren": {
+          "color_hex": "#f0eee8",
+          "note": "WHITE/OFF-WHITE cotton noren (NOT dark brown/indigo!)",
+          "panels": "7–8 split panels spanning full shopfront right beneath the 下屋庇 eave (~0.55m drop)",
+          "pattern": "repeating black circular (林) crest printed on each panel"
+        },
+        "shopfront_1f": {
+          "lower_wainscot_hex": "#4a3222",
+          "wainscot_style": "horizontal weathered dark cedar clapboard",
+          "doors": "dark espresso timber-framed sliding glass/lattice doors (引き戸) with bright cream interior display lighting & seasonal handwritten flyers taped inside lower glass panes",
+          "west_vertical_sign": "black vertical wood signboard (#1f1916) at west edge: '（林）心楽し 新井屋の 味噌まんじゅう' with white arrow sign 'P ←' below",
+          "east_vertical_banner": "full-height white cotton hanging shade banner (日よけ幕) at east end reading '心楽し 新井屋の 味噌まんじゅう' in black brush calligraphy",
+          "nobori_flag": "dark crimson/maroon vertical のぼり flag (#7e2226) reading '(林) 味噌まんじゅう'"
+        },
+        "sidewalk_props": [
+          "two wooden benches draped in bright red cloth (赤い毛氈の長椅子, #b82824)",
+          "life-size seated white-and-brown さのまる (SANOMARU) statue on the east bench wearing ramen bowl hat",
+          "small solar panel beside west bench",
+          "carved grey granite pillar reading '星宮神社 参道' standing at the SE corner sidewalk"
+        ],
+        "adjacent_buildings": {
+          "east": "narrow paved 星宮神社 参道 alley (x≈-428), then 佐野信用金庫 本店 parking lot & blue-white pylon sign ('佐野信用金庫 P → ATM 365日') on id=60",
+          "west": "id=902 (2F dark wooden hirairi machiya with silver-grey roof & dark 下屋庇) then id=344 (2F dark machiya with sunlit white upper east gable patch)",
+          "north_rear": "id=2141 (2F dark kawara-roofed rear workshop/wing)"
+        }
+      }
+    },
+    {
+      "key": "sano_shinkin_hq_hero",
+      "name": "佐野信用金庫 本店",
+      "address": "栃木県佐野市本町2910",
+      "bldgId": 60,
+      "front_canopy_bldgId": 5211,
+      "frontEdgeDir": "south",
+      "photo_refs": ["t051113.jpg", "t051114.jpg", "Sano_Shinkin_Bank_Head_Office.JPG"],
+      "exact_architecture": {
+        "archetype": "rc_bank_civic (archId: 6)",
+        "levels": 5,
+        "height_m": 19.0,
+        "wall_hex": "#c8bbc0",
+        "wall_finish": "soft pinkish-grey / dusty lavender-beige ceramic mosaic tile grid",
+        "roof_hex": "#828890",
+        "roof_shape": "flat with crisp parapet coping & low penthouse mechanical screen",
+        "windows": "continuous horizontal ribbon windows across 2F–5F framed in crisp white spandrel trim (#f0f2f5) with reflective blue-tinted glass (#4a6e8c)",
+        "corner_rotunda": "signature 2-story cylindrical rotunda tower projecting from SE (right) corner with wrap-around curved ribbon windows",
+        "ground_floor": "wide 1F base extending south with deep charcoal recessed entrance band (#2b2e33), dark-framed automatic sliding glass doors, poster display window right",
+        "forecourt_props": [
+          "12–15m deep asphalt parking lot between building and 例幣使街道",
+          "low curved concrete planter islands with trimmed boxwood hedges flanking driveway",
+          "tall narrow white-and-blue vertical pylon sign on west curb: '佐野信用金庫 P → ATM 365日'",
+          "wide low loan-rate billboard on east curb (住宅ローン 0.85%, 自動車ローン 0.80%, 教育ローン 0.60%)"
+        ]
+      }
+    },
+    {
+      "key": "hosokawa_hardware_hero",
+      "name": "細川金物店（細川建築板金）",
+      "bldgId": 227,
+      "frontEdgeDir": "south",
+      "photo_refs": ["t051113.jpg", "t051112.jpg"],
+      "exact_architecture": {
+        "archetype": "kanban_kenchiku (archId: 3)",
+        "levels": 2,
+        "height_m": 7.8,
+        "wall_hex": "#35312f",
+        "facade": "full-width vertical dark bronze-brown aluminum louver screen across 2F parapet with large raised gold metallic kanji '細川金物店' centered",
+        "ground_floor": "open plate-glass hardware showroom recessed behind concrete forecourt apron",
+        "signs": "stacked white/brown timber signboard '細川建築板金', green 'TOEX' & blue 'YKK ap' vertical pole signs on east edge"
+      }
+    },
+    {
+      "key": "kameda_shoten_hero",
+      "name": "（株）亀田商店（創業1772年・紙専門店）",
+      "bldgId": 576,
+      "frontEdgeDir": "south",
+      "photo_refs": ["t051112.jpg"],
+      "exact_architecture": {
+        "archetype": "kanban_kenchiku (archId: 3)",
+        "levels": 2,
+        "height_m": 7.8,
+        "wall_hex": "#ece7dc",
+        "facade": "dark espresso-brown top parapet fascia (#3a2c24), cream-white stucco 2F band framing a massive dark vertical louvered wooden screen centered with a huge raised gold calligraphic '紙' emblem",
+        "sign_band": "white horizontal 1F fascia reading '（株）亀田商店' in heavy black brush script over 3-bay grey steel roller shutters"
+      }
+    },
+    {
+      "key": "seven_eleven_honcho_hero",
+      "name": "セブン-イレブン 佐野本町店",
+      "bldgId": 389,
+      "frontEdgeDir": "south",
+      "photo_refs": ["honcho_east.png", "honcho_west.png"],
+      "note": "Rebuilt on NW corner of 本町交差点 after the 2013 townphoto walk; keep modern ortho-accurate 7-Eleven per sano_pois.json.",
+      "exact_architecture": {
+        "archetype": "roadside_retail_box (archId: 7)",
+        "levels": 1,
+        "height_m": 4.2,
+        "wall_hex": "#f2f1ec",
+        "fascia_stripes": ["#ea7620", "#1b7c54", "#cf292e"],
+        "sign_text": "7-ELEVEN 佐野本町店"
+      }
+    },
+    {
+      "key": "mens_shoppe_satoh_hero",
+      "name": "MEN'S SHOPPE SATOH",
+      "bldgId": 644,
+      "frontEdgeDir": "south",
+      "photo_refs": ["t051101.jpg", "t051102.jpg", "t051105.jpg", "t051106.jpg", "t051109.jpg"],
+      "exact_architecture": {
+        "archetype": "kanban_kenchiku (archId: 3)",
+        "levels": 2,
+        "height_m": 7.6,
+        "wall_hex": "#5e5043",
+        "facade": "weathered dark grey-brown horizontal wood-plank 看板建築 parapet box above a flat projecting eave, 1F corrugated steel roller shutter & arched green-framed retro display window in brick surround",
+        "sign": "cream-white hanging square vintage sign on SW corner reading 'ESTAB. 1923 / MEN'S SHOPPE SATOH' with monochrome trio illustration"
+      }
+    },
+    {
+      "key": "nakaya_interior_hero",
+      "name": "中屋インテリアファッション（Nakaya）",
+      "bldgId": 114,
+      "frontEdgeDir": "east",
+      "photo_refs": ["t051110.jpg"],
+      "exact_architecture": {
+        "archetype": "kanban_kenchiku (archId: 3)",
+        "levels": 2,
+        "height_m": 7.6,
+        "wall_hex": "#1e1e20",
+        "facade": "bold matte charcoal-black textured block wall facing 江戸街道, centered protruding vertical-striped rectangular box billboard (red / cream / olive-yellow / cream / red), white lettering 'INTERIOR FASHION Nakaya'",
+        "ground_floor": "recessed open showroom arcade supported by red-brown brick-clad square pillars"
+      }
+    },
+    {
+      "key": "konuma_gofuku_hero",
+      "name": "小沼呉服店（明治21年建築）",
+      "bldgId": 1260,
+      "rear_note": "Overrides streetfront polygon 1260 (see data_bugs_found regarding displaced bldgId=1841 in photo_spec_yorozucho_tono.json).",
+      "frontEdgeDir": "south",
+      "photo_refs": ["t051014.jpg", "t051015.jpg"],
+      "exact_architecture": {
+        "archetype": "kura_machiya (archId: 4)",
+        "levels": 2,
+        "height_m": 7.4,
+        "wall_hex": "#302822",
+        "roof_hex": "#45474a",
+        "details": "dark timber 2F hirairi machiya, heavy いぶし瓦 roof with mini-tiled projecting hanging signboard canopy at 2F center, continuous crisp white cotton noren (~12 split panels, #f0eee8) spanning entire 1F eave"
+      }
+    },
+    {
+      "key": "masuya_cosmetics_hero",
+      "name": "ますや化粧品店（ますや・大川）",
+      "bldgId": 2562,
+      "frontEdgeDir": "south",
+      "photo_refs": ["t051117.jpg", "t051118.jpg"],
+      "exact_architecture": {
+        "archetype": "kanban_kenchiku (archId: 3)",
+        "levels": 2,
+        "height_m": 7.2,
+        "wall_hex": "#dfd4c3",
+        "facade": "cream & tan vertical-striped corrugated metal 看板建築 parapet, row of individual navy-blue square tile signs 'ますや化粧品店' (#274469), bright teal-turquoise canvas awning (#0d9aa8) reading 'ますや・大川', dark brown tile wainscoting base"
+      }
+    },
+    {
+      "key": "cherry_cake_hero",
+      "name": "ケーキの店 チェリー",
+      "bldgId": 2273,
+      "frontEdgeDir": "south",
+      "photo_refs": ["t051202.jpg", "t051117.jpg"],
+      "exact_architecture": {
+        "archetype": "tile_zakkyo_commercial (archId: 5)",
+        "levels": 2,
+        "height_m": 7.4,
+        "wall_hex": "#8b4436",
+        "facade": "reddish-brown brick piers and parapet framing a cream stucco 2F inset panel with 3 tall pointed-arch brown wooden louvered windows",
+        "awning": "curved green-and-dark-green vertical-striped canvas awning (#1a6e4c / #0e4a32)",
+        "sign": "vertical cream projecting sign 'ケーキの店 チェリー'"
+      }
+    },
+    {
+      "key": "cafe_donguri_hero",
+      "name": "Café どんぐり（喫茶 どんぐり）",
+      "bldgId": 219,
+      "carport_bldgId": 3028,
+      "frontEdgeDir": "north",
+      "photo_refs": ["t051201.jpg", "t051202.jpg"],
+      "exact_architecture": {
+        "archetype": "rc_bank_civic (archId: 6)",
+        "levels": 2,
+        "height_m": 8.0,
+        "wall_hex": "#d7c3be",
+        "facade": "pale blush-pink / dusty peach 2F boxy RC building with rectangular stair tower on west side, deep recessed 1F cafe entrance behind open asphalt parking lot, grey granite fascia reading 'Café どんぐり'",
+        "wing": "1F flat-roofed carport wing (id=3028) projecting to street edge on east side with orange/blue signboard 'どんぐり'"
+      }
+    },
+    {
+      "key": "nipponkoa_sano_hero",
+      "name": "日本興亜佐野ビル（損保ジャパン佐野ビル）",
+      "bldgId": 232,
+      "frontEdgeDir": "south",
+      "photo_refs": ["t051117.jpg", "t051203.jpg", "t051206.jpg", "t051210.jpg"],
+      "exact_architecture": {
+        "archetype": "tile_zakkyo_commercial (archId: 5)",
+        "levels": 5,
+        "height_m": 19.5,
+        "wall_hex": "#7d3c36",
+        "roof_hex": "#5f5b58",
+        "facade": "tallest building in 大町 — deep brick-red/terracotta ceramic tile cladding, deeply recessed dark horizontal window bands, rooftop mechanical equipment screen + railings"
+      }
+    },
+    {
+      "key": "sano_library_hero",
+      "name": "佐野市立図書館（佐野館）",
+      "bldgId": 5,
+      "frontEdgeDir": "south",
+      "photo_refs": ["t051204.jpg", "library_myoonji.png"],
+      "exact_architecture": {
+        "archetype": "school_public_wing (archId: 11)",
+        "levels": 2,
+        "height_m": 9.8,
+        "wall_hex": "#c9a28d",
+        "roof_hex": "#8c8682",
+        "facade": "large 51.8×40.4m public library clad in warm peach-terracotta horizontal ceramic tiles, deeply recessed square 2F windows, signature row of slanted triangular slit windows along east wall",
+        "grounds": "turquoise-green steel bicycle shelter roof, low grey stone block perimeter fence with rusted-metal gate"
+      }
+    },
+    {
+      "key": "ikuseikan_kindergarten_hero",
+      "name": "妙音寺学園 育成館幼稚園",
+      "bldgId": 89,
+      "frontEdgeDir": "south",
+      "photo_refs": ["t051209.jpg", "t051210.jpg"],
+      "exact_architecture": {
+        "archetype": "school_public_wing (archId: 11)",
+        "levels": 2,
+        "height_m": 8.6,
+        "wall_hex": "#eef0f2",
+        "facade": "crisp white 2F modern concrete body wrapped by a sweeping wave-topped dark-brown vertical wooden slat louver screen (#5b372c) with large circular porthole cutouts, projecting white canopy slab over 1F driveway, white cylindrical corner stair column"
+      }
+    },
+    {
+      "key": "myoonji_hondo_hero",
+      "name": "天満山 妙音寺 本堂",
+      "bldgId": 145,
+      "frontEdgeDir": "south",
+      "photo_refs": ["t051209.jpg", "library_myoonji.png"],
+      "exact_architecture": {
+        "archetype": "temple_shrine_hall (archId: 10)",
+        "levels": 2,
+        "height_m": 11.2,
+        "wall_hex": "#d9d0c1",
+        "roof_hex": "#4a3c35",
+        "facade": "steep dark-brown kawara-tiled hip-and-gable main hall roof glimpsed north down the straight paved stone 参道 past two carved stone pillars ('南無妙法蓮華経', '天満山') and metal accordion gate"
+      }
+    },
+    {
+      "key": "silver_barber_hero",
+      "name": "シルバー理容室（理容かつら）",
+      "bldgId": 2324,
+      "frontEdgeDir": "south",
+      "photo_refs": ["t051211.jpg", "t051212.jpg"],
+      "exact_architecture": {
+        "archetype": "tile_zakkyo_commercial (archId: 5)",
+        "levels": 3,
+        "height_m": 10.6,
+        "wall_hex": "#eceef0",
+        "facade": "white 3F building with bold terracotta/red-brown brick front pilaster frame (#a64430) featuring 5 semicircular arched window heads across the top, dark 1F shopfront 'FASHION HAIR SALON シルバー', side-wall exterior steel staircase & 3F terrace railing"
+      }
+    },
+    {
+      "key": "tochigi_info_center_hero",
+      "name": "栃木情報センター・みちのく研修センター",
+      "bldgId": 674,
+      "frontEdgeDir": "north",
+      "photo_refs": ["t051212.jpg", "t051214.jpg"],
+      "exact_architecture": {
+        "archetype": "rc_bank_civic (archId: 6)",
+        "levels": 4,
+        "height_m": 15.2,
+        "wall_hex": "#e8e8e6",
+        "facade": "boxy 4F white RC office building at SE corner of Ohashi intersection with pale sky-blue 1F fascia band (#8ec2d9), rhythmic small vertical rectangular windows, blue vertical signs '栃木情報センター' / 'みちのく研修センター', large black vertical sign on west wall for 新井屋 ('(林) 味噌まんじゅう ↑直進300M左')"
+      }
+    },
+    {
+      "key": "akasaka_fishing_hero",
+      "name": "アカサカ釣具（FISHING TACKLE AKASAKA）",
+      "bldgId": 177,
+      "suppress_duplicate_bldgId": 334,
+      "frontEdgeDir": "south",
+      "photo_refs": ["t051213.jpg", "t051215.jpg"],
+      "exact_architecture": {
+        "archetype": "roadside_retail_box (archId: 7)",
+        "levels": 2,
+        "height_m": 7.8,
+        "wall_hex": "#f2f0ea",
+        "roof_hex": "#21614c",
+        "facade": "white horizontal-panel 2F gabled building with forest-green gable metal fascia trim & curved forest-green canvas awning (#1f6c53), bright cobalt-blue 1F storefront window decals ('Fishing Tackle'), white 2F balcony deck & railing, yellow 'Daiwa' and blue 'SHIMANO' vertical pole signs"
+      }
+    },
+    {
+      "key": "otake_residence_hero",
+      "name": "太田家住宅（見世蔵及び主屋）",
+      "address": "栃木県佐野市大和町2582-2",
+      "bldgId": 1986,
+      "frontEdgeDir": "south",
+      "confidence": "ortho_plus_poi_context",
+      "photo_refs": ["otake_kakuni.png"],
+      "exact_architecture": {
+        "archetype": "kura_machiya (archId: 4)",
+        "levels": 2,
+        "height_m": 7.2,
+        "wall_hex": "#252629",
+        "roof_hex": "#35393e",
+        "facade": "registered tangible cultural property — thick black plaster (黒漆喰) 見世蔵 with deep-set small 土蔵窓 shuttered windows, heavy いぶし瓦 gable roof, projecting 1F 下屋庇 eave"
+      }
+    },
+    {
+      "key": "kurawashi_cafe_kakuni_hero",
+      "name": "蔵和紙カフェ カクニ",
+      "address": "栃木県佐野市本町2763",
+      "bldgId": 2616,
+      "frontEdgeDir": "east",
+      "confidence": "ortho_plus_poi_context",
+      "photo_refs": ["otake_kakuni.png"],
+      "exact_architecture": {
+        "archetype": "kura_machiya (archId: 4)",
+        "levels": 2,
+        "height_m": 6.8,
+        "wall_hex": "#e6e1d5",
+        "roof_hex": "#3b4046",
+        "facade": "white-plaster (白漆喰) converted kura cafe with dark tiled gable roof, dark wooden lower wainscoting (なまこ壁/腰壁)"
+      }
+    }
+  ],
+  "building_id_overrides": {
+    "409": {
+      "name": "佐野東石美術館（東京石灰工業株式会社）",
+      "archId": 6, "levels": 3, "h": 11.4, "roof": "flat",
+      "wallHex": "#ecebe6", "roofHex": "#9a9b99", "frontEdgeDir": "south",
+      "balcony": false, "awning": null,
+      "signage": "東石美術館",
+      "confidence": "photo_verified", "photo_refs": ["t051006.jpg", "t051007.jpg"],
+      "notes": "Aligned with photo_spec_yorozucho_tono.json; chamfered white corner tower with gold clock."
+    },
+    "1098": {
+      "name": "本町東側 2F黒枠店舗",
+      "archId": 2, "levels": 2, "h": 6.8, "roof": "gabled",
+      "wallHex": "#4d4640", "roofHex": "#44474b", "frontEdgeDir": "south",
+      "balcony": false, "awning": null, "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051014.jpg"],
+      "notes": "West of 東石美術館 along north side of 例幣使街道."
+    },
+    "458": {
+      "name": "本町北側 町家",
+      "archId": 4, "levels": 2, "h": 6.8, "roof": "gabled",
+      "wallHex": "#4a433d", "roofHex": "#444548", "frontEdgeDir": "south",
+      "balcony": false, "awning": null, "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051014.jpg"],
+      "notes": "Aligned with photo_spec_yorozucho_tono.json."
+    },
+    "1709": {
+      "name": "本町北側 町家（小沼呉服店東隣）",
+      "archId": 4, "levels": 2, "h": 7.0, "roof": "gabled",
+      "wallHex": "#524c48", "roofHex": "#424549", "frontEdgeDir": "south",
+      "balcony": false, "awning": null, "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051014.jpg"],
+      "notes": "Dark timber 2F machiya with weathered grey corrugated metal upper apron box over 1F."
+    },
+    "1260": {
+      "name": "小沼呉服店（明治21年建築・道路面）",
+      "archId": 4, "levels": 2, "h": 7.4, "roof": "gabled",
+      "wallHex": "#302822", "roofHex": "#45474a", "frontEdgeDir": "south",
+      "balcony": false, "awning": { "style": "noren", "hex": "#f0eee8", "text": "小沼呉服店" },
+      "signage": "小沼呉服店",
+      "confidence": "photo_verified", "photo_refs": ["t051014.jpg", "t051015.jpg", "honcho_east.png"],
+      "notes": "Actual street-front polygon of 明治21年 小沼呉服店 (bldgId 1841 is rear house 25m north)."
+    },
+    "4628": {
+      "name": "本町北側 半木骨看板建築（黄緑庇）",
+      "archId": 3, "levels": 2, "h": 7.0, "roof": "flat",
+      "wallHex": "#e6e2da", "roofHex": "#6a6e72", "frontEdgeDir": "south",
+      "balcony": false, "awning": { "style": "fascia", "hex": "#7ac143" },
+      "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051014.jpg"],
+      "notes": "Distinctive white stucco & dark-brown diagonal cross-braced half-timbered 看板建築 with bright lime-green 1F fascia band over white shutters."
+    },
+    "1879": {
+      "name": "柴田みのる美容室",
+      "archId": 5, "levels": 3, "h": 10.6, "roof": "flat",
+      "wallHex": "#eff0ee", "roofHex": "#9a9ca0", "frontEdgeDir": "south",
+      "balcony": true, "awning": null,
+      "signage": "柴田みのる美容室",
+      "confidence": "photo_verified", "photo_refs": ["t051104.jpg"],
+      "notes": "Aligned with photo_spec_yorozucho_tono.json; white ceramic tile 3F with orange soffits."
+    },
+    "212": {
+      "name": "本町北側 黒板塀町家（足利銀行東隣）",
+      "archId": 4, "levels": 2, "h": 7.0, "roof": "gabled",
+      "wallHex": "#3b322b", "roofHex": "#434447", "frontEdgeDir": "south",
+      "balcony": false, "awning": null, "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051104.jpg"],
+      "notes": "Aligned with photo_spec_yorozucho_tono.json."
+    },
+    "45": {
+      "name": "足利銀行 佐野支店（本町旧店舗）",
+      "archId": 6, "levels": 2, "h": 9.2, "roof": "flat",
+      "wallHex": "#eceef0", "roofHex": "#b5b8bc", "frontEdgeDir": "south",
+      "balcony": false, "awning": { "style": "canopy", "hex": "#a8aeb4" },
+      "signage": "足利銀行",
+      "confidence": "photo_verified", "photo_refs": ["t051101.jpg", "t051102.jpg", "t051104.jpg"],
+      "notes": "2F white precast vertical-fin bank facade with bronze tinted tall windows, brushed metal entrance canopy, white ATM annex & tall blue pole sign."
+    },
+    "644": {
+      "name": "MEN'S SHOPPE SATOH",
+      "archId": 3, "levels": 2, "h": 7.6, "roof": "flat",
+      "wallHex": "#5e5043", "roofHex": "#4d4c49", "frontEdgeDir": "south",
+      "balcony": false, "awning": { "style": "canopy", "hex": "#4a433d" },
+      "signage": "MEN'S SHOPPE SATOH",
+      "confidence": "photo_verified", "photo_refs": ["t051101.jpg", "t051102.jpg", "t051105.jpg", "t051106.jpg", "t051109.jpg"],
+      "notes": "Weathered horizontal plank 看板建築 at NE corner of 本町交差点; fixes 3F -> 2F."
+    },
+    "389": {
+      "name": "セブン-イレブン 佐野本町店",
+      "archId": 7, "levels": 1, "h": 4.2, "roof": "flat",
+      "wallHex": "#f2f1ec", "roofHex": "#aeaea5", "frontEdgeDir": "south",
+      "balcony": false, "awning": { "style": "fascia", "hex": "#ea7620", "stripes": ["#ea7620", "#1b7c54", "#cf292e"] },
+      "signage": "7-ELEVEN 佐野本町店",
+      "confidence": "ortho_verified", "photo_refs": ["honcho_east.png", "honcho_west.png"],
+      "notes": "Modern NW corner convenience store rebuilt after 2013 townphoto walk."
+    },
+    "576": {
+      "name": "（株）亀田商店（紙専門店・1772年創業）",
+      "archId": 3, "levels": 2, "h": 7.8, "roof": "flat",
+      "wallHex": "#ece7dc", "roofHex": "#5b5550", "frontEdgeDir": "south",
+      "balcony": false, "awning": null,
+      "signage": "（株）亀田商店 紙",
+      "confidence": "photo_verified", "photo_refs": ["t051112.jpg"],
+      "notes": "Iconic 2F louver-screened paper merchant with gold '紙' emblem and dark brown parapet."
+    },
+    "391": {
+      "name": "渡邊硝子店（Tostem・YKK ap）",
+      "archId": 3, "levels": 2, "h": 7.2, "roof": "flat",
+      "wallHex": "#9ea09b", "roofHex": "#686a67", "frontEdgeDir": "south",
+      "balcony": false, "awning": null,
+      "signage": "渡邊硝子店",
+      "confidence": "photo_verified", "photo_refs": ["t051112.jpg"],
+      "notes": "Weathered grey concrete mortar 2F 看板建築; fixes 3F -> 2F."
+    },
+    "227": {
+      "name": "細川金物店（細川建築板金）",
+      "archId": 3, "levels": 2, "h": 7.8, "roof": "flat",
+      "wallHex": "#35312f", "roofHex": "#5b5c5e", "frontEdgeDir": "south",
+      "balcony": false, "awning": null,
+      "signage": "細川金物店",
+      "confidence": "photo_verified", "photo_refs": ["t051112.jpg", "t051113.jpg"],
+      "notes": "Vertical dark bronze-brown louver 看板建築 with raised gold lettering east of 佐野信金; fixes residential -> kanban."
+    },
+    "60": {
+      "name": "佐野信用金庫 本店",
+      "archId": 6, "levels": 5, "h": 19.0, "roof": "flat",
+      "wallHex": "#c8bbc0", "roofHex": "#828890", "frontEdgeDir": "south",
+      "balcony": false, "awning": { "style": "canopy", "hex": "#2b2e33" },
+      "signage": "佐野信用金庫 本店",
+      "confidence": "photo_verified", "photo_refs": ["t051113.jpg", "t051114.jpg", "Sano_Shinkin_Bank_Head_Office.JPG"],
+      "notes": "CRITICAL FIX: 3F -> 5F pinkish-grey mosaic tile HQ with white spandrel ribbon windows & 2F SE corner cylindrical rotunda."
+    },
+    "5211": {
+      "name": "佐野信用金庫 本店 1F庇",
+      "archId": 6, "levels": 1, "h": 3.8, "roof": "flat",
+      "wallHex": "#c8bbc0", "roofHex": "#828890", "frontEdgeDir": "south",
+      "balcony": false, "awning": null, "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051114.jpg"],
+      "notes": "Matches main 1F podium tile of 佐野信用金庫 本店."
+    },
+    "3080": {
+      "name": "味噌まんじゅう 新井屋 佐野本町店",
+      "archId": 4, "levels": 2, "h": 7.4, "roof": "gabled",
+      "wallHex": "#322e2b", "roofHex": "#3a3d42", "frontEdgeDir": "south",
+      "balcony": false, "awning": { "style": "noren", "hex": "#f0eee8", "text": "(林)" },
+      "signage": "心楽し 新井屋の 味噌まんじゅう",
+      "confidence": "photo_verified", "photo_refs": ["t051113.jpg", "t051114.jpg", "t051115.jpg", "t051116.jpg", "araiya_zoom.png"],
+      "notes": "HERO 1:1! Actual corner hirairi 見世蔵 right next to 星宮神社 参道 pillar (bldgId 902 is adjacent machiya west!). White noren w/ black (林) crests, espresso roof-mounted signboard, red benches, さのまる statue."
+    },
+    "2141": {
+      "name": "新井屋 佐野本町店 奥棟",
+      "archId": 4, "levels": 2, "h": 7.6, "roof": "gabled",
+      "wallHex": "#3e3a38", "roofHex": "#3d4045", "frontEdgeDir": "east",
+      "balcony": false, "awning": null, "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051113.jpg", "t051115.jpg", "araiya_zoom.png"],
+      "notes": "Rear 2F kawara-roofed wing attached north of 新井屋 (id=3080)."
+    },
+    "902": {
+      "name": "本町北側 町家（新井屋西隣）",
+      "archId": 4, "levels": 2, "h": 7.0, "roof": "gabled",
+      "wallHex": "#423934", "roofHex": "#3d4650", "frontEdgeDir": "south",
+      "balcony": false, "awning": { "style": "canopy", "hex": "#8c332c" },
+      "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051115.jpg", "araiya_zoom.png"],
+      "notes": "Adjacent dark wooden 2F machiya immediately west of 新井屋 with small red eave curtain."
+    },
+    "344": {
+      "name": "本町北側 白切妻町家（新井屋西2軒目）",
+      "archId": 4, "levels": 2, "h": 7.4, "roof": "gabled",
+      "wallHex": "#403832", "roofHex": "#464a4f", "frontEdgeDir": "south",
+      "balcony": false, "awning": null, "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051115.jpg", "araiya_zoom.png"],
+      "notes": "Taller dark 2F machiya with bright white upper plaster gable patch visible facing east."
+    },
+    "2068": {
+      "name": "本町北側 町家（新井屋西3軒目）",
+      "archId": 4, "levels": 2, "h": 6.8, "roof": "gabled",
+      "wallHex": "#48413b", "roofHex": "#4d5054", "frontEdgeDir": "south",
+      "balcony": false, "awning": null, "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051115.jpg", "honcho_west.png"],
+      "notes": "Dark timber 2F machiya between id=344 and ますや化粧品店."
+    },
+    "2562": {
+      "name": "ますや化粧品店（ますや・大川）",
+      "archId": 3, "levels": 2, "h": 7.2, "roof": "flat",
+      "wallHex": "#dfd4c3", "roofHex": "#7d7b76", "frontEdgeDir": "south",
+      "balcony": false, "awning": { "style": "canvas", "hex": "#0d9aa8", "text": "ますや・大川" },
+      "signage": "ますや化粧品店",
+      "confidence": "photo_verified", "photo_refs": ["t051117.jpg", "t051118.jpg"],
+      "notes": "Cream/tan vertical striped corrugated 看板建築 with navy square signs and bright teal awning."
+    },
+    "497": {
+      "name": "理容タマカワ",
+      "archId": 2, "levels": 2, "h": 6.8, "roof": "flat",
+      "wallHex": "#dcdbd6", "roofHex": "#6f726f", "frontEdgeDir": "south",
+      "balcony": false, "awning": { "style": "curved_canvas", "hex": "#e08238", "text": "タマカワ" },
+      "signage": "理容タマカワ",
+      "confidence": "photo_verified", "photo_refs": ["t051117.jpg", "t051118.jpg"],
+      "notes": "Light grey stucco 2F barber shop with bright orange curved tent awning and barber pole."
+    },
+    "721": {
+      "name": "大坂屋本店（創業弘化元年）",
+      "archId": 4, "levels": 2, "h": 7.6, "roof": "gabled",
+      "wallHex": "#2b2623", "roofHex": "#3d3f42", "frontEdgeDir": "north",
+      "balcony": false, "awning": null,
+      "signage": "御菓子司 大坂屋",
+      "confidence": "photo_verified", "photo_refs": ["t051101.jpg"],
+      "notes": "Aligned with photo_spec_yorozucho_tono.json; arched black/gold roof eave signboard."
+    },
+    "1541": {
+      "name": "万町南側 モルタル看板建築（大坂屋西隣）",
+      "archId": 3, "levels": 2, "h": 7.4, "roof": "flat",
+      "wallHex": "#b5b8ba", "roofHex": "#787a7d", "frontEdgeDir": "north",
+      "balcony": false, "awning": null, "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051109.jpg"],
+      "notes": "Grey fluted concrete 看板建築 right west of 大坂屋本店."
+    },
+    "601": {
+      "name": "万町南側 2Fレトロ店舗",
+      "archId": 2, "levels": 2, "h": 7.0, "roof": "flat",
+      "wallHex": "#a39f98", "roofHex": "#6e6f6a", "frontEdgeDir": "north",
+      "balcony": false, "awning": null, "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051109.jpg"],
+      "notes": "Light grey-taupe Showa commercial frontage; adjusts 3F -> 2F."
+    },
+    "2395": {
+      "name": "本町交差点南西角 茶壁2F事務所",
+      "archId": 2, "levels": 2, "h": 7.0, "roof": "flat",
+      "wallHex": "#9a826f", "roofHex": "#6e6c67", "frontEdgeDir": "north",
+      "balcony": false, "awning": null, "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051105.jpg"],
+      "notes": "Warm taupe/brown 2F shop/office with stepped flat parapet at SW corner of 本町交差点."
+    },
+    "114": {
+      "name": "中屋インテリアファッション（Nakaya）",
+      "archId": 3, "levels": 2, "h": 7.6, "roof": "flat",
+      "wallHex": "#1e1e20", "roofHex": "#5a5c5f", "frontEdgeDir": "east",
+      "balcony": false, "awning": { "style": "arcade", "hex": "#703c32" },
+      "signage": "INTERIOR FASHION Nakaya",
+      "confidence": "photo_verified", "photo_refs": ["t051110.jpg"],
+      "notes": "Bold black facade w/ red-cream-yellow-red vertical striped billboard & brick pillars; fixes 3F -> 2F."
+    },
+    "1342": {
+      "name": "園芸用品・農業資材 やまもと",
+      "archId": 2, "levels": 2, "h": 6.6, "roof": "gabled",
+      "wallHex": "#4a433d", "roofHex": "#4f5255", "frontEdgeDir": "east",
+      "balcony": false, "awning": { "style": "canvas", "hex": "#2858a8", "text": "やまもと" },
+      "signage": "園芸用品 やまもと",
+      "confidence": "photo_verified", "photo_refs": ["t051110.jpg"],
+      "notes": "South of 中屋 on 江戸街道 with bright royal-blue awning."
+    },
+    "1848": {
+      "name": "本町南側 看板広告敷地東隣 3F商業",
+      "archId": 5, "levels": 3, "h": 10.2, "roof": "flat",
+      "wallHex": "#d8d5ce", "roofHex": "#6d6d66", "frontEdgeDir": "north",
+      "balcony": true, "awning": null, "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051115.jpg", "honcho_west.png"],
+      "notes": "West edge of parking lot across from 佐野信金."
+    },
+    "523": {
+      "name": "本町南側 2F白壁店舗（新井屋向かい）",
+      "archId": 2, "levels": 2, "h": 7.0, "roof": "flat",
+      "wallHex": "#e3e0d8", "roofHex": "#787c7a", "frontEdgeDir": "north",
+      "balcony": false, "awning": null, "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051113.jpg", "t051115.jpg"],
+      "notes": "Two-story pale concrete commercial building across street from 新井屋 (left side of t051113.jpg)."
+    },
+    "2492": {
+      "name": "パッケージ初谷",
+      "archId": 1, "levels": 2, "h": 7.2, "roof": "gabled",
+      "wallHex": "#e3ded4", "roofHex": "#52555a", "frontEdgeDir": "north",
+      "balcony": false, "awning": { "style": "canopy", "hex": "#2f4e7e" },
+      "signage": "パッケージ初谷",
+      "confidence": "photo_verified", "photo_refs": ["t051117.jpg", "t051118.jpg"],
+      "notes": "Cream 2F gable house across from ますや化粧品店 with dark blue eaves & vertical sign."
+    },
+    "2425": {
+      "name": "本町南西 1F青緑寄棟店舗",
+      "archId": 2, "levels": 1, "h": 4.2, "roof": "hipped",
+      "wallHex": "#3d3b38", "roofHex": "#2f6c78", "frontEdgeDir": "north",
+      "balcony": false, "awning": null, "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051118.jpg"],
+      "notes": "Low teal-blue metal hipped-roof wooden shop next west of パッケージ初谷."
+    },
+    "2597": {
+      "name": "本町南西 3FグレーRCビル",
+      "archId": 5, "levels": 3, "h": 9.8, "roof": "flat",
+      "wallHex": "#7e7e79", "roofHex": "#626360", "frontEdgeDir": "north",
+      "balcony": false, "awning": null, "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051118.jpg"],
+      "notes": "Boxy dark-grey 3F concrete building with storm shutter boxes; fixes 2F -> 3F."
+    },
+    "2273": {
+      "name": "ケーキの店 チェリー",
+      "archId": 5, "levels": 2, "h": 7.4, "roof": "flat",
+      "wallHex": "#8b4436", "roofHex": "#6b473e", "frontEdgeDir": "south",
+      "balcony": false, "awning": { "style": "striped_curved", "hex": "#1a6e4c", "stripeHex": "#0e4a32" },
+      "signage": "ケーキの店 チェリー",
+      "confidence": "photo_verified", "photo_refs": ["t051202.jpg", "t051117.jpg", "oomachi_east.png"],
+      "notes": "CRITICAL FIX: currently canopy 1F h=2.6! Actually iconic 2F red-brown brick bakery w/ 3 pointed-arch louvered windows & green-striped awning."
+    },
+    "219": {
+      "name": "Café どんぐり（喫茶 どんぐり）",
+      "archId": 6, "levels": 2, "h": 8.0, "roof": "flat",
+      "wallHex": "#d7c3be", "roofHex": "#a39693", "frontEdgeDir": "north",
+      "balcony": true, "awning": null,
+      "signage": "Café どんぐり",
+      "confidence": "photo_verified", "photo_refs": ["t051201.jpg", "t051202.jpg", "oomachi_east.png"],
+      "notes": "Pale blush-pink 2F modern RC cafe set behind open parking lot with stair tower."
+    },
+    "3028": {
+      "name": "Café どんぐり 車庫棟",
+      "archId": 9, "levels": 1, "h": 3.8, "roof": "flat",
+      "wallHex": "#d7c3be", "roofHex": "#8c8280", "frontEdgeDir": "north",
+      "balcony": false, "awning": null, "signage": "どんぐり",
+      "confidence": "photo_verified", "photo_refs": ["t051201.jpg", "t051202.jpg"],
+      "notes": "Flat-roofed carport wing extending from Café どんぐり to south sidewalk."
+    },
+    "232": {
+      "name": "日本興亜佐野ビル（損保ジャパン佐野ビル）",
+      "archId": 5, "levels": 5, "h": 19.5, "roof": "flat",
+      "wallHex": "#7d3c36", "roofHex": "#5f5b58", "frontEdgeDir": "south",
+      "balcony": false, "awning": null,
+      "signage": "損保ジャパン日本興亜",
+      "confidence": "photo_verified", "photo_refs": ["t051117.jpg", "t051203.jpg", "t051206.jpg", "t051210.jpg", "oomachi_east.png"],
+      "notes": "CRITICAL FIX: 2F beige -> 5F deep brick-red/terracotta tile landmark tower at 図書館入口!"
+    },
+    "5": {
+      "name": "佐野市立図書館（佐野館）",
+      "archId": 11, "levels": 2, "h": 9.8, "roof": "flat",
+      "wallHex": "#c9a28d", "roofHex": "#8c8682", "frontEdgeDir": "south",
+      "balcony": false, "awning": { "style": "bike_shelter", "hex": "#2a8c76" },
+      "signage": "佐野市立図書館",
+      "confidence": "photo_verified", "photo_refs": ["t051204.jpg", "library_myoonji.png"],
+      "notes": "CRITICAL FIX: actual 51.8×40.4m 2F warm peach-terracotta horizontal-tile library (bldgId 124 is graveyard temple hall 75m north!)."
+    },
+    "311": {
+      "name": "大町南側 古民家・白漆喰倉庫",
+      "archId": 4, "levels": 2, "h": 6.8, "roof": "gabled",
+      "wallHex": "#d8d3c8", "roofHex": "#4d4e50", "frontEdgeDir": "north",
+      "balcony": false, "awning": null, "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051203.jpg"],
+      "notes": "Aged white-plaster machiya/storehouse with weathered corrugated metal east gable wall across from 図書館入口."
+    },
+    "1742": {
+      "name": "大町北側 2F石貼住宅（日本興亜西隣）",
+      "archId": 0, "levels": 2, "h": 7.0, "roof": "flat",
+      "wallHex": "#d8c8be", "roofHex": "#8a8580", "frontEdgeDir": "south",
+      "balcony": true, "awning": null, "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051206.jpg"],
+      "notes": "Narrow cream-beige stone-tile 2F house/shop with recessed 2F balcony."
+    },
+    "1391": {
+      "name": "若菜美容室",
+      "archId": 4, "levels": 2, "h": 7.0, "roof": "gabled",
+      "wallHex": "#3b322c", "roofHex": "#3f4144", "frontEdgeDir": "south",
+      "balcony": false, "awning": null,
+      "signage": "若菜美容室",
+      "confidence": "photo_verified", "photo_refs": ["t051205.jpg", "t051206.jpg"],
+      "notes": "Dark timber 2F machiya with hanging square clock sign & retro colorful barber pole."
+    },
+    "1409": {
+      "name": "萩野石材店",
+      "archId": 4, "levels": 2, "h": 7.2, "roof": "gabled",
+      "wallHex": "#3c322b", "roofHex": "#484a4d", "frontEdgeDir": "north",
+      "balcony": false, "awning": null,
+      "signage": "萩野石材店",
+      "confidence": "photo_verified", "photo_refs": ["t051205.jpg"],
+      "notes": "Dark timber 2F gable machiya with corrugated grey metal 2F parapet apron & left shuttered bay."
+    },
+    "2909": {
+      "name": "日野政酒店（松乃梅）",
+      "archId": 3, "levels": 2, "h": 7.6, "roof": "flat",
+      "wallHex": "#c2bcb2", "roofHex": "#787670", "frontEdgeDir": "south",
+      "balcony": false, "awning": { "style": "canopy", "hex": "#6b3e2e" },
+      "signage": "松乃梅 日野政酒店",
+      "confidence": "photo_verified", "photo_refs": ["t051207.jpg"],
+      "notes": "2F concrete box with vertical brown wooden slat louver screen over 2F & wide brown steel overhang canopy at 妙音寺入口."
+    },
+    "89": {
+      "name": "妙音寺学園 育成館幼稚園",
+      "archId": 11, "levels": 2, "h": 8.6, "roof": "flat",
+      "wallHex": "#eef0f2", "roofHex": "#9a9ea4", "frontEdgeDir": "south",
+      "balcony": false, "awning": { "style": "canopy", "hex": "#eef0f2" },
+      "signage": "育成館幼稚園",
+      "confidence": "photo_verified", "photo_refs": ["t051209.jpg", "t051210.jpg"],
+      "notes": "CRITICAL FIX: 1F residential -> 2F white modern kindergarten with curved brown vertical louver screen & porthole windows."
+    },
+    "145": {
+      "name": "天満山 妙音寺 本堂",
+      "archId": 10, "levels": 2, "h": 11.2, "roof": "temple",
+      "wallHex": "#d9d0c1", "roofHex": "#4a3c35", "frontEdgeDir": "south",
+      "balcony": false, "awning": null,
+      "signage": "天満山 妙音寺",
+      "confidence": "photo_verified", "photo_refs": ["t051209.jpg", "library_myoonji.png"],
+      "notes": "Grand dark brown tiled main hall roof visible north through 天満山 accordion gate."
+    },
+    "1497": {
+      "name": "ms.you cafe（紬 tsumugi 同画地）",
+      "archId": 0, "levels": 2, "h": 7.0, "roof": "gabled",
+      "wallHex": "#e6dccd", "roofHex": "#5a5550", "frontEdgeDir": "south",
+      "balcony": false, "awning": { "style": "fascia", "hex": "#e8e3d6" },
+      "signage": "ms.you cafe",
+      "confidence": "photo_verified", "photo_refs": ["t051211.jpg"],
+      "notes": "Cream 2F gable building with brick-patterned upper gable, teal square sign & 1F flat fascia; purple '手打蕎麦 あらや' pylon on east parking edge."
+    },
+    "2324": {
+      "name": "シルバー理容室（理容かつら）",
+      "archId": 5, "levels": 3, "h": 10.6, "roof": "flat",
+      "wallHex": "#eceef0", "roofHex": "#8f706b", "frontEdgeDir": "south",
+      "balcony": true, "awning": null,
+      "signage": "理容かつら シルバー",
+      "confidence": "photo_verified", "photo_refs": ["t051211.jpg", "t051212.jpg"],
+      "notes": "White 3F building with bold terracotta-brick arched-top pilaster front facade (#a64430) & side exterior steel staircase."
+    },
+    "3035": {
+      "name": "金子結納店",
+      "archId": 2, "levels": 2, "h": 7.4, "roof": "flat",
+      "wallHex": "#eee8d8", "roofHex": "#686660", "frontEdgeDir": "south",
+      "balcony": false, "awning": { "style": "canvas", "hex": "#8fb846" },
+      "signage": "金子結納店",
+      "confidence": "photo_verified", "photo_refs": ["t051208.jpg", "t051212.jpg", "t051214.jpg"],
+      "notes": "2F cream corner shop at NE corner of Ohashi intersection with dark charcoal mosaic-tile corner pilasters & lime-green awning; fixes 3F -> 2F."
+    },
+    "824": {
+      "name": "矢島薬品（くすり）",
+      "archId": 9, "levels": 2, "h": 7.4, "roof": "flat",
+      "wallHex": "#c8ccd0", "roofHex": "#6a6f73", "frontEdgeDir": "north",
+      "balcony": false, "awning": null,
+      "signage": "くすり 矢島薬品",
+      "confidence": "photo_verified", "photo_refs": ["t051208.jpg", "t051211.jpg", "t051212.jpg"],
+      "notes": "Pale grey vertical corrugated metal 2F pharmacy with green 'くすり 矢島薬品' vertical sign & small tiled gable front wing on east."
+    },
+    "674": {
+      "name": "栃木情報センター・みちのく研修センター",
+      "archId": 6, "levels": 4, "h": 15.2, "roof": "flat",
+      "wallHex": "#e8e8e6", "roofHex": "#9a9da0", "frontEdgeDir": "north",
+      "balcony": false, "awning": { "style": "fascia", "hex": "#8ec2d9" },
+      "signage": "栃木情報センター",
+      "confidence": "photo_verified", "photo_refs": ["t051212.jpg", "t051214.jpg"],
+      "notes": "CRITICAL FIX: 2F hipped -> 4F boxy white RC office at SE corner of Ohashi intersection with pale sky-blue 1F band."
+    },
+    "582": {
+      "name": "大橋東詰北側 2F和風店舗",
+      "archId": 1, "levels": 2, "h": 7.0, "roof": "gabled",
+      "wallHex": "#e5e0d4", "roofHex": "#4d5054", "frontEdgeDir": "south",
+      "balcony": false, "awning": null, "signage": null,
+      "confidence": "photo_verified", "photo_refs": ["t051213.jpg"],
+      "notes": "2F cream/dark-tiled house immediately east of アカサカ釣具 parking lot."
+    },
+    "549": {
+      "name": "大橋東詰南側 焼き鳥屋（やきとり 80円）",
+      "archId": 4, "levels": 2, "h": 6.8, "roof": "hipped",
+      "wallHex": "#d9cfc2", "roofHex": "#4f5256", "frontEdgeDir": "north",
+      "balcony": false, "awning": { "style": "canopy", "hex": "#5a3d2b" },
+      "signage": "やきとり",
+      "confidence": "photo_verified", "photo_refs": ["t051213.jpg"],
+      "notes": "Low 1F wooden yakitori facade fronting a 2F hipped residence west of open parking lot with yellow 'やきとり 80円 ←P' sign."
+    },
+    "177": {
+      "name": "アカサカ釣具（FISHING TACKLE AKASAKA）",
+      "archId": 7, "levels": 2, "h": 7.8, "roof": "gabled",
+      "wallHex": "#f2f0ea", "roofHex": "#21614c", "frontEdgeDir": "south",
+      "balcony": true, "awning": { "style": "curved_canvas", "hex": "#1f6c53" },
+      "signage": "FISHING TACKLE AKASAKA",
+      "confidence": "photo_verified", "photo_refs": ["t051213.jpg", "t051215.jpg"],
+      "notes": "White 2F gabled tackle shop with forest-green roof trim, green curved awning, blue storefront window decals, Daiwa/SHIMANO pole signs."
+    },
+    "334": {
+      "name": "アカサカ釣具（重複ポリゴン抑制対象）",
+      "archId": 7, "levels": 2, "h": 7.2, "roof": "gabled",
+      "wallHex": "#f2f0ea", "roofHex": "#21614c", "frontEdgeDir": "south",
+      "balcony": false, "awning": null, "signage": null,
+      "confidence": "ortho_verified", "photo_refs": ["oomachi_west.png"],
+      "notes": "Duplicate polygon overlapping id=177; ideally skip in build_sano_data.py, otherwise match height/color below 177 so no z-fighting occurs."
+    },
+    "1986": {
+      "name": "太田家住宅（見世蔵及び主屋）",
+      "archId": 4, "levels": 2, "h": 7.2, "roof": "gabled",
+      "wallHex": "#252629", "roofHex": "#35393e", "frontEdgeDir": "south",
+      "balcony": false, "awning": null,
+      "signage": "登録有形文化財 太田家住宅",
+      "confidence": "ortho_plus_poi_context", "photo_refs": ["otake_kakuni.png"],
+      "notes": "Registered Tangible Cultural Property black-plaster 見世蔵 on Yamato-cho corner."
+    },
+    "2616": {
+      "name": "蔵和紙カフェ カクニ",
+      "archId": 4, "levels": 2, "h": 6.8, "roof": "gabled",
+      "wallHex": "#e6e1d5", "roofHex": "#3b4046", "frontEdgeDir": "east",
+      "balcony": false, "awning": null,
+      "signage": "蔵和紙カフェ カクニ",
+      "confidence": "ortho_plus_poi_context", "photo_refs": ["otake_kakuni.png"],
+      "notes": "White-plaster kura cafe south of 新井屋."
+    }
+  },
+  "roadway_spec": {
+    "reiheishi_kaido": {
+      "route": "栃木県道67号（桐生岩舟線）／日光例幣使街道（中央通り・大町通り）",
+      "width_m": 12.8,
+      "lanes": 2,
+      "asphalt_hex": "#4b4d52",
+      "center_line": {
+        "style": "double_solid_yellow",
+        "hex": "#dfa030",
+        "note": "Continuous double solid amber-yellow lines from 万町 through 本町 and 大町 across 大橋!"
+      },
+      "edge_lines": "solid white lines (#e8e9ec) separating car lanes from painted pedestrian strips",
+      "pedestrian_shoulders": {
+        "style": "painted_maroon_terracotta_strips",
+        "hex": "#7c423f",
+        "width_m_each_side": 1.4,
+        "curb_drainage": "precast grey concrete gutter grates & curb slabs flanking both sides"
+      },
+      "pavement_markings": [
+        "orange-yellow '40' speed stencils inside travel lanes (t051106.jpg, t051208.jpg, t051215.jpg)",
+        "white zebra crosswalks at 本町交差点, ますや/大町境界, 妙音寺入口 (push-button), and 大橋東詰交差点",
+        "white diamond crosswalk-warning markings approaching pedestrian crossings (t051115.jpg, t051117.jpg, t051202.jpg)"
+      ],
+      "utility_poles": {
+        "material": "spindle grey concrete utility poles (#9b9c9a) running on BOTH north and south curbs",
+        "spacing_m": 28,
+        "details": "steel crossarms, pole-mounted grey cylindrical transformers, black/yellow striped collision guards near base, dense bundles of dark overhead power & telecom cables crossing laterally across intersections",
+        "vertical_pole_ads": "small blue/white/green vertical metal street-ad plates ('松島眼科医院', '大山漢方', '若菜P', '藤沼人形本店')"
+      },
+      "streetlamps": [
+        {
+          "zone": "本町（万町境界〜ますや化粧品店, x ∈ [-505, -240]）",
+          "style": "classic dark-forest-green ornate twin-globe bracket lamps",
+          "pole_hex": "#2a4e3f",
+          "shade_hex": "#2e5e4a",
+          "globe_hex": "#e6e8e2",
+          "spacing_m": 22,
+          "photo_refs": ["t051112.jpg", "t051113.jpg", "t051115.jpg", "t051117.jpg", "t051118.jpg"]
+        },
+        {
+          "zone": "大町（チェリー〜大橋手前, x ∈ [-760, -505]）",
+          "style": "retro mint-green tiered UFO/bell hanging lamps with stepped white ribbed glass diffusers on curved grey/red-accented steel poles",
+          "pole_hex": "#7f8488",
+          "cap_hex": "#7ea89a",
+          "red_accent_cap_hex": "#c8462c",
+          "diffuser_hex": "#e4e6e2",
+          "spacing_m": 24,
+          "banners": "occasional small vertical street flags ('中央通り' / '大町通り' / red '消火栓' / '防火水そう' round signs)",
+          "photo_refs": ["t051101.jpg", "t051105.jpg", "t051202.jpg", "t051205.jpg", "t051206.jpg", "t051211.jpg", "t051214.jpg"]
+        }
+      ],
+      "intersections_and_signals": [
+        {
+          "name": "本町交差点（例幣使街道 × 昭和通り／江戸街道）",
+          "xz": [-352.72, 296.63],
+          "signs": "blue-and-white horizontal intersection plate '佐野市 本町 Honcho' (t051106.jpg, t051109.jpg)",
+          "cross_street_note": "昭和通り (north) & 江戸街道 (south) use single solid amber-yellow center line + white sidewalk aprons"
+        },
+        {
+          "name": "妙音寺入口（押ボタン式信号）",
+          "xz": [-625, 279],
+          "signs": "vertical white '押ボタン式' sign plate & yellow pedestrian pushbutton box (t051207.jpg, t051208.jpg)"
+        },
+        {
+          "name": "大橋東詰交差点",
+          "xz": [-735.12, 277.38],
+          "signs": "overhead blue directional gantry pointing to 産業技術センター (north), red no-parking circular signs, '大町通り' vertical pole sign (t051208.jpg, t051213.jpg, t051214.jpg)"
+        }
+      ],
+      "street_furniture": [
+        "red rectangular cylindrical post boxes (郵便ポスト) visible at 本町交差点 NW corner (t051105.jpg) and west of 理容タマカワ (t051117.jpg)",
+        "大町 bus stop pole on south sidewalk west of Café どんぐり (t051208.jpg, t051211.jpg)"
+      ]
+    },
+    "ohashi_bridge_akiyamagawa": {
+      "name": "大橋（秋山川）",
+      "xz_approx": [-800, 268],
+      "photo_refs": ["t051216.jpg", "t051217.jpg", "t051218.jpg", "t051219.jpg", "t05417.jpg"],
+      "architecture": {
+        "style": "historic Art Deco reinforced concrete parapet bridge",
+        "parapet_hex": "#b4b2ac",
+        "parapet_details": "cast rectangular vertical cutout balustrade slots with weathered grey concrete rail cap & blue-green top tubular guardrail (#4b7c84)",
+        "end_piers_oyabashira": "heavy fluted concrete bridge pylons at both ends bearing vertical bronze plaque '秋山川', each crowned with a patinated verdigris-blue-green cylindrical steel lantern cap (#6d8e92) with lattice glass windows",
+        "pedestrian_sidewalk_bridge": "separate parallel steel truss-girder footbridge immediately on the SOUTH side with blue-green steel railings (#4b7c84), rust-red lower edge trim (#9e4a38), and painted terracotta-red asphalt deck (#8c423c)",
+        "riverbed_and_piers": "4 cylindrical concrete river piers standing among rows of square concrete energy-dissipating blocks in a shallow gravel-bar stream with concrete block slope revetment"
+      }
+    }
+  }
+}

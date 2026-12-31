@@ -1,0 +1,816 @@
+{
+  "schema_version": "1.0.0",
+  "surveyor": "survey-taisho-shiroyama",
+  "zone_ja": "大正通り・二条通り（若松町・相生町・朝日町）／城山公園（佐野城跡・万葉の里城山記念館・駅北口）／上台町・七軒町",
+  "photos_inspected_count": 42,
+  "photos_inspected": {
+    "ref_photos": [
+      "shiroyama_kinennkan.jpg",
+      "shiroyama_karabori.jpg",
+      "shiroyama_wiki.jpg",
+      "ortho_shiroyama.jpg"
+    ],
+    "wikimedia": [
+      "Sano_Shiroyama_Park.JPG",
+      "JREast-Ryomo-line-Sano-station-entrance-shiroyamakoenguchi-20210921-104839.jpg",
+      "JR_East_Tobu_Railway_Sano_Station_Shiroyama_Park_Exit.jpg",
+      "_JR_20260314-P1080989.jpg",
+      "Sano-eki-1.jpg"
+    ],
+    "lite_sano_html": [
+      "t05518.jpg"
+    ],
+    "sano6_html": [
+      "t05601.jpg", "t05602.jpg", "t05603.jpg", "t05604.jpg", "t05605.jpg",
+      "t05606.jpg", "t05607.jpg", "t05608.jpg", "t05609.jpg", "t05610.jpg",
+      "t05611.jpg", "t05612.jpg", "t05613.jpg", "t05614.jpg", "t05615.jpg",
+      "t05616.jpg"
+    ],
+    "sano1_html": [
+      "t05101.jpg", "t05102.jpg", "t05103.jpg", "t05104.jpg", "t05105.jpg",
+      "t05106.jpg", "t05107.jpg", "t05108.jpg", "t05109.jpg", "t05110.jpg",
+      "t05111.jpg", "t05112.jpg", "t05113.jpg", "t05114.jpg", "t05115.jpg",
+      "t05116.jpg"
+    ]
+  },
+  "landmark_corrections": {
+    "sano_station_north_exit": {
+      "name": "佐野駅自由通路 城山公園口（北口）",
+      "current_defect": "src/world/landmarks.js lines 2036-2086 builds a flat box hall with flat roof slab and navy blue '#2b4a66' sign instead of the real two-tier curved-arch + asymmetric mono-slope silver metal portal opening directly onto the raised Sannomaru lawn with a white striped signboard.",
+      "center": { "x": 4.5, "z": -102.6 },
+      "grade_opening_note": "Because Shiroyama Park (三の丸) rises above the rail corridor, the north exit bridge walks out almost level onto the pink-beige interlocking block apron and green turf runner of the park lawn. Only the east flank has an exterior stair/ramp down toward the east street/rotary.",
+      "architecture": {
+        "lower_canopy": {
+          "type": "curved_barrel_arch_canopy",
+          "span_w_x": 9.2,
+          "depth_z": 4.8,
+          "arch_rise": 1.05,
+          "roof_hex": "#7f858b",
+          "standing_seam_hex": "#5d6369",
+          "soffit_hex": "#a8afb5",
+          "soffit_roughness": 0.32,
+          "soffit_metalness": 0.65
+        },
+        "upper_wing_roof": {
+          "type": "asymmetric_monoslope_wing",
+          "span_w_x": 10.8,
+          "depth_z": 8.2,
+          "high_edge_side": "east (+X)",
+          "slope_drop_x": 1.45,
+          "fascia_thickness": 0.42,
+          "roof_hex": "#7a8086",
+          "fascia_hex": "#5e646a",
+          "soffit_hex": "#b7bcc1"
+        },
+        "signboard": {
+          "position_relative": "mounted directly atop curved canopy front edge, supported by twin thin dark-steel struts",
+          "width": 5.8,
+          "height": 0.96,
+          "bg_hex": "#f2f4f5",
+          "border_hex": "#4a5056",
+          "text_left": "佐野駅自由通路",
+          "text_left_hex": "#282e34",
+          "stripe_left_hex": "#1e8a5e",
+          "stripe_left_style": "diagonal parallel green stripes",
+          "stripe_right_hex": "#c82e46",
+          "stripe_right_style": "diagonal parallel crimson/red stripes",
+          "text_right": "城山公園口",
+          "text_right_sub": "Exit"
+        },
+        "vestibule": {
+          "curtain_wall": "floor-to-ceiling clear glass with white aluminum vertical mullions (~0.95m spacing) and twin slender round silver steel columns (r=0.11m) at each corner",
+          "west_wall_top_vents": "horizontal metallic louver bands occupying upper 1.1m above glass on west flank",
+          "handrails": "dual brushed stainless tubular rails along both inner flanks",
+          "interior_sign": "orange hanging directional board '#d97824' reading '南口方面 ↑ / 東武線 / JR線'",
+          "tactile_paving": "yellow tactile strip '#d8b63a' along left/east entry edge turning west into concourse",
+          "barrier_gate": "stainless steel tubular U-frame gate (w=1.8m, h=0.95m) mounted on two tapered grey concrete cone footings at the left/east threshold",
+          "apron_paving": "pink-beige interlocking block apron '#c9b3a3'",
+          "turf_runner": "green ribbed artificial turf mat runner (~2.8m wide) extending straight north from the exit onto the park lawn"
+        }
+      },
+      "source_photos": [
+        "JREast-Ryomo-line-Sano-station-entrance-shiroyamakoenguchi-20210921-104839.jpg",
+        "JR_East_Tobu_Railway_Sano_Station_Shiroyama_Park_Exit.jpg",
+        "_JR_20260314-P1080989.jpg",
+        "Sano-eki-1.jpg",
+        "t05518.jpg"
+      ]
+    },
+    "shiroyama_sannomaru": {
+      "name": "城山公園 三の丸広場（佐野城址碑・鐘楼・園路入口）",
+      "bounds_approx": { "x_min": -32.0, "x_max": 28.0, "z_min": -160.0, "z_max": -105.0 },
+      "discovered_features": [
+        {
+          "feature": "dark_tiled_bell_pavilion",
+          "name": "三の丸 東側 鐘楼（木造瓦葺き四柱鐘楼堂）",
+          "approx_pos": { "x": 16.5, "z": -128.0 },
+          "description": "4-post open dark-timber belfry pavilion on the east edge of the Sannomaru lawn with a traditional curved irimoya dark ibushi-kawara tiled roof (#363b40), heavy ridge tiles, exposed corner rafters, and horizontal tie-beam frame — clearly visible on the far right of t05518.jpg.",
+          "dims_m": { "w": 4.2, "d": 4.2, "eave_h": 2.9, "ridge_h": 5.3 },
+          "source_photos": ["t05518.jpg"]
+        },
+        {
+          "feature": "cherry_tree_granite_seat_ring",
+          "name": "多幹桜の木と御影石丸/角型ベンチ群",
+          "approx_pos": { "x": -9.5, "z": -122.0 },
+          "description": "Large multi-trunk deciduous cherry tree on a circular grey concrete pad encircled by 6-7 rough-cut pale grey granite block seats (~0.55m wide x 0.45m high).",
+          "source_photos": ["t05518.jpg"]
+        },
+        {
+          "feature": "terracotta_planter_row",
+          "name": "三の丸北縁 プランター列",
+          "description": "Line of ~8 low rectangular terracotta planters spaced evenly along the north edge of the grassy/dormant-turf lawn facing Shiroyama Kinenkan.",
+          "source_photos": ["t05518.jpg"]
+        },
+        {
+          "feature": "sannomaru_entrance_monument",
+          "name": "史跡 佐野城址 石碑・木製案内板・車止め",
+          "approx_pos": { "x": 8.0, "z": -146.0 },
+          "description": "Exposed-aggregate concrete park ramp flanked on left by a tall square white stone monument engraved vertically '史跡 佐野城址', centered silver tubular pipe bollard gate ('バイク等進入禁止'), low yellow-green tubular park guard fence (#8ca338), and on right a dark-brown roofed wooden park map signboard (高札風案内板).",
+          "source_photos": ["Sano_Shiroyama_Park.JPG", "shiroyama_wiki.jpg"]
+        },
+        {
+          "feature": "lawn_ground_color",
+          "description": "Dormant winter-brown mixed with patchy olive-green grass (#8f8862 / #5f7245), not neon bright green.",
+          "source_photos": ["t05518.jpg", "ortho_shiroyama.jpg"]
+        },
+        {
+          "feature": "stone_bollard_path",
+          "description": "Pale grey paved ramp ascending north-west from Sannomaru toward Shiroyama Kinenkan, lined with short white/grey stone bollards.",
+          "source_photos": ["t05518.jpg", "ortho_shiroyama.jpg"]
+        }
+      ]
+    },
+    "shiroyama_kinenkan": {
+      "building_id": 53,
+      "chunk": "-1_-1",
+      "name": "万葉の里・城山記念館",
+      "cx": -4.68,
+      "cz": -186.37,
+      "ground_y": 15.99,
+      "footprint_approx_m": { "w_east_west": 24.4, "d_north_south": 40.8 },
+      "rotation_y_rad": 0.188,
+      "current_defect": "CRITICAL ORIENTATION BUG in src/world/landmarks.js lines 3778-3820: the 4 round portico columns, glass lobby, flat soffit, triangular lattice gable dormer, pink granite name plaque, and azaleas are all placed on the SOUTH (+Z) gable end! Real ortho_shiroyama.jpg + t05518.jpg + shiroyama_kinennkan.jpg prove the ridge runs N-S and the main columned entrance portico + triangular lattice dormer face WEST (-X) onto the curved paved forecourt plaza, while the South (+Z) face is a gabled end wall with two large rectangular windows visible from the Sannomaru lawn.",
+      "architecture": {
+        "roof": {
+          "type": "standing_seam_gabled_with_west_dormer",
+          "ridge_axis": "N-S (local Z)",
+          "body_height_m": 4.2,
+          "ridge_height_m": 7.6,
+          "pitch_deg": 18,
+          "roof_hex": "#2e4e44",
+          "eave_fascia_verdigris_hex": "#2f6b55",
+          "standing_seam_note": "Dark weathered olive-bronze/verdigris patina copper standing-seam sheets with brighter teal-green oxidized copper fascia edge & dormer trim."
+        },
+        "entrance_dormer_west": {
+          "facing": "-X (west onto curved interlocking block plaza)",
+          "type": "triangular_gable_dormer_chidorihafu",
+          "width_m": 7.8,
+          "height_m": 2.35,
+          "infill": "dark brown square wooden lattice grid '#3d2f24' recessed behind verdigris-green gable bargeboards '#3c7a62'"
+        },
+        "portico_west": {
+          "column_count": 4,
+          "column_shape": "thick round rough-aggregate granite columns (r=0.30m, h=4.1m, '#aba598')",
+          "column_spacing_m": 4.8,
+          "soffit_hex": "#d8d4c8",
+          "soffit_depth_m": 3.8,
+          "walls_hex": "#c8c2b4",
+          "walls_material": "light beige square ceramic tile grid",
+          "lobby_doors": "wide dark-bronze aluminum-framed sliding glass doors with side transom panels",
+          "left_wing_windows": "two vertical narrow dark-framed rectangular windows",
+          "vending_machine": "blue 'Asahi' beverage vending machine tucked inside portico right of main doors"
+        },
+        "south_gable_wall": {
+          "facing": "+Z (visible rising above pines from Sannomaru exit in t05518.jpg)",
+          "details": "beige tile wall, low gabled verdigris roof profile, two broad dark-framed lobby/hall windows, overhanging timber balcony/guardrail edge along slope"
+        },
+        "forecourt": {
+          "paving": "fan/curved pale grey interlocking concrete blocks '#d2cfc6'",
+          "name_plaque": "low horizontal pinkish-granite carved slab '#c2a69c' reading '万葉の里 城山記念館' centered in front of the columns (NOT a tall wooden board)",
+          "landscaping": [
+            "Sculpted multi-branch Japanese black pine tree (松) on south-west corner above a rounded dark-green azalea mound (ツツジ)",
+            "Vibrant magenta blooming azalea bushes ('#c83c7a') along approach",
+            "Vintage black cast-iron gas-lantern-style park lamps ('#202426') with hexagonal clear glass lanterns"
+          ]
+        }
+      },
+      "source_photos": [
+        "shiroyama_kinennkan.jpg",
+        "ortho_shiroyama.jpg",
+        "t05518.jpg",
+        "Sano_Shiroyama_Park.JPG"
+      ]
+    },
+    "shiroyama_horikiri_and_ninomaru": {
+      "name": "本丸・二の丸間の堀切（空堀）・木橋と松翠園（円形池）",
+      "horikiri_bridge_pos": { "x": 9.78, "z": -269.86 },
+      "ninomaru_round_pond_pos": { "x": -14.1, "z": -258.4, "note": "Visible clearly in ortho_shiroyama.jpg directly west of the Horikiri bridge; GSI id=4388 sits adjacent." },
+      "current_defect": "Current landmarks.js renders two thin tilted boxes instead of a deep V-cut dry moat trench with dark dirt walking trail, stone curbing, and overhanging maple/cherry canopy.",
+      "horikiri_spec": {
+        "moat_orientation": "E-W trench separating Ninomaru (south) and Honmaru (north)",
+        "top_width_m": 8.5,
+        "depth_m": 3.4,
+        "bottom_trail": "packed dark grey-brown earth/gravel path '#5c554c' bordered by rough stone curbing",
+        "banks": "steep earthen grass/leaf-litter banks '#4f4a3c' covered with overhanging Japanese maple (モミジ), broadleaf & cherry trees (lower trunks wrapped in protective netting/fabric)",
+        "timber_bridge": {
+          "direction": "N-S crossing above trench",
+          "width_m": 2.9,
+          "length_m": 10.5,
+          "deck_hex": "#5e4635",
+          "rail_height_m": 1.08
+        }
+      },
+      "source_photos": ["shiroyama_karabori.jpg", "ortho_shiroyama.jpg"]
+    },
+    "shiroyama_honmaru_kitademaru": {
+      "name": "本丸（土塁・広場）・北出丸展望あずまや",
+      "honmaru_clearing": {
+        "approx_center": { "x": 0.0, "z": -315.0 },
+        "surface": "wide exposed sandy-ochre compacted earth clearing '#b8a98d' surrounded by pine/cherry woods (clearly visible in ortho_shiroyama.jpg)",
+        "gazebo_id": 4488,
+        "gazebo_pos": { "x": -11.7, "z": -300.7, "y": 19.66 },
+        "stone_wall_rim": "battered grey rough-hewn ashlar/fieldstone ishigaki accents around upper Honmaru slopes"
+      },
+      "kitademaru_gazebo": {
+        "building_id": 1582,
+        "chunk": "0_-3",
+        "cx": 38.9,
+        "cz": -449.2,
+        "y": 14.37,
+        "roof_shape": "hexagonal_sage_green_copper_double_tier",
+        "note": "Confirmed octagonal/hexagonal green roof directly visible at far north hilltop in ortho_shiroyama.jpg."
+      },
+      "source_photos": ["ortho_shiroyama.jpg"]
+    },
+    "sano_ekimae_koban": {
+      "building_id": 1492,
+      "chunk": "0_0",
+      "name": "佐野警察署 佐野駅前交番",
+      "cx": 65.9,
+      "cz": 39.5,
+      "y": -1.52,
+      "current_defect": "GSI data marks roof='flat' and wallHex='#eaeae6', whereas real photos show a pale warm-cream RC 2F building with a pitched GABLE roof (切妻) and a distinctive open 2F covered balcony/loggia supported by twin square columns!",
+      "architecture": {
+        "levels": 2,
+        "height_m": 7.1,
+        "roof": "gabled",
+        "roof_hex": "#5f6266",
+        "wall_hex": "#dad0c2",
+        "upper_floor_loggia": "open 2F front covered porch/balcony facing Taisho-dori (north) with twin square concrete columns and solid pale panel railing",
+        "ground_floor": "wide white-framed sliding glass entrance doors with dark lettering '佐野駅前交番' across lintel",
+        "props": "parked white police scooter, low concrete hedge planter along east alley side, white wire fence"
+      },
+      "source_photos": ["t05601.jpg", "t05602.jpg", "t05611.jpg", "t05616.jpg"]
+    },
+    "sano_church": {
+      "building_ids": [466, 4621],
+      "chunk": "-1_2",
+      "name": "日本キリスト教団 佐野教会",
+      "cx": -102.6,
+      "cz": 559.8,
+      "bell_tower_cx": -105.4,
+      "bell_tower_cz": 573.0,
+      "note": "Verified exact world coordinates and GSI IDs inside z<=820 (id=466 main sanctuary, id=4621 hero='sano_church' front tower/wing). No direct street photo exists in sano1.html/sano6.html/lite-sano.html caches; keep existing hero builder geometry without inventing unseen photo details."
+    },
+    "sano_shi_station_reference": {
+      "name": "東武佐野線 佐野市駅（参考・南端境界外）",
+      "note": "Photos t05101-t05106 show Tobu Sano-shi Station (1F wide hipped mossy-grey slate roof, cream wall '#d8d5cc', white/blue Tobu fascia sign '佐野市駅 TI-33', covered green corrugated entrance awning, red Coca-Cola billboard, wooden-truss island platform canopy with sky-blue column bases). Located south of map bound zMax=821.1 (~z=900+)."
+    }
+  },
+  "railway_crossings": [
+    {
+      "id": "rc_01",
+      "name": "東武佐野線 踏切（堀米・北西端）",
+      "x": -209.05,
+      "z": -516.15,
+      "inside_bounds": false,
+      "note": "5.7m north of zMin=-510.4; render only if track skirts edge.",
+      "line": "Tobu_Sano",
+      "road_width_m": 6.5,
+      "road_cat": "市区町村道等",
+      "rail_yaw_rad": -1.0018,
+      "road_yaw_rad": 1.5656,
+      "gate_type": "standard_bar"
+    },
+    {
+      "id": "rc_02",
+      "name": "東武佐野線 踏切（城山公園西・北）",
+      "x": -267.87,
+      "z": -310.50,
+      "inside_bounds": true,
+      "line": "Tobu_Sano",
+      "road_width_m": 6.5,
+      "road_cat": "市区町村道等",
+      "rail_yaw_rad": -1.6389,
+      "road_yaw_rad": -3.1084,
+      "gate_type": "standard_bar"
+    },
+    {
+      "id": "rc_03",
+      "name": "東武佐野線 踏切（城山公園西・中）",
+      "x": -226.99,
+      "z": -180.86,
+      "inside_bounds": true,
+      "line": "Tobu_Sano",
+      "road_width_m": 6.5,
+      "road_cat": "市区町村道等",
+      "rail_yaw_rad": -2.1939,
+      "road_yaw_rad": -1.5743,
+      "gate_type": "standard_bar"
+    },
+    {
+      "id": "rc_04",
+      "name": "東武佐野線 踏切（城山公園南西・駅西）",
+      "x": -114.94,
+      "z": -82.30,
+      "inside_bounds": true,
+      "line": "Tobu_Sano",
+      "road_width_m": 6.5,
+      "road_cat": "市区町村道等",
+      "rail_yaw_rad": -2.7437,
+      "road_yaw_rad": 2.0647,
+      "gate_type": "standard_bar"
+    },
+    {
+      "id": "rc_05",
+      "name": "JR両毛線 踏切（朝日町・西端）",
+      "x": -714.68,
+      "z": -17.28,
+      "inside_bounds": true,
+      "line": "JR_Ryomo",
+      "road_width_m": 12.8,
+      "road_cat": "市区町村道等",
+      "rail_yaw_rad": -0.0367,
+      "road_yaw_rad": -1.5656,
+      "gate_type": "wide_double_bar"
+    },
+    {
+      "id": "rc_06",
+      "name": "JR両毛線 踏切（朝日町・中）",
+      "x": -484.33,
+      "z": -25.88,
+      "inside_bounds": true,
+      "line": "JR_Ryomo",
+      "road_width_m": 6.5,
+      "road_cat": "市区町村道等",
+      "rail_yaw_rad": -0.0367,
+      "road_yaw_rad": 1.6266,
+      "gate_type": "standard_bar"
+    },
+    {
+      "id": "rc_07",
+      "name": "JR両毛線 踏切（主要県道・カワチ薬品西）",
+      "x": -345.34,
+      "z": -31.85,
+      "inside_bounds": true,
+      "line": "JR_Ryomo",
+      "road_width_m": 12.8,
+      "road_cat": "都道府県道",
+      "rail_yaw_rad": -0.0436,
+      "road_yaw_rad": -1.5272,
+      "gate_type": "wide_double_bar"
+    },
+    {
+      "id": "rc_08",
+      "name": "JR両毛線 踏切（若松町・駅西）",
+      "x": -230.66,
+      "z": -38.15,
+      "inside_bounds": true,
+      "line": "JR_Ryomo",
+      "road_width_m": 6.5,
+      "road_cat": "市区町村道等",
+      "rail_yaw_rad": -0.0698,
+      "road_yaw_rad": 1.5830,
+      "gate_type": "standard_bar"
+    },
+    {
+      "id": "rc_09",
+      "name": "JR両毛線 踏切（相生町・駅東）",
+      "x": 251.93,
+      "z": -54.48,
+      "inside_bounds": true,
+      "line": "JR_Ryomo",
+      "road_width_m": 6.5,
+      "road_cat": "市区町村道等",
+      "rail_yaw_rad": -0.0297,
+      "road_yaw_rad": -1.5289,
+      "gate_type": "standard_bar"
+    },
+    {
+      "id": "rc_10",
+      "name": "東武佐野線 踏切（北東分岐・駅東）",
+      "x": 253.45,
+      "z": -90.10,
+      "inside_bounds": true,
+      "line": "Tobu_Sano",
+      "road_width_m": 6.5,
+      "road_cat": "市区町村道等",
+      "rail_yaw_rad": 2.8554,
+      "road_yaw_rad": -1.5289,
+      "gate_type": "standard_bar"
+    },
+    {
+      "id": "rc_11",
+      "name": "JR両毛線 踏切（東端・南線）",
+      "x": 415.80,
+      "z": -60.39,
+      "inside_bounds": true,
+      "line": "JR_Ryomo",
+      "road_width_m": 6.5,
+      "road_cat": "市区町村道等",
+      "rail_yaw_rad": -0.0349,
+      "road_yaw_rad": 1.5167,
+      "gate_type": "standard_bar"
+    },
+    {
+      "id": "rc_12",
+      "name": "東武佐野線 踏切（東端・北分岐）",
+      "x": 410.79,
+      "z": -165.41,
+      "inside_bounds": true,
+      "line": "Tobu_Sano",
+      "road_width_m": 6.5,
+      "road_cat": "市区町村道等",
+      "rail_yaw_rad": 2.8972,
+      "road_yaw_rad": 1.5237,
+      "gate_type": "standard_bar"
+    },
+    {
+      "id": "rc_13",
+      "name": "東武佐野線 踏切（上台町南・主要道路）",
+      "x": 318.99,
+      "z": 749.56,
+      "inside_bounds": true,
+      "line": "Tobu_Sano",
+      "road_width_m": 12.8,
+      "road_cat": "市区町村道等",
+      "rail_yaw_rad": -0.3456,
+      "road_yaw_rad": 1.1781,
+      "gate_type": "wide_double_bar",
+      "note": "Primary crossing near 上台町 / Tobu Sano-shi Station approach (rail 21-24 is Tobu Sano Line southbound, mislabeled only if guessed by E-W angle)."
+    },
+    {
+      "id": "rc_14",
+      "name": "東武佐野線 踏切（上台町南東端）",
+      "x": 477.89,
+      "z": 688.42,
+      "inside_bounds": false,
+      "note": "7.0m east of xMax=470.9; omit or clamp inside edge.",
+      "line": "Tobu_Sano",
+      "road_width_m": 6.5,
+      "road_cat": "市区町村道等",
+      "rail_yaw_rad": -0.4416,
+      "road_yaw_rad": 1.6493,
+      "gate_type": "standard_bar"
+    }
+  ],
+  "railway_crossing_prop_spec": {
+    "posts": "Black & yellow diagonal-striped steel warning masts ('#f0c419' / '#1d1f22', h=4.2m, r=0.075m) placed on left & right of road on BOTH sides of tracks (4 posts per wide_double_bar crossing, 2 posts diag for standard_bar).",
+    "crossbuck": "White X-shaped saltire crossbuck ('踏切警標' black/yellow diagonal border) at h=3.2m.",
+    "warning_lights": "Pair of round black hoods with alternating red LED lenses ('#e82424' emissive pulse at night/always subtly lit) at h=2.55m, plus directional arrow LED box indicating approach direction.",
+    "barrier_arms": "Black & yellow striped telescoping barrier bars ('遮断桿', h=0.92m pivoted from yellow motorized base box), raised upright at rest (angled ~80deg) or periodically lowered with gentle amber bell sound when a train passes!",
+    "deck_mat": "Dark charcoal concrete/timber flangeway crossing planks ('踏切渡り板') flush across the road width between rails, bordered by white stop-lines 4m before each gate.",
+    "emergency_box": "Compact bright-yellow emergency button cabinet ('非常ボタン') on post at h=1.2m."
+  },
+  "building_id_overrides": {
+    "53": {
+      "chunk": "-1_-1",
+      "name": "万葉の里・城山記念館",
+      "hero": "shiroyama_kinenkan",
+      "archId": 11,
+      "levels": 1,
+      "h": 7.6,
+      "roof": "gabled",
+      "wallHex": "#c8c2b4",
+      "roofHex": "#2e4e44",
+      "source_photo": "shiroyama_kinennkan.jpg",
+      "notes": "See landmark_corrections.shiroyama_kinenkan for mandatory WEST (-X) portico + lattice dormer fix."
+    },
+    "1582": {
+      "chunk": "0_-3",
+      "name": "北出丸 展望あずまや（東屋）",
+      "hero": "shiroyama_kitademaru",
+      "archId": 10,
+      "levels": 1,
+      "h": 5.8,
+      "roof": "hipped",
+      "wallHex": "#5a4332",
+      "roofHex": "#587266",
+      "source_photo": "ortho_shiroyama.jpg"
+    },
+    "1492": {
+      "chunk": "0_0",
+      "name": "佐野警察署 佐野駅前交番",
+      "archId": 6,
+      "levels": 2,
+      "h": 7.1,
+      "roof": "gabled",
+      "wallHex": "#dad0c2",
+      "roofHex": "#5f6266",
+      "source_photo": "t05601.jpg",
+      "notes": "Pitched gable roof (overrides GSI flat!), open 2F covered balcony with twin columns, white police scooter."
+    },
+    "2657": {
+      "chunk": "0_0",
+      "name": "大正通り入口角 伝統町家商店",
+      "archId": 2,
+      "levels": 2,
+      "h": 6.8,
+      "roof": "gabled",
+      "wallHex": "#5e6875",
+      "roofHex": "#42484d",
+      "source_photo": "t05601.jpg",
+      "notes": "Blue-grey plastered 2F corner machiya immediately west of koban with dark kawara roof and dark wood ground-floor shopfront."
+    },
+    "3171": {
+      "chunk": "0_0",
+      "name": "てら岡（有）駅前物件情報センター",
+      "archId": 5,
+      "levels": 2,
+      "h": 6.9,
+      "roof": "flat",
+      "wallHex": "#c26a6d",
+      "roofHex": "#8a8d8e",
+      "awning": "#9e2b33",
+      "signText": "駅前物件情報センター",
+      "source_photo": "t05601.jpg",
+      "notes": "Dusty-pink/terracotta 2F panel-clad commercial building with grey west/east side wall, blue-and-white tenant sign bands, small dark-red awnings."
+    },
+    "1009": {
+      "chunk": "0_0",
+      "name": "（有）飯野商店 / KAIRIN予備校ビル",
+      "archId": 5,
+      "levels": 3,
+      "h": 11.4,
+      "roof": "flat",
+      "wallHex": "#b992a0",
+      "roofHex": "#7d797e",
+      "signText": "KAIRIN予備校",
+      "source_photo": "t05602.jpg",
+      "notes": "4-band/3-story mauve-pink tiled RC corner building facing station plaza with prominent green rooftop billboard 'KAIRIN予備校' ('#1f6b56') and green vertical blade sign '開倫塾'."
+    },
+    "1738": {
+      "chunk": "0_0",
+      "name": "小暮食堂（小暮直営食堂）",
+      "archId": 3,
+      "levels": 2,
+      "h": 6.8,
+      "roof": "flat",
+      "wallHex": "#d0cdc6",
+      "roofHex": "#727578",
+      "signText": "さしみ定食 小暮食堂",
+      "source_photo": "t05601.jpg",
+      "notes": "Weathered off-white concrete 2F kanban-kenchiku corner diner with blue signboard, white vending machine, navy 'お食事' noren on side alley (t05611)."
+    },
+    "422": {
+      "chunk": "0_0",
+      "name": "大正通り ゆう美容室・隣接商店",
+      "archId": 2,
+      "levels": 2,
+      "h": 6.8,
+      "roof": "gabled",
+      "wallHex": "#e6e2da",
+      "roofHex": "#1c4868",
+      "source_photo": "t05604.jpg",
+      "notes": "Iconic white stucco facade with glazed blue Spanish-style kawara mansard eaves ('#1c4868') and twin arched dark-framed windows."
+    },
+    "2035": {
+      "chunk": "0_0",
+      "name": "大正通り アマゾンカバン店・こぐれ周辺看板建築",
+      "archId": 3,
+      "levels": 2,
+      "h": 7.0,
+      "roof": "flat",
+      "wallHex": "#dcdad3",
+      "roofHex": "#7d8080",
+      "awning": "#2d5f94",
+      "source_photo": "t05603.jpg",
+      "notes": "Flat white kanban-kenchiku facades with corrugated shutters, blue/white striped roll-down canvas awning over glass display cases, maroon vertical blade sign."
+    },
+    "1410": {
+      "chunk": "0_0",
+      "name": "大正通り 北側看板建築（ラ・ネージュ / 安西食料品店並び）",
+      "archId": 3,
+      "levels": 2,
+      "h": 7.0,
+      "roof": "flat",
+      "wallHex": "#d8d4cc",
+      "roofHex": "#767570",
+      "awning": "#c83c2e",
+      "signText": "安西食料品店",
+      "source_photo": "t05605.jpg",
+      "notes": "Weathered rusty-tan sheet-metal fascia ('#9e7c58') with bold white lettering, open produce storefront + red Coca-Cola vending machine + projecting red 'フジパン' sign + neighboring green/red/white striped cafe awning."
+    },
+    "532": {
+      "chunk": "0_0",
+      "name": "大正通り 南側靴店（赤い傾斜テント庇）",
+      "archId": 2,
+      "levels": 2,
+      "h": 6.6,
+      "roof": "gabled",
+      "wallHex": "#d8cfc2",
+      "roofHex": "#525558",
+      "awning": "#9a5c54",
+      "source_photo": "t05606.jpg",
+      "notes": "Deep dusty-red sloped vinyl canopy ('良い品を安く売る店') adjacent to dark tiled kawara eaves."
+    },
+    "863": {
+      "chunk": "0_0",
+      "name": "矢沢本店（うなぎ）",
+      "archId": 1,
+      "levels": 2,
+      "h": 7.2,
+      "roof": "gabled",
+      "wallHex": "#e6e2d8",
+      "roofHex": "#5b5854",
+      "source_photo": "t05607.jpg",
+      "notes": "White board-and-batten gable 2F hall with dark timber trim framing + dark brown vertical wood-plank 1F annex displaying traditional menu posters."
+    },
+    "567": {
+      "chunk": "0_0",
+      "name": "クレープ・ドリンク ブローニュの森",
+      "archId": 2,
+      "levels": 1,
+      "h": 4.2,
+      "roof": "shed",
+      "wallHex": "#cdd7d5",
+      "roofHex": "#c8cbc8",
+      "awning": "#e8eae6",
+      "signText": "CREPE・DRINK ブローニュの森",
+      "source_photo": "t05608.jpg",
+      "notes": "1F pale-mint horizontal clapboard storefront with oversized white curved-top vinyl awning canopy featuring green tree emblem."
+    },
+    "1181": {
+      "chunk": "0_0",
+      "name": "二条通り 飲み屋街コーナー（居酒屋パブ あいりん）",
+      "archId": 2,
+      "levels": 2,
+      "h": 6.9,
+      "roof": "flat",
+      "wallHex": "#d4ccc0",
+      "roofHex": "#66625c",
+      "source_photo": "t05613.jpg",
+      "notes": "Retro weathered stucco/dark timber 2F izakaya block with vertical pole signs ('愛鈴'), arched dark-framed windows, ivy vines."
+    },
+    "3701": {
+      "chunk": "0_0",
+      "name": "二条通り 南路地 木造町家（白鶴 田舎・酒処 関所）",
+      "archId": 2,
+      "levels": 2,
+      "h": 6.8,
+      "roof": "gabled",
+      "wallHex": "#3d332d",
+      "roofHex": "#54585c",
+      "awning": "#1d6db0",
+      "source_photo": "t05615.jpg",
+      "notes": "Charred-dark weathered shitami-ita horizontal wood-plank 2F machiya with silver kawara tiles and bright blue corrugated metal eaves ('#1d6db0')."
+    },
+    "3796": {
+      "chunk": "0_0",
+      "name": "レップ・カフェ（二条通り周辺）",
+      "archId": 2,
+      "levels": 2,
+      "h": 6.9,
+      "roof": "flat",
+      "wallHex": "#e6dfd3",
+      "roofHex": "#747d7d",
+      "source_photo": "t05614.jpg"
+    },
+    "4101": {
+      "chunk": "0_0",
+      "name": "喫茶.903（きっさ.くまさん）",
+      "archId": 2,
+      "levels": 2,
+      "h": 6.4,
+      "roof": "flat",
+      "wallHex": "#dfd4c0",
+      "roofHex": "#949894",
+      "source_photo": "t05614.jpg"
+    },
+    "109": {
+      "chunk": "0_0",
+      "name": "ホテルセレクトイン佐野駅前",
+      "archId": 8,
+      "levels": 5,
+      "h": 17.5,
+      "roof": "flat",
+      "wallHex": "#dedad0",
+      "roofHex": "#7c7e80",
+      "signText": "ホテルセレクトイン",
+      "source_photo": "t05615.jpg",
+      "notes": "Tall pale off-white/grey box tower clearly visible rising above Nijo-dori alley in t05615.jpg top-right with bright yellow rooftop fascia sign ('#ecd43c') and dark green lettering 'ホテルセレクトイン'."
+    },
+    "13": {
+      "chunk": "-2_0",
+      "name": "ホテルサンルート佐野",
+      "archId": 6,
+      "levels": 6,
+      "h": 21.8,
+      "roof": "flat",
+      "wallHex": "#dedcd4",
+      "roofHex": "#6e7276",
+      "source_photo": "ortho_only_verified_in_chunks",
+      "notes": "Large 50.9x34.0m 6F business hotel west of station (chunk -2_0)."
+    },
+    "2": {
+      "chunk": "-2_-1",
+      "name": "カワチ薬品 佐野朝日店",
+      "archId": 7,
+      "levels": 1,
+      "h": 7.1,
+      "roof": "flat",
+      "wallHex": "#eff1ec",
+      "roofHex": "#90928e",
+      "awning": "#1f6fb2",
+      "source_photo": "ortho_only_verified_in_chunks",
+      "notes": "Big-box roadside drugstore 37.4x69.9m in Asahi-cho (-2_-1) right beside JR Ryomo Line; crisp white ALC walls, blue/red drugstore fascia band, wide glass entry + rooftop HVAC units."
+    },
+    "466": {
+      "chunk": "-1_2",
+      "name": "日本キリスト教団 佐野教会（礼拝堂）",
+      "archId": 10,
+      "hero": "sano_church",
+      "levels": 2,
+      "h": 7.5,
+      "roof": "gabled",
+      "wallHex": "#dfd7c7",
+      "roofHex": "#4d5258",
+      "notes": "Paired with id=4621 (tower/front wing) inside z<=820."
+    },
+    "4621": {
+      "chunk": "-1_2",
+      "name": "日本キリスト教団 佐野教会（鐘塔棟）",
+      "archId": 10,
+      "hero": "sano_church",
+      "levels": 2,
+      "h": 7.8,
+      "roof": "gabled",
+      "wallHex": "#dfd7c7",
+      "roofHex": "#4d5258"
+    }
+  },
+  "streetscape_spec": {
+    "taisho_dori_west_plaza_throat": {
+      "range_x": [36.6, 73.2],
+      "center_z": 25.0,
+      "carriageway_w_m": 7.6,
+      "sidewalk_each_side_m": 2.4,
+      "sidewalk_material": "grey interlocking concrete pavers '#9c9d9f' with granite tactile strips and low square stone bollard lamps",
+      "streetlamps": "dark-green vintage gas-lantern-style streetlamps ('#264038', h=4.4m)",
+      "planters": "small terracotta sidewalk flower planters spaced outside shops",
+      "source_photos": ["t05601.jpg", "t05602.jpg", "t05616.jpg"]
+    },
+    "taisho_dori_retro_shopping_street": {
+      "range_x": [73.2, 230.0],
+      "center_z": 23.0,
+      "carriageway_w_m": 4.4,
+      "sidewalk_each_side_m": 0.0,
+      "edges": "flush concrete slab storm gutters (側溝, ~0.4m wide) on both sides; zero raised curb/sidewalk",
+      "streetlamps": {
+        "style": "iconic_taisho_cube_box_lantern",
+        "pole_hex": "#dfe2e4",
+        "pole_height_m": 4.8,
+        "arm_shape": "graceful semicircular gooseneck tubular steel arch",
+        "lantern_shape": "hanging translucent white acrylic cube box (~0.42m x 0.42m x 0.42m) suspended from arch tip",
+        "sub_sign": "small vertical white rectangular shop-name plate mounted below arm bend",
+        "spacing_m": 13.0,
+        "sides": "both sides staggered"
+      },
+      "overhead_utilities": "dense concrete utility poles with pole-mounted transformers & criss-crossing overhead power/telecom lines",
+      "shopfront_clutter": [
+        "corrugated grey steel shutters",
+        "striped canvas roll-down awnings (blue/white, green/white, red/green/white)",
+        "red Coca-Cola & white vending machines",
+        "wooden/cardboard produce display crates on sidewalk edge",
+        "vertical backlit shop blade signs ('中塚仏具店', '酒亭 姫路', 'フジパン', '産経新聞', '下野新聞')"
+      ],
+      "source_photos": ["t05603.jpg", "t05604.jpg", "t05605.jpg", "t05606.jpg", "t05607.jpg", "t05608.jpg", "t05609.jpg", "t05610.jpg"]
+    },
+    "nijo_dori_izakaya_alley": {
+      "center_z_range": [57.0, 66.0],
+      "carriageway_w_m": 3.8,
+      "south_side_alleys_w_m": 2.6,
+      "streetlamps": "vintage brown-bronze curved gooseneck poles with wide saucer-hat shade lamps",
+      "atmosphere": "compact Showa nightlife alley with vertical backlit izakaya/snack blade signs ('あいりん', '愛鈴', 'ひまわり', 'なみ子', '三岩', '白鶴 田舎', '関所', '金鈴'), red paper chochin lanterns (赤提灯), lattice screens, rusted corrugated tin fences, ivy-covered stucco walls, and small gravel/paved side-lot parking spaces with '専用駐車場' boards.",
+      "source_photos": ["t05611.jpg", "t05612.jpg", "t05613.jpg", "t05614.jpg", "t05615.jpg"]
+    },
+    "edo_kaido_shichiken_kamidai": {
+      "zone": "七軒町・上台町 (sano1.html reference style for local shopping corridors inside z<=820)",
+      "carriageway_w_m": 7.0,
+      "center_line": "solid orange centerline ('#d88c24') + white diamond crosswalk-ahead markings",
+      "edges": "flush grey concrete storm gutters (~0.5m) with occasional pedestrian curbs",
+      "streetlamps": {
+        "style": "twin_globe_white_frosted_balls",
+        "pole_hex": "#7f483a",
+        "pole_note": "dark rust-brown tubular poles with dual white frosted spherical globes mounted on short curved twin brackets",
+        "spacing_m": 22.0
+      },
+      "signature_details": [
+        "Light-blue painted concrete block walls ('#7cc2d1') enclosing school/sports fields (呑竜サッカー場 style) with dark green tall ball-stop netting",
+        "Mix of dark-timber 2F machiya, corrugated silver ribbed kanban-kenchiku, weathered mosaic-tile 2F shophouses ('アルプス商会/コニカカメラ'), brown tiled-mansard butcher fascia ('MEAT SHOP おくざわ'), red JP postboxes ('〒') outside small flat-roofed neighborhood post offices",
+        "Side streets (上台町) narrow to ~5.2m asphalt with white edge lines, block walls, utility poles, and open distant mountain silhouettes"
+      ],
+      "source_photos": ["t05107.jpg", "t05108.jpg", "t05109.jpg", "t05110.jpg", "t05111.jpg", "t05112.jpg", "t05113.jpg", "t05114.jpg", "t05115.jpg", "t05116.jpg"]
+    }
+  }
+}

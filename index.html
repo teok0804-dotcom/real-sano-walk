@@ -6,10 +6,10 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <title>Real Sano Walk｜栃木県佐野市 3D街歩き＆実在店舗ガイド</title>
+    <title>Real Sano Walk｜栃木県佐野市 3D街歩き</title>
     <meta
       name="description"
-      content="国土地理院の基盤地図情報・標高データとOpenStreetMapで栃木県佐野市の中心市街地（佐野駅・市役所・例幣使街道・佐野厄除け大師・城山公園）と実在のお店・名所を再現したスマホ対応3D街歩きガイド。"
+      content="国土地理院の基盤地図情報・標高データとOpenStreetMapで栃木県佐野市の中心市街地（佐野駅・市役所・例幣使街道・佐野厄除け大師・城山公園）の街並みを再現したスマホ対応3D街歩き。"
     />
     <meta name="theme-color" content="#1a212b" />
     <link
@@ -26,7 +26,7 @@
 
       <canvas id="game-canvas" aria-label="栃木県佐野市 3D街歩き画面"></canvas>
 
-      <!-- Top-Left: Title, Live 2D Real-Map Minimap & Proximity Shop Card -->
+      <!-- Top-Left: Title & Clean Architectural 2D Street/Rail Minimap -->
       <header id="hud-top-left">
         <div class="brand-lockup">
           <h1 class="brand-title">Real Sano Walk</h1>
@@ -35,23 +35,8 @@
 
         <section id="minimap-card" aria-label="現在地ミニマップ（タップで詳細・広域切替）">
           <canvas id="minimap-canvas" width="152" height="132"></canvas>
-          <div id="minimap-location">佐野駅南口 駅前通り</div>
+          <div id="minimap-location">若松町 · 佐野駅南口広場</div>
         </section>
-
-        <!-- Live Proximity Real Shop Promotion Card (within 28m) -->
-        <article id="poi-spot-card" class="is-hidden" aria-live="polite" aria-label="近くのお店・名所ガイド">
-          <div class="poi-spot-top">
-            <span id="poi-spot-cat" class="poi-cat-pill">佐野らーめん</span>
-            <span id="poi-spot-dist" class="poi-dist-badge">12m</span>
-          </div>
-          <h2 id="poi-spot-name" class="poi-spot-name"></h2>
-          <p id="poi-spot-addr" class="poi-spot-addr"></p>
-          <p id="poi-spot-desc" class="poi-spot-desc"></p>
-          <div class="poi-spot-footer">
-            <span class="poi-spot-hint">タップで注目</span>
-            <button type="button" id="poi-spot-open-dir" class="poi-spot-dir-btn">一覧で見る</button>
-          </div>
-        </article>
       </header>
 
       <!-- Top-Right: Clock & Optional Desktop Key Hints -->
@@ -110,7 +95,7 @@
         </div>
 
         <div class="utility-dock">
-          <button type="button" id="btn-dest" class="dock-pill-btn highlight">お店・行き先</button>
+          <button type="button" id="btn-dest" class="dock-pill-btn highlight">行き先</button>
           <button type="button" id="btn-time" class="dock-pill-btn" aria-label="時間帯切替">
             <span id="btn-time-label">昼</span>
           </button>
@@ -121,17 +106,13 @@
         </div>
       </nav>
 
-      <!-- Real Shop & Fast-Travel Directory Modal -->
+      <!-- Clean Street & Area Viewpoint Switcher Modal -->
       <div id="modal-destinations" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dest-sheet-title">
-        <div class="sheet-panel sheet-panel-dir">
+        <div class="sheet-panel">
           <div class="sheet-header">
-            <div class="sheet-title-wrap">
-              <h2 id="dest-sheet-title" class="sheet-title">お店・行き先を選ぶ</h2>
-              <span id="dest-count-label" class="sheet-count">主要エリア 5件</span>
-            </div>
+            <h2 id="dest-sheet-title" class="sheet-title">場所を選ぶ</h2>
             <button type="button" id="btn-close-dest" class="sheet-close-btn">閉じる</button>
           </div>
-          <div id="dest-filter-bar" class="filter-chip-bar" role="tablist" aria-label="カテゴリ絞り込み"></div>
           <div id="destinations-list" class="dest-grid"></div>
         </div>
       </div>
@@ -186,8 +167,7 @@
           </div>
 
           <p class="credit-note">
-            出典：国土地理院 基盤地図情報（最適化ベクトルタイル・5m/10m標高タイル）および OpenStreetMap contributors。<br />
-            ※実在店舗・施設情報は公開情報をもとに佐野市の街歩き紹介として構成しています。最新の営業時間等は各公式サイトをご確認ください。
+            出典：国土地理院 基盤地図情報（最適化ベクトルタイル・5m/10m標高タイル）および OpenStreetMap contributors。
           </p>
         </div>
       </div>

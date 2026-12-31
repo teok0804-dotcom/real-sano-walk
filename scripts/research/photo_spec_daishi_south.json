@@ -1,0 +1,541 @@
+{
+  "schema_version": "1.0",
+  "zone": "daishi_south",
+  "generated_by": "survey-daishi-south",
+  "coverage": [
+    "佐野厄除け大師（惣宗寺）境内一式",
+    "佐野市観光物産会館・大師通り（金井通り）",
+    "観音寺・大師庵・麺屋らっかせい・いもフライ店舗群",
+    "金井上町・金屋仲町（金仲通り）",
+    "大祝町通り（江戸街道）",
+    "天明町（日限地蔵尊・涅槃寺・仲町通り・十三屋・うおたけ・中橋付近）"
+  ],
+  "bounds_ref": {
+    "world_bounds": { "xMin": -820.7, "xMax": 470.9, "zMin": -510.4, "zMax": 821.1 },
+    "survey_focus": { "xMin": -820, "xMax": -280, "zMin": 370, "zMax": 821 },
+    "origin": { "lat": 36.3162, "lon": 139.57895 }
+  },
+  "photos_inspected": {
+    "count": 74,
+    "townphoto_sano2": [
+      "t05201.jpg", "t05202.jpg", "t05203.jpg", "t05204.jpg", "t05205.jpg",
+      "t05206.jpg", "t05207.jpg", "t05208.jpg", "t05209.jpg", "t05210.jpg",
+      "t05211.jpg", "t05212.jpg", "t05213.jpg", "t05214.jpg", "t05215.jpg",
+      "t05216.jpg", "t05217.jpg"
+    ],
+    "townphoto_sano3": [
+      "t05301.jpg", "t05302.jpg", "t05303.jpg", "t05304.jpg", "t05305.jpg",
+      "t05306.jpg", "t05307.jpg", "t05308.jpg", "t05309.jpg", "t05310.jpg",
+      "t05311.jpg", "t05312.jpg", "t05313.jpg", "t05314.jpg", "t05315.jpg",
+      "t05316.jpg", "t05317.jpg", "t05318.jpg"
+    ],
+    "townphoto_sano4": [
+      "t05401.jpg", "t05402.jpg", "t05403.jpg", "t05404.jpg", "t05405.jpg",
+      "t05406.jpg", "t05407.jpg", "t05408.jpg", "t05409.jpg", "t05410.jpg",
+      "t05411.jpg", "t05412.jpg", "t05413.jpg", "t05414.jpg", "t05415.jpg",
+      "t05416.jpg", "t05417.jpg", "t05418.jpg", "t05419.jpg"
+    ],
+    "ref_photos": [
+      "bussan.jpg", "daishi_front.jpg", "daishi_bell.jpg", "daishi_goldbell.jpg",
+      "daishi_mizuko.jpg", "daishian_ext.jpg", "kannonji.jpg", "horikoshi.jpg",
+      "jusanya.jpg", "ortho_daishi.jpg", "daishi_map.jpg", "soshuji_wiki.jpg",
+      "ra_ramen.jpg"
+    ],
+    "wikimedia": [
+      "Soshu-ji_Temple.JPG", "Soushuuji_001.jpg", "Soushuuji_002.jpg",
+      "Soushuuji_003.jpg", "Soushuuji_004.jpg",
+      "Soshu-ji_Temple_banner_cropped_.JPG",
+      "Grave_of_Tanaka_Shozo_at_Sano-Yakuyoke.jpg",
+      "Stone_statue_of_kikujido.jpg"
+    ],
+    "photo_quality_notes": [
+      "ref_photos/daishi_bell.jpg actually depicts 山門 (Sanmon gate), NOT the bell tower.",
+      "ref_photos/daishi_mizuko.jpg actually depicts 本堂 front approach (same framing as daishi_front.jpg).",
+      "ref_photos/daishian_ext.jpg is a food closeup (imofurai), horikoshi.jpg and ra_ramen.jpg are ramen bowls, jusanya.jpg is strawberry daifuku.",
+      "High-res Wikimedia Soushuuji_001..004.jpg and Soshu-ji_Temple.JPG are the authoritative references for 本堂, 水子地蔵尊堂, 金銅大梵鐘, and 聖衆倶会楽の塔."
+    ]
+  },
+  "meta_text_corrections": [
+    {
+      "target": "public/data/meta.json -> destinations[id='yakuyoke_daishi'].subtitle",
+      "current": "朱塗りの山門・黄金の鐘楼・本堂と石灯籠の参道",
+      "corrected": "黒瓦四脚門・黄金の鐘楼・金棟の本堂と石灯籠の参道",
+      "reason": "The real 山門 is dark weathered espresso keyaki wood with gold Tokugawa Aoi-mon accents, NOT vermilion (daishi_bell.jpg, t05312.jpg). The bell tower (鐘楼堂) and 水子地蔵尊堂/唐門 are vermilion."
+    }
+  ],
+  "landmark_corrections": {
+    "daishi_sanmon": {
+      "name": "佐野厄除け大師 山門（四脚門）",
+      "building_id": 3696,
+      "world_pos": { "x": -630.54, "z": 534.73 },
+      "facing": "north (-Z) onto 金井通り/大師通り",
+      "sources": ["daishi_bell.jpg", "t05312.jpg", "ortho_daishi.jpg"],
+      "current_issues_in_landmarks_js": [
+        "Lines 3153-3161: Uses oversized dark-grey CircleGeometry(0.46) medallions on the ridge face — in real life the 3 Tokugawa Aoi-mon crests are small crisp pure-GOLD circles (~0.24m radius) inset directly on the dark ridge beam.",
+        "Lines 3141-3144: Missing the signature rows of GOLD-TIPPED circular eave tiles (軒丸瓦) AND gold-capped rectangular rafter ends (垂木鼻) along both North and South eaves.",
+        "Lines 3124-3127: Real pillars are weathered square/chamfered dark keyaki with ornate GOLD bronze capital brackets and GOLD base kickplates (根巻金具), not bare cylinders.",
+        "Lines 3134-3138: Side bay wing doors lack the double-leaf dark wood plank panels with rows of small round GOLD boss studs (乳金具) and hinge straps.",
+        "Lines 3176-3191: The white vertical monument signboard (関東の三大師 佐野厄よけ大師 佐野水子地蔵尊) stands on the WEST side of the stone steles (right side when looking south at the gate from 金井通り) as a low-set slim rectangular framed board (not a towering 4.5m plaster pillar attached to the wing wall), accompanied by TWO rough grey stone steles behind a yellow steel A-frame barrier and a white twin-globe streetlamp marked 金井通り.",
+        "Line 3193: Center wooden plaque under lintel is dark carved wood with recessed gold calligraphy, subtle/unlit, NOT a glowing oversized yellow-bordered box protruding past the lintel."
+      ],
+      "target_spec": {
+        "pillars": { "shape": "chamfered_square", "color_hex": "#2e241d", "gold_kickplate_hex": "#c9a43c", "gold_capital_bracket_hex": "#d4ad3e" },
+        "roof": { "shape": "kirizuma_curved_kawara", "tile_hex": "#2e353b", "gold_ridge_crest_count": 3, "gold_crest_radius_m": 0.24, "gold_eave_tile_tips": true, "gold_rafter_caps": true, "gold_gable_bargeboard_trim": true },
+        "side_doors": { "style": "double_leaf_plank", "wood_hex": "#2a2019", "gold_stud_grid": "3x4 per leaf" },
+        "wing_walls_tsukijibei": { "upper_hex": "#efece6", "lower_lattice_hex": "#35281f", "cap_tile_hex": "#32383e", "gold_eave_tile_tips": true },
+        "signage_right_west_side": {
+          "monument_board": { "bg_hex": "#ecebe6", "fg_hex": "#1e1b18", "accent_red_hex": "#b0322c", "lines": ["関東の三大師", "佐野厄よけ大師", "佐野水子地蔵尊"], "height_m": 2.9, "offset_from_gate_center_x": -10.8, "offset_z": -3.2 },
+          "stone_steles_count": 2,
+          "yellow_a_frame_barrier": true
+        },
+        "white_chishafuda_notice": { "position": "west outer pillar face", "text": "千社札厳禁" }
+      }
+    },
+    "daishi_hondo": {
+      "name": "佐野厄除け大師 本堂（惣宗寺）",
+      "building_id": 90,
+      "world_pos": { "x": -684.15, "z": 589.67 },
+      "facing": "east (+X) toward central courtyard",
+      "sources": ["Soshu-ji_Temple.JPG", "Soushuuji_001.jpg", "t05314.jpg", "Soshu-ji_Temple_banner_cropped_.JPG", "ortho_daishi.jpg"],
+      "current_issues_in_landmarks_js": [
+        "Lines 3232-3241: Ceremonial white maku curtain is a rigid flat rectangle with 5 gold crests — IN REAL LIFE it is gracefully PARTED/DRAPED open in the center (triangular opening) with TWO large DARK NAVY/INDIGO (#1e2736) circular Tokugawa Aoi-mon crests (one left, one right).",
+        "Lines 3279-3286: Huge gold ridge beam (大棟) is missing the 3 subtle embossed gold Aoi-mon medallions and square stepped gold end finials (鬼瓦/箱棟, currently modeled as cylindrical shibi towers at line 3291).",
+        "Lines 3258-3270: Curved front karahafu (唐破風) porch canopy lacks the ornate sculpted central gold 懸魚 ornament, gold Aoi-mon round crest beneath the peak, gold cloud-scroll 木鼻 beam-end brackets on flanking espresso pillars, and curved black kawara ridge with gold scalloped bargeboard trim.",
+        "Lines 3216-3220: Missing the wide white vertical protective wooden panel barrier across the central offering bay front (t05314.jpg) with offering window lattice behind it, AND missing the pair of white vertical pillar signboards immediately flanking the porch: left '← 厄よけ受付' (red arrow/title) and right '大師おみくじ' (black text).",
+        "Lines 3222-3229: Missing the translucent white corrugated polycarbonate rain canopies on thin steel pipe frames extending horizontally left and right under the main eaves.",
+        "Lines 3317-3318: Nobori flags are placed in front of the hondo steps, replacing the crisp fixed pillar signboards and the low garden perimeter (pink azalea hedges + low wood-post rope fence on north side + sculpted niwaki black pines framing the light-grey granite ishidatami walkway)."
+      ],
+      "target_spec": {
+        "roof": {
+          "type": "steep_irimoya_honkawara",
+          "tile_hex": "#333940",
+          "ridge_hex": "#e2bf4a",
+          "ridge_crests": { "count": 3, "motif": "aoi_mon_gold_embossed" },
+          "end_finials": "stepped_gold_onigawara_box",
+          "hip_bargeboards_hex": "#e2bf4a",
+          "gold_eave_tile_tips": true,
+          "gold_rafter_caps": true
+        },
+        "karahafu_porch": {
+          "roof_hex": "#2f353b",
+          "gold_bargeboard_trim": true,
+          "central_gold_gegyo": true,
+          "cloud_scroll_kibana_hex": "#dcb440",
+          "pillar_hex": "#3b281c"
+        },
+        "ceremonial_maku": {
+          "shape": "parted_draped_triangle_center",
+          "fabric_hex": "#ebe9e2",
+          "crest_count": 2,
+          "crest_color_hex": "#1d2738",
+          "crest_motif": "tokugawa_aoi_mon"
+        },
+        "front_fixtures": {
+          "pillar_sign_left": { "bg_hex": "#f2f0ea", "fg_hex": "#1e1b18", "accent_hex": "#c03228", "text": "← 厄よけ受付" },
+          "pillar_sign_right": { "bg_hex": "#f2f0ea", "fg_hex": "#1e1b18", "text": "大師おみくじ" },
+          "white_front_offering_panel": { "width_m": 8.4, "height_m": 1.35, "color_hex": "#eeece6" },
+          "glass_lantern_display_table": true,
+          "translucent_side_rain_canopies": { "color_hex": "#e4e8ea", "opacity": 0.65, "frame_hex": "#8c9298" }
+        },
+        "approach_garden": {
+          "walkway_hex": "#c8c9c4",
+          "border_slab_hex": "#9fa19b",
+          "azalea_hedge_pink_hex": "#d84c82",
+          "low_rope_fence": true,
+          "niwaki_pines": true
+        }
+      }
+    },
+    "daishi_bell_tower": {
+      "name": "金銅大梵鐘（鐘楼堂）",
+      "building_id": 4274,
+      "world_pos": { "x": -631.31, "z": 603.24 },
+      "sources": ["Soushuuji_003.jpg", "daishi_goldbell.jpg", "t05312.jpg"],
+      "current_issues_in_landmarks_js": [
+        "Lines 3333-3335: Inserts a solid white box (bWhitePanel) between the stone podium and balustrade — IN REAL LIFE the vermilion kouran balustrade sits DIRECTLY on top of the clean ashlar light-grey granite podium (~1.25m high) with NO white lower wall box.",
+        "Lines 3340-3351: Vermilion kouran balustrade lacks the gold circular rivet studs along horizontal rails and the 4 gold giboshi finials (擬宝珠) on corner posts.",
+        "Lines 3354-3360: Corner supports are single bare cylinders — IN REAL LIFE each corner has a bold round vermilion column paired with inner chamfered piers framing crisp WHITE vertical plaster inset panels edged in thin GOLD trim strips.",
+        "Lines 3364-3384: Missing white rafter ceiling underside between dark vermilion rafters, gold-tipped eave tiles & rafters, gold Aoi-mon end-tile circles along fascia, and gold carved wood corner brackets.",
+        "Line 3378: Bell striker log (撞木) is positioned short and light-wood — IN REAL LIFE it is a long dark espresso/charcoal lacquered wooden log suspended by metal chains from the upper rafters on the west side."
+      ],
+      "target_spec": {
+        "podium": { "material": "ashlar_granite", "color_hex": "#c6c5be", "height_m": 1.25 },
+        "balustrade_kouran": { "color_hex": "#8c241d", "gold_studs": true, "gold_giboshi_corners": true },
+        "columns": { "outer_round_hex": "#8e261f", "inset_white_plaster_panels": true, "vertical_gold_trim_hex": "#d4ad3b" },
+        "eaves": { "rafter_hex": "#752019", "ceiling_infill_hex": "#eceae3", "gold_rafter_tips": true, "gold_eave_tile_tips": true, "gold_cloud_kibana": true },
+        "bell": { "metal_hex": "#d6b042", "roughness": 0.22, "metalness": 0.9, "embossed_aoi_mon": true },
+        "striker_shumoku": { "color_hex": "#2a231e", "length_m": 3.4, "chain_suspended": true }
+      }
+    },
+    "daishi_mizuko_jizo": {
+      "name": "水子地蔵尊堂",
+      "building_ids": [503, 99],
+      "world_pos": { "x": -675.45, "z": 616.59 },
+      "sources": ["Soushuuji_002.jpg", "t05313.jpg", "ortho_daishi.jpg"],
+      "current_issues_in_landmarks_js": [
+        "MAJOR DISCREPANCY (lines 3426-3440): Currently modeled as a wide, flat 1-story white box with a red cube stuck on front and one green roof! IN REAL LIFE (Soushuuji_002.jpg, t05313.jpg), it is a striking TWO-STORY multi-tiered pagoda-like hall (二層・多宝塔風宝形造) with bright white plaster framed in BOLD vermilion-red timber pillars/beams, a lower charcoal-grey kawara roof trimmed in verdigris/gold, a recessed 2F octagonal/stepped white-and-vermilion drum with a dark-barred window, and a steep upper MINT-VERDIGRIS copper-green hipped roof crowned by a GOLD ridge and GOLD 宝珠 (hoju) finial!",
+        "Missing the distinctive 4-post dark bronze-iron roofed incense burner pavilion (常香炉) directly in front of the stone steps."
+      ],
+      "target_spec": {
+        "massing": "two_story_tiered_pagoda_hall",
+        "story_1": { "wall_hex": "#eeece7", "timber_frame_hex": "#9b1f1a", "gold_octagonal_aoi_plaques": 2, "entry_doors": "dark_shoji_lattice", "transom_barred_window": true },
+        "lower_eave_roof": { "tile_hex": "#3d4445", "ridge_edge_hex": "#5f8c7a", "gold_hip_caps": true },
+        "story_2_upper_drum": { "wall_hex": "#eeece7", "timber_frame_hex": "#9b1f1a", "center_window": "dark_vertical_bars", "vermilion_brackets": true, "white_rafters": true },
+        "upper_roof": { "shape": "steep_hipped_hogyo", "tile_hex": "#8fb29d", "gold_ridge_and_hips_hex": "#dcb842", "hoju_finial_gold": true },
+        "front_incense_pavilion": { "posts": 4, "roof_hex": "#35393b", "gold_finial": true, "cauldron_hex": "#2a2c2e", "cauldron_gold_aoi_mon": true },
+        "flanking_canvas_tents": { "note": "white tent booth on north-right side for water-memorial offerings (t05313.jpg)" }
+      }
+    },
+    "daishi_toshogu_karamon": {
+      "name": "佐野東照宮・唐門（北側 金井通り面）",
+      "building_id": 484,
+      "world_pos": { "x": -684.15, "z": 555.34 },
+      "sources": ["t05316.jpg", "t05317.jpg", "ortho_daishi.jpg"],
+      "current_issues_in_landmarks_js": [
+        "Lines 3410-3418: Orientated Karamon gate on East (+X) side only as a plain green curved roof on 2 red poles. Photo t05316.jpg & t05317.jpg confirm the ornate vermilion 向唐門 facing directly onto 金井通り (-Z North) with charcoal kawara curved roof, POLYCHROME carved chrysanthemum/foliage relief (white/crimson/emerald chrysanthemums on blue swirling clouds), gold Tokugawa Aoi-mon gable plaques, gold corner bracket caps, flanked by bright VERMILION wooden picket fences (朱塗玉垣)!"
+      ],
+      "target_spec": {
+        "shrine_roof_hex": "#5f8578",
+        "karamon_gate": {
+          "facing": "north (-Z) onto 金井通り",
+          "world_pos_approx": { "x": -684.1, "z": 525.5 },
+          "roof_hex": "#2e343a",
+          "gold_eave_caps": true,
+          "wood_hex": "#8c221b",
+          "polychrome_chrysanthemum_carving": true,
+          "gold_aoi_mon_plaques": 3,
+          "flanking_fence": { "style": "vermilion_picket_tamagaki", "color_hex": "#be1f1c", "height_m": 1.65 }
+        }
+      }
+    },
+    "daishi_stupa_pagoda": {
+      "name": "聖衆倶会楽の塔（パゴダ）",
+      "world_pos": { "x": -641.3, "z": 626.9 },
+      "sources": ["Soushuuji_004.jpg"],
+      "current_issues_in_landmarks_js": [
+        "Lines 3464-3472: Currently a chunky stubby cylinder + fat sphere + thin gold pole! IN REAL LIFE (Soushuuji_004.jpg) it is a tall, graceful concave FLARING TRUMPET-SHAPED granite stupa monument (~8m high) rising from 5 stepped circular granite rings embossed with vertical GOLD Sanskrit seed-syllables (梵字), atop a square carved ashlar granite balustrade terrace flanked by wooden soto-ba tablets, topped by a stone jewel orb inside an ornate GOLD flame halo (火炎宝珠)!"
+      ],
+      "target_spec": {
+        "base_terrace": { "width_m": 4.8, "height_m": 1.5, "granite_hex": "#a8aba8", "carved_panel_relief": true, "wooden_sotoba_clusters": true },
+        "tower_profile": "slender_concave_trumpet_lathe",
+        "lower_rings": { "count": 5, "gold_sanskrit_bonji_vertical": true },
+        "crown": { "granite_orb": true, "gold_flame_halo_kaen_hoju": true },
+        "total_height_m": 8.0
+      }
+    },
+    "daishi_tanaka_shozo_grave": {
+      "name": "田中正造墓所（分骨墓所）",
+      "world_pos": { "x": -609.9, "z": 619.2 },
+      "sources": ["Grave_of_Tanaka_Shozo_at_Sano-Yakuyoke.jpg"],
+      "current_issues_in_landmarks_js": [
+        "Completely MISSING from landmarks.js."
+      ],
+      "target_spec": {
+        "mound": { "material": "natural_stacked_dark_boulders", "color_hex": "#4a4b49", "height_m": 1.9, "radius_m": 1.8 },
+        "stele": { "shape": "rough_hewn_vertical_rock", "color_hex": "#6f7370", "height_m": 2.4, "inscription": "嗚呼 田中翁之墓" },
+        "enclosure": { "stone_posts": 4, "bamboo_fence_backdrop_hex": "#b79a5e", "sotoba_sticks": true }
+      }
+    },
+    "daishi_omamorisho_corridor": {
+      "name": "お守り所・子育地蔵尊（お掃除小僧さん）",
+      "building_ids": [4313, 4404],
+      "world_pos": { "x": -672.4, "z": 581.8 },
+      "sources": ["t05315.jpg"],
+      "target_spec": {
+        "pillar_hex": "#72251d",
+        "translucent_pipe_truss_canopy": true,
+        "osouji_kozo_stone_statue": true,
+        "ema_rack_and_omikuji_tie_wires": true
+      }
+    },
+    "sano_bussan_kaikan": {
+      "name": "佐野市観光物産会館",
+      "building_id": 27,
+      "world_pos": { "x": -611.62, "z": 482.28 },
+      "sources": ["bussan.jpg", "t05310.jpg", "t05311.jpg", "ortho_daishi.jpg"],
+      "current_issues_in_landmarks_js": [
+        "Lines 3521-3525: Real building presents a TALLER stepped warm russet-amber brick facade (#aa6b44 vertical mosaic tile) with TWO horizontal upper ribbon window tiers on the main wing (2F dark-tinted window + 3F bright-framed horizontal window) — NOT a single short ribbon strip!",
+        "Lines 3520-3525: Missing the iconic EAST-SIDE open-frame concrete/brick rooftop terrace parapet cutout visible clearly in both t05310.jpg (far right corner) and bussan.jpg (upper right cutout openings)!",
+        "Line 3511: White entrance canopy fascia reads ONLY '佐野市観光物産会館' in bold BLACK kanji — REMOVE the fabricated subtitle line '特産品・おみやげ・観光案内'!",
+        "Lines 3569-3595: Real 1F storefront is a continuous floor-to-ceiling dark-mullioned SMOKED GLASS curtain wall (NOT yellow/red/gold souvenir shelf boxes!) featuring vertical white kanji window decals ('佐野市観光物産会館', '観光情報', '特産おみやげ'), a white/blue '営業中' A-frame stand sign, and red mailbox/postbox on the west edge.",
+        "Lines 3598-3610 & 3624: Sanomaru welcome element in real life is a large shaped die-cut WHITE Sanomaru mascot standee (with red 'SANOSANOSAN' on inverted ramen-bowl hat, brown hakama, imofurai skewer, base text '佐野ブランドキャラクター さのまる') positioned in front of the plaza left side, plus a row of low round WHITE concrete bollards along the curb.",
+        "Missing the HUGE mature dark-green evergreen broad-leaf tree anchoring the south-west front plaza corner (t05311.jpg) and parked tour bus bay on the east/south apron."
+      ],
+      "target_spec": {
+        "brick_color_hex": "#aa6b44",
+        "brick_pattern": "vertical_stacked_mosaic_terracotta",
+        "parapet_roof_hex": "#4f4e4a",
+        "stepped_east_concrete_frame_cutouts": true,
+        "window_rhythm_south": {
+          "floor_1": "full_height_smoked_glass_curtain_wall_dark_mullions",
+          "floor_1_glass_decals": ["佐野市観光物産会館", "観光情報", "特産おみやげ"],
+          "floor_2": "horizontal_dark_multi_pane_ribbon_window",
+          "floor_3": "horizontal_light_framed_ribbon_window"
+        },
+        "entrance_canopy": {
+          "fascia_bg_hex": "#f2f3f5",
+          "fascia_fg_hex": "#181a1c",
+          "text": "佐野市観光物産会館",
+          "subtitle": null
+        },
+        "plaza_props": {
+          "sanomaru_diecut_standee": true,
+          "white_round_concrete_bollards": true,
+          "blue_open_sign_eigyochu": true,
+          "large_evergreen_tree_sw_corner": true,
+          "red_postbox_west_edge": true,
+          "nobori_flags": ["特産おみやげ", "観光情報", "営業中"]
+        }
+      }
+    }
+  },
+  "custom_hero_buildings": [
+    {
+      "id": "ramen_daishian",
+      "building_id": 815,
+      "world_pos": { "x": -590.29, "z": 502.44 },
+      "sources": ["t05318.jpg"],
+      "levels": 2,
+      "roof_shape": "gabled",
+      "roof_hex": "#3d4248",
+      "wall_hex": "#e8e6de",
+      "details": "2F white-plaster gabled house with dark charcoal kawara roof; 1F projecting dark-kawara storefront wing facing south onto 金井通り with bold yellow/orange horizontal sign '手打ち 佐野ラーメン 大師庵', yellow '佐野ラーメン' signboard on east bay, red postbox, yellow '有料駐車場' sign, and row of 3 white vending machines."
+    },
+    {
+      "id": "menya_rakkasei",
+      "building_id": 1675,
+      "world_pos": { "x": -565.7, "z": 500.3 },
+      "sources": ["t05310.jpg"],
+      "levels": 1,
+      "roof_shape": "flat",
+      "roof_hex": "#4a4b4d",
+      "wall_hex": "#f0eee8",
+      "details": "Crisp white modern 1F boxy cafe-style ramen shop directly east of the 2F traditional dark-kawara house (id=2397) across from 惣宗寺 east wall. Dark charcoal horizontal porch eave, warm wood door frame, short ochre/yellow noren curtain, dark signboard 'らっかせい', wooden planter shelves."
+    },
+    {
+      "id": "kannonji_temple",
+      "building_id": 425,
+      "world_pos": { "x": -562.6, "z": 549.5 },
+      "sources": ["t05308.jpg", "t05309.jpg", "kannonji.jpg"],
+      "levels": 1,
+      "roof_shape": "temple",
+      "roof_hex": "#42464a",
+      "wall_hex": "#e9e6de",
+      "details": "Small neighborhood temple precinct immediately east of 惣宗寺. White rough granite gatepost, grey-kawara wooden-plaster low wall, granite slab walkway, covered wooden 6-Jizo shelter (六地蔵), bronze seated Amida Buddha statue (銅造阿弥陀如来坐像), red '佐野七福神' nobori flags."
+    },
+    {
+      "id": "imofurai_kanai_corner",
+      "building_id": 535,
+      "world_pos": { "x": -518.8, "z": 507.4 },
+      "sources": ["t05306.jpg"],
+      "levels": 2,
+      "roof_shape": "gabled",
+      "roof_hex": "#1d5a8a",
+      "wall_hex": "#7f735d",
+      "details": "2F stone-brick tiled storefront with signature bright blue glazed kawara lower wing roof (#1d5a8a), white cloth banner '佐野名物 いもフライ', yellow 'いもフライ' nobori flags, red tablecloth stall bench, DyDo white vending machine."
+    },
+    {
+      "id": "retoro_waya_nagomiya",
+      "building_id": 608,
+      "world_pos": { "x": -385.4, "z": 632.1 },
+      "sources": ["t05207.jpg", "t05209.jpg"],
+      "levels": 2,
+      "roof_shape": "gabled",
+      "roof_hex": "#3b4045",
+      "wall_hex": "#ebe8e0",
+      "details": "Iconic NW corner antique shop at 大祝町通り 4-way intersection (-369.7, 641.5). 2F traditional machiya/kura with charcoal kawara roof, white plaster side wall + black/white namako-kabe lower base, dark wood upper lattice decorated with colorful retro Showa enamel tin signs, blooming pink plum tree, and classic round red cylindrical postbox."
+    },
+    {
+      "id": "ramen_shinzan",
+      "building_id": 2494,
+      "world_pos": { "x": -382.1, "z": 687.1 },
+      "sources": ["t05204.jpg"],
+      "levels": 2,
+      "roof_shape": "gabled",
+      "roof_hex": "#363b40",
+      "wall_hex": "#d8cec0",
+      "details": "Traditional 2F dark-timber machiya ramen shop on west side of 大祝町通り. Cream upper plaster, dark espresso timber frame/balcony railing/wainscoting, heavy charcoal kawara gable + lower eave (下屋庇), dark wooden signboard 'しんざん'."
+    },
+    {
+      "id": "nehanji_gate_and_wall",
+      "building_id": 244,
+      "world_pos": { "x": -754.9, "z": 484.9 },
+      "sources": ["t05402.jpg", "t05403.jpg", "t05404.jpg", "t05409.jpg"],
+      "levels": 1,
+      "roof_shape": "temple",
+      "roof_hex": "#3d4146",
+      "wall_hex": "#edece6",
+      "details": "Jishu-sect temple west of 佐野厄除け大師 toward 天明大橋. Steep charcoal kawara main hall with small curved karahafu porch, long white plaster kawara-capped tsukijibei wall, twin tall granite gateposts, standing bronze statue of Ippen Shonin (一遍上人像) on black-inscribed granite pedestal."
+    },
+    {
+      "id": "higiri_jizoson",
+      "building_id": 3348,
+      "world_pos": { "x": -729.7, "z": 452.4 },
+      "sources": ["t05410.jpg"],
+      "levels": 1,
+      "roof_shape": "gabled",
+      "roof_hex": "#3a3f44",
+      "wall_hex": "#eceae3",
+      "details": "White-plaster gabled shrine hall facing west onto the 天明町 N-S street. Heavy dark charcoal kawara gable roof, framed wooden plaque '日限地蔵尊', vermilion-brown porch pillars, lattice double doors, adjacent white shutter wing, row of bright red '日限地蔵尊' nobori flags."
+    },
+    {
+      "id": "jusanya_wagashi",
+      "building_id": 1835,
+      "world_pos": { "x": -745.1, "z": 385.1 },
+      "sources": ["t05412.jpg", "t05415.jpg"],
+      "levels": 2,
+      "roof_shape": "gabled",
+      "roof_hex": "#3c4044",
+      "wall_hex": "#4a3b30",
+      "details": "REAL CORNER LOCATION: NW corner of 仲町通り (-737.7, 396.6) × 天明町 N-S street (NOT id=141). 2F dark-wood traditional machiya with charcoal kawara roof wrapped by a prominent L-shaped 1F cream vertical-ribbed kanban fascia reading '菓道一筋百余年 十三屋' in gold-brown calligraphy."
+    },
+    {
+      "id": "ramen_ra_tenmyo",
+      "building_id": 1172,
+      "world_pos": { "x": -762.6, "z": 454.1 },
+      "sources": ["t05411.jpg"],
+      "levels": 1,
+      "roof_shape": "shed",
+      "roof_hex": "#54473a",
+      "wall_hex": "#c9c2a6",
+      "details": "Pale cream-beige corrugated 1F ramen shop with deep brown translucent corrugated-polycarbonate porch canopy, two giant BRIGHT YELLOW red-bordered roof signs ('青竹手打ち佐野ラーメンの店 ラー / Ra'), red noren, wooden benches, 3D Sanomaru statue, backed by a 2F pale yellow-cream hipped house (#cec495)."
+    },
+    {
+      "id": "uotake_takeshi_gyoza",
+      "building_id": 3453,
+      "world_pos": { "x": -780.1, "z": 405.1 },
+      "sources": ["t05416.jpg", "t05419.jpg"],
+      "levels": 1,
+      "roof_shape": "gabled",
+      "roof_hex": "#44484d",
+      "wall_hex": "#ebe9e2",
+      "details": "South side of 仲町通り approaching 中橋. 1F white kanban storefront with dark kawara roof behind, blue-and-white striped fabric awning, bold blue '総合食品 うおたけ' sign paired with crimson 'たけしの餃子と唐揚' sign."
+    }
+  ],
+  "poi_coord_corrections": [
+    {
+      "poi_id": "wagashi_jusanya",
+      "name": "十三屋",
+      "old_pos": [-781.6, 473.6],
+      "old_building_id": 141,
+      "corrected_pos": [-745.1, 385.1],
+      "corrected_building_id": 1835,
+      "evidence": "t05412.jpg & t05415.jpg show 十三屋 directly on the NW corner of the signalized 仲町通り intersection (-737.7, 396.6)."
+    },
+    {
+      "poi_id": "ramen_ra_tenmyo",
+      "name": "青竹手打ち佐野ラーメンの店 Ra（ラー）",
+      "old_pos": [-792.0, 527.1],
+      "corrected_pos": [-762.6, 454.1],
+      "corrected_building_id": 1172,
+      "evidence": "t05410.jpg & t05411.jpg place Ra immediately north of 日限地蔵尊 on the road between 金井通り and 仲町通り."
+    }
+  ],
+  "building_id_overrides": {
+    "27":   { "name": "佐野市観光物産会館", "archetype": "cultural_brick", "levels": 2, "wall_hex": "#aa6b44", "roof_shape": "flat", "roof_hex": "#4f4e4a", "notes": "Vertical terracotta brick, 3-tier front glazing rhythm, open concrete parapet frame east corner, white fascia black kanji only." },
+    "90":   { "name": "佐野厄除け大師 本堂", "archetype": "temple", "levels": 2, "wall_hex": "#ebe9e2", "roof_shape": "temple", "roof_hex": "#333940", "notes": "Steep honkawara roof, bright gold ridge/hips/3 Aoi-mon, karahafu porch, parted white maku w/ 2 navy Aoi-mon." },
+    "484":  { "name": "佐野東照宮", "archetype": "shrine", "levels": 1, "wall_hex": "#8c221b", "roof_shape": "temple", "roof_hex": "#5f8578", "notes": "Verdigris copper shrine + vermilion polychrome Karamon facing north onto 金井通り." },
+    "503":  { "name": "水子地蔵尊堂", "archetype": "temple_pagoda_2f", "levels": 2, "wall_hex": "#eeece7", "roof_shape": "temple", "roof_hex": "#8fb29d", "notes": "2-story red/white pagoda-like hall, lower charcoal kawara roof, upper mint-green roof w/ gold ridge & hoju." },
+    "99":   { "name": "水子地蔵尊堂（南翼）", "archetype": "temple_pagoda_2f", "levels": 2, "wall_hex": "#eeece7", "roof_shape": "temple", "roof_hex": "#8fb29d", "notes": "Matches b.id=503 compound silhouette." },
+    "223":  { "name": "惣宗寺 レイ明殿", "archetype": "modern_temple_hall", "levels": 2, "wall_hex": "#e8e5dd", "roof_shape": "hipped", "roof_hex": "#6a8e80", "notes": "Ivory modern-Japanese hall with pale sage-green hipped roof (ortho_daishi.jpg)." },
+    "350":  { "name": "惣宗寺 客殿・受付棟", "archetype": "modern_temple_hall", "levels": 2, "wall_hex": "#e8e5dd", "roof_shape": "hipped", "roof_hex": "#6a8e80", "notes": "Matches b.id=223." },
+    "3696": { "name": "佐野厄除け大師 山門", "archetype": "temple_gate", "levels": 1, "wall_hex": "#2e241d", "roof_shape": "gabled", "roof_hex": "#2e353b", "notes": "Dark keyaki 4-pillar gate, 3 small gold Aoi-mon on ridge, gold eave tips." },
+    "4274": { "name": "金銅大梵鐘（鐘楼堂）", "archetype": "belfry", "levels": 1, "wall_hex": "#8e261f", "roof_shape": "gabled", "roof_hex": "#2f3338", "notes": "Ashlar granite podium directly under vermilion kouran, white inset pillar panels, 24K gold bell." },
+    "425":  { "name": "観音寺 本堂", "archetype": "temple", "levels": 1, "wall_hex": "#e9e6de", "roof_shape": "temple", "roof_hex": "#42464a", "notes": "Ref: t05308, t05309, kannonji.jpg." },
+    "1066": { "name": "観音寺 庫裏・入口", "archetype": "machiya", "levels": 2, "wall_hex": "#e3ded4", "roof_shape": "hipped", "roof_hex": "#484c50", "notes": "Adjacent east wall / house visible in t05308.jpg." },
+    "2256": { "name": "山門西隣 赤茶2F建物", "archetype": "shophouse", "levels": 2, "wall_hex": "#8c3e2a", "roof_shape": "gabled", "roof_hex": "#303439", "notes": "Clearly visible reddish-brown 2F building right beside 山門 in daishi_bell.jpg." },
+    "715":  { "name": "佐野ラーメン・いもフライ（物産会館西）", "archetype": "shophouse", "levels": 1, "wall_hex": "#e8e4da", "roof_shape": "gabled", "roof_hex": "#3d4045", "awning": "#f2cb2e", "notes": "Bright yellow horizontal 佐野ラーメン sign + vending machines + red postbox (t05311.jpg)." },
+    "815":  { "name": "佐野ラーメン 大師庵", "archetype": "machiya_shop", "levels": 2, "wall_hex": "#e8e6de", "roof_shape": "gabled", "roof_hex": "#3d4248", "awning": "#f0c430", "notes": "White plaster 2F gabled house + yellow 大師庵 sign + 3 white vending machines (t05318.jpg)." },
+    "2397": { "name": "大師庵東隣 伝統和風2F住宅", "archetype": "machiya", "levels": 2, "wall_hex": "#ded8cd", "roof_shape": "hipped", "roof_hex": "#4d5256", "notes": "Traditional grey kawara 2F house sandwiched between 物産会館/大師庵 and 麺屋らっかせい (t05310.jpg)." },
+    "1675": { "name": "麺屋らっかせい", "archetype": "modern_cafe_shop", "levels": 1, "wall_hex": "#f0eee8", "roof_shape": "flat", "roof_hex": "#4a4b4d", "notes": "Downgrade from L=3 hipped to L=1 crisp white boxy ramen shop (t05310.jpg)." },
+    "535":  { "name": "佐野名物 いもフライ（金井通り）", "archetype": "kanban_shop", "levels": 2, "wall_hex": "#7f735d", "roof_shape": "gabled", "roof_hex": "#1d5a8a", "notes": "Stone-tile front + bright blue glazed kawara lower roof (t05306.jpg)." },
+    "2993": { "name": "いもフライ西隣 白漆喰土蔵風", "archetype": "kura", "levels": 2, "wall_hex": "#ebe9e2", "roof_shape": "gabled", "roof_hex": "#484c50", "notes": "White-plaster 2F house/kura immediately west of blue-roofed imofurai shop (t05306.jpg)." },
+    "1852": { "name": "メンズショップ チャンピオン", "archetype": "kanban_shop", "levels": 2, "wall_hex": "#d4b464", "roof_shape": "gabled", "roof_hex": "#464a4f", "notes": "Downgrade from L=3 to L=2 mustard-yellow shopfront w/ grey tile lower awning (t05305.jpg)." },
+    "619":  { "name": "中華そば ほりこし", "archetype": "shophouse", "levels": 2, "wall_hex": "#dcd7ce", "roof_shape": "gabled", "roof_hex": "#46494e", "notes": "Existing verified POI along south side of 金井通り." },
+    "196":  { "name": "あおやま（鶴里青竹打ちラーメン）", "archetype": "shophouse", "levels": 2, "wall_hex": "#e2ddd4", "roof_shape": "hipped", "roof_hex": "#52575b", "notes": "Downgrade from L=3 flat to L=2 cream-grey hipped house w/ retro green/red sign (t05305.jpg)." },
+    "1770": { "name": "相沢燃料店", "archetype": "kanban_corrugated", "levels": 2, "wall_hex": "#c9bd78", "roof_shape": "flat", "roof_hex": "#727570", "notes": "Yellow corrugated metal 2F commercial building (t05304.jpg)." },
+    "2568": { "name": "阿部材木店", "archetype": "kanban_shop", "levels": 2, "wall_hex": "#e9e7e2", "roof_shape": "flat", "roof_hex": "#6a6e6b", "notes": "White 2F building west of 炭専門店 (t05304.jpg)." },
+    "369":  { "name": "炭 専門店（金井通り北側）", "archetype": "kanban_shop", "levels": 2, "wall_hex": "#e29b79", "roof_shape": "flat", "roof_hex": "#5c5752", "awning": "#6f282a", "notes": "Peach/salmon-terracotta 2F stucco facade w/ burgundy fabric awning (t05304.jpg)." },
+    "1229": { "name": "秀吉西隣 黒木造町家", "archetype": "machiya", "levels": 2, "wall_hex": "#4f4338", "roof_shape": "gabled", "roof_hex": "#3d4245", "notes": "Dark timber 2F machiya with heavy grey kawara roof (t05303.jpg)." },
+    "1898": { "name": "さのラーメン 秀吉", "archetype": "machiya_shop", "levels": 1, "wall_hex": "#3f352e", "roof_shape": "gabled", "roof_hex": "#3b4045", "notes": "1F dark kawara ramen shop w/ red vertical ラーメン sign & yellow 秀吉 sign (t05303.jpg)." },
+    "2801": { "name": "金井通り×大祝町 NW角 2F白モダン", "archetype": "modern_house", "levels": 2, "wall_hex": "#e5e4df", "roof_shape": "flat", "roof_hex": "#787a78", "balcony": true, "notes": "White vertical corrugated 1F + cantilevered cream 2F balcony (t05301.jpg)." },
+    "2707": { "name": "金井通り×大祝町 NW北隣 2F住宅", "archetype": "modern_house", "levels": 2, "wall_hex": "#dedcd4", "roof_shape": "hipped", "roof_hex": "#555a5e", "notes": "Ref: t05301.jpg background right." },
+    "2789": { "name": "金井通り南側 赤茶2F（No.12/13看板脇）", "archetype": "shophouse", "levels": 2, "wall_hex": "#7a3425", "roof_shape": "gabled", "roof_hex": "#3c3b3a", "notes": "Reddish-brown 2F behind tall blue Daishi parking sign (t05301.jpg, t05303.jpg)." },
+    "2202": { "name": "金井通り×大祝町 SW角 暗茶看板建築", "archetype": "kanban_shop", "levels": 2, "wall_hex": "#5d4038", "roof_shape": "hipped", "roof_hex": "#4a4844", "notes": "Granite-brown 2F storefront w/ white curved awning & DyDo machine (t05303.jpg)." },
+    "1293": { "name": "小林商店（金仲通り角）", "archetype": "kanban_mortar", "levels": 2, "wall_hex": "#dad8d2", "roof_shape": "flat", "roof_hex": "#6c6d6a", "notes": "Weathered off-white mortar 2F corner shop w/ recessed glass bay & steel lettering (t05212.jpg)." },
+    "850":  { "name": "羽鳥和服裁縫教授所（金仲通り）", "archetype": "machiya", "levels": 2, "wall_hex": "#453930", "roof_shape": "gabled", "roof_hex": "#3c4146", "notes": "Fine 2F dark-wood machiya row on north side of 金仲通り (t05216.jpg)." },
+    "415":  { "name": "金仲通り北側 伝統町家", "archetype": "machiya", "levels": 2, "wall_hex": "#4a3e34", "roof_shape": "gabled", "roof_hex": "#3f4448", "notes": "Continuous dark-timber machiya row (t05216.jpg)." },
+    "526":  { "name": "金仲通り北側 伝統町家（東）", "archetype": "machiya", "levels": 2, "wall_hex": "#4f4237", "roof_shape": "gabled", "roof_hex": "#42464b", "notes": "Ref: t05216.jpg." },
+    "1371": { "name": "ホワイト急便（金仲通り南）", "archetype": "shophouse", "levels": 1, "wall_hex": "#4e4741", "roof_shape": "gabled", "roof_hex": "#3f4348", "notes": "Dark 1F tile shop w/ bright red hanging ホワイト急便 sign (t05216.jpg, t05217.jpg)." },
+    "2551": { "name": "上岡園（大祝町通り）", "archetype": "kanban_tile", "levels": 1, "wall_hex": "#c8cac9", "roof_shape": "flat", "roof_hex": "#6f716e", "notes": "1F light-grey square ceramic-tile storefront (t05210.jpg)." },
+    "1101": { "name": "大祝町通り 理髪店（三色庇）", "archetype": "kanban_corrugated", "levels": 2, "wall_hex": "#b7babd", "roof_shape": "flat", "roof_hex": "#6a6e70", "awning": "#b43c3c", "notes": "Downgrade L=3->L=2 vertical ribbed grey metal barber w/ red-white-blue striped awning (t05210.jpg)." },
+    "608":  { "name": "レトロ和家 なごみや", "archetype": "kura_machiya", "levels": 2, "wall_hex": "#ebe8e0", "roof_shape": "gabled", "roof_hex": "#3b4045", "notes": "Downgrade L=3->L=2 antique shop, namako-kabe, retro enamel signs, pink plum tree, red round postbox (t05207, t05209)." },
+    "592":  { "name": "いいだ昌弘（SW角 錆トタン2F）", "archetype": "retro_corrugated", "levels": 2, "wall_hex": "#4a2e25", "roof_shape": "flat", "roof_hex": "#584840", "notes": "Weathered rusty dark-brown corrugated 2F Showa shop (t05209.jpg)." },
+    "1758": { "name": "大祝町通り NE角 タイル2F（緑庇）", "archetype": "kanban_tile", "levels": 2, "wall_hex": "#dfe0dd", "roof_shape": "hipped", "roof_hex": "#7f3c32", "awning": "#536f3e", "notes": "White mosaic tile 2F w/ reddish mansard edge & green fabric awning (t05207.jpg)." },
+    "2915": { "name": "湯本書店（大祝町通り東）", "archetype": "kanban_shop", "levels": 2, "wall_hex": "#e2dfd6", "roof_shape": "flat", "roof_hex": "#727570", "notes": "Downgrade L=3->L=2 cream kanban shopfront (t05210.jpg)." },
+    "2176": { "name": "メガネのシマダ", "archetype": "kanban_corrugated", "levels": 2, "wall_hex": "#e8e8e4", "roof_shape": "flat", "roof_hex": "#7a7d79", "notes": "White fluted-metal 2F shop w/ vertical red/blue メガネのシマダ sign (t05205, t05206)." },
+    "3329": { "name": "SHARP電器店（大祝町通り西）", "archetype": "kanban_corrugated", "levels": 2, "wall_hex": "#eaebe8", "roof_shape": "flat", "roof_hex": "#828582", "notes": "White fluted-metal 2F shop w/ vertical SHARP sign (t05205.jpg)." },
+    "3122": { "name": "白漆喰蔵（大祝町通り西）", "archetype": "kura", "levels": 2, "wall_hex": "#f0eee8", "roof_shape": "gabled", "roof_hex": "#3c4146", "notes": "Downgrade L=3->L=2 white plaster gabled kura w/ dark shutter & kawara lower eave (t05206.jpg)." },
+    "2494": { "name": "さのらーめん しんざん", "archetype": "machiya_shop", "levels": 2, "wall_hex": "#d8cec0", "roof_shape": "gabled", "roof_hex": "#363b40", "balcony": true, "notes": "Traditional 2F dark-wood machiya ramen shop (t05204.jpg)." },
+    "906":  { "name": "旬料理 海渡", "archetype": "kanban_mortar", "levels": 2, "wall_hex": "#ded6c5", "roof_shape": "flat", "roof_hex": "#727068", "notes": "Cream 2F shopfront w/ tall white vertical 海渡 sign (t05205.jpg)." },
+    "1638": { "name": "花春 上岡酒店", "archetype": "shophouse", "levels": 2, "wall_hex": "#8c8f92", "roof_shape": "gabled", "roof_hex": "#4a4e52", "notes": "Corrugated metal liquor shop w/ red KIRIN vending machine (t05204.jpg)." },
+    "1239": { "name": "宝龍寺門前（薄緑2F）", "archetype": "kanban_clapboard", "levels": 2, "wall_hex": "#a8baa0", "roof_shape": "flat", "roof_hex": "#2a7096", "notes": "Pale sage-green clapboard 2F beside blue-roofed entry wing (t05202.jpg)." },
+    "757":  { "name": "茶・セトモノ 川村園", "archetype": "kanban_shop", "levels": 2, "wall_hex": "#e6e2da", "roof_shape": "gabled", "roof_hex": "#a8412f", "awning": "#a8412f", "notes": "Terracotta-red scalloped tile mansard awning + white vertical 川村園 sign + red たばこ (t05201.jpg)." },
+    "1456": { "name": "天明町交差点南側 焦茶ラーメン店", "archetype": "shophouse", "levels": 2, "wall_hex": "#4c382c", "roof_shape": "hipped", "roof_hex": "#3c4044", "awning": "#a84a45", "notes": "Downgrade L=3->L=2 dark brown weathered wood w/ faded red ramen fascia (t05401.jpg)." },
+    "244":  { "name": "涅槃寺（白漆喰塀・本堂）", "archetype": "temple", "levels": 1, "wall_hex": "#edece6", "roof_shape": "temple", "roof_hex": "#3d4146", "notes": "Jishu-sect temple w/ bronze Ippen Shonin statue & white tsukijibei wall (t05402..t05404)." },
+    "4325": { "name": "涅槃寺角 白ガレージボックス", "archetype": "modern_garage", "levels": 1, "wall_hex": "#f2f1ed", "roof_shape": "flat", "roof_hex": "#8c8e8a", "notes": "White concrete 1F open garage box on NW corner of (-739.7, 510.2) w/ 涅槃寺 twin-globe sign (t05409.jpg)." },
+    "3348": { "name": "日限地蔵尊", "archetype": "temple_hall", "levels": 1, "wall_hex": "#eceae3", "roof_shape": "gabled", "roof_hex": "#3a3f44", "notes": "Gabled shrine hall w/ wooden plaque, vermilion porch pillars, row of red nobori flags (t05410.jpg)." },
+    "1172": { "name": "青竹手打ち佐野ラーメンの店 ラー (Ra)", "archetype": "ramen_shophouse", "levels": 1, "wall_hex": "#c9c2a6", "roof_shape": "shed", "roof_hex": "#54473a", "notes": "Corrugated beige 1F + brown polycarbonate canopy + twin bright yellow roof signs + 3D Sanomaru (t05411.jpg)." },
+    "1835": { "name": "十三屋（仲町通り角）", "archetype": "machiya_kanban", "levels": 2, "wall_hex": "#ebe7dc", "roof_shape": "gabled", "roof_hex": "#3c4044", "notes": "REAL location of 十三屋: 2F dark wood machiya wrapped by L-shaped 1F cream vertical-ribbed fascia (t05412.jpg)." },
+    "722":  { "name": "第二須藤（仲町通り 青3F倉庫）", "archetype": "warehouse_modern", "levels": 3, "wall_hex": "#87b6df", "roof_shape": "flat", "roof_hex": "#828c96", "notes": "Prominent 3F pale sky-blue steel warehouse/garage along north side of 仲町通り (t05413, t05414)." },
+    "78":   { "name": "仲町通り北側 クリーム3Fビル", "archetype": "commercial", "levels": 3, "wall_hex": "#e0dec9", "roof_shape": "flat", "roof_hex": "#6a6b68", "notes": "Tall cream concrete block building immediately east of 第二須藤 (t05414.jpg)." },
+    "95":   { "name": "仲町通り北側 若草色屋根3Fビル", "archetype": "commercial", "levels": 3, "wall_hex": "#e5e6e8", "roof_shape": "shed", "roof_hex": "#95b38f", "notes": "White 3-4F building with pale sage-green sloped roof (t05414.jpg)." },
+    "3453": { "name": "総合食品 うおたけ・たけしの餃子と唐揚", "archetype": "kanban_shop", "levels": 1, "wall_hex": "#ebe9e2", "roof_shape": "gabled", "roof_hex": "#44484d", "awning": "#2d649d", "notes": "Blue/white striped awning + bold blue うおたけ sign + red たけしの餃子と唐揚 sign (t05416, t05419)." }
+  },
+  "streetscape_spec": {
+    "kanai_dori_daishi_dori": {
+      "world_axis": "E-W from (-797, 513) to (-363.9, 529.4)",
+      "lanes": 2,
+      "asphalt_hex": "#5f6062",
+      "centerline": "white_dashed (solid white near signalized intersections)",
+      "sidewalk": "grey interlocking rectangular brick-blocks, low concrete curb",
+      "streetlamps": "twin_white_globe_t_arm with delicate diagonal lattice scroll bracket & '金井通り' vertical tag",
+      "utility_poles": "dense concrete poles with crossbars and black overhead cables both sides",
+      "key_signs": [
+        "Blue/white tall vertical '佐野厄よけ大師 P 無料 No.12' & yellow-arrow 'No.13' at (-363.9, 529.4) corner",
+        "Round green/white '関東バス 佐野厄除け大師（佐野新都市線）' bus stop on south side facing 大師庵 (t05318.jpg)",
+        "Long white-plaster kawara-capped 惣宗寺 north/east tsukijibei walls flanking 山門 and 唐門"
+      ]
+    },
+    "ohafuricho_dori_edo_kaido": {
+      "world_axis": "N-S from (-358, 416) through (-363.9, 529.4) & (-369.7, 641.5) to (-379, 806)",
+      "lanes": 2,
+      "asphalt_hex": "#5d5e60",
+      "centerline": "yellow_orange_solid (#e09a2b) — MUST override dashed segments between z=460..810 per t05201..t05212!",
+      "edge_lines": "solid white + diamond crosswalk warnings + '7-8:30' school-zone stencil (t05210.jpg)",
+      "sidewalk": "narrow concrete curb & gutter strip",
+      "streetlamps": "pale teal-green twin_white_globe T-arm scrolled brackets labeled '大祝町通り' (changes north of z=525 in 大和町 to arched twin square cube-lantern lamps, t05214.jpg!)",
+      "key_props": [
+        "Round red cylindrical retro postbox at レトロ和家 NW corner (t05209.jpg)",
+        "Red/white/blue spinning barber pole at id=1101 (t05210.jpg)"
+      ]
+    },
+    "kanachudori": {
+      "world_axis": "E-W from (-363.9, 529.4) east to (-148, 540)",
+      "lanes": 2,
+      "centerline": "white_dashed",
+      "sidewalk": "interlocking light-grey/tan brick-block paving (t05216, t05217)",
+      "streetlamps": "twin_white_globe T-arm scrolled brackets labeled '金仲通り'"
+    },
+    "nakamachi_dori_tenmeicho": {
+      "world_axis": "E-W from (-799, 394) east past (-737.7, 396.6) to (-503.6, 408.4)",
+      "lanes": 2,
+      "centerline": "white_dashed",
+      "bike_lanes": { "present": true, "color_hex": "#2a77b5", "side": "both shoulders east of (-737.7, 396.6)", "bollards": "slim dark-grey/white-stripe flexible posts along curb (t05413, t05414)" },
+      "bridges": {
+        "tenmei_ohashi": { "x": -798, "z": 513, "balustrade": "dark bronze-green vertical steel pickets", "lamps": "traditional Japanese lantern-style (行灯型) dark green posts", "note": "t05405..t05408" },
+        "nakahashi": { "x": -799, "z": 394, "balustrade": "sky-blue steel truss side pedestrian bridge (#3e8bc0) + low weathered concrete parapet", "note": "t05417..t05418" }
+      }
+    }
+  }
+}

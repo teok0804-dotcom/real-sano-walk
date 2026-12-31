@@ -736,6 +736,533 @@ def normalize_roof_shape(raw_roof: str, fallback: str = "flat") -> str:
     return fallback
 
 
+# ---------------- Photo-Spec Blueprints & 12-Archetype Pipeline ----------------
+
+ARCHETYPE_STR_TO_ID = {
+    # Canonical 0..11 names
+    "siding_house_modern": 0,
+    "japanese_hipped_house": 1,
+    "showa_mortar_shophouse": 2,
+    "kanban_kenchiku": 3,
+    "kura_machiya": 4,
+    "tile_zakkyo_commercial": 5,
+    "rc_bank_civic": 6,
+    "roadside_retail_box": 7,
+    "apartment_manshon": 8,
+    "corrugated_shed_garage": 9,
+    "temple_shrine_hall": 10,
+    "school_public_wing": 11,
+    # Photo-spec aliases across all 7 JSON blueprints
+    "modern_house": 0,
+    "shophouse": 2,
+    "modern_cafe_shop": 2,
+    "ramen_shophouse": 2,
+    "kanban_shop": 3,
+    "kanban_corrugated": 3,
+    "kanban_mortar": 3,
+    "kanban_tile": 3,
+    "kanban_clapboard": 3,
+    "machiya_kanban": 3,
+    "machiya": 4,
+    "machiya_shop": 4,
+    "kura": 4,
+    "commercial": 5,
+    "hotel_modern": 5,
+    "cultural_brick": 6,
+    "retro_corrugated": 9,
+    "modern_garage": 9,
+    "warehouse_modern": 9,
+    "temple": 10,
+    "temple_pagoda_2f": 10,
+    "modern_temple_hall": 10,
+    "shrine": 10,
+    "temple_gate": 10,
+    "belfry": 10,
+    "temple_hall": 10,
+}
+
+# Fallback mapping for photo_spec_cityhall_takasago.json which uses `style` strings
+CITYHALL_STYLE_TO_ARCH_ID = {
+    "residential_modern": 0,
+    "shophouse": 2,
+    "shophouse_traditional": 4,
+    "kanban_kenchiku": 3,
+    "kanban_kenchiku_art_deco": 3,
+    "cultural_retail": 4,
+    "commercial": 5,
+    "commercial_mansard": 5,
+    "commercial_modern": 5,
+    "hotel_modern": 5,
+    "bank_modern": 6,
+    "civic_hero_custom": 6,
+    "office_modern": 6,
+    "telecom_hero_custom": 6,
+    "residential_mansion_brick": 8,
+    "residential_mansion_senior": 8,
+}
+
+PHOTO_SPEC_ORDER = (
+    "photo_spec_cityhall_takasago.json",
+    "photo_spec_daishi_south.json",
+    "photo_spec_station.json",
+    "photo_spec_taisho_shiroyama.json",
+    "photo_spec_ekimae.json",
+    "photo_spec_yorozucho_tono.json",
+    "photo_spec_honcho_oomachi.json",
+)
+
+# Confirmed duplicate/erroneous overlapping OSM polygons & station stair shards
+BASE_SUPPRESSED_BLDG_IDS = {2912, 334, 5246, 6183, 6381, 6427, 6460, 6195}
+
+# Exact hero exclusion map (landmarks rendered by src/world/landmarks.js)
+HERO_BY_ID = {
+    6: "sano_station",
+    135: "sano_station",
+    4432: "sano_station",
+    1: "city_hall",
+    3080: "araiya_honmachi",
+    2141: "araiya_honmachi",
+    10: "ntt_sano",
+    466: "sano_church",
+    4621: "sano_church",
+    90: "yakuyoke_temple",
+    3696: "daishi_sanmon",
+    4274: "daishi_bell_tower",
+    484: "daishi_toshogu",
+    503: "daishi_reimeiden",
+    99: "daishi_reimeiden",
+    27: "bussankan",
+    53: "shiroyama_kinenkan",
+    1582: "shiroyama_kitademaru",
+    4488: "shiroyama_kitademaru",
+}
+
+# Photo-verified displaced POI -> exact real building ID overrides
+POI_FORCED_BLDG_ID = {
+    "ekimae_ashikaga_bank": 45,   # 足利銀行 佐野支店（本町旧店舗）
+    "araiya_honcho": 3080,        # 味噌まんじゅう 新井屋 佐野本町店
+    "sano_library": 5,            # 佐野市立図書館（佐野館）
+    "cherry_cake_omachi": 2273,   # ケーキの店 チェリー
+    "donguri_omachi": 219,        # Café どんぐり
+    "wagashi_jusanya": 1835,      # 十三屋
+    "ramen_ra_tenmyo": 1172,      # 青竹手打ち佐野ラーメンの店 Ra（ラー）
+    "konuma_gofuku": 1260,        # 小沼呉服店
+    "myoonji_temple": 145,        # 天満山 妙音寺
+}
+
+HISTORIC_STREETS = ("例幣使", "本町", "万町", "大祝町", "殿町", "金屋", "天明", "仲町")
+SHOPPING_STREETS = ("駅前通り", "ギオン", "大正通り", "二条通り", "あいさつ", "三日月", "大町", "高砂")
+
+
+def _clean_override_name(nm: str) -> str:
+    if not nm:
+        return ""
+    s = str(nm).strip()
+    # Strip internal editorial notes like "（西翼・要名前修正: 旧誤ラベル'さのまるの家'）"
+    if "要名前修正" in s:
+        s = s.split("・要名前修正")[0]
+        if s.count("（") > s.count("）"):
+            s += "）"
+    return s
+
+
+def _normalize_override_entry(raw: dict, fallback_id: int | None = None) -> dict | None:
+    bid = raw.get("id", fallback_id)
+    if bid is None:
+        return None
+    try:
+        bid = int(bid)
+    except (TypeError, ValueError):
+        return None
+
+    out: dict = {"id": bid}
+    if raw.get("name"):
+        out["name"] = _clean_override_name(raw["name"])
+
+    # Action / suppression / hero flags
+    action = str(raw.get("action", "")).lower().strip()
+    if action:
+        out["action"] = action
+    if raw.get("suppress_duplicate_of") is not None:
+        out["action"] = "suppress"
+    if raw.get("hero"):
+        out["hero"] = str(raw["hero"])
+    elif raw.get("hero_key"):
+        out["hero_key"] = str(raw["hero_key"])
+
+    # Resolve archId (explicit integer > archetype string > style string)
+    arch_raw = raw.get("archId") if raw.get("archId") is not None else raw.get("arch_id")
+    if arch_raw is not None:
+        try:
+            ai = int(arch_raw)
+            if 0 <= ai <= 11:
+                out["archId"] = ai
+        except (TypeError, ValueError):
+            pass
+    if "archId" not in out and raw.get("archetype"):
+        at = str(raw["archetype"]).strip().lower()
+        if at in ARCHETYPE_STR_TO_ID:
+            out["archId"] = ARCHETYPE_STR_TO_ID[at]
+    if "archId" not in out and raw.get("style"):
+        st = str(raw["style"]).strip().lower()
+        if st in CITYHALL_STYLE_TO_ARCH_ID:
+            out["archId"] = CITYHALL_STYLE_TO_ARCH_ID[st]
+
+    # Numeric geometry hints
+    if raw.get("levels") is not None:
+        try:
+            lv = int(round(float(raw["levels"])))
+            if lv >= 1:
+                out["levels"] = lv
+        except (TypeError, ValueError):
+            pass
+    if raw.get("h") is not None:
+        try:
+            hv = float(raw["h"])
+            if hv >= 2.0:
+                out["h"] = round(hv, 2)
+        except (TypeError, ValueError):
+            pass
+
+    # Colors (camelCase & snake_case)
+    wall_hex = raw.get("wallHex") or raw.get("wall_hex")
+    if wall_hex and isinstance(wall_hex, str) and wall_hex.startswith("#") and len(wall_hex) == 7:
+        out["wallHex"] = wall_hex.lower()
+    roof_hex = raw.get("roofHex") or raw.get("roof_hex")
+    if roof_hex and isinstance(roof_hex, str) and roof_hex.startswith("#") and len(roof_hex) == 7:
+        out["roofHex"] = roof_hex.lower()
+    accent_hex = raw.get("accentHex") or raw.get("accent_hex")
+    if accent_hex and isinstance(accent_hex, str) and accent_hex.startswith("#") and len(accent_hex) == 7:
+        out["accentHex"] = accent_hex.lower()
+
+    # Roof shape (camelCase & snake_case)
+    roof_raw = raw.get("roof") or raw.get("roof_shape")
+    if roof_raw:
+        r_low = str(roof_raw).lower().strip()
+        if "mansard" in r_low:
+            out["roof"] = "flat"
+        elif "barrel" in r_low or "curved_gable" in r_low:
+            out["roof"] = "gabled"
+        elif "sawtooth" in r_low or "flat_canopy" in r_low:
+            out["roof"] = "canopy"
+        else:
+            out["roof"] = normalize_roof_shape(r_low, "")
+            if not out["roof"]:
+                out.pop("roof", None)
+
+    if "balcony" in raw and raw["balcony"] is not None:
+        out["balcony"] = bool(raw["balcony"])
+    if "awning" in raw and raw["awning"] is not None:
+        out["awning"] = raw["awning"]
+    fed = raw.get("frontEdgeDir") or raw.get("front_edge_dir")
+    if fed and str(fed).lower().strip() in ("north", "south", "east", "west"):
+        out["frontEdgeDir"] = str(fed).lower().strip()
+    return out
+
+
+def load_photo_spec_overrides() -> tuple[dict[int, dict], set[int], dict[str, int]]:
+    """Load and normalize building_id_overrides from all 7 photo_spec_*.json blueprints."""
+    overrides: dict[int, dict] = {}
+    suppressed: set[int] = set(BASE_SUPPRESSED_BLDG_IDS)
+    counts_by_file: dict[str, int] = {}
+
+    if not os.path.isdir(RESEARCH_DIR):
+        return overrides, suppressed, counts_by_file
+
+    spec_files = []
+    seen = set()
+    for fn in PHOTO_SPEC_ORDER:
+        fp = os.path.join(RESEARCH_DIR, fn)
+        if os.path.exists(fp):
+            spec_files.append(fp)
+            seen.add(fn)
+    for fn in sorted(os.listdir(RESEARCH_DIR)):
+        if fn.startswith("photo_spec_") and fn.endswith(".json") and fn not in seen:
+            spec_files.append(os.path.join(RESEARCH_DIR, fn))
+
+    for fp in spec_files:
+        bn = os.path.basename(fp)
+        with open(fp, "r", encoding="utf-8") as f:
+            spec = json.load(f)
+        raw_ov = spec.get("building_id_overrides", {})
+        entries = []
+        if isinstance(raw_ov, dict):
+            for k, v in raw_ov.items():
+                if isinstance(v, dict):
+                    fb = int(k) if str(k).isdigit() else None
+                    entries.append((fb, v))
+        elif isinstance(raw_ov, list):
+            for item in raw_ov:
+                if isinstance(item, dict):
+                    entries.append((None, item))
+
+        n_loaded = 0
+        for fb, item in entries:
+            norm = _normalize_override_entry(item, fb)
+            if norm is None:
+                continue
+            bid = norm["id"]
+            if norm.get("action") == "suppress":
+                suppressed.add(bid)
+            prev = overrides.get(bid, {})
+            # Incremental merge: preserve richer fields (e.g. accentHex/frontEdgeDir) across files
+            merged = dict(prev)
+            for mk, mv in norm.items():
+                if mk == "action" and prev.get("action") == "suppress":
+                    continue
+                if mv is not None and mv != "":
+                    merged[mk] = mv
+            overrides[bid] = merged
+            n_loaded += 1
+        counts_by_file[bn] = n_loaded
+
+    return overrides, suppressed, counts_by_file
+
+
+def load_railway_crossings() -> list[dict]:
+    """Load the 12 in-bounds railway level crossings (踏切) from photo_spec_taisho_shiroyama.json."""
+    fp = os.path.join(RESEARCH_DIR, "photo_spec_taisho_shiroyama.json")
+    if not os.path.exists(fp):
+        return []
+    with open(fp, "r", encoding="utf-8") as f:
+        spec = json.load(f)
+    out = []
+    for c in spec.get("railway_crossings", []):
+        if not c.get("inside_bounds", False):
+            continue
+        out.append({
+            "id": c["id"],
+            "name": c["name"],
+            "x": round(float(c["x"]), 2),
+            "z": round(float(c["z"]), 2),
+            "line": c.get("line", ""),
+            "roadWidth": round(float(c.get("road_width_m", 6.5)), 2),
+            "railYaw": round(float(c.get("rail_yaw_rad", 0.0)), 4),
+            "roadYaw": round(float(c.get("road_yaw_rad", 0.0)), 4),
+            "gateType": c.get("gate_type", "standard_bar"),
+        })
+    return out
+
+
+def compute_front_edge_idx(
+    ring: list[tuple[float, float]] | list[list[float]],
+    near_qx: float,
+    near_qz: float,
+    front_edge_dir: str | None = None,
+) -> int:
+    """Pick footprint edge index facing either explicit cardinal frontEdgeDir or nearest road point."""
+    n = len(ring)
+    if n < 3:
+        return 0
+
+    if front_edge_dir in ("north", "south", "east", "west"):
+        dir_map = {
+            "north": (0.0, -1.0),
+            "south": (0.0, 1.0),
+            "east": (1.0, 0.0),
+            "west": (-1.0, 0.0),
+        }
+        tx, tz = dir_map[front_edge_dir]
+        # Determine ring orientation so outward normal is exact (positive signed area in x,z -> (dz, -dx))
+        sarea = 0.0
+        for i in range(n):
+            x0, z0 = ring[i][0], ring[i][1]
+            x1, z1 = ring[(i + 1) % n][0], ring[(i + 1) % n][1]
+            sarea += x0 * z1 - x1 * z0
+        orient = 1.0 if sarea >= 0.0 else -1.0
+
+        best_i = 0
+        best_score = -1e9
+        for i in range(n):
+            p0 = ring[i]
+            p1 = ring[(i + 1) % n]
+            dx, dz = p1[0] - p0[0], p1[1] - p0[1]
+            seg_len = math.hypot(dx, dz)
+            if seg_len < 0.8:
+                continue
+            nx = (dz / seg_len) * orient
+            nz = (-dx / seg_len) * orient
+            dot = nx * tx + nz * tz
+            # Prefer full facade edges over tiny corner chamfers
+            len_bonus = min(seg_len, 8.0) * 0.03 - (0.35 if seg_len < 2.8 else 0.0)
+            score = dot + len_bonus
+            if score > best_score:
+                best_score = score
+                best_i = i
+        return best_i
+
+    best_i = 0
+    best_score = 1e9
+    for i in range(n):
+        p0 = ring[i]
+        p1 = ring[(i + 1) % n]
+        dx, dz = p1[0] - p0[0], p1[1] - p0[1]
+        seg_len = math.hypot(dx, dz)
+        if seg_len < 0.8:
+            continue
+        mx, mz = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
+        d = math.hypot(mx - near_qx, mz - near_qz)
+        score = d + (4.0 if seg_len < 3.2 else 0.0)
+        if score < best_score:
+            best_score = score
+            best_i = i
+    return best_i
+
+
+def _rgb01_from_hex(hx: str) -> tuple[float, float, float]:
+    if not hx or len(hx) != 7 or not hx.startswith("#"):
+        return (0.44, 0.45, 0.47)
+    return (int(hx[1:3], 16) / 255.0, int(hx[3:5], 16) / 255.0, int(hx[5:7], 16) / 255.0)
+
+
+def assign_arch_id(
+    b_id: int,
+    style: str,
+    roof: str,
+    levels: int,
+    area: float,
+    obb_L: float,
+    obb_W: float,
+    vt_code: int,
+    ortho_hex: str,
+    roof_var: float,
+    ortho_lum: float,
+    ortho_sat: float,
+    min_road_d: float,
+    near_road_name: str,
+    zone: str,
+    name: str,
+    btag: str,
+    amenity: str,
+    shop: str,
+    tourism: str,
+    poi_id: str,
+    h_seed: float,
+    photo_ov: dict | None = None,
+) -> int:
+    # 0. Explicit photo_spec_*.json override (highest priority)
+    if photo_ov and "archId" in photo_ov:
+        return int(photo_ov["archId"])
+
+    aspect = obb_L / max(0.8, obb_W)
+    r, g, b = _rgb01_from_hex(ortho_hex)
+    is_blue_kawara = (b - r > 0.055) and (ortho_lum < 140.0)
+    is_terra_kawara = (r - b > 0.055) and (ortho_lum < 140.0)
+    is_dark_roof = ortho_lum < 88.0
+    is_bright_metal = ortho_lum > 143.0
+    on_historic = any(k in (near_road_name or "") for k in HISTORIC_STREETS)
+    on_shopping = any(k in (near_road_name or "") for k in SHOPPING_STREETS)
+    is_real_shop = bool(
+        shop or poi_id
+        or amenity in ("restaurant", "cafe", "fast_food", "pharmacy", "bar", "pub")
+        or btag in ("retail", "commercial")
+    )
+
+    # 1. Temple / Shrine Hall (10)
+    if style == "temple" or btag in ("temple", "shrine") or amenity == "place_of_worship":
+        return 10
+
+    # 2. School / Public Wing (11)
+    if (
+        amenity in ("school", "kindergarten", "college", "library", "community_centre", "public_building")
+        or btag in ("school", "civic", "public")
+        or any(k in (name or "") for k in ("小学校", "中学校", "高校", "学校", "公民館", "こども園", "保育園", "幼稚園", "図書館"))
+        or (vt_code == 3102 and area >= 420.0 and aspect >= 2.1 and levels in (2, 3, 4))
+    ):
+        return 11
+
+    # 3. Canopy / Carport (3111) & Standalone Corrugated Shed/Garage (9)
+    if vt_code == 3111 or style == "canopy":
+        return 9
+    if (
+        btag in ("warehouse", "garage", "garages", "shed", "industrial")
+        or (area < 34.0 and levels == 1 and not is_real_shop)
+        or (roof == "shed" and levels == 1 and not is_real_shop)
+        or (area < 52.0 and levels == 1 and is_bright_metal and aspect >= 1.5 and min_road_d > 7.5 and not is_real_shop)
+    ):
+        return 9
+
+    # 4. Apartment / Manshon (8)
+    if (
+        btag in ("apartments", "dormitory")
+        or tourism == "hotel"
+        or any(k in (name or "") for k in ("アパート", "マンション", "ハイツ", "コーポ", "レジデンス", "メゾン", "ホテル"))
+        or (levels >= 3 and aspect >= 1.75 and area >= 145.0 and not is_real_shop)
+        or (levels == 2 and aspect >= 2.35 and area >= 135.0 and not is_real_shop and (roof == "flat" or is_dark_roof))
+    ):
+        return 8
+
+    # 5. RC Bank / Civic / Clinic / Office (6)
+    if (
+        style in ("office", "civic_modern", "station")
+        or amenity in ("bank", "clinic", "hospital", "post_office", "police")
+        or any(k in (name or "") for k in ("銀行", "信用金庫", "郵便局", "医院", "クリニック", "病院", "NTT"))
+        or (vt_code == 3102 and roof == "flat" and area >= 180.0 and not is_real_shop)
+    ):
+        return 6
+
+    # 6. Roadside Retail Box (7)
+    if (
+        shop in ("convenience", "supermarket", "chemist", "drugstore")
+        or any(k in (name or "") for k in ("セブン", "ローソン", "ファミリーマート", "カワチ", "ツルハ", "ウエルシア", "薬局", "ドラッグ"))
+        or (levels == 1 and area >= 130.0 and roof == "flat" and (is_real_shop or min_road_d < 16.0))
+    ):
+        return 7
+
+    # 7. Tiled Zakkyo Commercial 2-4F+ (5)
+    if (
+        (levels >= 3 and roof == "flat" and (vt_code == 3102 or is_real_shop or on_shopping or on_historic))
+        or (levels >= 2 and vt_code == 3102 and min_road_d < 18.0 and (on_shopping or zone == "ekimae" or is_real_shop))
+        or (style == "commercial" and roof == "flat" and levels >= 2)
+    ):
+        return 5
+
+    # 8. Kura / Machiya (4) — Historic merchant districts ONLY
+    if (
+        style == "cultural_retail"
+        or (
+            on_historic
+            and min_road_d < 14.0
+            and 55.0 <= area <= 220.0
+            and levels <= 2
+            and roof in ("gabled", "hipped")
+            and (is_dark_roof or h_seed < 0.14)
+        )
+    ):
+        return 4
+
+    # 9. Kanban-Kenchiku (3) — Flat parapet shop facade hiding pitched roof
+    if (
+        (on_historic or on_shopping or zone in ("ramen_street", "yakuyoke"))
+        and min_road_d < 12.5
+        and levels in (2, 3)
+        and 42.0 <= area <= 190.0
+        and (is_real_shop or (aspect >= 1.15 and h_seed < 0.28))
+        and roof in ("gabled", "hipped", "flat")
+    ):
+        return 3
+
+    # 10. Showa Mortar Shophouse (2) — Verified real shops OR true shopping-street frontage
+    if is_real_shop or ((on_shopping or on_historic) and min_road_d < 11.0 and area >= 60.0 and h_seed < 0.42):
+        return 2
+
+    # 11. Japanese Hipped / Kawara House (1) vs Modern Siding House (0)
+    if (
+        roof in ("hipped", "gabled")
+        and (
+            is_blue_kawara
+            or is_terra_kawara
+            or (is_dark_roof and roof == "hipped" and h_seed < 0.72)
+            or (roof == "hipped" and zone in ("yakuyoke", "ramen_street") and h_seed < 0.48)
+            or (roof == "hipped" and h_seed < 0.24)
+            or (roof == "gabled" and is_dark_roof and h_seed < 0.36)
+        )
+    ):
+        return 1
+
+    return 0
+
+
 def normalize_poi_category(raw_cat: str, name: str = "") -> str:
     c = (raw_cat or "").lower()
     nm = name or ""
@@ -1507,7 +2034,23 @@ def main():
                 "stalls": (surface != "gravel" and area >= 120.0),
                 "pts": [[round(p[0], 2), round(p[1], 2)] for p in ring],
             })
-    print(f"  Extracted {len(osm_parkings)} real OSM parking polygons inside terrain bounds")
+    # Add missing 佐野市万町駐車場 (SW corner of 例幣使街道 × 殿町通り, photo_spec_yorozucho_tono.json)
+    if not any(-275.0 <= pk["cx"] <= -230.0 and 305.0 <= pk["cz"] <= 345.0 for pk in osm_parkings):
+        yp_ring = [[-269.0, 310.0], [-235.0, 310.0], [-235.0, 338.0], [-269.0, 338.0]]
+        yp_cx, yp_cz = -252.0, 324.0
+        osm_parkings.append({
+            "id": 990001001,
+            "name": "佐野市万町駐車場",
+            "surface": "asphalt",
+            "cx": yp_cx,
+            "cz": yp_cz,
+            "y": round(sample_y(yp_cx, yp_cz), 2),
+            "yaw": 0.0,
+            "area": round(34.0 * 28.0, 1),
+            "stalls": True,
+            "pts": yp_ring,
+        })
+    print(f"  Extracted {len(osm_parkings)} real OSM/verified parking polygons inside terrain bounds")
 
     # Spatial index for OSM buildings (25m cells)
     osm_bldg_grid = defaultdict(list)
@@ -1663,13 +2206,57 @@ def main():
         if best_nm:
             r["name"] = best_nm
 
-    # Connect Sano Station South Exit plaza/rotary to Ekimae-dori carriageway (z = 4.0 -> 28.02)
+    # Trim erroneous asphalt segments inside civic/temple pedestrian precincts:
+    # 1. 駅前通り north of z=26.5 (South Plaza fountain & double-ring monument)
+    # 2. 佐野厄除け大師 temple courtyard (x in [-706, -628], z in [536, 628])
+    # 3. 佐野駅 城山公園口 North Exit park apron (x in [-26, 6], z in [-132, -100])
+    def _in_daishi_courtyard(x: float, z: float) -> bool:
+        return -706.0 <= x <= -628.0 and 536.0 <= z <= 628.0
+
+    def _in_north_exit_apron(x: float, z: float) -> bool:
+        return -26.0 <= x <= 6.0 and -132.0 <= z <= -100.0
+
+    trimmed_roads = []
+    dropped_daishi_roads = 0
+    dropped_north_roads = 0
+    trimmed_north_roads = 0
+    for r in roads:
+        pts = r["pts"]
+        if len(pts) < 2:
+            continue
+        mx_idx, mz_idx = pts[len(pts) // 2]
+        mx_true = 0.5 * (pts[0][0] + pts[-1][0])
+        mz_true = 0.5 * (pts[0][1] + pts[-1][1])
+        if len(pts) == 2:
+            if -20.0 <= mx_true <= 4.0 and max(pts[0][1], pts[1][1]) <= 26.5 and min(pts[0][1], pts[1][1]) >= 0.0 and "駅前通り" in r.get("name", ""):
+                continue
+        if _in_daishi_courtyard(mx_idx, mz_idx) or _in_daishi_courtyard(mx_true, mz_true):
+            dropped_daishi_roads += 1
+            continue
+        if _in_north_exit_apron(mx_idx, mz_idx) or _in_north_exit_apron(mx_true, mz_true):
+            dropped_north_roads += 1
+            continue
+        if any(_in_north_exit_apron(p[0], p[1]) for p in pts):
+            if len(pts) == 2:
+                dropped_north_roads += 1
+                continue
+            kept_pts = [p for p in pts if not _in_north_exit_apron(p[0], p[1])]
+            if len(kept_pts) < 2:
+                dropped_north_roads += 1
+                continue
+            r = dict(r)
+            r["pts"] = kept_pts
+            trimmed_north_roads += 1
+        trimmed_roads.append(r)
+    print(f"  Trimmed roads: Daishi dropped={dropped_daishi_roads}, North Exit dropped={dropped_north_roads}, North Exit clipped={trimmed_north_roads}")
+    roads = trimmed_roads
+
+    # Add missing 三日月通り north half (例幣使街道 z=303.2 -> southern tip z=384.39)
     roads.append({
-        "width": 15.0,
-        "cat": "都道府県道",
-        "name": "駅前通り",
-        "pts": [[-7.8, 4.0], [-7.89, 28.02]],
-        "_stationConnector": True,
+        "width": 4.1,
+        "cat": "市区町村道等",
+        "name": "三日月通り",
+        "pts": [[-186.5, 303.2], [-184.12, 384.39]],
     })
 
     # Build intersections early so roads can mark yellow_solid near major junctions
@@ -1745,6 +2332,38 @@ def main():
         pts = r["pts"]
         mx, mz = pts[len(pts) // 2]
 
+        # Enrich road metadata (lanes, centerLine, hasSidewalk, swWidth, undergroundPower, surface, shoulderHex, bikeLaneHex, hasBraille)
+        p0, pN = pts[0], pts[-1]
+        mx_true = 0.5 * (p0[0] + pN[0])
+        mz_true = 0.5 * (p0[1] + pN[1])
+        is_ns = abs(pN[1] - p0[1]) > abs(pN[0] - p0[0])
+        is_ew = not is_ns
+
+        # Correct OSM street-name mismatches discovered during photo survey
+        if is_ew and -135.0 <= mx_true <= -14.0 and 74.0 <= mz_true <= 88.0:
+            nm = "駅前一番街"
+            r["name"] = nm
+        elif is_ew and w >= 8.0 and 265.0 <= mz_true <= 325.0 and -830.0 <= mx_true <= -42.0 and (
+            any(k in nm for k in ("例幣使街道", "あいさつ通り", "本町", "大町", "昭和通り")) or nm == ""
+        ):
+            nm = "例幣使街道"
+            r["name"] = nm
+        elif is_ns and -242.0 <= mx <= -225.0 and 155.0 <= mz <= 303.0 and w >= 5.5:
+            nm = "殿町通り"
+            r["name"] = nm
+        elif is_ns and -172.0 <= mx <= -162.0 and 198.0 <= mz <= 305.0:
+            nm = "ギオン小路"
+            r["name"] = nm
+        elif is_ns and -192.0 <= mx <= -180.0 and 300.0 <= mz <= 426.0 and w < 5.5:
+            nm = "三日月通り"
+            r["name"] = nm
+        elif is_ns and -385.0 <= mx <= -350.0 and 415.0 <= mz <= 815.0 and w >= 8.0:
+            nm = "大祝町通り"
+            r["name"] = nm
+        elif is_ew and -742.0 <= mx <= -495.0 and 385.0 <= mz <= 416.0 and w >= 8.0:
+            nm = "仲町通り"
+            r["name"] = nm
+
         if w >= 13.0:
             lanes = 4
         elif w >= 5.8:
@@ -1770,18 +2389,85 @@ def main():
             or (-65.0 <= mx <= 40.0 and -12.0 <= mz <= 225.0 and w >= 9.0)
         )
 
+        # ---- Photo-verified corridor overrides ----
+        # 0. 駅前一番街 (E-W bar alley west of 駅前通り, t05704.jpg): brick paver, no centerline, no braille
+        if nm == "駅前一番街":
+            lanes = 1
+            center_line = "none"
+            has_sw = False
+            sw_w = 0.0
+            r["surface"] = "brick_paver"
+            r["noBraille"] = True
+            is_ekimae_ug = False
+
+        # 1. 駅前通り (N-S, z=26.5..312): 2-lane (~11.0m carriage + 2.5m sidewalks each side = 16.0m total)
+        elif is_ns and "駅前通り" in nm and -45.0 <= mx <= 2.0 and 26.5 <= mz <= 312.0 and w >= 13.0:
+            r["width"] = 16.0
+            lanes = 2
+            has_sw = True
+            sw_w = 2.5
+            center_line = "orange_dashed" if mz < 165.0 else "yellow_solid"
+            is_ekimae_ug = True
+
+        # 2. 殿町通り (N-S, z=155..303): white dashed centerline (fix erroneous yellow_solid)
+        elif nm == "殿町通り" and is_ns and 150.0 <= mz <= 305.0:
+            lanes = 2
+            center_line = "white_dashed"
+
+        # 3. ギオン小路 (N-S pedestrian-priority brick paver shared street)
+        elif nm == "ギオン小路":
+            lanes = 1
+            center_line = "none"
+            has_sw = False
+            sw_w = 0.0
+            r["surface"] = "brick_paver"
+            r["noBraille"] = True
+
+        # 4. 三日月通り (narrow single-lane alley)
+        elif nm == "三日月通り":
+            lanes = 1
+            center_line = "none"
+            has_sw = False
+            sw_w = 0.0
+
+        # 5. 日光例幣使街道 / あいさつ通り / 本町 / 大町 & 高砂町中央通り (県道67号 E-W)
+        elif is_ew and "例幣使街道" in nm and w >= 8.0:
+            lanes = 2
+            r["shoulderHex"] = "#8c4a46"
+            if -830.0 <= mx_true <= -42.0 and 265.0 <= mz_true <= 325.0:
+                center_line = "double_orange_solid"
+            else:
+                center_line = "yellow_solid"
+
+        # 6. 大祝町通り（江戸街道, z=460..810）: yellow solid centerline
+        elif nm == "大祝町通り" and is_ns and 450.0 <= mz <= 815.0:
+            lanes = 2
+            center_line = "yellow_solid"
+
+        # 7. 仲町通り (east of x=-737.7, z=385..416): blue bicycle lane stripe
+        elif nm == "仲町通り" and is_ew and mx > -737.7:
+            r["bikeLaneHex"] = "#2a77b5"
+
+        # Yellow tactile braille blocks ONLY on modern civic boulevards (駅前通り, 市役所 perimeter, station rotary approaches)
+        is_historic_reiheishi = any(k in nm for k in ("例幣使街道", "例幣使", "あいさつ通り"))
+        is_brick_or_no_braille = (r.get("surface") == "brick_paver") or bool(r.get("noBraille"))
+        is_ekimae_boulevard = ("駅前通り" in nm or "佐野停車場" in nm) and not is_brick_or_no_braille
+        is_cityhall_perimeter = (-115.0 <= mx_true <= 25.0 and 165.0 <= mz_true <= 325.0)
+        is_station_rotary = (-85.0 <= mx_true <= 85.0 and -110.0 <= mz_true <= 45.0)
+        r["hasBraille"] = bool(
+            has_sw
+            and not is_historic_reiheishi
+            and not is_brick_or_no_braille
+            and (is_ekimae_boulevard or is_cityhall_perimeter or is_station_rotary)
+        )
+
         r["lanes"] = lanes
         r["centerLine"] = center_line
         r["hasSidewalk"] = has_sw
         r["swWidth"] = sw_w
         if is_ekimae_ug:
             r["undergroundPower"] = True
-        if r.pop("_stationConnector", False):
-            r["lanes"] = 2
-            r["centerLine"] = "yellow_solid"
-            r["hasSidewalk"] = True
-            r["swWidth"] = 3.0
-            r["undergroundPower"] = True
+        r.pop("_stationConnector", None)
 
     print(f"[4/6] Enriching {len(dedup_buildings)} buildings with ortho18 roofs, OBB ridge angles & calibrated Sano heights...")
 
@@ -1867,90 +2553,73 @@ def main():
         levels = 2
         height = 6.8
 
-        # Tight hero exclusion boxes (ONLY exact OSM footprints replaced by src/world/landmarks.js;
-        # neighboring real shops like 大師庵, 藤谷, サンルート, etc. are NEVER dropped!)
-        if "佐野市役所" in name or (amenity == "townhall" and area > 400):
+        # Exact hero exclusion map (ONLY exact OSM footprints replaced by src/world/landmarks.js)
+        is_hero = HERO_BY_ID.get(idx, "")
+        if is_hero == "city_hall":
             style = "civic_modern"
             roof = "flat"
             levels = 7
-            height = 28.5
-            is_hero = "city_hall"
-        elif (("佐野厄除" in name or btag == "temple" or matched_tags.get("religion") == "buddhist") and math.hypot(cx - (-674.0), cz - 608.0) < 35.0) or (
-            vt_code == 3111 and (math.hypot(cx - (-672.39), cz - 581.83) < 2.0 or math.hypot(cx - (-671.82), cz - 597.47) < 2.0)
-        ):
+            height = 31.0
+        elif is_hero == "yakuyoke_temple":
             style = "temple"
             roof = "temple"
-            levels = 2 if area > 180 else 1
-            height = 13.5 if area > 180 else 7.8
-            is_hero = "yakuyoke_temple"
-        elif abs(cx - (-2.0)) < 18.0 and -72.0 <= cz <= -14.0:
+            levels = 2
+            height = 13.5
+        elif is_hero == "sano_station":
             style = "station"
             roof = "flat"
             levels = 2 if vt_code != 3111 else 1
             height = 12.5 if area > 220 and vt_code != 3111 else 5.8
-            is_hero = "sano_station"
-        elif math.hypot(cx - (-23.10), cz - 397.08) < 3.5:
+        elif is_hero == "ntt_sano":
             style = "office"
             roof = "flat"
             levels = 4
-            height = 16.5
-            is_hero = "ntt_sano"
-        elif math.hypot(cx - (-458.83), cz - 261.02) < 3.0 or math.hypot(cx - (-459.27), cz - 275.16) < 4.0:
+            height = 17.2
+        elif is_hero == "araiya_honmachi":
             style = "cultural_retail"
             roof = "gabled"
             levels = 2
-            height = 8.0
-            is_hero = "araiya_honmachi"
-        elif math.hypot(cx - (-105.36), cz - 573.04) < 3.0:
+            height = 7.4
+        elif is_hero == "sano_church":
             style = "cultural_retail"
             roof = "gabled"
             levels = 2
-            height = 7.0
-            is_hero = "sano_church"
-        elif math.hypot(cx - (-630.54), cz - 534.73) < 3.0:
+            height = 7.5
+        elif is_hero == "daishi_sanmon":
             style = "temple"
             roof = "gabled"
             levels = 1
             height = 8.6
-            is_hero = "daishi_sanmon"
-        elif math.hypot(cx - (-631.31), cz - 603.24) < 3.0:
+        elif is_hero == "daishi_bell_tower":
             style = "temple"
             roof = "gabled"
             levels = 1
             height = 9.2
-            is_hero = "daishi_bell_tower"
-        elif math.hypot(cx - (-684.15), cz - 555.34) < 3.0 or (
-            vt_code == 3111 and (math.hypot(cx - (-675.52), cz - 551.02) < 2.0 or math.hypot(cx - (-675.88), cz - 561.07) < 2.0)
-        ):
+        elif is_hero == "daishi_toshogu":
             style = "temple"
             roof = "temple"
             levels = 1
             height = 9.1
-            is_hero = "daishi_toshogu"
-        elif math.hypot(cx - (-661.52), cz - 643.02) < 3.5:
+        elif is_hero == "daishi_reimeiden":
             style = "temple"
-            roof = "hipped"
+            roof = "temple"
             levels = 2
             height = 10.9
-            is_hero = "daishi_reimeiden"
-        elif math.hypot(cx - (-611.62), cz - 482.28) < 3.5:
+        elif is_hero == "bussankan":
             style = "cultural_retail"
             roof = "flat"
             levels = 2
             height = 9.7
-            is_hero = "bussankan"
-        elif math.hypot(cx - (-4.68), cz - (-186.37)) < 3.5:
+        elif is_hero == "shiroyama_kinenkan":
             style = "cultural_retail"
             roof = "gabled"
             levels = 1
-            height = 8.6
-            is_hero = "shiroyama_kinenkan"
-        elif math.hypot(cx - 38.86, cz - (-449.25)) < 3.0:
+            height = 7.6
+        elif is_hero == "shiroyama_kitademaru":
             style = "canopy"
             roof = "hipped"
             levels = 1
-            height = 6.0
-            is_hero = "shiroyama_kitademaru"
+            height = 5.8
         elif tourism == "hotel" or btag == "hotel" or "ホテル" in name or "サンルート" in name or "スーパーホテル" in name:
             style = "hotel"
             roof = "flat"
@@ -2098,11 +2767,78 @@ def main():
             "zone": zone,
             "obb": obb,
             "ring": ring,
+            "vt_code": vt_code,
+            "ortho_hex": ortho_hex,
+            "roof_var": roof_var,
+            "ortho_lum": ortho_lum,
+            "ortho_sat": ortho_sat,
+            "btag": btag,
+            "amenity": amenity,
+            "shop": shop,
+            "tourism": tourism,
         })
 
-    # Re-index enriched buildings spatially for fast POI snapping
+    # Load all 7 photo_spec_*.json overrides (dict & list formats, camelCase & snake_case)
+    photo_overrides, suppressed_bldg_ids, override_counts_by_file = load_photo_spec_overrides()
+    print(f"  Loaded {len(photo_overrides)} unique photo_spec overrides ({sum(override_counts_by_file.values())} total entries across {len(override_counts_by_file)} files), {len(suppressed_bldg_ids)} suppressed IDs")
+
+    # Suppress any non-hero GSI building inside the central 佐野厄除け大師 courtyard (x in [-696, -628], z in [542, 624])
+    # so ONLY photo-accurate custom 3D temple halls (90, 3696, 4274, 484, 503, 99) occupy the temple courtyard.
+    DAISHI_HERO_IDS = {90, 3696, 4274, 484, 503, 99}
+    daishi_suppressed = []
+    for b in enriched_buildings:
+        if b["id"] not in DAISHI_HERO_IDS and -696.0 <= b["cx"] <= -628.0 and 542.0 <= b["cz"] <= 624.0:
+            suppressed_bldg_ids.add(b["id"])
+            daishi_suppressed.append(b["id"])
+    print(f"  Suppressed {len(daishi_suppressed)} non-hero buildings inside Daishi central courtyard: {sorted(daishi_suppressed)}")
+
+    # Apply all photo_spec_*.json building overrides (authoritative over OSM & coarse POI guesses)
+    photo_applied_count = 0
+    for idx, b in enumerate(enriched_buildings):
+        ov = photo_overrides.get(b["id"])
+        if not ov or b["id"] in suppressed_bldg_ids:
+            continue
+        bm = bldg_meta[idx]
+        obb_W = bm["obb"][2]
+        if "name" in ov:
+            b["name"] = ov["name"]
+        if "levels" in ov:
+            b["levels"] = int(ov["levels"])
+        if "h" in ov:
+            b["h"] = round(float(ov["h"]), 2)
+        elif "levels" in ov:
+            b["h"] = round(int(ov["levels"]) * 3.45, 2)
+        if "wallHex" in ov:
+            b["wallHex"] = ov["wallHex"]
+        if "roofHex" in ov:
+            b["roofHex"] = ov["roofHex"]
+        if "accentHex" in ov:
+            b["accentHex"] = ov["accentHex"]
+        if "roof" in ov:
+            b["roof"] = ov["roof"]
+            if b["roof"] == "flat":
+                b["roofH"] = 0.0
+                b["eave"] = 0.0
+            elif b["roof"] == "canopy":
+                b["roofH"] = 0.22
+                b["eave"] = 0.22
+            elif b["roof"] == "shed":
+                b["roofH"] = round(min(0.95, max(0.38, obb_W * 0.12)), 2)
+                b["eave"] = 0.28
+            elif b["roof"] == "temple":
+                b["roofH"] = round(min(3.5, max(2.1, obb_W * 0.28)), 2)
+                b["eave"] = 0.95
+            else:
+                b["roofH"] = round(min(2.8, max(1.3, obb_W * 0.23)), 2)
+                b["eave"] = round(0.48 + b["seed"] * 0.16, 2)
+        photo_applied_count += 1
+    print(f"  Applied {photo_applied_count} authoritative photo_spec overrides to enriched buildings")
+
+    # Re-index enriched buildings spatially for fast POI snapping (skipping suppressed polygons)
     eb_grid = defaultdict(list)
     for idx, b in enumerate(enriched_buildings):
+        if b["id"] in suppressed_bldg_ids:
+            continue
         eb_grid[(int(b["cx"] // 32), int(b["cz"] // 32))].append(idx)
 
     print("[5/6] Deduplicating & snapping verified Sano POIs onto building facades...")
@@ -2118,33 +2854,42 @@ def main():
         gx, gz = int(px // 32), int(pz // 32)
         src_prio = {"ekimae": 0, "reiheishi": 1, "daishi_castle": 2, "osm_extra": 3}.get(poi["src"], 3)
 
-        # Find best matching building within 32m
+        # Force-snap photo-verified displaced POIs to their exact real building polygon
+        forced_bid = POI_FORCED_BLDG_ID.get(poi["id"])
         best_idx = None
         best_score = 1e9
         best_inside = False
-        for dx in (-1, 0, 1):
-            for dz in (-1, 0, 1):
-                for b_idx in eb_grid.get((gx + dx, gz + dz), []):
-                    b = enriched_buildings[b_idx]
-                    ring = bldg_meta[b_idx]["ring"]
-                    inside = point_in_poly(px, pz, ring)
-                    d = 0.0 if inside else math.hypot(b["cx"] - px, b["cz"] - pz)
-                    if not inside and d > 32.0:
-                        continue
-                    # Avoid grabbing tiny canopies (<20m2) for real shops/buildings
-                    bm_area = bldg_meta[b_idx]["area"]
-                    pen = 0.0
-                    if b["style"] == "canopy" and not poi["is_park_or_monument"]:
-                        pen += 18.0
-                    if bm_area < 20.0 and not poi["is_park_or_monument"]:
-                        pen += 14.0
-                    if b.get("hero") and not poi["is_custom_hero_struct"] and poi["id"] not in ("ekimae_sano_city_hall", "sano_city_hall"):
-                        pen += 22.0
-                    sc = d + pen
-                    if sc < best_score:
-                        best_score = sc
-                        best_idx = b_idx
-                        best_inside = inside
+        if forced_bid is not None and 0 <= forced_bid < len(enriched_buildings) and forced_bid not in suppressed_bldg_ids:
+            best_idx = forced_bid
+            best_inside = True
+            px = enriched_buildings[best_idx]["cx"]
+            pz = enriched_buildings[best_idx]["cz"]
+            poi["x"], poi["z"] = px, pz
+        else:
+            # Find best matching building within 32m
+            for dx in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    for b_idx in eb_grid.get((gx + dx, gz + dz), []):
+                        b = enriched_buildings[b_idx]
+                        ring = bldg_meta[b_idx]["ring"]
+                        inside = point_in_poly(px, pz, ring)
+                        d = 0.0 if inside else math.hypot(b["cx"] - px, b["cz"] - pz)
+                        if not inside and d > 32.0:
+                            continue
+                        # Avoid grabbing tiny canopies (<20m2) for real shops/buildings
+                        bm_area = bldg_meta[b_idx]["area"]
+                        pen = 0.0
+                        if b["style"] == "canopy" and not poi["is_park_or_monument"]:
+                            pen += 18.0
+                        if bm_area < 20.0 and not poi["is_park_or_monument"]:
+                            pen += 14.0
+                        if b.get("hero") and not poi["is_custom_hero_struct"] and poi["id"] not in ("ekimae_sano_city_hall", "sano_city_hall", "araiya_honcho"):
+                            pen += 22.0
+                        sc = d + pen
+                        if sc < best_score:
+                            best_score = sc
+                            best_idx = b_idx
+                            best_inside = inside
 
         # Nearest road point: strongly prioritize wide/named main corridors within 38m
         # (3.5x priority bonus) so Ekimae-dori / Reiheishi Kaido shops face the main avenue
@@ -2198,6 +2943,7 @@ def main():
             b = enriched_buildings[best_idx]
             bm = bldg_meta[best_idx]
             bldg_id = b["id"]
+            photo_ov = photo_overrides.get(bldg_id, {})
 
             # Apply building override from verified POI (only if close <= 18m or inside, and not a park/monument)
             can_override = (
@@ -2207,19 +2953,21 @@ def main():
             )
             if can_override:
                 prev_own = poi_override_owner.get(best_idx)
-                own_key = (0 if best_inside else 1, src_prio, math.hypot(b["cx"] - px, b["cz"] - pz))
+                own_key = (0 if forced_bid is not None else (0 if best_inside else 1), src_prio, math.hypot(b["cx"] - px, b["cz"] - pz))
                 if prev_own is None or own_key < prev_own[0]:
                     poi_override_owner[best_idx] = (own_key, poi["id"])
-                    b["name"] = poi["name"]
+                    if "name" not in photo_ov:
+                        b["name"] = poi["name"]
                     b["poiId"] = poi["id"]
-                    if poi["levels"] is not None and poi["levels"] >= 1:
+                    if "levels" not in photo_ov and poi["levels"] is not None and poi["levels"] >= 1:
                         b["levels"] = int(poi["levels"])
-                    if poi["height_m"] is not None and poi["height_m"] >= 2.5:
-                        b["h"] = round(float(poi["height_m"]), 2)
-                    elif poi["levels"] is not None and poi["levels"] >= 1:
-                        mult = 3.55 if poi["category"] in ("civic_hotel", "retail_bank") else 3.40
-                        b["h"] = round(float(poi["levels"]) * mult, 2)
-                    if poi["roof_shape"] and not b.get("hero"):
+                    if "h" not in photo_ov:
+                        if poi["height_m"] is not None and poi["height_m"] >= 2.5:
+                            b["h"] = round(float(poi["height_m"]), 2)
+                        elif "levels" not in photo_ov and poi["levels"] is not None and poi["levels"] >= 1:
+                            mult = 3.55 if poi["category"] in ("civic_hotel", "retail_bank") else 3.40
+                            b["h"] = round(float(poi["levels"]) * mult, 2)
+                    if "roof" not in photo_ov and poi["roof_shape"] and not b.get("hero"):
                         b["roof"] = poi["roof_shape"]
                         obb_W = bm["obb"][2]
                         if b["roof"] == "flat":
@@ -2234,9 +2982,9 @@ def main():
                         else:
                             b["roofH"] = round(min(2.8, max(1.3, obb_W * 0.23)), 2)
                             b["eave"] = 0.48
-                    if poi["roof_hex"]:
+                    if "roofHex" not in photo_ov and poi["roof_hex"]:
                         b["roofHex"] = poi["roof_hex"]
-                    if poi["wall_hex"]:
+                    if "wallHex" not in photo_ov and poi["wall_hex"]:
                         b["wallHex"] = poi["wall_hex"]
                     # Update style if POI gives stronger semantic hint
                     if not b.get("hero") and b["style"] in ("residential", "canopy"):
@@ -2330,7 +3078,100 @@ def main():
                 "seed": enriched_buildings[best_idx]["seed"],
             })
 
-    # Recompute hero landmarks metadata and rooftop mechanicals AFTER POI overrides
+    # Assign archId (0..11) and frontEdge on every building, enforce style/roof consistency,
+    # and filter out suppressed duplicate/shard polygons WITHOUT shifting surviving b["id"] values!
+    arch_dist = defaultdict(int)
+    active_buildings = []
+    active_bldg_meta = []
+    suppressed_dropped = []
+    for b_idx, b in enumerate(enriched_buildings):
+        bm = bldg_meta[b_idx]
+        if b["id"] in suppressed_bldg_ids:
+            suppressed_dropped.append(b["id"])
+            continue
+        ov = photo_overrides.get(b["id"])
+        obb_L, obb_W = bm["obb"][1], bm["obb"][2]
+        arch_id = assign_arch_id(
+            b_id=b["id"],
+            style=b["style"],
+            roof=b["roof"],
+            levels=b["levels"],
+            area=bm["area"],
+            obb_L=obb_L,
+            obb_W=obb_W,
+            vt_code=bm["vt_code"],
+            ortho_hex=bm["ortho_hex"],
+            roof_var=bm["roof_var"],
+            ortho_lum=bm["ortho_lum"],
+            ortho_sat=bm["ortho_sat"],
+            min_road_d=bm["min_road_d"],
+            near_road_name=bm["near_road_name"],
+            zone=bm["zone"],
+            name=b.get("name", ""),
+            btag=bm["btag"],
+            amenity=bm["amenity"],
+            shop=bm["shop"],
+            tourism=bm["tourism"],
+            poi_id=b.get("poiId", ""),
+            h_seed=b["seed"],
+            photo_ov=ov,
+        )
+        front_edge = compute_front_edge_idx(
+            b["pts"], bm["near_qx"], bm["near_qz"],
+            front_edge_dir=ov.get("frontEdgeDir") if ov else None,
+        )
+        b["archId"] = int(arch_id)
+        b["frontEdge"] = int(front_edge)
+        arch_dist[arch_id] += 1
+
+        # Step D consistency (never overwrite explicit photo_spec roof/style or hero flags)
+        if not b.get("hero"):
+            if arch_id in (0, 1, 9, 11) and b["style"] != "canopy":
+                b["style"] = "residential"
+            elif arch_id == 10:
+                b["style"] = "temple"
+            elif arch_id == 4 and (not ov or "roof" not in ov):
+                b["roof"] = "gabled"
+                b["roofH"] = round(min(2.8, max(1.3, obb_W * 0.23)), 2)
+                b["eave"] = max(0.65, b["eave"])
+            elif arch_id in (5, 6, 7, 11) and (not ov or "roof" not in ov) and (b["levels"] >= 3 or b["roof"] == "flat"):
+                b["roof"] = "flat"
+                b["roofH"] = 0.0
+                b["eave"] = 0.0
+            elif arch_id == 3 and (not ov or "roof" not in ov) and b["roof"] == "flat":
+                b["roof"] = "gabled"
+                b["roofH"] = round(min(2.4, max(1.1, obb_W * 0.20)), 2)
+                b["eave"] = max(0.42, b["eave"])
+
+        # Force peripheral non-hero buildings on 佐野厄除け大師 outer rim (x in [-712, -622], z in [526, 638])
+        # to cohesive temple_shrine_hall styling (white 漆喰 #eeece6, dark いぶし瓦 #32363c, hipped roof)
+        if b["id"] not in DAISHI_HERO_IDS and -712.0 <= b["cx"] <= -622.0 and 526.0 <= b["cz"] <= 638.0:
+            if arch_id != 10:
+                arch_dist[arch_id] -= 1
+                arch_dist[10] += 1
+            arch_id = 10
+            b["archId"] = 10
+            b["style"] = "temple"
+            b["roof"] = "hipped"
+            b["wallHex"] = "#eeece6"
+            b["roofHex"] = "#32363c"
+            b["roofH"] = round(min(2.8, max(1.3, obb_W * 0.23)), 2)
+            b["eave"] = max(0.70, b["eave"])
+
+        active_buildings.append(b)
+        active_bldg_meta.append(bm)
+
+    enriched_buildings = active_buildings
+    bldg_meta = active_bldg_meta
+    print(f"  Suppressed {len(suppressed_dropped)} duplicate/shard polygons: {sorted(suppressed_dropped)}")
+    print(f"  Archetype distribution (N={len(enriched_buildings)}): { {k: arch_dist[k] for k in sorted(arch_dist)} }")
+
+    # Rebuild spatial index over surviving active buildings only
+    eb_grid = defaultdict(list)
+    for idx, b in enumerate(enriched_buildings):
+        eb_grid[(int(b["cx"] // 32), int(b["cz"] // 32))].append(idx)
+
+    # Recompute hero landmarks metadata and rooftop mechanicals AFTER POI & photo overrides
     for b_idx, b in enumerate(enriched_buildings):
         bm = bldg_meta[b_idx]
         if b.get("hero"):
@@ -2577,35 +3418,51 @@ def main():
     raw_destinations = [
         {
             "id": "sano_station",
-            "name": "佐野駅南口 駅前通り",
-            "subtitle": "橋上駅舎・ペデストリアンデッキと駅前ロータリー",
-            "x": -10.2,
-            "z": 33.5,
-            "yaw": 0.02,
+            "name": "佐野駅南口広場",
+            "subtitle": "橋上駅舎・ぱるぽーと・おしどり噴水と二重リングの駅前広場",
+            "x": -8.4,
+            "z": 16.6,
+            "yaw": 3.1416,  # North toward Oshidori Fountain + Station + Palport; 180° looks South through Double Ring down 駅前通り
+        },
+        {
+            "id": "ekimae_dori",
+            "name": "駅前通り（佐野駅入口）",
+            "subtitle": "佐野駅南口へ一直線に伸びる2車線のメインストリート",
+            "x": -10.5,
+            "z": 160.0,
+            "yaw": 3.10,
         },
         {
             "id": "city_hall",
-            "name": "佐野市役所前 交差点",
-            "subtitle": "近代的な7階建て市庁舎とケヤキ並木のメインストリート",
+            "name": "佐野市役所・高砂町",
+            "subtitle": "2015年竣工の7階建て新庁舎と高砂町中央通り",
             "x": -11.5,
-            "z": 168.0,
-            "yaw": -0.85,
+            "z": 180.0,
+            "yaw": -0.95,
+        },
+        {
+            "id": "yorozucho_tono",
+            "name": "万町・殿町通り",
+            "subtitle": "看板建築が連なる殿町通りとあいさつ通りの街角",
+            "x": -238.0,
+            "z": 298.0,
+            "yaw": 3.10,
         },
         {
             "id": "ramen_street",
-            "name": "例幣使街道・大町（ラーメン横丁）",
-            "subtitle": "青竹手打ち佐野らーめん・名物いもフライの看板が並ぶ歴史街道",
-            "x": -36.0,
-            "z": 309.6,
-            "yaw": -1.62,
+            "name": "本町・日光例幣使街道",
+            "subtitle": "新井屋の味噌まんじゅう・佐野信用金庫と伝統的な町家が並ぶ歴史街道",
+            "x": -428.0,
+            "z": 293.0,
+            "yaw": -2.41,
         },
         {
             "id": "yakuyoke_daishi",
-            "name": "佐野厄除け大師（惣宗寺）前",
-            "subtitle": "朱塗りの山門・黄金の鐘楼・本堂と石灯籠の参道",
+            "name": "佐野厄除け大師・観光物産会館",
+            "subtitle": "欅造りの山門と金棟の本堂・黄金の鐘楼・観光物産会館",
             "x": -598.0,
-            "z": 540.0,
-            "yaw": -0.87,
+            "z": 525.0,
+            "yaw": -1.28,
         },
         {
             "id": "shiroyama_park",
@@ -2729,6 +3586,9 @@ def main():
     with open(os.path.join(OUT_DIR, "minimap.json"), "w", encoding="utf-8") as f:
         json.dump(minimap_data, f, ensure_ascii=False, separators=(",", ":"))
 
+    railway_crossings = load_railway_crossings()
+    print(f"  Loaded {len(railway_crossings)} in-bounds railway level crossings (踏切)")
+
     meta = {
         "title": "Real Sano Walk",
         "city": "栃木県佐野市（中心市街地）",
@@ -2743,11 +3603,16 @@ def main():
             "pois": len(sano_pois_out),
             "parking": len(osm_parkings),
             "intersections": len(intersections),
+            "railwayCrossings": len(railway_crossings),
+            "photoOverrides": photo_applied_count,
+            "suppressedPolygons": len(suppressed_dropped),
             "chunks": len(chunk_index),
             "ekimaeHeightStats": ek_stats,
+            "archetypeCounts": {str(k): arch_dist[k] for k in sorted(arch_dist)},
         },
         "destinations": destinations,
         "intersections": intersections,
+        "railwayCrossings": railway_crossings,
         "parks": osm_parks,
         "railways": railways,
         "water": water_areas,
@@ -2761,6 +3626,7 @@ def main():
     print(
         f"Done! {len(enriched_buildings)} buildings, {len(roads)} roads, "
         f"{len(osm_parkings)} parking lots, {len(sano_pois_out)} verified POIs, "
+        f"{len(railway_crossings)} railway crossings, "
         f"{len(signboard_anchors)} signs ({len(poi_signboard_anchors)} verified POI signs), "
         f"{len(chunk_index)} chunks. Ekimae heights: {ek_stats}"
     )
@@ -2768,19 +3634,26 @@ def main():
     if args.verify:
         assert len(enriched_buildings) >= 2500, f"Expected >=2500 buildings, got {len(enriched_buildings)}"
         assert len(roads) >= 200, f"Expected >=200 road segments, got {len(roads)}"
-        assert len(destinations) == 5, "Expected 5 fast-travel destinations"
+        assert len(destinations) == 7, f"Expected 7 fast-travel destinations, got {len(destinations)}"
+        assert len(railway_crossings) == 12, f"Expected 12 in-bounds railway crossings, got {len(railway_crossings)}"
         assert len(sano_pois_out) >= 70, f"Expected >=70 verified POIs, got {len(sano_pois_out)}"
         assert len(osm_parkings) >= 8, f"Expected >=8 parking polygons, got {len(osm_parkings)}"
-        required_b_keys = {"id", "cx", "cz", "y", "h", "levels", "style", "roof", "roofYaw", "roofH", "eave", "roofHex", "wallHex", "roofVar", "ao", "seed", "pts"}
+        required_b_keys = {"id", "cx", "cz", "y", "h", "levels", "style", "roof", "roofYaw", "roofH", "eave", "roofHex", "wallHex", "roofVar", "ao", "seed", "pts", "archId", "frontEdge"}
         valid_roofs = {"flat", "gabled", "hipped", "temple", "canopy", "shed"}
         for b in enriched_buildings:
             missing = required_b_keys - set(b.keys())
             assert not missing, f"Building {b['id']} missing keys: {missing}"
             assert b["roof"] in valid_roofs, f"Invalid roof {b['roof']} on {b['id']}"
+            assert isinstance(b["archId"], int) and 0 <= b["archId"] <= 11, f"Invalid archId {b['archId']} on {b['id']}"
+            assert isinstance(b["frontEdge"], int) and 0 <= b["frontEdge"] < len(b["pts"]), f"Invalid frontEdge {b['frontEdge']} on {b['id']}"
+            assert b["id"] not in suppressed_bldg_ids, f"Suppressed building {b['id']} leaked into output"
+        b56 = next((b for b in enriched_buildings if b["id"] == 56), None)
+        assert b56 is not None and "さのまる" not in b56.get("name", ""), f"Building 56 still mislabeled: {b56.get('name') if b56 else None}"
         for d in destinations:
             for b in enriched_buildings:
                 assert not point_in_poly(d["x"], d["z"], b["pts"]), f"Spawn {d['id']} collided with building {b['id']}"
         assert all(pk["id"] != 450070937 for pk in osm_parkings), "Inner courtyard parking 450070937 must be excluded"
+        assert any(pk["id"] == 990001001 for pk in osm_parkings), "Missing 佐野市万町駐車場"
         # Verify precomputed collision-free warp points + line-of-sight for ALL POIs
         warp_verified = 0
         warp_verify_fails = []
@@ -2802,16 +3675,18 @@ def main():
             fz = p["wz"] + p["nz"] * 6.0
             if not is_clear(fx, fz, min_dist=0.5):
                 poi_blocked.append((p["id"], round(fx, 1), round(fz, 1)))
-        print(f"VERIFY OK! Destinations clear=5/5, POI warp clear+LOS={warp_verified}/{len(sano_pois_out)}, "
+        print(f"VERIFY OK! Destinations clear={len(destinations)}/{len(destinations)}, POI warp clear+LOS={warp_verified}/{len(sano_pois_out)}, "
               f"POI front-6m clear={len(sano_pois_out)-len(poi_blocked)}/{len(sano_pois_out)}"
               + (f" (narrow-alley opposite-wall hits: {len(poi_blocked)})" if poi_blocked else ""))
-        # Print hero & roof distribution summary
+        # Print hero, archetype, override & roof distribution summary
         roof_dist = defaultdict(int)
         for b in enriched_buildings:
             roof_dist[b["roof"]] += 1
         rt_count = sum(1 for b in enriched_buildings if b.get("rtProps"))
         ug_roads = sum(1 for r in roads if r.get("undergroundPower"))
         sw_roads = sum(1 for r in roads if r.get("hasSidewalk"))
+        print(f"  Archetypes (0..11): { {k: arch_dist[k] for k in sorted(arch_dist)} }")
+        print(f"  Override counts by file: {override_counts_by_file}")
         print(f"  Roofs: {dict(roof_dist)} | rtProps buildings: {rt_count}")
         print(f"  Roads w/ sidewalk: {sw_roads}/{len(roads)} | undergroundPower: {ug_roads}")
         hero_list = [b for b in enriched_buildings if b.get("hero")]

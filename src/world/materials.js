@@ -986,14 +986,24 @@ export function createWorldMaterials() {
   };
 
   // 2. Procedural Multi-Lane Japanese Road Material
-  // Uses vertex attribute aRoadMeta = vec4(lanes, centerType, roadWidth, hasSidewalk * 2.0 + lineMask)
-  //   centerType: 0=none (<5.8m), 1=dashed white (5m/5m), 2=single solid orange-yellow (#f2a316), 3=arterial single solid orange-yellow (+ white dashed lane dividers on lanes>=4)
+  // Uses vertex attributes:
+  //   aRoadMeta  = vec4(lanes, centerType, roadWidth, hasSidewalk * 2.0 + lineMask)
+  //     centerType: 0=none (<5.8m or brick_paver), 1=dashed white (5m/5m),
+  //                 2=single solid orange-yellow, 3=arterial single solid orange-yellow (+ white dashed lane dividers on lanes>=4),
+  //                 4=orange dashed (駅前通り north block), 5=double orange solid (二本黄実線 日光例幣使街道)
+  //   aRoadStyle = vec4(surfaceType, xwalkStyle, sideBandMode, overlayKind)
+  //     surfaceType : 0=weathered Japanese asphalt, 1=grey herringbone brick pavers (ギオン小路)
+  //     xwalkStyle  : 0=white zebra crosswalk, 1=Ekimae two-tone block-paved crosswalk
+  //     sideBandMode: 0=none, 1=colored pedestrian shoulder apron (r.shoulderHex), 2=blue bike lane strip (r.bikeLaneHex)
+  //     overlayKind : 0=carriageway, 1=zebra/block crosswalk decal, 2=white stop bar decal
+  //   color       : vec3 shoulderHex or bikeLaneHex (used when sideBandMode > 0)
   // uv.x = [0..1] across carriageway, uv.y = distAlong in meters
   const roadMaterial = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#363b43'),
+    color: new THREE.Color('#4d5159'),
+    vertexColors: true,
     roughness: 0.90,
-    metalness: 0.04,
-    envMapIntensity: 0.16,
+    metalness: 0.03,
+    envMapIntensity: 0.18,
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
@@ -1003,6 +1013,8 @@ export function createWorldMaterials() {
     shader.uniforms.uAsphaltDiff = { value: mapsynthTextures.asphaltDiff };
     shader.uniforms.uAsphaltNor = { value: mapsynthTextures.asphaltNor };
     shader.uniforms.uAsphaltRough = { value: mapsynthTextures.asphaltRough };
+    shader.uniforms.uPaverDiff = { value: mapsynthTextures.paverDiff };
+    shader.uniforms.uPaverNor = { value: mapsynthTextures.paverNor };
     shader.uniforms.uNightMix = sharedUniforms.uNightMix;
 
     shader.vertexShader = shader.vertexShader
@@ -1010,16 +1022,25 @@ export function createWorldMaterials() {
         '#include <common>',
         `#include <common>
         attribute vec4 aRoadMeta;
+        attribute vec4 aRoadStyle;
         varying vec3 vRoadWorldPos;
         varying vec2 vRoadStripUv;
-        varying vec4 vRoadMeta;`
+        varying vec4 vRoadMeta;
+        varying vec4 vRoadStyle;
+        varying vec3 vRoadBandColor;`
       )
       .replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
         vRoadWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
         vRoadStripUv = uv;
-        vRoadMeta = aRoadMeta;`
+        vRoadMeta = aRoadMeta;
+        vRoadStyle = aRoadStyle;
+        #ifdef USE_COLOR
+          vRoadBandColor = color.rgb;
+        #else
+          vRoadBandColor = vec3(0.533, 0.290, 0.275);
+        #endif`
       );
 
     shader.fragmentShader = shader.fragmentShader
@@ -1029,14 +1050,20 @@ export function createWorldMaterials() {
         uniform sampler2D uAsphaltDiff;
         uniform sampler2D uAsphaltNor;
         uniform sampler2D uAsphaltRough;
+        uniform sampler2D uPaverDiff;
+        uniform sampler2D uPaverNor;
         uniform float uNightMix;
         varying vec3 vRoadWorldPos;
         varying vec2 vRoadStripUv;
-        varying vec4 vRoadMeta;`
+        varying vec4 vRoadMeta;
+        varying vec4 vRoadStyle;
+        varying vec3 vRoadBandColor;`
       )
       .replace(
         '#include <color_fragment>',
         `#include <color_fragment>
+        // Replace Three.js default vertex color multiply with fixed weathered Japanese asphalt base (#4d5159)
+        vec3 baseAsphaltTint = diffuse;
         float u = vRoadStripUv.x;
         float distAlong = vRoadStripUv.y;
         float lanes = vRoadMeta.x;
@@ -1046,113 +1073,202 @@ export function createWorldMaterials() {
         float lineMask = clamp(vRoadMeta.w - hasSw * 2.0, 0.0, 1.0);
         float lineEnable = smoothstep(0.15, 0.85, lineMask);
 
+        float surfaceType = vRoadStyle.x;
+        float xwalkStyle = vRoadStyle.y;
+        float sideBandMode = vRoadStyle.z;
+        float overlayKind = vRoadStyle.w;
+
         vec2 rWorldUv = vRoadWorldPos.xz * 0.28;
         vec3 rGrain = texture2D(uAsphaltDiff, rWorldUv).rgb;
         float grainLin = dot(rGrain, vec3(0.333));
         float grainVal = pow(max(grainLin, 0.0001), 0.4545); // decode sRGB grain (~0.21..0.30)
-        float gFactor = clamp(0.80 + (grainVal - 0.26) * 2.2, 0.62, 1.04);
-
-        // Weathered Japanese stone-mastic asphalt
-        vec3 asphaltCol = diffuseColor.rgb * gFactor;
-
-        // Subtle tire-wear longitudinal tracks & oil/dust darkening
-        float tireTrack = 0.0;
-        if (lanes < 1.5) {
-          // 1-lane narrow alley
-          tireTrack = exp(-pow((u - 0.34) / 0.11, 2.0)) + exp(-pow((u - 0.66) / 0.11, 2.0));
-        } else if (lanes < 3.5) {
-          // 2-lane standard street
-          tireTrack = exp(-pow((u - 0.18) / 0.08, 2.0)) + exp(-pow((u - 0.33) / 0.08, 2.0))
-                    + exp(-pow((u - 0.67) / 0.08, 2.0)) + exp(-pow((u - 0.82) / 0.08, 2.0));
-        } else {
-          // Wide boulevard (>= 11.5m) multi-lane tracks
-          tireTrack = exp(-pow((u - 0.13) / 0.06, 2.0)) + exp(-pow((u - 0.37) / 0.06, 2.0))
-                    + exp(-pow((u - 0.63) / 0.06, 2.0)) + exp(-pow((u - 0.87) / 0.06, 2.0));
-        }
-        tireTrack = clamp(tireTrack, 0.0, 1.0);
-        asphaltCol *= mix(1.0, 0.76, tireTrack);
-
-        // Crisp dark gutter-curb contact crease where road meets L-gutter / curb
-        float edgeDist = min(u, 1.0 - u) * roadW;
-        float gutterAo = mix(0.46, 1.0, smoothstep(0.0, mix(0.36, 0.72, hasSw), edgeDist));
-        asphaltCol *= gutterAo;
-
-        // Metric road markings with fwidth() anti-aliased minimum pixel width (sharp up to 160m+)
+        float gFactor = clamp(0.88 + (grainVal - 0.26) * 2.0, 0.72, 1.12);
         float paintChip = smoothstep(0.18, 0.30, grainVal);
-        float distCenter = abs(u - 0.5) * roadW;
-        float laneCoord = abs(abs(u - 0.5) - 0.25) * roadW;
-        float fwCenter = max(0.035, fwidth(distCenter) * 1.25);
-        float fwEdge = max(0.035, fwidth(edgeDist) * 1.25);
-        float fwLane = max(0.035, fwidth(laneCoord) * 1.25);
-        float fwAlong = max(0.10, fwidth(distAlong) * 0.8);
+        float edgeDist = min(u, 1.0 - u) * roadW;
 
-        // Outer white shoulder lines (車道外側線, 0.18m wide for >=2 lanes)
-        float outerInset = lanes < 1.5 ? 0.20 : 0.36;
-        float outerHalfW = lanes < 1.5 ? 0.065 : 0.09;
-        float dOuter = abs(edgeDist - outerInset);
-        float outerLine = 1.0 - smoothstep(max(0.0, outerHalfW - fwEdge * 0.30), outerHalfW + fwEdge * 0.90, dOuter);
+        vec3 whiteCol = vec3(0.86, 0.87, 0.89);
+        vec3 orangeCol = vec3(0.83, 0.33, 0.021); // #ea9b28 Japanese amber-orange in linear space
 
-        float centerWhite = 0.0;
-        float centerYellow = 0.0;
-        float dashPhase = mod(distAlong, 10.0);
-        float dashEdge = clamp(fwAlong, 0.14, 0.85);
-        float dashMask = smoothstep(0.0, dashEdge, dashPhase) * (1.0 - smoothstep(5.0 - dashEdge, 5.0, dashPhase));
-        // Prevent distant dashed lines from aliasing completely away
-        dashMask = mix(dashMask, 0.65, smoothstep(1.6, 3.8, fwAlong));
-
-        if (centerType > 0.5 && centerType < 1.5) {
-          // Standard white dashed centerline (0.16m wide, 5m paint / 5m gap)
-          centerWhite = (1.0 - smoothstep(max(0.0, 0.08 - fwCenter * 0.30), 0.08 + fwCenter * 0.90, distCenter)) * dashMask;
-        } else if (centerType >= 1.5 && centerType < 2.5) {
-          // Solid orange-yellow centerline (#f2a316, 0.18m wide)
-          centerYellow = 1.0 - smoothstep(max(0.0, 0.09 - fwCenter * 0.30), 0.09 + fwCenter * 0.90, distCenter);
-        } else if (centerType >= 2.5) {
-          // Authentic Japanese arterial road (道路交通法): single solid orange-yellow centerline (#f2a316, 0.18m wide)
-          // plus 0.15m white dashed lane dividers on lanes >= 4 wide roads (no US-style double-yellow!)
-          centerYellow = 1.0 - smoothstep(max(0.0, 0.09 - fwCenter * 0.30), 0.09 + fwCenter * 0.90, distCenter);
-          if (lanes >= 3.5) {
-            centerWhite = (1.0 - smoothstep(max(0.0, 0.075 - fwLane * 0.30), 0.075 + fwLane * 0.90, laneCoord)) * dashMask;
+        // --- Overlay decals (crosswalks & stop bars) ---
+        if (overlayKind > 1.5) {
+          // Crisp white stop bar (停止線, 0.45m wide in left-hand approach lane)
+          vec3 stopCol = mix(baseAsphaltTint * gFactor, whiteCol, 0.96 * (0.88 + 0.12 * paintChip));
+          diffuseColor.rgb = stopCol;
+        } else if (overlayKind > 0.5) {
+          // Pedestrian crosswalk: Ekimae two-tone grey/white interlocking block-paved OR crisp white zebra
+          float stripePitch = 1.04;
+          float acrossM = u * roadW;
+          float stripeFrac = fract(acrossM / stripePitch);
+          float isStripe = step(0.08, stripeFrac) * step(stripeFrac, 0.62);
+          // Leave clean edge margins at curbs
+          float edgeClear = step(0.30, edgeDist);
+          if (xwalkStyle > 0.5) {
+            // Crisp Ekimae two-tone grey/white interlocking block-paved crosswalk (t05701.jpg)
+            vec2 pUv = vRoadWorldPos.xz * 0.48;
+            float pTex = dot(texture2D(uPaverDiff, pUv).rgb, vec3(0.333));
+            float brickJointX = smoothstep(0.0, 0.07, fract(acrossM * 4.5));
+            float brickJointY = smoothstep(0.0, 0.07, fract(distAlong * 4.5));
+            float mortar = mix(0.76, 1.0, min(brickJointX, brickJointY));
+            vec3 lightBlock = vec3(0.68, 0.69, 0.70) * (0.90 + 0.20 * pTex) * mortar;
+            vec3 midGreyBlock = vec3(0.24, 0.26, 0.28) * (0.88 + 0.24 * pTex) * mortar;
+            diffuseColor.rgb = mix(midGreyBlock, lightBlock, isStripe * edgeClear);
+          } else {
+            // Crisp white Japanese zebra crosswalk over weathered asphalt
+            vec3 bgAsph = baseAsphaltTint * gFactor;
+            diffuseColor.rgb = mix(bgAsph, whiteCol, isStripe * edgeClear * 0.95 * (0.88 + 0.12 * paintChip));
           }
-        }
+        } else if (surfaceType > 0.5) {
+          // Full-width grey herringbone interlocking brick paver shared street (ギオン小路, t05704.jpg)
+          float bx = vRoadWorldPos.x * 4.2;
+          float bz = vRoadWorldPos.z * 4.2;
+          float row = floor(bz);
+          float stagger = mod(row, 2.0) * 0.5;
+          float fx = fract(bx + stagger);
+          float fz = fract(bz);
+          // Alternating subtle herringbone orientation hint
+          float cellHash = fract(sin(dot(vec2(floor(bx + stagger), row), vec2(12.9898, 78.233))) * 437.5453);
+          float jointX = smoothstep(0.0, 0.08, fx) * smoothstep(1.0, 0.92, fx);
+          float jointZ = smoothstep(0.0, 0.08, fz) * smoothstep(1.0, 0.92, fz);
+          float mortar = mix(0.62, 1.0, min(jointX, jointZ));
+          vec3 pSample = texture2D(uPaverDiff, vRoadWorldPos.xz * 0.38).rgb;
+          float pLum = dot(pSample, vec3(0.299, 0.587, 0.114));
+          vec3 brickCol = mix(vec3(0.27, 0.28, 0.30), vec3(0.36, 0.36, 0.37), cellHash);
+          brickCol *= (0.86 + 0.32 * pLum) * mortar;
+          // Soft gutter darkening at building/curb edges, NO painted centerline
+          float edgeAo = mix(0.64, 1.0, smoothstep(0.0, 0.45, edgeDist));
+          diffuseColor.rgb = brickCol * edgeAo;
+        } else {
+          // Standard weathered warm medium-grey Japanese stone-mastic asphalt (#4d5159 sunlit)
+          vec3 asphaltCol = baseAsphaltTint * gFactor;
 
-        // Stop longitudinal lines cleanly behind crosswalks, stop lines (停止線), and intersection boxes
-        outerLine *= lineEnable;
-        centerWhite *= lineEnable;
-        centerYellow *= lineEnable;
+          // Subtle tire-wear longitudinal tracks & oil/dust darkening
+          float tireTrack = 0.0;
+          if (lanes < 1.5) {
+            tireTrack = exp(-pow((u - 0.34) / 0.11, 2.0)) + exp(-pow((u - 0.66) / 0.11, 2.0));
+          } else if (lanes < 3.5) {
+            tireTrack = exp(-pow((u - 0.18) / 0.08, 2.0)) + exp(-pow((u - 0.33) / 0.08, 2.0))
+                      + exp(-pow((u - 0.67) / 0.08, 2.0)) + exp(-pow((u - 0.82) / 0.08, 2.0));
+          } else {
+            tireTrack = exp(-pow((u - 0.13) / 0.06, 2.0)) + exp(-pow((u - 0.37) / 0.06, 2.0))
+                      + exp(-pow((u - 0.63) / 0.06, 2.0)) + exp(-pow((u - 0.87) / 0.06, 2.0));
+          }
+          tireTrack = clamp(tireTrack, 0.0, 1.0);
+          asphaltCol *= mix(1.0, 0.84, tireTrack);
 
-        float whitePaint = clamp(max(outerLine, centerWhite), 0.0, 1.0) * (0.86 + 0.14 * paintChip);
-        float yellowPaint = clamp(centerYellow, 0.0, 1.0) * (0.88 + 0.12 * paintChip);
+          // Colored pedestrian shoulder apron (e.g. #8c4a46 terracotta-maroon on 例幣使街道, 0.95m wide between curb & white line, t051101.jpg)
+          // or blue bike-lane shoulder strip (e.g. #2a77b5 on 仲町通り)
+          float shoulderW = 0.0;
+          if (sideBandMode > 0.5 && sideBandMode < 1.5) {
+            shoulderW = 1.09; // 0.14m drain lip + 0.95m maroon shoulder apron
+            float shMask = (1.0 - smoothstep(shoulderW - 0.03, shoulderW + 0.03, edgeDist)) * step(0.10, edgeDist);
+            vec3 shCol = vRoadBandColor * clamp(0.96 + (grainVal - 0.26) * 1.4, 0.82, 1.15);
+            asphaltCol = mix(asphaltCol, shCol, shMask * 0.94 * lineEnable);
+          } else if (sideBandMode >= 1.5) {
+            shoulderW = roadW >= 8.5 ? 1.15 : 0.90;
+            float bkMask = (1.0 - smoothstep(shoulderW - 0.04, shoulderW + 0.04, edgeDist)) * step(0.22, edgeDist);
+            vec3 bkCol = vRoadBandColor * clamp(0.88 + (grainVal - 0.26) * 1.6, 0.74, 1.12);
+            asphaltCol = mix(asphaltCol, bkCol, bkMask * 0.86 * lineEnable);
+          }
 
-        // True linear-space colors: crisp white (#eef0f2) & vivid Japanese #f2a316 orange-yellow
-        vec3 whiteCol = vec3(0.85, 0.86, 0.88);
-        vec3 yellowCol = vec3(0.888, 0.366, 0.008);
-        vec3 painted = mix(asphaltCol, whiteCol, whitePaint * 0.96);
-        painted = mix(painted, yellowCol, yellowPaint * 0.97);
-        diffuseColor.rgb = painted;`
+          // Gutter-curb contact crease (lighter on colored pedestrian shoulders so maroon stays rich)
+          float aoStrength = (sideBandMode > 0.5 && sideBandMode < 1.5) ? 0.78 : 0.56;
+          float aoSpan = (sideBandMode > 0.5 && sideBandMode < 1.5) ? 0.28 : mix(0.32, 0.65, hasSw);
+          float gutterAo = mix(aoStrength, 1.0, smoothstep(0.0, aoSpan, edgeDist));
+          asphaltCol *= gutterAo;
+
+          // Metric road markings with fwidth() anti-aliasing
+          float distCenter = abs(u - 0.5) * roadW;
+          float laneCoord = abs(abs(u - 0.5) - 0.25) * roadW;
+          float fwCenter = max(0.028, fwidth(distCenter) * 1.10);
+          float fwEdge = max(0.028, fwidth(edgeDist) * 1.15);
+          float fwLane = max(0.032, fwidth(laneCoord) * 1.25);
+          float fwAlong = max(0.10, fwidth(distAlong) * 0.8);
+
+          // Outer white shoulder lines (車道外側線)
+          float outerInset = shoulderW > 0.1 ? (shoulderW + 0.08) : (lanes < 1.5 ? 0.20 : 0.36);
+          float outerHalfW = lanes < 1.5 ? 0.065 : 0.088;
+          float dOuter = abs(edgeDist - outerInset);
+          float outerLine = 1.0 - smoothstep(max(0.0, outerHalfW - fwEdge * 0.30), outerHalfW + fwEdge * 0.90, dOuter);
+
+          float centerWhite = 0.0;
+          float centerOrange = 0.0;
+          float dashPhase = mod(distAlong, 10.0);
+          float dashEdge = clamp(fwAlong, 0.14, 0.85);
+          float dashMask = smoothstep(0.0, dashEdge, dashPhase) * (1.0 - smoothstep(5.0 - dashEdge, 5.0, dashPhase));
+          dashMask = mix(dashMask, 0.65, smoothstep(1.6, 3.8, fwAlong));
+
+          if (centerType > 0.5 && centerType < 1.5) {
+            // 1: White dashed centerline (0.16m wide, 5m/5m)
+            centerWhite = (1.0 - smoothstep(max(0.0, 0.08 - fwCenter * 0.30), 0.08 + fwCenter * 0.90, distCenter)) * dashMask;
+          } else if (centerType >= 1.5 && centerType < 2.5) {
+            // 2: Single solid orange-yellow centerline (0.18m wide)
+            centerOrange = 1.0 - smoothstep(max(0.0, 0.09 - fwCenter * 0.30), 0.09 + fwCenter * 0.90, distCenter);
+          } else if (centerType >= 2.5 && centerType < 3.5) {
+            // 3: Arterial single solid orange-yellow + white dashed lane dividers on lanes >= 4
+            centerOrange = 1.0 - smoothstep(max(0.0, 0.09 - fwCenter * 0.30), 0.09 + fwCenter * 0.90, distCenter);
+            if (lanes >= 3.5) {
+              centerWhite = (1.0 - smoothstep(max(0.0, 0.075 - fwLane * 0.30), 0.075 + fwLane * 0.90, laneCoord)) * dashMask;
+            }
+          } else if (centerType >= 3.5 && centerType < 4.5) {
+            // 4: Orange dashed centerline (#ea9b28, 0.16m wide, north 駅前通り)
+            centerOrange = (1.0 - smoothstep(max(0.0, 0.085 - fwCenter * 0.30), 0.085 + fwCenter * 0.90, distCenter)) * dashMask;
+          } else if (centerType >= 4.5) {
+            // 5: Double solid orange centerline (二本黄実線, two 0.16m #ea9b28 lines + 0.24m dark-asphalt center gap -> ±0.20m centers!)
+            float fwDual = max(0.018, fwidth(distCenter) * 0.72);
+            float dDual = abs(distCenter - 0.20);
+            centerOrange = 1.0 - smoothstep(max(0.0, 0.08 - fwDual * 0.25), 0.08 + fwDual * 0.65, dDual);
+            // Keep center gap crisp and unmistakably dark even at shallow street-level angles
+            float gapMask = 1.0 - smoothstep(0.07, 0.118, distCenter);
+            centerOrange *= (1.0 - gapMask * 0.96);
+            asphaltCol *= mix(1.0, 0.70, gapMask * lineEnable);
+          }
+
+          outerLine *= lineEnable;
+          centerWhite *= lineEnable;
+          centerOrange *= lineEnable;
+
+          float whitePaint = clamp(max(outerLine, centerWhite), 0.0, 1.0) * (0.86 + 0.14 * paintChip);
+          float orangePaint = clamp(centerOrange, 0.0, 1.0) * (0.90 + 0.10 * paintChip);
+
+          vec3 painted = mix(asphaltCol, whiteCol, whitePaint * 0.96);
+          painted = mix(painted, orangeCol, orangePaint * 0.98);
+          diffuseColor.rgb = painted;
+        }`
       )
       .replace(
         '#include <roughnessmap_fragment>',
         `#include <roughnessmap_fragment>
         vec2 rrUv = vRoadWorldPos.xz * 0.28;
         float rMap = texture2D(uAsphaltRough, rrUv).g;
-        float rU = vRoadStripUv.x;
-        float rLanes = vRoadMeta.x;
-        float rTire = rLanes < 1.5
-          ? exp(-pow((rU - 0.34) / 0.11, 2.0)) + exp(-pow((rU - 0.66) / 0.11, 2.0))
-          : exp(-pow((rU - 0.18) / 0.08, 2.0)) + exp(-pow((rU - 0.33) / 0.08, 2.0))
-            + exp(-pow((rU - 0.67) / 0.08, 2.0)) + exp(-pow((rU - 0.82) / 0.08, 2.0));
-        float rGrainRough = mix(0.84, 0.96, rMap);
-        float bareRough = mix(rGrainRough, 0.74, clamp(rTire, 0.0, 1.0));
-        bareRough = mix(bareRough, bareRough * 0.68, uNightMix * 0.65);
-        roughnessFactor = clamp(bareRough, 0.50, 0.96);`
+        if (vRoadStyle.x > 0.5 || (vRoadStyle.w > 0.5 && vRoadStyle.w < 1.5 && vRoadStyle.y > 0.5)) {
+          roughnessFactor = clamp(mix(0.74, 0.92, rMap), 0.70, 0.94);
+        } else {
+          float rU = vRoadStripUv.x;
+          float rLanes = vRoadMeta.x;
+          float rTire = rLanes < 1.5
+            ? exp(-pow((rU - 0.34) / 0.11, 2.0)) + exp(-pow((rU - 0.66) / 0.11, 2.0))
+            : exp(-pow((rU - 0.18) / 0.08, 2.0)) + exp(-pow((rU - 0.33) / 0.08, 2.0))
+              + exp(-pow((rU - 0.67) / 0.08, 2.0)) + exp(-pow((rU - 0.82) / 0.08, 2.0));
+          float rGrainRough = mix(0.82, 0.95, rMap);
+          float bareRough = mix(rGrainRough, 0.72, clamp(rTire, 0.0, 1.0));
+          bareRough = mix(bareRough, bareRough * 0.68, uNightMix * 0.65);
+          roughnessFactor = clamp(bareRough, 0.50, 0.95);
+        }`
       )
       .replace(
         '#include <normal_fragment_maps>',
         `#include <normal_fragment_maps>
-        vec2 rnUv = vRoadWorldPos.xz * 0.28;
-        vec3 rnTex = texture2D(uAsphaltNor, rnUv).rgb * 2.0 - 1.0;
-        vec3 worldRoadN = normalize(vec3(rnTex.x * 0.60, 1.0, -rnTex.y * 0.60));
-        normal = normalize(mat3(viewMatrix) * worldRoadN);`
+        if (vRoadStyle.x > 0.5) {
+          vec2 pnUv = vRoadWorldPos.xz * 0.38;
+          vec3 pnTex = texture2D(uPaverNor, pnUv).rgb * 2.0 - 1.0;
+          vec3 worldPn = normalize(vec3(pnTex.x * 0.65, 1.0, -pnTex.y * 0.65));
+          normal = normalize(mat3(viewMatrix) * worldPn);
+        } else {
+          vec2 rnUv = vRoadWorldPos.xz * 0.28;
+          vec3 rnTex = texture2D(uAsphaltNor, rnUv).rgb * 2.0 - 1.0;
+          vec3 worldRoadN = normalize(vec3(rnTex.x * 0.55, 1.0, -rnTex.y * 0.55));
+          normal = normalize(mat3(viewMatrix) * worldRoadN);
+        }`
       );
   };
 
@@ -1169,19 +1285,23 @@ export function createWorldMaterials() {
     shader.uniforms.uPaverDiff = { value: mapsynthTextures.paverDiff };
     shader.uniforms.uPaverNor = { value: mapsynthTextures.paverNor };
     shader.uniforms.uPaverRough = { value: mapsynthTextures.paverRough };
+    shader.uniforms.uAsphaltDiff = { value: mapsynthTextures.asphaltDiff };
 
     shader.vertexShader = shader.vertexShader
       .replace(
         '#include <common>',
         `#include <common>
+        attribute float aSwKind;
         varying vec3 vSwWorldPos;
-        varying vec2 vSwRibbonUv;`
+        varying vec2 vSwRibbonUv;
+        varying float vSwKind;`
       )
       .replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
         vSwWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
-        vSwRibbonUv = uv;`
+        vSwRibbonUv = uv;
+        vSwKind = aSwKind;`
       );
 
     shader.fragmentShader = shader.fragmentShader
@@ -1191,37 +1311,63 @@ export function createWorldMaterials() {
         uniform sampler2D uPaverDiff;
         uniform sampler2D uPaverNor;
         uniform sampler2D uPaverRough;
+        uniform sampler2D uAsphaltDiff;
         varying vec3 vSwWorldPos;
-        varying vec2 vSwRibbonUv;`
+        varying vec2 vSwRibbonUv;
+        varying float vSwKind;`
       )
       .replace(
         '#include <color_fragment>',
         `#include <color_fragment>
-        // ~2.9m per tile -> authentic interlocking Japanese granite sidewalk pavers
-        vec2 pUv = vSwWorldPos.xz * 0.34;
-        vec3 pCol = texture2D(uPaverDiff, pUv).rgb;
-        float pLum = dot(pCol, vec3(0.299, 0.587, 0.114));
-        vec3 granCol = mix(vec3(pLum), pCol, 0.36) * 1.18;
         // Subtle crevice shading at both sidewalk ribbon seams (curb seam + building seam carried in vertex color)
         float edgeSeam = smoothstep(0.0, 0.10, min(vSwRibbonUv.x, 1.0 - vSwRibbonUv.x));
-        diffuseColor.rgb *= granCol * mix(0.86, 1.0, edgeSeam);`
+        if (vSwKind > 0.5) {
+          // Modern civic boulevard: interlocking Japanese granite sidewalk pavers
+          vec2 pUv = vSwWorldPos.xz * 0.34;
+          vec3 pCol = texture2D(uPaverDiff, pUv).rgb;
+          float pLum = dot(pCol, vec3(0.299, 0.587, 0.114));
+          vec3 granCol = mix(vec3(pLum), pCol, 0.36) * 1.18;
+          diffuseColor.rgb *= granCol * mix(0.86, 1.0, edgeSeam);
+        } else {
+          // Historic 例幣使街道, alleys & residential streets: clean weathered light-grey concrete slab (#a8adb3)
+          // with subtle 1.2m expansion joints (matching t051101.jpg & t051001.jpg)
+          float grain = dot(texture2D(uAsphaltDiff, vSwWorldPos.xz * 0.42).rgb, vec3(0.333));
+          float grainVal = pow(max(grain, 0.0001), 0.4545);
+          float gMod = clamp(0.95 + (grainVal - 0.26) * 0.65, 0.86, 1.06);
+          float alongM = vSwRibbonUv.y * 5.0; // cityManager encodes v * 0.2
+          float fwAlong = max(0.015, fwidth(alongM) * 1.1);
+          float fwAcross = max(0.015, fwidth(vSwRibbonUv.x) * 1.1);
+          float jointAlong = smoothstep(0.012, 0.012 + fwAlong, min(fract(alongM / 1.2), 1.0 - fract(alongM / 1.2)) * 1.2);
+          float jointAcross = smoothstep(0.012, 0.012 + fwAcross, abs(vSwRibbonUv.x - 0.5));
+          float slabShade = mix(0.76, 1.0, min(jointAlong, mix(0.88, 1.0, jointAcross)));
+          diffuseColor.rgb *= gMod * slabShade * mix(0.90, 1.0, edgeSeam);
+        }`
       )
       .replace(
         '#include <roughnessmap_fragment>',
         `#include <roughnessmap_fragment>
         vec2 prUv = vSwWorldPos.xz * 0.34;
         float pRough = texture2D(uPaverRough, prUv).g;
-        roughnessFactor = clamp(mix(0.64, 0.94, pRough), 0.62, 0.94);`
+        if (vSwKind > 0.5) {
+          roughnessFactor = clamp(mix(0.64, 0.94, pRough), 0.62, 0.94);
+        } else {
+          roughnessFactor = clamp(mix(0.82, 0.95, pRough), 0.80, 0.96);
+        }`
       )
       .replace(
         '#include <normal_fragment_maps>',
         `#include <normal_fragment_maps>
-        vec2 pnUv = vSwWorldPos.xz * 0.34;
-        vec3 pnTex = texture2D(uPaverNor, pnUv).rgb * 2.0 - 1.0;
-        vec3 worldSwN = normalize(vec3(pnTex.x * 0.68, 1.0, -pnTex.y * 0.68));
-        normal = normalize(mat3(viewMatrix) * worldSwN);`
+        if (vSwKind > 0.5) {
+          vec2 pnUv = vSwWorldPos.xz * 0.34;
+          vec3 pnTex = texture2D(uPaverNor, pnUv).rgb * 2.0 - 1.0;
+          vec3 worldSwN = normalize(vec3(pnTex.x * 0.68, 1.0, -pnTex.y * 0.68));
+          normal = normalize(mat3(viewMatrix) * worldSwN);
+        } else {
+          normal = normalize(mat3(viewMatrix) * vec3(0.0, 1.0, 0.0));
+        }`
       );
   };
+  sidewalkMaterial.customProgramCacheKey = () => 'sidewalk-dual-concrete-paver-v1';
 
   // 4. Granite Curbstone & Concrete L-Gutter Material (vertexColors + shader carry gutter contact AO!)
   const curbMaterial = new THREE.MeshStandardMaterial({
@@ -1380,12 +1526,15 @@ export function createWorldMaterials() {
     polygonOffsetUnits: -3,
   });
 
-  // 9. Unified Architectural Building Facade + Pitched Kawara Roof + Metal Seam + Flat Membrane + Trim Material
+  // 9. Unified 12-Archetype Japanese Vernacular Building Shader (Single Draw Call per Chunk!)
   // Vertex attributes expected on merged chunk geometries:
-  //   color     : vec3 ortho-calibrated base tint (or darkened soffit/parapet/mechanical color)
-  //   aWallUv   : vec2 (uMeters along wall/ridge, vMeters height from base / slope downhill; negative v = legacy roof)
-  //   aBldgMeta : vec4 (styleId, buildingHeight, bakedAo, buildingSeed)
-  //   aSurfType : float (0=wall facade, 1=kawara tile roof, 2=standing-seam metal roof, 3=flat concrete roof, 4=solid trim/soffit/ridge/HVAC/tank)
+  //   color     : vec3 ortho-calibrated base tint (or darkened soffit/parapet/trim/door/awning color)
+  //   aWallUv   : vec2 (uMeters along wall/ridge, vMeters height from base; u>=100/200 encodes sub-patterns)
+  //   aBldgMeta : vec4 (legacyStyleId, buildingHeight, bakedAo, buildingSeed)
+  //   aSurfType : float (0=side/rear wall, 1=kawara roof, 2=metal roof, 3=flat roof, 4=trim/soffit/HVAC,
+  //                      5=primary street wall, 6=block wall/baluster/divider, 7=wood lattice/shutter box,
+  //                      8=roller shutter/ribbed totan, 9=fabric awning, 10=3D door/recessed glass)
+  //   aArchId   : float (0..11 vernacular archetype ID)
   const buildingMaterial = new THREE.MeshStandardMaterial({
     vertexColors: true,
     roughness: 0.78,
@@ -1406,9 +1555,11 @@ export function createWorldMaterials() {
         attribute vec2 aWallUv;
         attribute vec4 aBldgMeta;
         attribute float aSurfType;
+        attribute float aArchId;
         varying vec2 vWallUv;
         varying vec4 vBldgMeta;
         varying float vSurfType;
+        varying float vArchId;
         varying vec3 vWorldPos;
         varying vec3 vWorldNorm;`
       )
@@ -1418,6 +1569,7 @@ export function createWorldMaterials() {
         vWallUv = aWallUv;
         vBldgMeta = aBldgMeta;
         vSurfType = aSurfType;
+        vArchId = aArchId;
         vWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
         vWorldNorm = normalize(mat3(modelMatrix) * objectNormal);`
       );
@@ -1433,6 +1585,7 @@ export function createWorldMaterials() {
         varying vec2 vWallUv;
         varying vec4 vBldgMeta;
         varying float vSurfType;
+        varying float vArchId;
         varying vec3 vWorldPos;
         varying vec3 vWorldNorm;
 
@@ -1450,6 +1603,7 @@ export function createWorldMaterials() {
         float bSeed = vBldgMeta.w;
         float seedIdx = floor(bSeed * 47.0);
         float surfKind = vSurfType;
+        int arch = int(floor(vArchId + 0.5));
         // Backward compatibility for negative vWallUv.y
         if (surfKind < 0.5 && vWallUv.y < -0.01) {
           surfKind = (styleId < 0.5 || (styleId > 2.5 && styleId < 3.5)) ? 1.0 : 3.0;
@@ -1460,7 +1614,12 @@ export function createWorldMaterials() {
         float metalFrameMask = 0.0;
         float shutterMask = 0.0;
         float isKawara = 0.0;
+        float isGlazedBlue = 0.0;
         float isMetalSeam = 0.0;
+        float isRibbedTotan = 0.0;
+        float isFabric = 0.0;
+        float isWoodTrim = 0.0;
+        float isDoorPanel = 0.0;
         vec3 procGlow = vec3(0.0);
 
         vec3 wNorm = normalize(vWorldNorm);
@@ -1470,36 +1629,152 @@ export function createWorldMaterials() {
           : vec3(1.0, 0.0, 0.0);
         float wallRoughTex = texture2D(uFacadeRough, abs(vWallUv) * 0.24).g;
 
-        if (surfKind > 3.5) {
-          // Solid architectural trim: eave soffits, ridge caps (棟瓦), parapet coping, rooftop HVAC/penthouse/tank
+        if (surfKind > 9.5) {
+          // 10.0: 3D Door / Recessed Glazing Accent
+          if (vWallUv.x >= 99.5) {
+            // Recessed dark reflective glass pane (balcony patio door / shop insert)
+            float uD = vWallUv.x - 100.0;
+            float vD = vWallUv.y;
+            glassMask = 1.0;
+            float fresnelD = pow(1.0 - clamp(abs(dot(wNorm, viewDirW)), 0.0, 1.0), 2.6);
+            float laceD = 0.86 + 0.14 * sin(uD * 38.0);
+            vec3 skyReflD = mix(vec3(0.06, 0.08, 0.11), vec3(0.46, 0.56, 0.66), clamp(vD * 0.45, 0.0, 1.0));
+            vec3 laceColD = vec3(0.66, 0.70, 0.74) * laceD;
+            float hasLaceD = step(0.32, fract(bSeed * 13.3));
+            vec3 glassD = mix(skyReflD, mix(skyReflD, laceColD, 0.48), hasLaceD);
+            glassD = mix(glassD, vec3(0.62, 0.70, 0.78), fresnelD * 0.35);
+            // Slim aluminum perimeter border
+            float borderD = step(uD, 0.05) + step(vD, 0.05);
+            diffuseColor.rgb = mix(glassD, vec3(0.28, 0.30, 0.33), clamp(borderD, 0.0, 1.0));
+            metalFrameMask = clamp(borderD, 0.0, 1.0);
+          } else {
+            // Solid 玄関ドア (wood plank grain or matte dark metal + slim vertical stainless handle + peephole/slit)
+            isDoorPanel = 1.0;
+            float uD = max(0.0, vWallUv.x);
+            float vD = max(0.0, vWallUv.y);
+            float plank = 0.90 + 0.10 * sin(uD * 44.0);
+            float groove = smoothstep(0.0, 0.03, abs(fract(uD * 6.5) - 0.5));
+            float glassSlit = step(0.20, uD) * step(uD, 0.30) * step(0.45, vD) * step(vD, 1.78);
+            float handle = step(0.76, uD) * step(uD, 0.80) * step(0.84, vD) * step(vD, 1.32);
+            vec3 doorCol = diffuseColor.rgb * plank * mix(0.74, 1.0, groove) * (0.94 + 0.08 * wallRoughTex);
+            doorCol = mix(doorCol, vec3(0.16, 0.21, 0.26), glassSlit * 0.85);
+            doorCol = mix(doorCol, vec3(0.72, 0.74, 0.76), handle);
+            diffuseColor.rgb = doorCol;
+            metalFrameMask = handle * 0.9;
+            glassMask = glassSlit * 0.8;
+          }
+        } else if (surfKind > 8.5) {
+          // 9.0: Fabric Awning (テント庇) — matte canvas w/ optional crisp retro stripes
+          isFabric = 1.0;
+          float uA = abs(vWallUv.x);
+          float useStripes = step(0.55, fract(bSeed * 17.3));
+          float stripe = step(0.5, fract(uA / 0.48));
+          vec3 cream = vec3(0.88, 0.85, 0.78);
+          diffuseColor.rgb = mix(diffuseColor.rgb, cream, useStripes * stripe * 0.92);
+          diffuseColor.rgb *= (0.92 + 0.10 * wallRoughTex);
+        } else if (surfKind > 7.5) {
+          // 8.0: Metal Roller Shutter (u<100) OR Vertical Ribbed 角波板/トタン Wall (u>=100)
+          if (vWallUv.x >= 99.5) {
+            isRibbedTotan = 1.0;
+            float uT = vWallUv.x - 100.0;
+            float vT = max(0.0, vWallUv.y);
+            // 0.11m vertical rib wave
+            float wave = sin(uT * 57.12);
+            float ribShade = 0.86 + 0.14 * (wave * 0.5 + 0.5);
+            // Subtle rust/rain streaking from parapet coping and bottom splash
+            float streakHash = hashCell(vec2(floor(uT * 3.8), seedIdx));
+            float topStreak = smoothstep(max(0.0, bHeight - 1.2), bHeight + 1.2, vT) * streakHash;
+            float botStreak = (1.0 - smoothstep(0.0, 0.85, vT)) * (0.4 + 0.6 * streakHash);
+            vec3 rustCol = vec3(0.24, 0.13, 0.08);
+            float rustAmt = clamp((topStreak * 0.34 + botStreak * 0.28) * step(0.25, fract(bSeed * 9.7)), 0.0, 0.45);
+            diffuseColor.rgb = mix(diffuseColor.rgb * ribShade, rustCol, rustAmt);
+            diffuseColor.rgb *= (0.94 + 0.10 * wallRoughTex);
+          } else {
+            // Horizontal slatted steel roller shutter (シャッター, pitch 0.065m)
+            shutterMask = 1.0;
+            float slat = 0.80 + 0.20 * sin(vWallUv.y * 96.6);
+            float botGrime = mix(0.68, 1.0, smoothstep(0.0, 0.55, vWallUv.y));
+            float botBar = smoothstep(0.09, 0.11, vWallUv.y);
+            diffuseColor.rgb *= slat * botGrime * mix(0.55, 1.0, botBar) * (0.93 + 0.10 * wallRoughTex);
+          }
+        } else if (surfKind > 6.5) {
+          // 7.0: Wood Lattice (千本格子, u<100) OR Horizontal Storm-Shutter Box (雨戸袋, u>=100)
+          isWoodTrim = 1.0;
+          if (vWallUv.x >= 99.5) {
+            float uS = vWallUv.x - 100.0;
+            float louv = 0.72 + 0.28 * sin(vWallUv.y * 139.6);
+            float frame = smoothstep(0.0, 0.04, uS) * smoothstep(0.0, 0.04, vWallUv.y);
+            diffuseColor.rgb *= louv * mix(0.65, 1.0, frame) * (0.92 + 0.10 * wallRoughTex);
+          } else {
+            float slat = smoothstep(0.28, 0.42, fract(vWallUv.x / 0.075));
+            vec3 darkRecess = diffuseColor.rgb * 0.28;
+            diffuseColor.rgb = mix(darkRecess, diffuseColor.rgb * (0.90 + 0.14 * wallRoughTex), slat);
+          }
+        } else if (surfKind > 5.5) {
+          // 6.0: Block Wall (0..99) / Aluminum Balusters (100..199) / Frosted 隔て板 (200+)
+          if (vWallUv.x >= 199.5) {
+            // Frosted translucent neighbor divider board (隔て板)
+            float uP = vWallUv.x - 200.0;
+            float vP = vWallUv.y;
+            float frameP = step(0.04, fract(uP * 1.1)) * step(0.04, vP);
+            diffuseColor.rgb = mix(diffuseColor.rgb * 0.65, diffuseColor.rgb * (0.96 + 0.06 * wallRoughTex), frameP);
+          } else if (vWallUv.x >= 99.5) {
+            // Vertical aluminum baluster railing (pitch 0.11m, dark recess behind)
+            float uR = vWallUv.x - 100.0;
+            float bar = smoothstep(0.24, 0.42, abs(fract(uR / 0.11) - 0.5) * 2.0);
+            float topBar = step(0.92, vWallUv.y);
+            float botBar = 1.0 - step(0.06, vWallUv.y);
+            float metalBar = clamp(max(1.0 - bar, max(topBar, botBar)), 0.0, 1.0);
+            vec3 railBack = vec3(0.09, 0.10, 0.12);
+            vec3 railMetal = diffuseColor.rgb * (0.92 + 0.10 * wallRoughTex);
+            diffuseColor.rgb = mix(railBack, railMetal, metalBar);
+            metalFrameMask = metalBar * 0.85;
+          } else {
+            // JIS 40x20cm running-bond concrete block wall (ブロック塀)
+            float bx = vWallUv.x / 0.40;
+            float by = vWallUv.y / 0.20;
+            float row = floor(by);
+            float stagger = mod(row, 2.0) * 0.5;
+            float fx = fract(bx + stagger);
+            float fy = fract(by);
+            float mortar = smoothstep(0.0, 0.06, fx) * smoothstep(1.0, 0.94, fx) *
+                           smoothstep(0.0, 0.08, fy) * smoothstep(1.0, 0.92, fy);
+            float blkHash = hashCell(vec2(floor(bx + stagger), row + seedIdx));
+            float botDamp = mix(0.66, 1.0, smoothstep(0.0, 0.45, vWallUv.y));
+            float topCapSh = mix(1.0, 0.72, smoothstep(0.92, 1.05, vWallUv.y));
+            diffuseColor.rgb *= mix(0.68, 0.94 + 0.12 * blkHash, mortar) * botDamp * topCapSh * (0.92 + 0.10 * wallRoughTex);
+          }
+        } else if (surfKind > 3.5 && surfKind < 4.5) {
+          // 4.0: Solid architectural trim: soffits, ridge caps (棟瓦), うだつ, parapet coping, HVAC/penthouse/tank
           float trimGrain = 0.90 + 0.14 * wallRoughTex;
-          // Subtle horizontal louver grille lines when u is marked >= 100.0 (HVAC chiller sides)
           if (vWallUv.x >= 99.5) {
             float louv = smoothstep(0.2, 0.5, fract(vWallUv.y * 8.5));
             diffuseColor.rgb *= mix(0.45, 1.02, louv) * trimGrain;
           } else {
             diffuseColor.rgb *= trimGrain;
           }
-        } else if (surfKind > 2.5) {
-          // Flat commercial concrete / waterproof membrane roof
+        } else if (surfKind > 2.5 && surfKind < 3.5) {
+          // 3.0: Flat commercial concrete / waterproof membrane roof
           float roofU = abs(vWallUv.x);
           float roofV = abs(vWallUv.y);
           float grid = step(0.032, fract(roofU * 0.26)) * step(0.032, fract(roofV * 0.26));
           float gravelVar = 0.88 + 0.15 * wallRoughTex;
           diffuseColor.rgb *= mix(0.80, 1.0, grid) * gravelVar;
-        } else if (surfKind > 1.5) {
-          // Standing-seam / corrugated metal roof (carports, canopies, modern galvalume roofs)
+        } else if (surfKind > 1.5 && surfKind < 2.5) {
+          // 2.0: Standing-seam / corrugated metal roof
           isMetalSeam = 1.0;
           float seamU = abs(vWallUv.x);
           float seam = 0.86 + 0.14 * smoothstep(0.0, 0.16, abs(fract(seamU * 2.8) - 0.5) * 2.0);
           float rib = 0.94 + 0.06 * sin(seamU * 17.6);
           diffuseColor.rgb *= seam * rib * (0.94 + 0.08 * wallRoughTex);
-        } else if (surfKind > 0.5) {
-          // Authentic Japanese Kawara Clay Tile Pitched Roof (瓦屋根)
+        } else if (surfKind > 0.5 && surfKind < 1.5) {
+          // 1.0: Authentic Japanese Kawara Clay Tile Roof (瓦屋根)
           isKawara = 1.0;
+          if (diffuseColor.b - diffuseColor.r > 0.04) {
+            isGlazedBlue = 1.0; // Glazed blue 青瓦 (t051206.jpg)
+          }
           float roofU = vWallUv.x;
           float roofV = abs(vWallUv.y);
-          // 0.30m tile width across slope, 0.32m row overlap downhill
           float wave = sin(roofU * 20.94);
           float tileRib = 0.81 + 0.19 * (wave * 0.5 + 0.5);
           float rowFrac = fract(roofV * 3.12);
@@ -1508,220 +1783,406 @@ export function createWorldMaterials() {
           float grime = 0.92 + 0.10 * wallRoughTex;
           diffuseColor.rgb *= tileRib * rowStep * tileVar * grime;
         } else {
-          // Exterior wall facade
+          // 0.0 (Side/Rear Wall) OR 5.0 (Primary Street-Facing Wall)
+          bool isFront = (surfKind > 4.5 && surfKind < 5.5);
           float uM = max(0.0, vWallUv.x);
           float vM = max(0.0, vWallUv.y);
-          float floorH = (styleId > 1.5 && styleId < 2.5) || styleId > 3.5 ? 3.45 : 3.15;
-          float vScaled = vM / floorH;
+          // Ground sits at vM ≈ 0.35m (wall sunk 35cm into terrain)
+          float vGround = max(0.0, vM - 0.35);
+          float floorH = (arch == 6 || arch == 7) ? 3.55 : (arch == 5 ? 3.30 : (arch == 11 ? 3.60 : (arch == 8 ? 3.05 : 3.15)));
+          float vScaled = vGround / floorH;
           float floorIdx = floor(vScaled + 0.0001);
           float fY = clamp(vScaled - floorIdx, 0.0, 1.0);
 
-          // Precast architectural panel joints + fine Japanese ceramic tile mortar grid (目地)
-          float panelJointX = smoothstep(0.0, 0.024, fract(uM * 0.48));
-          float panelJointY = smoothstep(0.0, 0.020, fY);
-          float isTiled = step(0.35, fract(bSeed * 11.7)) * step(0.5, styleId);
-          float tileGridX = smoothstep(0.0, 0.055, fract(uM * 2.2));
-          float tileGridY = smoothstep(0.0, 0.075, fract(vM * 4.5));
-          float tileMortar = mix(1.0, 0.90 + 0.10 * min(tileGridX, tileGridY), isTiled * 0.85);
-          float corniceHighlight = 1.0 + 0.07 * smoothstep(0.955, 0.99, fY);
-          float slabShadow = 1.0 - 0.12 * smoothstep(0.895, 0.955, fY);
-          float microTone = 0.92 + 0.13 * wallRoughTex;
-          diffuseColor.rgb *= (0.91 + 0.09 * panelJointX * panelJointY) * tileMortar * corniceHighlight * slabShadow * microTone;
+          // Common ground-contact AO & under-eave shadow
+          float contactCrease = mix(0.54, 1.0, smoothstep(0.30, 0.98, vM));
+          float topShadowBand = mix(1.0, 0.70, smoothstep(max(0.0, bHeight - 0.90), bHeight + 0.1, vM));
+          float microTone = 0.93 + 0.12 * wallRoughTex;
+          diffuseColor.rgb *= contactCrease * topShadowBand * microTone;
 
-          // Crisp dark sidewalk-contact AO crease (actual sidewalk sits at vM ≈ 0.35m above sunk wall base)
-          float contactCrease = mix(0.50, 1.0, smoothstep(0.32, 1.05, vM));
-          float lowFade = mix(0.91, 1.0, smoothstep(1.05, 2.5, vM));
-          // Under-eave / under-parapet shadow band at top of walls
-          float topShadowBand = mix(1.0, 0.65, smoothstep(max(0.0, bHeight - 1.05), bHeight, vM));
-          diffuseColor.rgb *= contactCrease * lowFade * topShadowBand;
-
-          if (styleId > 2.5 && styleId < 3.5) {
-            // Traditional temple/kura plaster & dark structural timber columns/wainscoting
-            float pillar = step(0.09, fract(uM / 3.2));
+          // --- ARCHETYPE CLADDING ---
+          if (arch == 0) {
+            // 現代窯業系サイディング戸建: 0.38m horizontal bevel courses + 3.0m board joints + 40% two-tone!
+            float courseFrac = fract(vGround / 0.38);
+            float bevel = mix(0.92, 1.0, smoothstep(0.0, 0.12, courseFrac));
+            float jointU = smoothstep(0.0, 0.018, fract(uM / 3.0 + floor(vGround / 0.38) * 0.5));
+            float isTwoTone = step(0.60, fract(bSeed * 17.1)) * step(4.5, bHeight);
+            if (isTwoTone > 0.5) {
+              vec3 lowerTone = mix(diffuseColor.rgb * 0.52, vec3(0.24, 0.20, 0.17), 0.35);
+              float splitBand = step(3.15, vGround);
+              diffuseColor.rgb = mix(lowerTone, diffuseColor.rgb, splitBand);
+              // Crisp 0.12m 胴差 mid-band trim
+              float dosashi = step(3.08, vGround) * step(vGround, 3.20);
+              diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.76, 0.74, 0.70), dosashi * 0.85);
+            }
+            diffuseColor.rgb *= bevel * mix(0.88, 1.0, jointU);
+          } else if (arch == 1) {
+            // 和風寄棟・切妻瓦屋根住宅: sand plaster 砂壁 + optional timber 腰壁 & corner posts
+            float hasKoshi = step(0.55, fract(bSeed * 13.1));
+            if (hasKoshi > 0.5 && vGround < 1.35) {
+              float clap = 0.86 + 0.14 * smoothstep(0.0, 0.22, fract(vGround / 0.16));
+              diffuseColor.rgb = vec3(0.11, 0.08, 0.06) * clap;
+              isWoodTrim = 1.0;
+            }
+            float hasPosts = step(0.60, fract(bSeed * 11.3));
+            float postMask = (1.0 - step(0.032, fract(uM / 3.6))) * hasPosts;
+            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.12, 0.09, 0.07), postMask * 0.85);
+          } else if (arch == 2) {
+            // 昭和モルタル: sprayed stucco + vertical rain streaks descending from eaves
+            float streakH = hashCell(vec2(floor(uM * 2.1), seedIdx));
+            float rainStreak = (1.0 - smoothstep(0.0, 1.8, bHeight - vGround)) * streakH * 0.18;
+            diffuseColor.rgb *= (1.0 - rainStreak);
+          } else if (arch == 3) {
+            // 看板建築: frontEdge ribbed totan OR retro 5x10cm mosaic tile
+            if (isFront) {
+              float useMosaic = step(0.62, fract(bSeed * 14.3));
+              if (useMosaic > 0.5) {
+                float mx = smoothstep(0.0, 0.08, fract(uM / 0.12));
+                float my = smoothstep(0.0, 0.10, fract(vGround / 0.065));
+                diffuseColor.rgb *= mix(0.80, 1.0, min(mx, my));
+              } else {
+                isRibbedTotan = 1.0;
+                float wave = sin(uM * 57.12);
+                diffuseColor.rgb *= 0.87 + 0.13 * (wave * 0.5 + 0.5);
+              }
+            }
+          } else if (arch == 4) {
+            // 黒漆喰・白漆喰 見世蔵・土蔵: dark clapboard 下見板張り 腰壁 (< 1.35m)
+            if (vGround < 1.35) {
+              float clap = 0.84 + 0.16 * smoothstep(0.0, 0.25, fract(vGround / 0.18));
+              diffuseColor.rgb = vec3(0.08, 0.075, 0.07) * clap;
+              isWoodTrim = 1.0;
+            }
+          } else if (arch == 5) {
+            // タイル張り商業・雑居ビル: 45x95mm 二丁掛 running-bond ceramic tile grid!
+            float row = floor(vGround / 0.068);
+            float stagger = mod(row, 2.0) * 0.5;
+            float tx = fract(uM / 0.24 + stagger);
+            float ty = fract(vGround / 0.068);
+            float grout = smoothstep(0.0, 0.06, tx) * smoothstep(1.0, 0.94, tx) *
+                          smoothstep(0.0, 0.09, ty) * smoothstep(1.0, 0.91, ty);
+            float tileJit = 0.94 + 0.12 * hashCell(vec2(floor(uM / 0.24 + stagger), row + seedIdx));
+            diffuseColor.rgb *= mix(0.76, tileJit, grout);
+          } else if (arch == 6) {
+            // RC銀行・事務所: smooth honed precast stone panels (1.2 x 1.8m)
+            float jx = smoothstep(0.0, 0.025, fract(uM / 1.2));
+            float jy = smoothstep(0.0, 0.020, fract(vGround / 1.8));
+            diffuseColor.rgb *= mix(0.88, 1.0, min(jx, jy));
+          } else if (arch == 7) {
+            // ロードサイド店舗: crisp vertical 0.60m ALC panel seams!
+            float alcX = smoothstep(0.0, 0.028, fract(uM / 0.60));
+            float alcY = smoothstep(0.0, 0.022, fract(vGround / 3.60));
+            diffuseColor.rgb *= mix(0.86, 1.0, min(alcX, alcY));
+          } else if (arch == 8) {
+            // アパート・マンション: smooth RC stucco or subtle horizontal floor joints
+            float slabLine = smoothstep(0.0, 0.025, fY);
+            diffuseColor.rgb *= mix(0.88, 1.0, slabLine);
+          } else if (arch == 9) {
+            // ガルバリウム倉庫・車庫: vertical ribbed 角波板 (0.11m pitch + bottom rust/splash)
+            isRibbedTotan = 1.0;
+            float wave = sin(uM * 57.12);
+            float ribShade = 0.85 + 0.15 * (wave * 0.5 + 0.5);
+            float botGrime = mix(0.76, 1.0, smoothstep(0.0, 0.70, vGround));
+            diffuseColor.rgb *= ribShade * botGrime;
+          } else if (arch == 10) {
+            // 寺院・神社境内堂宇: white plaster + heavy dark timber columns/tie-beams/腰壁
+            float pillar = step(0.09, fract(uM / 3.0));
             float beam = 1.0 - step(0.88, fY) * step(fY, 0.96);
-            float wainscot = step(1.15, vM);
-            vec3 timberCol = vec3(0.16, 0.10, 0.07);
-            diffuseColor.rgb = mix(timberCol, diffuseColor.rgb, pillar * wainscot * beam);
-          } else {
-            float colW = (styleId > 1.5) ? 2.35 : 2.85;
+            float wainscot = step(1.25, vGround);
+            vec3 timberCol = vec3(0.14, 0.085, 0.055);
+            float woodM = 1.0 - pillar * wainscot * beam;
+            diffuseColor.rgb = mix(diffuseColor.rgb, timberCol, woodM);
+            isWoodTrim = max(isWoodTrim, woodM);
+          } else if (arch == 11) {
+            // 学校校舎・公共施設: crisp white spandrel bands alternating with continuous ribbon windows!
+            float isRibbon = step(0.42, fY) * step(fY, 0.92) * step(0.5, vGround);
+            if (isRibbon > 0.5) {
+              float mulV = 1.0 - step(0.04, fract(uM / 1.20));
+              float mulH = step(0.66, fY) * step(fY, 0.69);
+              float isMul = clamp(max(mulV, mulH), 0.0, 1.0);
+              float glassR = 1.0 - isMul;
+              float rHash = hashCell(vec2(floor(uM / 2.4), floorIdx + seedIdx));
+              vec3 curCol = vec3(0.68, 0.67, 0.62);
+              vec3 skyR = mix(vec3(0.10, 0.14, 0.18), vec3(0.48, 0.58, 0.68), clamp((fY - 0.42) / 0.50, 0.0, 1.0));
+              vec3 rGlassCol = mix(skyR, curCol, 0.35 + 0.35 * step(0.55, rHash));
+              diffuseColor.rgb = mix(rGlassCol, vec3(0.14, 0.16, 0.19), isMul);
+              glassMask = glassR;
+              metalFrameMask = isMul;
+              float isLitS = step(0.65, rHash);
+              procGlow += vec3(0.88, 0.94, 1.0) * glassR * isLitS * uNightMix * 0.72;
+            } else {
+              float spandrelJ = smoothstep(0.0, 0.025, fract(uM / 2.4));
+              diffuseColor.rgb *= mix(0.91, 1.0, spandrelJ);
+            }
+          }
+
+          // --- FENESTRATION (skip arch 10 & 11 which handled above) ---
+          if (arch == 10) {
+            // Front-edge wooden 格子戸 lattice door on temple/shrine hall
+            if (isFront && floorIdx < 0.5 && vGround > 0.1 && vGround < 2.25) {
+              float doorZone = step(0.32, fract(uM / 6.0)) * step(fract(uM / 6.0), 0.68);
+              float slatT = smoothstep(0.30, 0.45, fract(uM / 0.09));
+              diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.08, 0.05, 0.03), vec3(0.24, 0.15, 0.09), slatT), doorZone * 0.85);
+            }
+          } else if (arch == 9) {
+            // Shed / Garage: blank ribbed metal except occasional high clerestory wire-glass strip
+            if (vGround > 2.35 && vGround < 2.85 && fract(bSeed * 19.3) > 0.50) {
+              float bayC = step(0.20, fract(uM / 3.8)) * step(fract(uM / 3.8), 0.80);
+              diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.22, 0.25, 0.28), bayC * 0.85);
+              glassMask = bayC;
+            }
+          } else if (arch != 11) {
+            float colW = (arch == 4) ? 3.80 : (arch == 8 ? 3.10 : (arch == 5 ? 2.40 : (arch == 6 ? 3.60 : (arch == 7 ? 3.20 : 2.85))));
             float uScaled = uM / colW;
             float colIdx = floor(uScaled + 0.0001);
             float fX = clamp(uScaled - colIdx, 0.0, 1.0);
+            float roomHash = hashCell(vec2(colIdx + seedIdx, floorIdx * 3.0 + seedIdx));
+            float roomTone = hashCell(vec2(colIdx * 2.0 + 7.0, floorIdx + seedIdx));
 
-            bool isFirstFloorShop = (floorIdx < 0.5) && (styleId > 0.5) && (bHeight > 4.2);
-            if (isFirstFloorShop) {
+            // CRITICAL FIX: 1F storefronts ONLY on frontEdge of commercial archetypes (2,3,4,5,6,7), NEVER on houses (0,1,8,9,10,11)!
+            bool allowShopfront = isFront && (floorIdx < 0.5) && (bHeight > 3.6) &&
+              (arch == 2 || arch == 3 || arch == 4 || arch == 5 || arch == 6 || arch == 7);
+
+            if (allowShopfront) {
               float pilasterMask = step(0.055, fX) * step(fX, 0.945);
-              float windowTop = 0.77;
-              float frameY = step(0.04, fY) * step(fY, windowTop);
-              float bayOpen = step(0.082, fX) * step(fX, 0.918) * step(0.065, fY) * step(fY, windowTop - 0.025);
-              float shopHash = hashCell(vec2(colIdx + seedIdx * 2.0, seedIdx));
+              float windowTop = (arch == 6 || arch == 7) ? 0.82 : 0.78;
+              float frameY = step(0.03, fY) * step(fY, windowTop);
+              float bayOpen = step(0.082, fX) * step(fX, 0.918) * step(0.055, fY) * step(fY, windowTop - 0.02);
 
-              // < 6% closed corrugated steel shutters; 94%+ OPEN DAYTIME STOREFRONTS!
-              bool useShutter = (styleId < 1.5) && (fract(bSeed * 19.3 + colIdx * 0.37) < 0.055);
+              // Closed weathered steel roller shutter ratios matching real Sano photos
+              float shutterProb = (arch == 3) ? 0.45 : (arch == 2 ? 0.35 : 0.0);
+              bool useShutter = (shutterProb > 0.01) && (fract(bSeed * 19.3 + colIdx * 0.37) < shutterProb);
+
               if (useShutter) {
                 shutterMask = bayOpen;
-                float slat = 0.84 + 0.16 * sin(vM * 58.0);
-                vec3 shCol = mix(vec3(0.32, 0.34, 0.37), vec3(0.20, 0.22, 0.25), step(0.5, shopHash)) * slat;
+                float slat = 0.82 + 0.18 * sin(vGround * 96.6);
+                float botGrime = mix(0.68, 1.0, smoothstep(0.0, 0.55, vGround));
+                vec3 shCol = mix(vec3(0.42, 0.44, 0.46), vec3(0.52, 0.50, 0.46), step(0.5, roomTone)) * slat * botGrime;
                 diffuseColor.rgb = mix(diffuseColor.rgb, shCol, shutterMask);
                 metalFrameMask = max(0.0, pilasterMask * frameY - shutterMask);
+              } else if (arch == 4) {
+                // Machiya/Kura 1F dark wood sliding 格子戸 lattice doors
+                float lattice = smoothstep(0.28, 0.44, fract(uM / 0.085));
+                vec3 kDark = vec3(0.07, 0.05, 0.04);
+                vec3 kWood = vec3(0.20, 0.13, 0.09);
+                vec3 kPaper = vec3(0.76, 0.72, 0.62);
+                vec3 kInt = mix(kDark, kPaper * 0.42, 0.25 + 0.75 * uNightMix);
+                diffuseColor.rgb = mix(diffuseColor.rgb, mix(kInt, kWood, lattice), bayOpen * 0.92);
+                procGlow += vec3(0.95, 0.72, 0.38) * (1.0 - lattice) * bayOpen * uNightMix * 0.65;
               } else {
-                // Crisp dark aluminum door mullions + upper transom bar
+                // Realistic aluminum-framed glass storefront — NO neon daytime yellow glow!
                 float mullionV = step(0.490, fX) * step(fX, 0.510);
-                float sideMul = step(0.232, fX) * step(fX, 0.246) + step(0.754, fX) * step(fX, 0.768);
-                float transomBar = step(0.618, fY) * step(fY, 0.638);
+                float sideMul = step(0.236, fX) * step(fX, 0.248) + step(0.752, fX) * step(fX, 0.764);
+                float transomBar = step(0.622, fY) * step(fY, 0.640);
                 float anyMul = clamp(max(mullionV, max(sideMul, transomBar)), 0.0, 1.0);
                 shopGroundMask = bayOpen * (1.0 - anyMul);
                 metalFrameMask = max(0.0, pilasterMask * frameY - shopGroundMask);
 
-                // Open daytime storefront interior depth: ceiling light strip, counter & shelf silhouettes, glass diagonal sheen
-                float coolStore = step(0.68, shopHash);
-                float ceilStrip = exp(-pow((fY - 0.685) / 0.032, 2.0)) * (0.4 + 0.6 * smoothstep(0.10, 0.20, fX) * smoothstep(0.90, 0.80, fX));
-                float shelfHeight = 0.26 + 0.09 * sin(colIdx * 4.1 + fX * 14.0);
-                float shelfSil = smoothstep(shelfHeight + 0.02, shelfHeight - 0.03, fY) * (0.45 + 0.55 * step(0.08, fract(fX * 4.5)));
-                float counterBar = smoothstep(0.24, 0.20, fY) * smoothstep(0.22, 0.28, fX) * smoothstep(0.78, 0.72, fX);
-                float depthGrad = smoothstep(0.07, 0.60, fY);
-                vec3 warmInt = vec3(0.72, 0.48, 0.20) * (0.58 + 0.42 * depthGrad);
-                vec3 coolInt = vec3(0.62, 0.74, 0.86) * (0.62 + 0.38 * depthGrad);
-                vec3 shopLit = mix(warmInt, coolInt, coolStore);
-                // Add dark counter & display shelf silhouettes inside the bright bay
-                shopLit *= mix(1.0, 0.34, clamp(shelfSil * 0.70 + counterBar * 0.55, 0.0, 0.82));
-                // Add crisp overhead LED/fluorescent ceiling light strip
-                shopLit += mix(vec3(1.0, 0.88, 0.62), vec3(0.88, 0.95, 1.0), coolStore) * ceilStrip * 0.78;
-                // Diagonal sky reflection streak across storefront plate glass
-                float diagRefl = smoothstep(0.095, 0.0, abs((fX - fY * 0.75) - 0.22))
-                               + 0.55 * smoothstep(0.05, 0.0, abs((fX - fY * 0.75) - 0.58));
-                float reflBand = mix(0.12, 0.42, smoothstep(0.18, 0.72, fY));
-                vec3 shopGlassCol = mix(shopLit, vec3(0.68, 0.76, 0.84), clamp(diagRefl * 0.46 + reflBand * 0.28, 0.0, 0.68));
-                vec3 shopDay = mix(shopGlassCol * 0.82, shopGlassCol, 0.65);
-                vec3 shopColor = mix(shopDay, shopLit * 1.15, 0.20 + 0.80 * uNightMix);
-                diffuseColor.rgb = mix(diffuseColor.rgb, shopColor, shopGroundMask * 0.96);
-                procGlow += shopLit * shopGroundMask * (0.14 + 0.88 * uNightMix);
+                float isCool = (arch == 6 || arch == 7) ? 1.0 : step(0.58, roomHash);
+                float shelfSil = smoothstep(0.30, 0.24, fY) * (0.45 + 0.55 * step(0.10, fract(fX * 4.5)));
+                float diagRefl = smoothstep(0.10, 0.0, abs((fX - fY * 0.75) - 0.22))
+                               + 0.5 * smoothstep(0.05, 0.0, abs((fX - fY * 0.75) - 0.58));
+                float fresnelS = pow(1.0 - clamp(abs(dot(wNorm, viewDirW)), 0.0, 1.0), 2.6);
+                vec3 skyReflS = mix(vec3(0.08, 0.10, 0.13), vec3(0.52, 0.60, 0.68), smoothstep(0.22, 0.72, fY));
+                // Subtle cool/neutral interior depth + white curtain/shelf hint in daylight
+                vec3 intDay = mix(vec3(0.16, 0.17, 0.18), vec3(0.44, 0.48, 0.50), (arch == 7 ? 0.65 : 0.28) * (1.0 - shelfSil * 0.65));
+                vec3 shopDay = mix(intDay, skyReflS, clamp(0.42 + diagRefl * 0.35 + fresnelS * 0.22, 0.0, 0.80));
+                vec3 warmNight = vec3(0.92, 0.74, 0.44) * (1.0 - shelfSil * 0.55);
+                vec3 coolNight = vec3(0.76, 0.88, 0.98) * (1.0 - shelfSil * 0.45);
+                vec3 nightInt = mix(warmNight, coolNight, isCool);
+                diffuseColor.rgb = mix(diffuseColor.rgb, mix(shopDay, nightInt, uNightMix * 0.88), shopGroundMask * 0.96);
+                // Strictly night-driven emissive (0.0 daytime on shops, tiny 0.02 max showcase on retail box 7)
+                float dayGlowS = (arch == 7) ? 0.02 : 0.0;
+                procGlow += nightInt * shopGroundMask * mix(dayGlowS, 0.90, uNightMix);
               }
 
-              // Dark anodized aluminum storefront framing
-              vec3 sFrameCol = mix(vec3(0.045, 0.050, 0.060), vec3(0.11, 0.075, 0.055), step(0.65, fract(bSeed * 7.3)));
+              // Dark/bronze anodized aluminum storefront frame
+              vec3 sFrameCol = (arch == 6 || arch == 5) ? vec3(0.09, 0.075, 0.065) : vec3(0.18, 0.20, 0.22);
               diffuseColor.rgb = mix(diffuseColor.rgb, sFrameCol, metalFrameMask);
-
-              // Clean architectural lintel / transom fascia band above 1F entrance
-              float fasciaBand = step(0.77, fY) * step(fY, 0.94);
-              vec3 fCol = mix(vec3(0.18, 0.14, 0.12), vec3(0.10, 0.15, 0.24), fract(bSeed * 13.7));
-              diffuseColor.rgb = mix(diffuseColor.rgb, fCol, fasciaBand * 0.78);
-              float lintelLip = step(0.755, fY) * step(fY, 0.778);
-              diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.42, 0.45, 0.49), lintelLip * pilasterMask * 0.75);
-              float awningShadow = smoothstep(0.62, 0.77, fY);
-              diffuseColor.rgb *= mix(1.0, 0.68, awningShadow * max(shopGroundMask, shutterMask));
+              float lintelLip = step(windowTop - 0.015, fY) * step(fY, windowTop + 0.015);
+              diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.42, 0.44, 0.47), lintelLip * pilasterMask * 0.75);
             } else {
-              float winMarginX = (styleId > 1.5) ? 0.14 : 0.23;
-              float winBottom = (styleId > 1.5) ? 0.20 : 0.30;
-              float winTop = (styleId > 1.5) ? 0.84 : 0.77;
+              // Upper floors & ALL residential/apartment walls (asymmetric, authentic Japanese sash windows!)
+              bool skipWindow = false;
+              float winMarginX = 0.23;
+              float winBottom = 0.30;
+              float winTop = 0.77;
+              bool hasSecurityBars = false;
+              bool isFrostedSmall = false;
 
-              // Outer deep architectural reveal cutout + bright anodized aluminum inner sash (サッシ)
-              float outerReveal = step(winMarginX - 0.036, fX) * step(fX, 1.0 - winMarginX + 0.036) *
-                                  step(winBottom - 0.028, fY) * step(fY, winTop + 0.032);
-              float sashOuter = step(winMarginX - 0.012, fX) * step(fX, 1.0 - winMarginX + 0.012) *
-                                step(winBottom - 0.008, fY) * step(fY, winTop + 0.008);
-              float wMask = step(winMarginX + 0.012, fX) * step(fX, 1.0 - winMarginX - 0.012) *
-                            step(winBottom + 0.014, fY) * step(fY, winTop - 0.014);
-              float mullionV = step(0.484, fX) * step(fX, 0.516) * wMask;
-              float mullionH = (styleId > 1.5) ? step(0.56, fY) * step(fY, 0.585) * wMask : 0.0;
-              float mullions = max(mullionV, mullionH);
+              if (arch == 0 || arch == 1) {
+                float blankProb = isFront ? 0.26 : 0.48;
+                if (roomHash < blankProb) {
+                  skipWindow = true;
+                } else if (roomHash < blankProb + 0.14) {
+                  // Small high frosted bathroom / stairs transom
+                  isFrostedSmall = true;
+                  winMarginX = 0.37;
+                  winBottom = 0.50;
+                  winTop = 0.74;
+                } else if (isFront && roomTone > 0.68 && (floorIdx > 0.5 || arch == 1)) {
+                  // Tall sliding patio / 縁側 door (keep arch 0 2F glass cleanly above the 3.82m balcony parapet)
+                  winMarginX = (arch == 1) ? 0.13 : 0.19;
+                  winBottom = (arch == 0 && floorIdx > 0.5) ? 0.26 : 0.08;
+                  winTop = 0.78;
+                } else {
+                  winMarginX = 0.21;
+                  winBottom = 0.32;
+                  winTop = 0.75;
+                }
+              } else if (arch == 2) {
+                hasSecurityBars = (roomHash > 0.52);
+                if (!isFront && roomHash < 0.42) skipWindow = true;
+                winMarginX = 0.22;
+                winBottom = 0.30;
+                winTop = 0.76;
+              } else if (arch == 3) {
+                // Kanban 2F wide centered horizontal 3/4-pane ribbon window
+                if (!isFront && roomHash < 0.48) skipWindow = true;
+                winMarginX = isFront ? 0.10 : 0.28;
+                winBottom = 0.28;
+                winTop = 0.74;
+              } else if (arch == 4) {
+                // Small deep-set 土蔵窓 (0.78 x 0.92m) w/ vertical iron/wood bars!
+                winMarginX = 0.36;
+                winBottom = 0.36;
+                winTop = 0.68;
+                hasSecurityBars = true;
+                if (!isFront && roomHash < 0.55) skipWindow = true;
+              } else if (arch == 5) {
+                if (!isFront && roomHash < 0.38) skipWindow = true;
+                winMarginX = 0.18;
+                winBottom = 0.24;
+                winTop = 0.80;
+              } else if (arch == 6) {
+                // Bank/civic tall rhythmic tinted glass bays
+                winMarginX = 0.12;
+                winBottom = 0.16;
+                winTop = 0.86;
+              } else if (arch == 7) {
+                // Retail box side/rear walls are blank ALC panels!
+                skipWindow = true;
+              } else if (arch == 8) {
+                // Apartment: wide patio doors on front balcony; mostly blank seismic shear side walls!
+                if (!isFront) {
+                  if (roomHash < 0.76) skipWindow = true;
+                  winMarginX = 0.36;
+                  winBottom = 0.44;
+                  winTop = 0.72;
+                } else {
+                  winMarginX = 0.16;
+                  winBottom = 0.08;
+                  winTop = 0.78;
+                }
+              }
 
-              float revealShadow = clamp(outerReveal - sashOuter, 0.0, 1.0);
-              metalFrameMask = clamp(sashOuter - wMask + mullions, 0.0, 1.0);
-              glassMask = clamp(wMask - mullions, 0.0, 1.0);
+              if (!skipWindow) {
+                float outerReveal = step(winMarginX - (arch == 4 ? 0.055 : 0.032), fX) * step(fX, 1.0 - winMarginX + (arch == 4 ? 0.055 : 0.032)) *
+                                    step(winBottom - (arch == 4 ? 0.045 : 0.025), fY) * step(fY, winTop + (arch == 4 ? 0.045 : 0.028));
+                float sashOuter = step(winMarginX - 0.012, fX) * step(fX, 1.0 - winMarginX + 0.012) *
+                                  step(winBottom - 0.008, fY) * step(fY, winTop + 0.008);
+                float wMask = step(winMarginX + 0.012, fX) * step(fX, 1.0 - winMarginX - 0.012) *
+                              step(winBottom + 0.014, fY) * step(fY, winTop - 0.014);
+                float mullionV = step(0.486, fX) * step(fX, 0.514) * wMask;
+                if (arch == 3 && isFront) {
+                  mullionV = max(mullionV, (step(0.29, fX) * step(fX, 0.31) + step(0.69, fX) * step(fX, 0.71)) * wMask);
+                }
+                float mullionH = (arch == 6 || arch == 5) ? step(0.56, fY) * step(fY, 0.585) * wMask : 0.0;
+                float innerU = clamp((fX - winMarginX) / max(0.05, 1.0 - 2.0 * winMarginX), 0.0, 1.0);
+                float innerV = clamp((fY - winBottom) / max(0.05, winTop - winBottom), 0.0, 1.0);
+                float secBars = hasSecurityBars ? step(0.76, fract(innerU * 7.0)) * wMask : 0.0;
+                float mullions = clamp(max(max(mullionV, mullionH), secBars), 0.0, 1.0);
 
-              // Razor-sharp outer reveal shadow (recessed masonry opening)
-              diffuseColor.rgb *= mix(1.0, 0.38, revealShadow);
+                float revealShadow = clamp(outerReveal - sashOuter, 0.0, 1.0);
+                metalFrameMask = clamp(sashOuter - wMask + mullions, 0.0, 1.0);
+                glassMask = clamp(wMask - mullions, 0.0, 1.0);
 
-              // Projecting concrete/stone window sill + crisp underside shadow + rain streaks below sill corners
-              float sillBand = step(winMarginX - 0.048, fX) * step(fX, 1.0 - winMarginX + 0.048) *
-                               step(winBottom - 0.062, fY) * step(fY, winBottom - 0.024);
-              diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.18 + vec3(0.05), sillBand * 0.85);
-              diffuseColor.rgb *= 1.0 - 0.30 * step(winMarginX - 0.042, fX) * step(fX, 1.0 - winMarginX + 0.042) *
-                                  step(winBottom - 0.092, fY) * step(fY, winBottom - 0.060);
-              float dripEdge = (exp(-pow((fX - (winMarginX - 0.015)) / 0.032, 2.0)) + exp(-pow((fX - (1.0 - winMarginX + 0.015)) / 0.032, 2.0)))
-                             * smoothstep(max(0.0, winBottom - 0.30), winBottom - 0.06, fY) * step(fY, winBottom - 0.05);
-              diffuseColor.rgb *= 1.0 - 0.18 * clamp(dripEdge, 0.0, 1.0);
+                // Deep recessed opening shadow (extra heavy on kura 土蔵窓)
+                diffuseColor.rgb *= mix(1.0, (arch == 4) ? 0.24 : 0.42, revealShadow);
 
-              // Bright Japanese anodized silver-aluminum sash frame (サッシ) with dark outer contrast
-              vec3 frameCol = (styleId > 1.5) ? vec3(0.32, 0.35, 0.39) : vec3(0.46, 0.48, 0.52);
-              diffuseColor.rgb = mix(diffuseColor.rgb, frameCol, metalFrameMask);
+                // Projecting sill + underside drip shadow
+                float sillBand = step(winMarginX - 0.044, fX) * step(fX, 1.0 - winMarginX + 0.044) *
+                                 step(winBottom - 0.058, fY) * step(fY, winBottom - 0.024);
+                diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.14 + vec3(0.04), sillBand * 0.78);
 
-              float roomHash = hashCell(vec2(colIdx + seedIdx, floorIdx * 3.0 + seedIdx));
-              float roomTone = hashCell(vec2(colIdx * 2.0 + 7.0, floorIdx + seedIdx));
+                vec3 frameCol = (arch == 1 || arch == 4 || arch == 5 || arch == 6) ? vec3(0.20, 0.16, 0.13) : vec3(0.42, 0.44, 0.48);
+                diffuseColor.rgb = mix(diffuseColor.rgb, frameCol, metalFrameMask);
 
-              float projX = dot(viewDirW, wallRight);
-              float projY = viewDirW.y;
-              float innerU = clamp((fX - winMarginX) / max(0.05, 1.0 - 2.0 * winMarginX), 0.0, 1.0);
-              float innerV = clamp((fY - winBottom) / max(0.05, winTop - winBottom), 0.0, 1.0);
-              float pU = clamp(innerU - projX * 0.18, 0.0, 1.0);
-              float pV = clamp(innerV - projY * 0.16, 0.0, 1.0);
-              float roomCeiling = smoothstep(0.76, 0.96, pV);
-              float roomFloor = smoothstep(0.22, 0.02, pV);
+                float fresnel = pow(1.0 - clamp(abs(dot(wNorm, viewDirW)), 0.0, 1.0), 2.8);
+                float horizonLine = 0.38 + 0.06 * sin(colIdx * 2.3 + floorIdx * 1.1);
+                float skyBand = smoothstep(horizonLine - 0.04, horizonLine + 0.05, innerV);
+                vec3 reflGround = vec3(0.045, 0.055, 0.072);
+                vec3 reflSky = (arch == 6)
+                  ? mix(vec3(0.20, 0.32, 0.40), vec3(0.32, 0.46, 0.56), innerV)
+                  : mix(vec3(0.48, 0.56, 0.65), vec3(0.28, 0.40, 0.54), clamp((innerV - horizonLine) * 1.2, 0.0, 1.0));
+                vec3 crispRefl = mix(reflGround, reflSky, skyBand);
+                vec3 darkRoom = vec3(0.05, 0.065, 0.085);
+                vec3 dayGlass = mix(darkRoom, crispRefl, 0.56 + 0.28 * fresnel);
 
-              // Crisp horizontal venetian blinds (real slats) on ~46% of windows
-              float hasBlind = step(0.54, roomTone);
-              float blindDrop = 0.44 + 0.36 * fract(roomHash * 3.7);
-              float blindZone = hasBlind * step(blindDrop, innerV);
-              float blindSlats = 0.72 + 0.28 * sin(innerV * 58.0);
+                if (isFrostedSmall) {
+                  dayGlass = mix(vec3(0.62, 0.66, 0.69), crispRefl, 0.22);
+                } else if (arch == 0 || arch == 1 || arch == 8) {
+                  // Soft white Japanese lace curtain (レースカーテン) on ~65% of residential windows!
+                  float hasLace = step(0.35, roomTone);
+                  float pleat = 0.86 + 0.14 * sin(innerU * 38.0);
+                  vec3 laceCol = vec3(0.70, 0.74, 0.78) * pleat;
+                  dayGlass = mix(dayGlass, laceCol, hasLace * 0.55);
+                } else if (arch == 5 || arch == 6 || arch == 2) {
+                  float hasBlind = step(0.54, roomTone);
+                  float blindDrop = 0.44 + 0.36 * fract(roomHash * 3.7);
+                  float blindZone = hasBlind * step(blindDrop, innerV);
+                  float blindSlats = 0.76 + 0.24 * sin(innerV * 58.0);
+                  dayGlass = mix(dayGlass, vec3(0.44, 0.43, 0.40) * blindSlats, blindZone * 0.56);
+                }
 
-              // Sharp sky-horizon glass reflection (bright silver-celeste sky above darker city silhouette!)
-              float fresnel = pow(1.0 - clamp(abs(dot(wNorm, viewDirW)), 0.0, 1.0), 2.8);
-              float horizonLine = 0.38 + 0.06 * sin(colIdx * 2.3 + floorIdx * 1.1);
-              float skyBand = smoothstep(horizonLine - 0.04, horizonLine + 0.05, innerV);
-              vec3 reflGround = vec3(0.045, 0.055, 0.072);
-              vec3 reflSky = mix(vec3(0.52, 0.60, 0.68), vec3(0.28, 0.40, 0.54), clamp((innerV - horizonLine) * 1.2, 0.0, 1.0));
-              vec3 crispRefl = mix(reflGround, reflSky, skyBand);
-              float diagStreak = smoothstep(0.11, 0.0, abs((innerU - innerV * 0.85) - 0.15)) * 0.26;
-              vec3 darkRoom = mix(vec3(0.025, 0.032, 0.045), vec3(0.09, 0.11, 0.14), 0.45 + 0.35 * roomCeiling - 0.15 * roomFloor);
-              vec3 dayGlass = mix(darkRoom, crispRefl, 0.62 + 0.28 * fresnel) + vec3(0.42, 0.48, 0.56) * diagStreak * (1.0 - blindZone * 0.65);
-              dayGlass = mix(dayGlass, vec3(0.38, 0.37, 0.34) * blindSlats, blindZone * 0.58);
+                float recessTop = smoothstep(1.0, 0.78, innerV);
+                float recessSides = smoothstep(0.0, 0.12, innerU) * smoothstep(1.0, 0.88, innerU);
+                dayGlass *= mix(0.50, 1.0, recessTop * recessSides);
+                diffuseColor.rgb = mix(diffuseColor.rgb, dayGlass, glassMask * 0.96);
 
-              // Sharp 4-sided window-recess AO
-              float recessTop = smoothstep(1.0, 0.78, innerV);
-              float recessSides = smoothstep(0.0, 0.12, innerU) * smoothstep(1.0, 0.88, innerU);
-              float recessBot = smoothstep(0.0, 0.08, innerV);
-              float recessAo = recessTop * recessSides * mix(0.84, 1.0, recessBot);
-              dayGlass *= mix(0.44, 1.0, recessAo);
-              dayGlass *= (0.88 + 0.22 * roomTone);
-              diffuseColor.rgb = mix(diffuseColor.rgb, dayGlass, glassMask * 0.96);
-
-              float litThreshold = (styleId < 0.5) ? 0.56 : 0.38;
-              float isLit = step(litThreshold, roomHash);
-              vec3 nightRoomCol = mix(vec3(1.0, 0.79, 0.46), vec3(0.72, 0.88, 1.0), step(0.68, roomTone));
-              float interiorGrad = (0.70 + 0.30 * (1.0 - pV)) * (0.85 + 0.15 * sin(pU * 3.14159));
-              interiorGrad *= mix(1.0, 0.48 * blindSlats, blindZone);
-              procGlow += nightRoomCol * interiorGrad * glassMask * isLit * uNightMix * 0.96;
+                // Strictly nighttime emissive ONLY (ZERO daytime glow!)
+                float litThreshold = (arch == 0 || arch == 1 || arch == 8) ? 0.62 : 0.42;
+                float isLit = step(litThreshold, roomHash);
+                vec3 nightRoomCol = mix(vec3(1.0, 0.79, 0.46), vec3(0.76, 0.90, 1.0), step(0.68, roomTone));
+                procGlow += nightRoomCol * glassMask * isLit * uNightMix * 0.88;
+              }
             }
           }
         }
 
-        // Apply pre-baked ambient occlusion with GTA IV warm-sunlit / cool-slate split-tone contrast
-        vec3 aoSplitTint = mix(vec3(0.88, 0.93, 1.02), vec3(1.03, 1.0, 0.95), smoothstep(0.48, 0.92, bakedAo));
-        diffuseColor.rgb *= pow(bakedAo, 1.18) * aoSplitTint;`
+        // Apply pre-baked ambient occlusion with subtle warm-sunlit / cool-slate split-tone contrast
+        vec3 aoSplitTint = mix(vec3(0.89, 0.94, 1.02), vec3(1.02, 1.0, 0.96), smoothstep(0.48, 0.92, bakedAo));
+        diffuseColor.rgb *= pow(bakedAo, 1.15) * aoSplitTint;`
       )
       .replace(
         '#include <roughnessmap_fragment>',
         `#include <roughnessmap_fragment>
         float isGlassPane = max(glassMask, shopGroundMask);
         float wallRough = clamp(0.68 + wallRoughTex * 0.26, 0.64, 0.94);
-        roughnessFactor = isKawara > 0.5 ? 0.62 : (isMetalSeam > 0.5 ? 0.42 : wallRough);
-        roughnessFactor = mix(roughnessFactor, 0.36, max(metalFrameMask, shutterMask * 0.65));
-        roughnessFactor = mix(roughnessFactor, 0.11, isGlassPane);`
+        roughnessFactor = isKawara > 0.5 ? (isGlazedBlue > 0.5 ? 0.28 : 0.60)
+          : (isFabric > 0.5 ? 0.90
+          : (isWoodTrim > 0.5 ? 0.78
+          : (isRibbedTotan > 0.5 ? 0.46
+          : (isMetalSeam > 0.5 ? 0.40
+          : (isDoorPanel > 0.5 ? 0.48 : wallRough)))));
+        roughnessFactor = mix(roughnessFactor, 0.40, max(metalFrameMask, shutterMask * 0.8));
+        roughnessFactor = mix(roughnessFactor, 0.09, isGlassPane);`
       )
       .replace(
         '#include <metalnessmap_fragment>',
         `#include <metalnessmap_fragment>
         float isGlassMetal = max(glassMask, shopGroundMask);
-        metalnessFactor = isMetalSeam > 0.5 ? 0.48 : (isKawara > 0.5 ? 0.06 : metalnessFactor);
-        metalnessFactor = mix(metalnessFactor, 0.50, max(metalFrameMask, shutterMask * 0.5));
-        metalnessFactor = mix(metalnessFactor, 0.58, isGlassMetal);`
+        metalnessFactor = isMetalSeam > 0.5 ? 0.48
+          : (isRibbedTotan > 0.5 ? 0.42
+          : (isFabric > 0.5 || isWoodTrim > 0.5 ? 0.0
+          : (isKawara > 0.5 ? (isGlazedBlue > 0.5 ? 0.14 : 0.05) : metalnessFactor)));
+        metalnessFactor = mix(metalnessFactor, 0.52, max(metalFrameMask, shutterMask * 0.85));
+        metalnessFactor = mix(metalnessFactor, 0.56, isGlassMetal);`
       )
       .replace(
         '#include <normal_fragment_maps>',
         `#include <normal_fragment_maps>
         if (isKawara > 0.5) {
-          // Analytic slope-aligned Japanese kawara tile rib & overlap step normal relief
           float ribSlope = cos(vWallUv.x * 20.94) * 0.26;
           float rowFrac = fract(abs(vWallUv.y) * 3.12);
           float stepSlope = rowFrac < 0.18 ? -0.28 : 0.04;
@@ -1731,6 +2192,14 @@ export function createWorldMaterials() {
           vec3 rDown = normalize(cross(vWorldNorm, rRight));
           vec3 wN = normalize(normalize(vWorldNorm) + rRight * ribSlope + rDown * stepSlope);
           normal = normalize(mat3(viewMatrix) * wN);
+        } else if (isRibbedTotan > 0.5) {
+          float uRib = vWallUv.x >= 99.5 ? vWallUv.x - 100.0 : vWallUv.x;
+          float ribSlope = cos(uRib * 57.12) * 0.24;
+          vec3 rRight = length(cross(vec3(0.0, 1.0, 0.0), vWorldNorm)) > 0.05
+            ? normalize(cross(vec3(0.0, 1.0, 0.0), vWorldNorm))
+            : vec3(1.0, 0.0, 0.0);
+          vec3 wN = normalize(normalize(vWorldNorm) + rRight * ribSlope);
+          normal = normalize(mat3(viewMatrix) * wN);
         } else if (isMetalSeam > 0.5) {
           float seamSlope = sin(vWallUv.x * 17.6) * 0.18;
           vec3 rRight = length(cross(vec3(0.0, 1.0, 0.0), vWorldNorm)) > 0.05
@@ -1738,10 +2207,10 @@ export function createWorldMaterials() {
             : vec3(1.0, 0.0, 0.0);
           vec3 wN = normalize(normalize(vWorldNorm) + rRight * seamSlope);
           normal = normalize(mat3(viewMatrix) * wN);
-        } else if (vSurfType < 0.5 && vWallUv.y >= -0.01) {
+        } else if ((vSurfType < 0.5 || (vSurfType > 4.5 && vSurfType < 5.5)) && vWallUv.y >= -0.01) {
           float isFlatGlass = max(glassMask, shopGroundMask);
           vec3 fN = texture2D(uFacadeNor, vWallUv * 0.22).rgb * 2.0 - 1.0;
-          float fStr = (1.0 - isFlatGlass) * (1.0 - metalFrameMask) * 0.44;
+          float fStr = (1.0 - isFlatGlass) * (1.0 - metalFrameMask) * 0.38;
           vec3 wN = normalize(vWorldNorm);
           vec3 tRight = length(cross(vec3(0.0, 1.0, 0.0), wN)) > 0.05
             ? normalize(cross(vec3(0.0, 1.0, 0.0), wN))
@@ -1829,7 +2298,7 @@ export function createWorldMaterials() {
       .replace(
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>
-        totalEmissiveRadiance *= mix(0.26, 0.96, uNightMix);`
+        totalEmissiveRadiance *= mix(0.06, 0.92, uNightMix);`
       );
   };
 

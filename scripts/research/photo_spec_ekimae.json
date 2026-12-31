@@ -1,0 +1,791 @@
+{
+  "meta": {
+    "zone": "ekimae_dori_and_gion_dori",
+    "route_ref": "栃木県道215号 佐野停車場線（駅前通り） / ギオン通り / 駅前一番街",
+    "author": "survey-ekimae-dori",
+    "target_chunks": ["-1_0", "0_0", "-1_1", "0_1"],
+    "photos_inspected": {
+      "sano7_html": [
+        "t05701.jpg", "t05702.jpg", "t05703.jpg", "t05704.jpg", "t05705.jpg",
+        "t05706.jpg", "t05707.jpg", "t05708.jpg", "t05709.jpg", "t05710.jpg",
+        "t05711.jpg", "t05712.jpg", "t05713.jpg", "t05714.jpg", "t05715.jpg",
+        "t05716.jpg", "t05717.jpg", "t05718.jpg", "t05719.jpg", "t05802.jpg"
+      ],
+      "sano8_html_disambiguated": ["t05720.jpg", "t05721.jpg"],
+      "sano5_and_lite_sano": ["t05501.jpg", "t05502.jpg", "t05508.jpg", "t05605.jpg", "t05614.jpg"],
+      "notes": "t05720.jpg and t05721.jpg are Sano SA on Tohoku Expressway (sano8.html), not Ekimae-dori. All 20 unique photos in sano7.html (21 index entries including twitter:image duplicate of t05701.jpg) were directly inspected."
+    },
+    "coordinate_frame": {
+      "station_plaza_south_edge_z": 28.0,
+      "ekimae_axis_x_at_z28": -7.89,
+      "ekimae_ichibangai_z": 80.5,
+      "gion_dori_z": 165.3,
+      "south_cross_alley_z": 232.6,
+      "curve_start_z": 250.2,
+      "sano_eki_iriguchi_intersection": { "x": -41.57, "z": 309.81 }
+    },
+    "historical_notes": [
+      "sano7.html photos are from ~2014 (just after Sanomaru won Yurukyara Grand Prix 2013), when the west side south of Gion-dori was behind white hoarding for the new 7F Sano City Hall (completed 2015; hero building owned by survey-cityhall-takasago).",
+      "旧さのまるの家 (at -1_0 id=1400 in 2014) relocated to Sano City Hall 1F.",
+      "青竹手打ち麺 藤谷 relocated in June 2024 into こみやビル 1F (0_0 id=1236, 若松町179, formerly グリルこみや) with a bright lemon-yellow vitamin-color fascia signboard (confirmed via google_search).",
+      "優華 (0_0 id=3539/1772, 若松町178) is shown in t05713.jpg with yellow fascia + vertical white 優華 sign; note recent web listings mark it closed."
+    ]
+  },
+
+  "custom_hero_buildings": [
+    {
+      "key": "soba_kurita",
+      "chunk": "0_0",
+      "b_id": 1862,
+      "poiId": "ekimae_soba_kurita",
+      "name": "手打ちそば くりた",
+      "side": "east",
+      "cx": 10.85,
+      "cz": 47.98,
+      "footprint_bounds": { "x": [3.42, 18.21], "z": [44.21, 51.76] },
+      "photo_refs": ["t05701.jpg", "t05705.jpg", "t05508.jpg"],
+      "levels": 3,
+      "height_m": 10.7,
+      "current_chunk_error": "chunks_core.json has levels=2 (h=10.7) flat beige box; real building is 3F pale grey + dusty-pink bay with curved 3F gable arch and curved 2F balcony.",
+      "massing": {
+        "style": "modern_corner_soba_3f",
+        "archId": 5,
+        "archetype": "tile_zakkyo_commercial",
+        "main_wall_hex": "#cfd0d2",
+        "accent_bay_hex": "#c8a9ab",
+        "accent_bay_position": "south-west projecting bay (x~3.4..6.0, z~47.5..51.8)",
+        "roof_shape": "flat_with_curved_front_gable_arch",
+        "roof_hex": "#747b80",
+        "features": [
+          "Projecting dusty-pink tiled 3F front bay crowned by a broad semicircular recessed arch gable on the west facade",
+          "Curved/bowed 2F balcony protruding over the 1F entrance with curved dusty-pink fascia and dark black wrought-iron vertical picket railing",
+          "3F arched loggia balcony inset under the curved gable with matching black iron railing and sliding dark-frame glass doors",
+          "2F north-west flat grey section with sliding aluminum windows and exterior white AC unit mounted on wall",
+          "1F dark timber sliding entrance facade with white horizontal noren hanging under small dark eaves",
+          "Calligraphic dark-wood signboard reading 'くりた' mounted on the dusty-pink 2F fascia beam, plus white lantern/box wall sign on south corner",
+          "Yellow vertical fabric stand sign ('カレー南蛮 くりた') placed on west sidewalk edge beside entrance",
+          "Adjacent NE/North corner lot (x~3.4..18, z~35..44) is white-pipe-fenced 'くりた専用駐車場' with blue-white horizontal sign reading 'そば・うどん・天ぷら・定食 くりた専用駐車場'"
+        ]
+      }
+    },
+    {
+      "key": "liondo_kirei",
+      "chunk": "0_0",
+      "b_id": 2676,
+      "poiId": "ekimae_liondo_kirei",
+      "name": "ライオン堂 Ki-re-i",
+      "side": "east",
+      "cx": 10.96,
+      "cz": 55.27,
+      "footprint_bounds": { "x": [3.78, 18.09], "z": [52.0, 58.48] },
+      "photo_refs": ["t05701.jpg", "t05705.jpg", "t05706.jpg"],
+      "levels": 2,
+      "height_m": 8.0,
+      "current_chunk_error": "chunks_core.json has levels=3 (h=10.3); real building is distinctly 2F — lower than adjacent 3F くりた — with smooth crisp white upper box and warm brown stone 1F portal.",
+      "massing": {
+        "style": "cosmetics_boutique_2f",
+        "archId": 5,
+        "archetype": "tile_zakkyo_commercial",
+        "main_wall_hex": "#e8eaed",
+        "portal_stone_hex": "#8c7b6e",
+        "portal_accent_hex": "#9b2c2a",
+        "roof_shape": "flat",
+        "roof_hex": "#84898c",
+        "features": [
+          "Crisp white/cool-light-grey smooth panel 2F upper volume (slightly shorter than adjacent 3F くりた)",
+          "Two narrow vertical dark-framed rectangular windows spaced on the west street-facing 2F wall (plus narrow vertical window on south flank wall visible in t05706)",
+          "Tall warm taupe-brown stone/granite-clad 1F projecting portal frame (~4.2m tall) wrapping full street frontage",
+          "Metallic/silver script signage 'ライオン堂 ki・re・i' centered on the dark brown upper stone lintel (with small white spotlight arm above)",
+          "Floor-to-ceiling clear glass storefront recessed inside the stone portal with slim crimson-red inner door portal frame",
+          "Two white vertical rectangular wall lamps flanking the stone portal piers"
+        ]
+      }
+    },
+    {
+      "key": "waseda_zemi",
+      "chunk": "0_0",
+      "b_id": 160,
+      "poiId": "ekimae_waseda_zemi",
+      "name": "W早稲田ゼミ 佐野校",
+      "side": "east",
+      "cx": 13.13,
+      "cz": 78.56,
+      "footprint_bounds": { "x": [5.0, 20.14], "z": [66.99, 92.05] },
+      "photo_refs": ["t05703.jpg", "t05706.jpg"],
+      "levels": 3,
+      "height_m": 10.6,
+      "current_chunk_error": "chunks_core.json has levels=2, h=7.0, white #ededeb; real building is a massive stepped 2F-3F warm taupe-brown brick-tile cram school building (~10.6m tall at the south/west front wing).",
+      "massing": {
+        "style": "stepped_tile_cram_school",
+        "archId": 5,
+        "archetype": "tile_zakkyo_commercial",
+        "main_wall_hex": "#766960",
+        "upper_accent_tile_hex": "#b7a28c",
+        "roof_shape": "flat",
+        "roof_hex": "#6a6966",
+        "features": [
+          "Long ~25m frontage running along Ekimae-dori east side with warm brown/taupe small-tile cladding across 1F–2F",
+          "Taller raised 3F parapet tower wing on the south-west end (light beige/tan tile band on south cheek) carrying large metallic 3D channel letters: blue 'W' logo above silver '早稲田ゼミ'",
+          "Lower 2F north-west wing with dark-framed horizontal casement/sliding windows and small square stair-shaft window",
+          "Recessed dark shadowed 1F entrance colonnade/portico with blue-and-red 'W 絶対合格' vertical banner & notice board",
+          "Note: t05706 shows the south face of the tall tile parapet meets B.c ベリーカフェ (id=4292) flush"
+        ]
+      }
+    },
+    {
+      "key": "matsuba_shokudo",
+      "chunk": "0_0",
+      "b_id": 3394,
+      "poiId": null,
+      "name": "松葉食堂",
+      "side": "east",
+      "cx": 10.04,
+      "cz": 95.67,
+      "footprint_bounds": { "x": [3.18, 17.01], "z": [92.89, 98.41] },
+      "photo_refs": ["t05703.jpg", "t05706.jpg", "t05708.jpg"],
+      "levels": 2,
+      "height_m": 7.4,
+      "massing": {
+        "style": "retro_shokudo_2f",
+        "archId": 2,
+        "archetype": "showa_mortar_shophouse",
+        "main_wall_hex": "#dcc2b6",
+        "waist_tile_hex": "#6e463a",
+        "roof_shape": "gabled_front_parapet",
+        "roof_hex": "#8b847e",
+        "awning_colors": ["#b82824", "#e5c136"],
+        "sign_bg_hex": "#e4cf9c",
+        "sign_fg_hex": "#282420",
+        "features": [
+          "Pale dusty-peach/beige horizontal siding 2F facade with triangular gable parapet peak facing west onto Ekimae-dori",
+          "Large weathered cream-yellow horizontal fascia signboard reading 'うなぎ / 定食・ラーメン・モツ煮込・カレーライス・カツ丼 / 松葉食堂'",
+          "Crisp red-and-yellow striped scalloped canvas awning above 1F entry",
+          "White fabric 5-panel noren reading '松葉食堂' in bold black brush calligraphy",
+          "Dark brown brick mosaic 1F waist wall, sliding glass wooden doors, blue '冷し中華' sign, red 'KIRIN' retro beer crate sign",
+          "Pink '佐野ラーメン' vertical nobori flag on sidewalk, 2F sliding window with aluminum railing and wall-mounted AC condenser"
+        ]
+      }
+    },
+    {
+      "key": "komiya_bldg_fujiya",
+      "chunk": "0_0",
+      "b_id": 1236,
+      "secondary_overlapping_b_id": 2912,
+      "poiId": "ekimae_fujiya_ramen",
+      "name": "こみやビル（青竹手打ち麺 藤谷 / 旧グリルこみや・佐野囲碁クラブ）",
+      "side": "east",
+      "cx": 9.19,
+      "cz": 110.88,
+      "footprint_bounds": { "x": [1.85, 16.53], "z": [106.44, 115.31] },
+      "photo_refs": ["t05707.jpg", "t05708.jpg", "t05713.jpg"],
+      "levels": 3,
+      "height_m": 10.2,
+      "current_chunk_error": "chunks_core.json has overlapping duplicate polygons id=1236 and id=2912 both at levels=2 (h=7.2/6.9). Real こみやビル (若松町179) is a 3F off-white/grey commercial building.",
+      "massing": {
+        "style": "komiya_bldg_3f",
+        "archId": 5,
+        "archetype": "tile_zakkyo_commercial",
+        "main_wall_hex": "#c9cac8",
+        "roof_shape": "flat",
+        "roof_hex": "#6a6d70",
+        "balcony_railing_hex": "#2c2824",
+        "sign_2014_fascia_hex": "#2a2724",
+        "sign_2024_fujiya_hex": "#f2cf2c",
+        "features": [
+          "3F light-grey stone-panel commercial building (hide/dedupe overlapping polygon id=2912 or render as recessed lower bay)",
+          "Full-width cantilevered 2F and 3F balconies with dark bronze/black horizontal & vertical slatted railings",
+          "Vertical white illuminated projecting sign on south corner reading '佐野囲碁クラブ'",
+          "2024+ current 1F fascia: bright vitamin lemon-yellow signboard ('#f2cf2c') for '青竹手打ち麺 藤谷' (relocated June 2024 from Horigome-cho to こみやビル 1F); historically in 2014 photo t05707.jpg this fascia was dark charcoal 'グリル こみや' with small white box sign 'グリル こみや'",
+          "Note: immediately north (around z=100..106) sit 'くいどーらく' (grey tiled corner) and 'LANCE' (1F white salon box with low brick/tan stone courtyard planter) — see t05708.jpg"
+        ]
+      }
+    },
+    {
+      "key": "yuka_ramen",
+      "chunk": "0_0",
+      "b_id": 3539,
+      "secondary_overlapping_b_id": 1772,
+      "poiId": "ekimae_yuka_ramen",
+      "name": "優華",
+      "side": "east",
+      "cx": 8.22,
+      "cz": 126.38,
+      "footprint_bounds": { "x": [1.73, 15.21], "z": [123.47, 132.46] },
+      "photo_refs": ["t05707.jpg", "t05713.jpg"],
+      "levels": 2,
+      "height_m": 7.6,
+      "current_chunk_error": "chunks_core.json has overlapping duplicate polygons id=3539 (flat) and id=1772 (gabled). Real building is a 2F off-white gabled commercial building with yellow horizontal fascia sign and attached south wing.",
+      "massing": {
+        "style": "gabled_ramen_shop_2f",
+        "archId": 2,
+        "archetype": "showa_mortar_shophouse",
+        "main_wall_hex": "#e8e6e0",
+        "roof_shape": "gabled",
+        "roof_hex": "#6a6c6e",
+        "sign_bg_hex": "#e6d242",
+        "sign_fg_hex": "#2a241e",
+        "features": [
+          "Off-white/pale-cream 2F gabled building with gable ridge running E-W (facing Ekimae-dori) on the north bay and recessed 2F balcony + grey kawara hipped/gabled south wing (id=1772)",
+          "Bright yellow horizontal signboard across the west 1F/2F beam with red accent text/noren and red vertical nobori flags",
+          "White vertical signboard reading '優華' on the south-west wall edge next to a red-blue-white barber pole",
+          "Dark brown wooden-frame arched/curved transom entrance recess visible in t05713.jpg"
+        ]
+      }
+    },
+    {
+      "key": "iwakami_saketen",
+      "chunk": "0_0",
+      "b_id": 1228,
+      "poiId": null,
+      "name": "Fruits & Wine 岩上酒店",
+      "side": "east",
+      "cx": 8.38,
+      "cz": 152.71,
+      "footprint_bounds": { "x": [0.65, 15.21], "z": [148.05, 157.88] },
+      "photo_refs": ["t05712.jpg", "t05713.jpg", "t05714.jpg"],
+      "levels": 3,
+      "height_m": 9.8,
+      "current_chunk_error": "chunks_core.json has generic flat beige commercial box #d6cec0; real corner building is iconic pale icy-blue/white horizontal lap-siding 3F with asymmetrical peaked gable roof, teal awning, and bold orange 'Fruits & Wine 岩上酒店' fascia.",
+      "massing": {
+        "style": "corner_liquor_fruit_shop_3f",
+        "archId": 0,
+        "archetype": "siding_house_modern",
+        "main_wall_hex": "#d9e3eb",
+        "trim_hex": "#f2f4f6",
+        "roof_shape": "gabled_asymmetrical",
+        "roof_hex": "#545b61",
+        "awning_hex": "#2c8a72",
+        "sign_accent_hex": "#e87824",
+        "sign_text_hex": "#1f4f5c",
+        "features": [
+          "NE corner of Ekimae-dori x Gion-dori with pale blue-white horizontal lap siding",
+          "Asymmetrical stepped gable parapet on west wall with tall dark vertical lettering '酒 果実 乾物'",
+          "Projecting white 1F wraparound canopy wrapping both west and south facades",
+          "South facade fascia bearing bright orange curved lettering 'Fruits & Wine' over dark teal kanji '岩上酒店', topped by small triangular mini-gable pediment hoods above both doorways",
+          "Sea-green canvas awnings over street displays, colorful stacked fruit crates, and white beverage vending machine on north-west corner"
+        ]
+      }
+    },
+    {
+      "key": "tani_yakkyoku",
+      "chunk": "0_0",
+      "b_id": 2153,
+      "poiId": null,
+      "name": "タニ薬局",
+      "side": "east",
+      "cx": 6.63,
+      "cz": 179.87,
+      "footprint_bounds": { "x": [-0.07, 11.6], "z": [173.59, 184.74] },
+      "photo_refs": ["t05710.jpg", "t05714.jpg"],
+      "levels": 3,
+      "height_m": 10.2,
+      "current_chunk_error": "chunks_core.json has levels=2, h=6.9 gabled #dad5cb; real SE corner building is 3F dusty-salmon/peach stucco with shallow hipped metal roof.",
+      "massing": {
+        "style": "corner_pharmacy_3f",
+        "archId": 6,
+        "archetype": "rc_bank_civic",
+        "main_wall_hex": "#cca89b",
+        "roof_shape": "hipped_shallow",
+        "roof_hex": "#7b8082",
+        "features": [
+          "SE corner of Ekimae-dori x Gion-dori, chamfered corner footprint",
+          "Dusty peach/rose-beige smooth stucco 3F facade with projecting horizontal belt band above 1F and 2F bay windows",
+          "Large dark-brown channel letters 'タニ薬局' mounted directly on both north (Gion-dori) and west (Ekimae-dori) 1F fascia bands",
+          "Wide dark-aluminum sliding glass pharmacy doors with small yellow '漢方相談' stand sign outside"
+        ]
+      }
+    },
+    {
+      "key": "kyowa_shoken",
+      "chunk": "0_1",
+      "b_id": 1291,
+      "poiId": null,
+      "name": "共和証券 佐野支店",
+      "side": "east",
+      "cx": 7.28,
+      "cz": 201.71,
+      "footprint_bounds": { "x": [-0.55, 14.24], "z": [195.89, 206.2] },
+      "photo_refs": ["t05703.jpg", "t05710.jpg", "t05717.jpg", "t05719.jpg", "t05802.jpg"],
+      "levels": 4,
+      "height_m": 14.8,
+      "current_chunk_error": "chunks_core.json has levels=3, h=10.3, pale #c6c0b4; real building is a prominent 4F DARK CHOCOLATE-BROWN tile tower (~14.8m) with cantilevered overhanging crown visible from Station Plaza all the way to Sano-eki Iriguchi!",
+      "massing": {
+        "style": "securities_tower_4f",
+        "archId": 5,
+        "archetype": "tile_zakkyo_commercial",
+        "main_wall_hex": "#4a3833",
+        "base_1f_hex": "#d9d8d4",
+        "roof_shape": "flat_cantilever_crown",
+        "roof_hex": "#3b2c28",
+        "features": [
+          "Tall 4F dark chocolate-brown ceramic brick-tile tower acting as the primary mid-boulevard vertical accent on the east side",
+          "Distinctive oversized cantilevered overhanging 4F parapet crown projecting ~1.1m on the west face (shallow inset gable soffit underneath) with white floodlights along the top edge",
+          "Crisp white bold lettering '共和証券' on north, west, and south faces of the overhanging dark-brown crown",
+          "Light grey/cream granite-clad 1F lobby base with vertical glass entry and blue '共和証券' small wall plaque",
+          "Regular pairs of wide dark-framed reflective windows on 2F and 3F west facade; cream rear service wing tucked behind east side"
+        ]
+      }
+    },
+    {
+      "key": "toshin_yobiko",
+      "chunk": "0_1",
+      "b_id": 730,
+      "poiId": "ekimae_toshin_yobiko",
+      "name": "東進衛星予備校 佐野駅前校",
+      "side": "east",
+      "cx": 7.07,
+      "cz": 212.13,
+      "footprint_bounds": { "x": [-0.79, 14.97], "z": [206.8, 217.48] },
+      "photo_refs": ["t05717.jpg", "t05719.jpg"],
+      "levels": 3,
+      "height_m": 11.4,
+      "current_chunk_error": "chunks_core.json has levels=4, h=17.8 (taller than 共和証券!!). Photos t05717.jpg and t05719.jpg prove it is STRICTLY SHORTER than 4F 共和証券 (~11.4m gable peak vs 14.8m).",
+      "massing": {
+        "style": "gabled_juku_3f",
+        "archId": 5,
+        "archetype": "tile_zakkyo_commercial",
+        "main_wall_hex": "#ddd3cd",
+        "roof_shape": "gabled",
+        "roof_hex": "#727579",
+        "canopy_accent_hex": "#2e845c",
+        "features": [
+          "Pale dusty-pink/beige stucco 3F gabled building with gable peak facing west onto Ekimae-dori",
+          "Three small triangular pitched green-trimmed glass/metal entrance canopies lined up across the 1F white roller-shutter frontage",
+          "Large forest-green horizontal billboard mounted on 2F west wall reading '東進衛星予備校 佐野駅前校' plus vertical green projecting blade sign on the south-west corner"
+        ]
+      }
+    },
+    {
+      "key": "euro_gable_office_2837",
+      "chunk": "0_1",
+      "b_id": 2837,
+      "poiId": null,
+      "name": "欧州切妻オフィス（旧保険代理店/事務所ビル）",
+      "side": "east",
+      "cx": 3.25,
+      "cz": 223.32,
+      "footprint_bounds": { "x": [-1.03, 7.51], "z": [218.2, 228.51] },
+      "photo_refs": ["t05717.jpg", "t05719.jpg"],
+      "levels": 3,
+      "height_m": 11.2,
+      "current_chunk_error": "chunks_core.json has levels=2, h=6.9 flat. Real building in t05719.jpg is a steep 3F pale off-white Euro-gable office (~11.2m ridge) with dark brown 1F fascia and pokka Sapporo vending machine.",
+      "massing": {
+        "style": "euro_gable_office_3f",
+        "archId": 5,
+        "archetype": "tile_zakkyo_commercial",
+        "main_wall_hex": "#dddad6",
+        "fascia_1f_hex": "#332a25",
+        "roof_shape": "gabled_steep",
+        "roof_hex": "#6a6c6f",
+        "features": [
+          "Steeply pitched twin-stepped front gable facing west with raised flat gable trims",
+          "Tall narrow white-framed vertical rectangular windows on 2F and recessed arched window on 3F gable; narrow black iron railing balcony on south dormer bay",
+          "Deep dark-chocolate-brown 1F cantilevered fascia canopy over shuttered ground floor bays",
+          "Red-and-white 'pokka Sapporo' beverage vending machine stationed on south-west sidewalk corner"
+        ]
+      }
+    },
+    {
+      "key": "restaurant_tsuru",
+      "chunk": "0_1",
+      "b_id": 3114,
+      "poiId": null,
+      "name": "CHINA RESTAURANT TSURU",
+      "side": "east",
+      "cx": 3.46,
+      "cz": 261.52,
+      "footprint_bounds": { "x": [-1.75, 8.59], "z": [257.65, 265.44] },
+      "photo_refs": ["t05802.jpg"],
+      "levels": 3,
+      "height_m": 10.6,
+      "current_chunk_error": "chunks_core.json has levels=2, h=6.8 pale beige #ebe4d6; real landmark in t05802.jpg is a striking 3F Tudor/half-timbered brick-and-cream steep-gable restaurant!",
+      "massing": {
+        "style": "tudor_brick_gable_3f",
+        "archId": 2,
+        "archetype": "showa_mortar_shophouse",
+        "lower_brick_hex": "#8c574a",
+        "upper_stucco_hex": "#e5e0d4",
+        "timber_trim_hex": "#4a382c",
+        "roof_shape": "gabled_steep",
+        "roof_hex": "#4f5459",
+        "features": [
+          "1F–2F mottled warm red-brown brick masonry facade with dark timber framing and white mullioned casement windows",
+          "Projecting dark-brown brick/wood 2F balcony railing carrying a blue-green oval crest plaque reading 'CHINA RESTAURANT TSURU'",
+          "Tall steep cream-stucco 3F gable attic with dark timber bargeboards and a centered white cross-mullioned rectangular window crowned by a semicircular arched fanlight"
+        ]
+      }
+    },
+    {
+      "key": "sano_rentacycle",
+      "chunk": "-1_0",
+      "b_id": 1804,
+      "poiId": null,
+      "name": "佐野市営 佐野駅前レンタサイクル（駐輪場・レンタサイクル）",
+      "side": "west",
+      "cx": -24.96,
+      "cz": 49.57,
+      "footprint_bounds": { "x": [-30.99, -18.96], "z": [44.93, 54.28] },
+      "photo_refs": ["t05701.jpg", "t05705.jpg", "t05508.jpg"],
+      "levels": 2,
+      "height_m": 7.2,
+      "current_chunk_error": "chunks_core.json has gabled #e4dfd3; real building is a 2F crisp white vertical-ribbed metal flat-roof building with wide dark open 1F bicycle garage bay, warm tan brick north screen wall, red post box, and tall white 7&i pole sign towering behind it.",
+      "massing": {
+        "style": "municipal_bike_garage_2f",
+        "archId": 7,
+        "archetype": "roadside_retail_box",
+        "main_wall_hex": "#ebeef0",
+        "brick_screen_wall_hex": "#b49782",
+        "roof_shape": "flat",
+        "roof_hex": "#727679",
+        "sign_fg_hex": "#1d4b8c",
+        "features": [
+          "2F crisp white vertical-ribbed metal siding box with dark-grey roof flashing overhang (flat/very shallow shed roof)",
+          "Wide open dark-interior 1F garage bay along east street frontage holding rows of parked bicycles under lintel sign '駐輪場・レンタサイクル'",
+          "Bold cobalt-blue lettering 'レンタサイクル' mounted across the north-facing 2F white ribbed wall (visible straight from Station Plaza in t05701.jpg!)",
+          "Two square aluminum-frame 2F windows on east facade and narrow high windows on north facade",
+          "Warm tan/buff brick screen wall wrapping the north-east corner parking pad behind which sit rows of parked bicycles and a bright red Japan Post mailbox",
+          "Tall white single-pole '7&i (SEVEN & i HOLDINGS)' square pylon sign (~13.5m high, sub-panel '銀行 | 酒 | たばこ' in navy/red) standing just behind/north-west at approx (x=-21.8, z=44.6) belonging to adjacent セブン-イレブン id=555"
+        ]
+      }
+    },
+    {
+      "key": "seven_eleven_station",
+      "chunk": "-1_0",
+      "b_id": 555,
+      "poiId": "ekimae_7eleven_station",
+      "name": "セブン-イレブン 佐野駅前店",
+      "side": "west",
+      "cx": -30.62,
+      "cz": 40.77,
+      "footprint_bounds": { "x": [-38.2, -19.68], "z": [34.61, 50.32] },
+      "photo_refs": ["t05701.jpg", "t05702.jpg", "t05508.jpg"],
+      "levels": 1,
+      "height_m": 4.2,
+      "massing": {
+        "style": "seven_eleven_brick_gable",
+        "archId": 7,
+        "archetype": "roadside_retail_box",
+        "main_wall_hex": "#e8dfd2",
+        "brick_gable_hex": "#5f493e",
+        "roof_shape": "hipped_gable_combo",
+        "roof_hex": "#3b6852",
+        "features": [
+          "Corner SW of Shoei-dori x Ekimae-dori; classic beige/cream 1F convenience store wrapped with orange-green-red 7-Eleven stripe fascia",
+          "Dark brown brick pitched gable wing rising behind the north-east corner facing Shoei-dori (with white square attic window) and bright glazed forest-green tiled roof behind it",
+          "Tall white single-pole '7&i HOLDINGS' square pylon sign ('銀行 | 酒 | たばこ') at approx (x=-21.8, z=44.6) rising dramatically above the adjacent レンタサイクル roof in t05701.jpg and t05702.jpg"
+        ]
+      }
+    },
+    {
+      "key": "gyosai_ichibangai_north",
+      "chunk": "-1_0",
+      "b_id": 4908,
+      "name": "魚菜（駅前一番街 北角）",
+      "side": "west",
+      "cx": -23.48,
+      "cz": 76.19,
+      "footprint_bounds": { "x": [-26.66, -20.28], "z": [73.94, 78.38] },
+      "photo_refs": ["t05703.jpg", "t05704.jpg"],
+      "levels": 2,
+      "height_m": 7.4,
+      "massing": {
+        "style": "ochre_izakaya_2f",
+        "archId": 2,
+        "archetype": "showa_mortar_shophouse",
+        "main_wall_hex": "#a88f64",
+        "base_1f_hex": "#383836",
+        "roof_shape": "gabled",
+        "roof_hex": "#4e463e",
+        "features": [
+          "Warm ochre/mustard-tan 2F mortar walls with dark charcoal 1F waist wall ('腰壁')",
+          "Fine vertical wood-slat '面格子' screens covering both 1F and 2F south alley windows",
+          "Crisp white framed rectangular sign reading '魚菜' in brush calligraphy on both south (alley) and east (Ekimae-dori) walls",
+          "Green vertical bamboo fence ('竹垣') screening the ground-level AC condenser unit beside the north pier of the 駅前一番街 arch",
+          "East corner displays red 'やきそば' nobori flag and '川田不動産' board"
+        ]
+      }
+    },
+    {
+      "key": "horumon_damashii",
+      "chunk": "-1_0",
+      "b_id": 2696,
+      "name": "ホルモン魂（駅前一番街 南角）",
+      "side": "west",
+      "cx": -26.05,
+      "cz": 86.59,
+      "footprint_bounds": { "x": [-31.83, -20.28], "z": [82.82, 90.37] },
+      "photo_refs": ["t05703.jpg", "t05704.jpg"],
+      "levels": 3,
+      "height_m": 10.0,
+      "current_chunk_error": "chunks_core.json has levels=2, h=6.9 flat; real building in t05703.jpg has 3F pale tan-grey gabled upper floors + tall white cylindrical stair tower on the south-east corner!",
+      "massing": {
+        "style": "rusty_corrugated_izakaya_with_cylinder_tower",
+        "archId": 2,
+        "archetype": "showa_mortar_shophouse",
+        "main_wall_hex": "#c4b6a4",
+        "ground_wall_hex": "#6a4834",
+        "sign_accent_hex": "#a82420",
+        "roof_shape": "gabled",
+        "roof_hex": "#585654",
+        "features": [
+          "1F rusted vertical corrugated 'トタン' metal cladding wrapped around alley north and street east faces with bold jagged red brush lettering ('ホルモン魂') and hanging red paper lantern",
+          "Wooden sliding lattice doors on north alley entry showing '佐野ラーメン' warm interior sign under corrugated rusty metal eave",
+          "Light beige/grey 2F–3F stucco upper floors with pitched gable roof",
+          "Distinctive tall white vertical-ribbed **cylindrical stair tower** (~11.5m high, radius ~1.6m) rising at the SE corner next to id=4069 (prominent silhouette in t05703.jpg and t05712.jpg!)"
+        ]
+      }
+    },
+    {
+      "key": "sanomaru_no_ie_old",
+      "chunk": "-1_0",
+      "b_id": 1400,
+      "name": "旧さのまるの家（現・市役所1Fへ移転） / 隣接商店",
+      "side": "west",
+      "cx": -29.95,
+      "cz": 113.15,
+      "footprint_bounds": { "x": [-36.52, -21.12], "z": [108.6, 118.43] },
+      "photo_refs": ["t05703.jpg", "t05707.jpg", "t05709.jpg"],
+      "levels": 2,
+      "height_m": 6.8,
+      "massing": {
+        "style": "white_metal_shop_2f",
+        "archId": 0,
+        "archetype": "siding_house_modern",
+        "main_wall_hex": "#dfe3e6",
+        "roof_shape": "shed_stepped",
+        "roof_hex": "#606468",
+        "sign_2014_hex": "#f0d43c",
+        "features": [
+          "Compact white ribbed-metal 2F shop immediately north of TOKYODO (yellow 'さのまるの家' banner + orange vending machine shown in 2014 photo t05709.jpg; note relocated to Sano City Hall 1F)",
+          "Two small square 2F windows + tall vertical louvered window on east facade, stepped behind a taller pale grey-blue gable roof wing to the north (t05703.jpg)"
+        ]
+      }
+    },
+    {
+      "key": "tokyodo_jewelry",
+      "chunk": "-1_0",
+      "b_id": 1314,
+      "name": "TOKYODO（東京堂 宝石・メガネ・時計）",
+      "side": "west",
+      "cx": -31.25,
+      "cz": 123.77,
+      "footprint_bounds": { "x": [-38.08, -24.49], "z": [118.91, 128.62] },
+      "photo_refs": ["t05703.jpg", "t05707.jpg", "t05709.jpg", "t05712.jpg"],
+      "levels": 3,
+      "height_m": 12.6,
+      "current_chunk_error": "chunks_core.json has flat #c6c0b4; real building is an unforgettable 3F crisp white-tile steep pointed gable with 3 tall arched blue-glass vertical bays and a curved beige fascia arch!",
+      "massing": {
+        "style": "arched_gable_jewelry_3f",
+        "archId": 5,
+        "archetype": "tile_zakkyo_commercial",
+        "main_wall_hex": "#eceae6",
+        "trim_arch_hex": "#d8c8bc",
+        "glass_hex": "#4a7294",
+        "roof_shape": "gabled_steep",
+        "roof_hex": "#6a6e72",
+        "features": [
+          "Grand symmetric 3F small-white-tile facade topped by a steep pointed gable roof facing east onto Ekimae-dori",
+          "Three deeply recessed tall vertical **arched bays** framed in pale cream/blush stucco — central tall blue-glass curtain bay extending up into the gable apex, flanked by two shorter arched bays with narrow blue-glass windows",
+          "Broad curved/convex beige-peach fascia canopy spanning full 1F width reading 'TOKYODO  OO  東京堂 / 宝石 メガネ 時計' above crisp white-framed showroom glass doors",
+          "Open surface parking lot immediately south (z=128.6..147.1) exposing the full southern flank wall"
+        ]
+      }
+    },
+    {
+      "key": "ai_seminar_corner",
+      "chunk": "-1_0",
+      "b_id": 356,
+      "name": "AIセミナー（エイジェックグループ / Total Treat Realiz）",
+      "side": "west",
+      "cx": -34.57,
+      "cz": 152.06,
+      "footprint_bounds": { "x": [-46.02, -21.84], "z": [147.09, 157.64] },
+      "photo_refs": ["t05707.jpg", "t05711.jpg", "t05712.jpg", "t05719.jpg"],
+      "levels": 3,
+      "height_m": 11.4,
+      "current_chunk_error": "chunks_core.json has generic flat beige #c6c0b4; real NW corner of Gion-dori has diagonal chamfered corner, curved 3F arched balconies, glass-block balustrades, and arched rooftop skylight!",
+      "massing": {
+        "style": "arch_balcony_chamfer_3f",
+        "archId": 6,
+        "archetype": "rc_bank_civic",
+        "main_wall_hex": "#d4d6d9",
+        "roof_shape": "flat_with_curved_barrel_skylight",
+        "roof_hex": "#767b80",
+        "features": [
+          "NW corner of Ekimae-dori x Gion-dori featuring a prominent diagonal **45-degree chamfered SE corner**",
+          "Smooth light-grey precast concrete 3F facade with **curved arched recessed balcony openings** on 3F (both east and south faces)",
+          "Distinctive square **glass-block balustrades** running under every 2F and 3F window bay",
+          "Arched barrel-vault skylight monitor protruding above the roof parapet",
+          "White horizontal billboard banner wrapping 2F-3F reading 'AIセミナー 小中高 個別指導' (blue/yellow emblem + green header)",
+          "1F streetfronts: dark glass bays 'エイジェックグループ' & 'Total Treat Realiz' on south (Gion-dori), cream awning bays on east (Ekimae-dori)"
+        ]
+      }
+    },
+    {
+      "key": "yoro_no_taki_gion",
+      "chunk": "0_0",
+      "b_id": 2097,
+      "name": "養老乃瀧 佐野駅前店（ギオン通り）",
+      "side": "gion_south",
+      "cx": 40.31,
+      "cz": 180.83,
+      "footprint_bounds": { "x": [35.66, 44.92], "z": [174.91, 186.66] },
+      "photo_refs": ["t05715.jpg"],
+      "levels": 3,
+      "height_m": 10.4,
+      "massing": {
+        "style": "izakaya_arch_3f",
+        "archId": 5,
+        "archetype": "tile_zakkyo_commercial",
+        "main_wall_hex": "#e8eaed",
+        "sign_bg_hex": "#e3d6be",
+        "accent_red_hex": "#b02824",
+        "roof_shape": "flat",
+        "roof_hex": "#54585c",
+        "features": [
+          "White 3F izakaya building on south side of Gion-dori with recessed **arched 3F terrace openings** and dark vertical iron railing",
+          "Tall vertical illuminated white blade sign reading '養老乃瀧' with red gourd icon, plus horizontal cream fascia reading '養老乃瀧' with dark wood 1F trim and tiled mini-eave"
+        ]
+      }
+    }
+  ],
+
+  "street_arches": [
+    {
+      "name": "駅前一番街 入口ゲート（アーチ）",
+      "location": { "x": -19.0, "z": 80.5, "road_width_m": 4.4 },
+      "orientation": "spanning_north_south_across_east_end_of_ekimae_ichibangai",
+      "photo_refs": ["t05703.jpg", "t05704.jpg"],
+      "geometry_spec": {
+        "type": "split_twin_cantilever_perforated_arch",
+        "note": "CRITICAL: NOT a solid continuous rainbow arch! It is a pair of separate brushed-silver steel curved cantilever wings with an OPEN GAP (~0.85m) at the apex joined by a single thin horizontal tension wire.",
+        "base_plinths": {
+          "count": 2,
+          "z_positions": [78.3, 82.7],
+          "height_m": 1.65,
+          "shape": "tapered_octagonal_grey_concrete_stone_pedestal_with_dark_bronze_vertical_name_plaque",
+          "hex": "#727578",
+          "plaque_text": "駅前一番街"
+        },
+        "columns": {
+          "height_above_plinth_m": 3.25,
+          "total_column_top_y_m": 4.9,
+          "radius_m": 0.11,
+          "shape": "round_brushed_silver_steel_pole_with_flared_conical_capital_ring",
+          "hex": "#8c9298"
+        },
+        "wings": {
+          "shape": "two_curved_cantilever_truss_ribs_supporting_curved_perforated_metal_mesh_canopy_bands",
+          "apex_y_m": 6.8,
+          "gap_at_apex_m": 0.85,
+          "tension_cable": "thin single steel wire spanning the apex gap",
+          "material_hex": "#b8c0c8",
+          "accent_lamps": "small twin red/orange spot bulbs mounted near the base of each capital"
+        }
+      }
+    }
+  ],
+
+  "building_id_overrides": [
+    { "chunk": "0_0", "id": 1862, "name": "手打ちそばくりた", "archId": 5, "archetype": "tile_zakkyo_commercial", "levels": 3, "h": 10.7, "wall_hex": "#cfd0d2", "accent_hex": "#c8a9ab", "roof_shape": "flat", "roof_hex": "#747b80", "photo": "t05701,t05705" },
+    { "chunk": "0_0", "id": 2676, "name": "ライオン堂 Ki-re-i", "archId": 5, "archetype": "tile_zakkyo_commercial", "levels": 2, "h": 8.0, "wall_hex": "#e8eaed", "accent_hex": "#8c7b6e", "roof_shape": "flat", "roof_hex": "#84898c", "photo": "t05701,t05705,t05706" },
+    { "chunk": "0_0", "id": 160, "name": "W早稲田ゼミ 佐野校", "archId": 5, "archetype": "tile_zakkyo_commercial", "levels": 3, "h": 10.6, "wall_hex": "#766960", "roof_shape": "flat", "roof_hex": "#6a6966", "photo": "t05703,t05706" },
+    { "chunk": "0_0", "id": 4292, "name": "B.c ベリーカフェ", "archId": 2, "archetype": "showa_mortar_shophouse", "levels": 2, "h": 7.0, "wall_hex": "#e2cbc2", "roof_shape": "shed", "roof_hex": "#7e7874", "sign": "B.c ベリーカフェ (white fascia, red script)", "photo": "t05706" },
+    { "chunk": "0_0", "id": 3394, "name": "松葉食堂", "archId": 2, "archetype": "showa_mortar_shophouse", "levels": 2, "h": 7.4, "wall_hex": "#dcc2b6", "roof_shape": "gabled", "roof_hex": "#8b847e", "awning": "#b82824/#e5c136 striped", "sign": "松葉食堂 (cream fascia)", "photo": "t05703,t05706,t05708" },
+    { "chunk": "0_0", "id": 427, "name": "LANCE / くいどーらく北側街区", "archId": 5, "archetype": "tile_zakkyo_commercial", "levels": 1, "h": 4.2, "wall_hex": "#e6e6e4", "roof_shape": "flat", "roof_hex": "#808284", "note": "West streetfront bay holds white 1F salon LANCE with low tan-stone & brick courtyard planter (t05708.jpg); south edge transitions into grey-tiled くいどーらく (Men's 凜 blue-green sign).", "photo": "t05708" },
+    { "chunk": "0_0", "id": 1236, "name": "こみやビル（青竹手打ち麺 藤谷 / 旧グリルこみや・佐野囲碁クラブ）", "archId": 5, "archetype": "tile_zakkyo_commercial", "levels": 3, "h": 10.2, "wall_hex": "#c9cac8", "roof_shape": "flat", "roof_hex": "#6a6d70", "balcony": true, "sign": "2024: 青竹手打ち麺 藤谷 (#f2cf2c yellow fascia) / 2014: グリル こみや (#2a2724)", "photo": "t05707,t05708,t05713" },
+    { "chunk": "0_0", "id": 2912, "name": "こみやビル 重複ポリゴン（要統合/抑制）", "archId": 5, "archetype": "tile_zakkyo_commercial", "levels": 1, "h": 0.0, "suppress_duplicate_of": 1236, "note": "Overlaps 0_0 id=1236 exactly (z=109.68..115.31); suppress or merge with id=1236 to eliminate Z-fighting.", "photo": "t05707" },
+    { "chunk": "0_0", "id": 3539, "name": "優華", "archId": 2, "archetype": "showa_mortar_shophouse", "levels": 2, "h": 7.6, "wall_hex": "#e8e6e0", "roof_shape": "gabled", "roof_hex": "#6a6c6e", "sign": "yellow horizontal fascia + vertical white 優華", "photo": "t05707,t05713" },
+    { "chunk": "0_0", "id": 1772, "name": "優華 南側ウィング（重複整理対象）", "archId": 2, "archetype": "showa_mortar_shophouse", "levels": 2, "h": 7.0, "wall_hex": "#e8e6e0", "roof_shape": "gabled", "roof_hex": "#6a6c6e", "balcony": true, "note": "Shares north vertices with id=3539; renders recessed 2F balcony south wing seen in t05713.jpg.", "photo": "t05713" },
+    { "chunk": "0_0", "id": 3574, "name": "白色切妻2階建店舗・住宅（岩上酒店北隣）", "archId": 0, "archetype": "siding_house_modern", "levels": 2, "h": 7.2, "wall_hex": "#e2e2df", "roof_shape": "gabled", "roof_hex": "#5f6366", "photo": "t05713" },
+    { "chunk": "0_0", "id": 1228, "name": "Fruits & Wine 岩上酒店", "archId": 0, "archetype": "siding_house_modern", "levels": 3, "h": 9.8, "wall_hex": "#d9e3eb", "roof_shape": "gabled", "roof_hex": "#545b61", "awning": "#2c8a72", "sign": "Fruits & Wine 岩上酒店 / 酒 果実 乾物", "photo": "t05712,t05713,t05714" },
+    { "chunk": "0_0", "id": 2153, "name": "タニ薬局", "archId": 6, "archetype": "rc_bank_civic", "levels": 3, "h": 10.2, "wall_hex": "#cca89b", "roof_shape": "hipped", "roof_hex": "#7b8082", "sign": "タニ薬局 (dark brown letters)", "photo": "t05710,t05714" },
+    { "chunk": "0_0", "id": 3634, "name": "白シャッター2階建店舗（タニ薬局南隣）", "archId": 3, "archetype": "kanban_kenchiku", "levels": 2, "h": 7.2, "wall_hex": "#dbd8d2", "roof_shape": "flat", "roof_hex": "#787a7c", "photo": "t05710,t05717" },
+    { "chunk": "0_0", "id": 4058, "name": "洋品の小野屋", "archId": 3, "archetype": "kanban_kenchiku", "levels": 2, "h": 7.6, "wall_hex": "#e2ddd4", "roof_shape": "flat", "roof_hex": "#858480", "balcony": true, "awning": "#2e7f48/#e8e5d8 striped", "sign": "洋品の小野屋", "photo": "t05710,t05717" },
+    { "chunk": "0_0", "id": 2097, "name": "養老乃瀧 佐野駅前店", "archId": 5, "archetype": "tile_zakkyo_commercial", "levels": 3, "h": 10.4, "wall_hex": "#e8eaed", "roof_shape": "flat", "roof_hex": "#54585c", "balcony": true, "sign": "養老乃瀧 (cream fascia + red gourd blade)", "photo": "t05715" },
+    { "chunk": "0_0", "id": 3337, "name": "餃子太郎分店", "archId": 2, "archetype": "showa_mortar_shophouse", "levels": 2, "h": 7.0, "wall_hex": "#dcd7cc", "roof_shape": "gabled", "roof_hex": "#5a5c5e", "sign": "餃子太郎分店 (vertical white sign)", "photo": "t05715" },
+    { "chunk": "0_0", "id": 1808, "name": "ギオン通り北側3階白ビル", "archId": 5, "archetype": "tile_zakkyo_commercial", "levels": 3, "h": 10.0, "wall_hex": "#e8eae9", "roof_shape": "flat", "roof_hex": "#7c8082", "photo": "t05714,t05715" },
+    { "chunk": "0_0", "id": 109, "name": "ホテルセレクトイン佐野駅前", "archId": 5, "archetype": "tile_zakkyo_commercial", "levels": 5, "h": 17.5, "wall_hex": "#d8cfbe", "roof_shape": "flat", "roof_hex": "#707977", "sign": "グリーン縦看板『ホテルセレクトイン佐野駅前』", "photo": "t05715" },
+    { "chunk": "0_1", "id": 1291, "name": "共和証券 佐野支店", "archId": 5, "archetype": "tile_zakkyo_commercial", "levels": 4, "h": 14.8, "wall_hex": "#4a3833", "roof_shape": "flat", "roof_hex": "#3b2c28", "sign": "共和証券 (white on cantilevered dark brown crown)", "photo": "t05703,t05710,t05717,t05719,t05802" },
+    { "chunk": "0_1", "id": 730, "name": "東進衛星予備校 佐野駅前校", "archId": 5, "archetype": "tile_zakkyo_commercial", "levels": 3, "h": 11.4, "wall_hex": "#ddd3cd", "roof_shape": "gabled", "roof_hex": "#727579", "awning": "#2e845c triangular triple canopies", "sign": "東進衛星予備校 佐野駅前校", "photo": "t05717,t05719" },
+    { "chunk": "0_1", "id": 2837, "name": "欧州切妻オフィスビル", "archId": 5, "archetype": "tile_zakkyo_commercial", "levels": 3, "h": 11.2, "wall_hex": "#dddad6", "roof_shape": "gabled", "roof_hex": "#6a6c6f", "balcony": true, "photo": "t05717,t05719" },
+    { "chunk": "0_1", "id": 1469, "name": "黄土色3階建店舗ビル（開倫塾北隣）", "archId": 5, "archetype": "tile_zakkyo_commercial", "levels": 3, "h": 9.8, "wall_hex": "#d4bc96", "roof_shape": "flat", "roof_hex": "#7d776e", "balcony": true, "photo": "t05718,t05802" },
+    { "chunk": "0_1", "id": 3042, "name": "開倫塾（濃灰切妻2階建）", "archId": 2, "archetype": "showa_mortar_shophouse", "levels": 2, "h": 7.6, "wall_hex": "#525558", "roof_shape": "gabled", "roof_hex": "#45484b", "sign": "開倫塾 (green vertical blade sign)", "photo": "t05718,t05802" },
+    { "chunk": "0_1", "id": 3114, "name": "CHINA RESTAURANT TSURU", "archId": 2, "archetype": "showa_mortar_shophouse", "levels": 3, "h": 10.6, "wall_hex": "#8c574a", "accent_hex": "#e5e0d4", "roof_shape": "gabled", "roof_hex": "#4f5459", "balcony": true, "sign": "CHINA RESTAURANT TSURU (oval crest)", "photo": "t05802" },
+    { "chunk": "0_1", "id": 3259, "name": "タピオカのお店EMMA 佐野店（白切妻2階建）", "archId": 0, "archetype": "siding_house_modern", "levels": 2, "h": 7.2, "wall_hex": "#eae6de", "roof_shape": "gabled", "roof_hex": "#6a6e72", "photo": "t05718" },
+    { "chunk": "0_1", "id": 4315, "name": "駅前通り東側カーブ沿い2階建", "archId": 0, "archetype": "siding_house_modern", "levels": 2, "h": 6.9, "wall_hex": "#d9d2c8", "roof_shape": "hipped", "roof_hex": "#726d68", "photo": "t05718" },
+    { "chunk": "0_1", "id": 4191, "name": "駅前通り東側カーブ沿い2階建（南隣）", "archId": 0, "archetype": "siding_house_modern", "levels": 2, "h": 6.8, "wall_hex": "#ebe6dc", "roof_shape": "hipped", "roof_hex": "#6e6e6c", "photo": "t05718" },
+    { "chunk": "0_1", "id": 3305, "name": "佐野駅入口交差点 東北角2階建", "archId": 2, "archetype": "showa_mortar_shophouse", "levels": 2, "h": 7.0, "wall_hex": "#cfc9be", "roof_shape": "flat", "roof_hex": "#7c7c7a", "photo": "t05718" },
+    { "chunk": "-1_0", "id": 555, "name": "セブン-イレブン 佐野駅前店", "archId": 7, "archetype": "roadside_retail_box", "levels": 1, "h": 4.2, "wall_hex": "#e8dfd2", "accent_hex": "#5f493e", "roof_shape": "hipped", "roof_hex": "#3b6852", "sign": "7-ELEVEN fascia + tall white 7&i pole sign (銀行/酒/たばこ)", "photo": "t05701,t05702,t05508" },
+    { "chunk": "-1_0", "id": 1804, "name": "佐野市営 佐野駅前レンタサイクル", "archId": 7, "archetype": "roadside_retail_box", "levels": 2, "h": 7.2, "wall_hex": "#ebeef0", "accent_hex": "#b49782", "roof_shape": "flat", "roof_hex": "#727679", "sign": "blue レンタサイクル / 駐輪場・レンタサイクル", "photo": "t05701,t05705,t05508" },
+    { "chunk": "-1_0", "id": 5279, "name": "車庫・物置（魚菜北側）", "archId": 9, "archetype": "corrugated_shed_garage", "levels": 1, "h": 3.5, "wall_hex": "#c8c4bc", "roof_shape": "shed", "roof_hex": "#52626a", "photo": "t05703" },
+    { "chunk": "-1_0", "id": 4908, "name": "魚菜", "archId": 2, "archetype": "showa_mortar_shophouse", "levels": 2, "h": 7.4, "wall_hex": "#a88f64", "accent_hex": "#383836", "roof_shape": "gabled", "roof_hex": "#4e463e", "sign": "魚菜 (white framed sign)", "photo": "t05703,t05704" },
+    { "chunk": "-1_0", "id": 5029, "name": "魚菜 西側棟", "archId": 2, "archetype": "showa_mortar_shophouse", "levels": 2, "h": 7.2, "wall_hex": "#a88f64", "roof_shape": "hipped", "roof_hex": "#4e463e", "photo": "t05704" },
+    { "chunk": "-1_0", "id": 4379, "name": "おでん居酒屋 ホームラン", "archId": 2, "archetype": "showa_mortar_shophouse", "levels": 2, "h": 6.6, "wall_hex": "#cfc6b8", "roof_shape": "flat", "roof_hex": "#8c8f8b", "photo": "t05704" },
+    { "chunk": "-1_0", "id": 4389, "name": "若葉（居酒屋）", "archId": 2, "archetype": "showa_mortar_shophouse", "levels": 2, "h": 6.6, "wall_hex": "#d4ccbe", "roof_shape": "flat", "roof_hex": "#8c8f8b", "sign": "若葉 (cream vertical blade) / せつ子 (red-white)", "photo": "t05704" },
+    { "chunk": "-1_0", "id": 2696, "name": "ホルモン魂", "archId": 2, "archetype": "showa_mortar_shophouse", "levels": 3, "h": 10.0, "wall_hex": "#c4b6a4", "accent_hex": "#6a4834", "roof_shape": "gabled", "roof_hex": "#585654", "sign": "ホルモン魂 (red brush letters on rusty corrugated 1F)", "photo": "t05703,t05704" },
+    { "chunk": "-1_0", "id": 4069, "name": "ホルモン魂 南側棟（円筒階段塔隣接）", "archId": 5, "archetype": "tile_zakkyo_commercial", "levels": 3, "h": 10.0, "wall_hex": "#c8bcae", "roof_shape": "gabled", "roof_hex": "#5d5a57", "photo": "t05703" },
+    { "chunk": "-1_0", "id": 1400, "name": "旧さのまるの家・白サイディング2階建", "archId": 0, "archetype": "siding_house_modern", "levels": 2, "h": 6.8, "wall_hex": "#dfe3e6", "roof_shape": "shed", "roof_hex": "#606468", "photo": "t05703,t05707,t05709" },
+    { "chunk": "-1_0", "id": 1314, "name": "TOKYODO（東京堂）", "archId": 5, "archetype": "tile_zakkyo_commercial", "levels": 3, "h": 12.6, "wall_hex": "#eceae6", "accent_hex": "#d8c8bc", "roof_shape": "gabled", "roof_hex": "#6a6e72", "sign": "TOKYODO 東京堂 宝石 メガネ 時計", "photo": "t05703,t05707,t05709,t05712" },
+    { "chunk": "-1_0", "id": 2362, "name": "駐車場奥の2階建住宅", "archId": 0, "archetype": "siding_house_modern", "levels": 2, "h": 7.0, "wall_hex": "#c6beb2", "roof_shape": "hipped", "roof_hex": "#6b6f6a", "photo": "t05709" },
+    { "chunk": "-1_0", "id": 356, "name": "AIセミナー（エイジェックグループ / Total Treat Realiz）", "archId": 6, "archetype": "rc_bank_civic", "levels": 3, "h": 11.4, "wall_hex": "#d4d6d9", "roof_shape": "flat", "roof_hex": "#767b80", "sign": "AIセミナー 小中高 個別指導", "photo": "t05707,t05711,t05712,t05719" },
+    { "chunk": "-1_1", "id": 1, "name": "佐野市役所（2015年新庁舎）", "archId": 6, "archetype": "rc_bank_civic", "levels": 7, "h": 28.5, "note": "Shown under construction behind white hoarding in 2014 sano7.html photos (t05710, t05711, t05717, t05719, t05802). Full current 7F hero specification owned by survey-cityhall-takasago." }
+  ],
+
+  "roadway_spec": {
+    "ekimae_dori": {
+      "route": "栃木県道215号 佐野停車場線（駅前通り）",
+      "lanes": "2-lane (片側1車線), widening to 3 lanes (left-turn pocket + straight/right + opposing) approaching 佐野駅入口 (z=260..310)",
+      "roadway_width_m": 8.0,
+      "roadway_width_approach_m": 11.0,
+      "asphalt_color": "warm medium-grey weathered asphalt (#5d5e60..#686866)",
+      "centerline_CORRECTION_CRITICAL": {
+        "north_block_z28_to_z165": {
+          "type": "orange_yellow_dashed",
+          "hex": "#d49b3b",
+          "note": "Photos t05701, t05703, t05705, t05706, t05707, t05713 clearly show FADED ORANGE/AMBER-YELLOW DASHED centerline segments (黄破線), NOT white dashed! Also features a large orange painted '40' speed limit pavement stencil on the northbound lane near z=60 (t05705.jpg)."
+        },
+        "south_block_z165_to_z310": {
+          "type": "orange_yellow_solid_then_white_zebra_gore",
+          "hex": "#d89232",
+          "note": "Photos t05717, t05718, t05719, t05802 clearly show a SOLID ORANGE/YELLOW centerline (追い越し禁止) splitting into a white diagonal zebra gore (ゼブラ帯) and white left-turn / straight-right directional arrows approaching 佐野駅入口 (z=260..309)."
+        }
+      },
+      "shoulder_lines": "Solid crisp white outer edge lines (~0.18m wide), switching to short white dashed segments across curb-cut driveways and cross-alleys (t05705, t05706, t05708).",
+      "crosswalks": "White painted zebra stripes across asphalt at 昇栄通り (z=28, set atop warm grey block-paved apron), ギオン通り (z=165), and 佐野駅入口 (z=309). Curved curb-ramp corners use warm grey/beige interlocking brick pavers (インターロッキング).",
+      "sidewalks": {
+        "width_m": 4.2,
+        "paving_pattern": "Alternating pale-grey (#c8c9c8) and medium-grey (#9ea0a2) concrete grid tiles flanked by dark-grey interlocking herringbone brick strips near curb aprons; continuous yellow tactile braille strip ('点字ブロック', #d9b63c).",
+        "planters_and_trees": [
+          "Low rectangular dark-grey stone/wood-slat planter boxes along the curb containing low clipped evergreen shrubs (ツツジ/カンツバキ, occasional pink/red camellia blossoms)",
+          "Alternating severely-pollarded upright deciduous street trees (ケヤキ/トウカエデ, stark vertical pruned branch crowns in winter) and small dense lollipop-trimmed evergreen camellia trees",
+          "Olive-green ground electrical transformer cabinets (地上機器, #626c62) spaced between planters"
+        ],
+        "streetlamps_CORRECTION_CRITICAL": {
+          "current_code_in_propsAndLife_js": "Line 2947 uses dark-bronze twin SPHERICAL globe lamps (SphereGeometry radius 0.21).",
+          "real_photo_truth": "Photos t05703, t05705, t05706, t05708, t05710, t05713, t05716, t05717, t05718, t05719, t05802 ALL show DARK OLIVE-BRONZE (#383a34) classic Victorian DOWNWARD-BELL saucer-hood lantern lamps (傘付きランタン型街路灯) on fluted tapered poles (~6.0m tall) with TWO asymmetric scrolled bracket arms (higher arm ~5.9m over roadway, lower arm ~4.6m over sidewalk), ornate wrought-iron scroll plaque reading '駅前通り' (gold text on dark olive-green oval, t05716.jpg), and vertical printed 'さのまる あいさつ通り 祝グランプリおめでとう！' fabric banners.",
+          "spacing_m": 22.0
+        },
+        "overhead_wires": "Undergrounded (無電柱化) along the entire length of Ekimae-dori! ZERO concrete utility poles on Ekimae-dori itself — only dark traffic-signal poles with horizontal steel guy-wire tension cables at z=28 (Station Plaza) and z=165 (Gion-dori).",
+        "traffic_and_road_signs": [
+          { "location": "z=30..33 east curb (facing north)", "desc": "Triple circular pole sign: 40 speed limit (red ring) / no-stopping-no-parking (red X) / no-parking (red slash) + blue hexagonal route shield '215' (県道215号) + small blue bike-lane sign" },
+          { "location": "z=28 (Station Plaza intersection)", "desc": "Dark-grey steel signal poles with thin horizontal steel guy-wire spanning the roadway supporting horizontal 3-light traffic signal heads" },
+          { "location": "z=160 east & west curbs", "desc": "40 speed limit + no-stopping/no-parking triple signs + pedestrian/bicycle round blue sign + white '+' painted intersection mark in center of Gion-dori crossing" },
+          { "location": "z=255 west curb (facing south, t05718.jpg)", "desc": "Blue overhead gantry route sign: '国道50号 Route 50 ↑' / '← 67 小山 Oyama' / '67 足利 Ashikaga →'" },
+          { "location": "z=255 west curb (facing north, t05802.jpg)", "desc": "Brown-and-white overhead cantilever sign: 'JR佐野駅 ↑ JR Sano Sta.'" },
+          { "location": "z=212 west curb (t05717.jpg)", "desc": "Classic dark-brown glass-roofed bus stop shelter ('市役所前')" },
+          { "location": "z=225 west curb (t05719.jpg)", "desc": "Bronze twin-figure civic sculpture on dark stone plinth + red Japan Post mailbox + blue 'P' parking sign" },
+          { "location": "z=26..28 Station Plaza axis (t05701.jpg)", "desc": "Twin brushed-stainless circular ring monument framing the axial vista straight south down Ekimae-dori" }
+        ]
+      }
+    },
+    "gion_dori": {
+      "route": "ギオン通り",
+      "lanes": "2-lane narrow commercial street (~6.5–7.0m roadway, no centerline except dashed white/intersection '+' mark)",
+      "sidewalks": "Narrow ~2.0m grey-paved sidewalks lined with short dark-green steel bollards and potted flowers",
+      "streetlamps": "Shorter (~3.8m) dark-green fluted classic pedestal upright glass-lantern posts with small oval plaque reading 'ギオン通り' (t05714, t05715)",
+      "overhead_wires": "DENSE overhead utility wires strung between weathered concrete utility poles along both sides (contrast with undergrounded Ekimae-dori!)",
+      "background_landmarks": "ホテルセレクトイン佐野駅前 (green vertical sign, 0_0 id=109), 明光義塾 (yellow vertical sign), 養老乃瀧 (0_0 id=2097), 餃子太郎分店 (0_0 id=3337)"
+    }
+  }
+}

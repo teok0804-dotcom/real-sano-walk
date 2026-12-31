@@ -533,6 +533,629 @@ function createSanomaruWelcomeTexture(w = 256, h = 384) {
   return tex;
 }
 
+function createCityHallTileTexture(repeatX = 1, repeatY = 1) {
+  const size = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  // Fine light warm-cream mortar background matching _2016_1_Sano_City_Hall_on_Jan_1_2016.jpg
+  ctx.fillStyle = '#dac9bc';
+  ctx.fillRect(0, 0, size, size);
+
+  // Horizontal Japanese 二丁掛 terracotta ceramic tiles (wider than tall, fine coursing)
+  const palette = ['#be8363', '#c99071', '#b17456', '#c48a6b', '#b87c5d', '#ce9778'];
+  const cols = 8;
+  const rows = 24;
+  const cw = size / cols;
+  const ch = size / rows;
+  const gapX = 3.0;
+  const gapY = 2.6;
+  for (let r = 0; r < rows; r++) {
+    const stagger = (r % 2) * cw * 0.5;
+    for (let c = -1; c <= cols; c++) {
+      const x = c * cw + stagger;
+      const y = r * ch;
+      const h = Math.abs(Math.sin(r * 19.7 + (c + 2) * 43.3));
+      const baseHex = palette[Math.floor(h * palette.length) % palette.length];
+      ctx.fillStyle = baseHex;
+      ctx.fillRect(x + gapX * 0.5, y + gapY * 0.5, cw - gapX, ch - gapY);
+      // Subtle ceramic top highlight & lower shadow lip for realistic mortar depth
+      ctx.fillStyle = 'rgba(255,244,232,0.14)';
+      ctx.fillRect(x + gapX * 0.5, y + gapY * 0.5, cw - gapX, 2.0);
+      ctx.fillStyle = 'rgba(72,40,26,0.16)';
+      ctx.fillRect(x + gapX * 0.5, y + ch - gapY * 0.5 - 2.0, cw - gapX, 2.0);
+    }
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeatX, repeatY);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function makeWorldTiledBox(w, h, d, tileSpanU = 2.2, tileSpanV = 2.2) {
+  const geom = new THREE.BoxGeometry(w, h, d);
+  const uv = geom.attributes.uv;
+  // BoxGeometry face vertex order (4 verts per face): 0:+X, 1:-X, 2:+Y, 3:-Y, 4:+Z, 5:-Z
+  const faceDims = [
+    [d, h], [d, h],
+    [w, d], [w, d],
+    [w, h], [w, h],
+  ];
+  for (let f = 0; f < 6; f++) {
+    const [fw, fh] = faceDims[f];
+    const su = fw / tileSpanU;
+    const sv = fh / tileSpanV;
+    const base = f * 4;
+    for (let i = 0; i < 4; i++) {
+      uv.setXY(base + i, uv.getX(base + i) * su, uv.getY(base + i) * sv);
+    }
+  }
+  uv.needsUpdate = true;
+  return geom;
+}
+
+function createCityHallSkybannerTexture(w = 1024, h = 128) {
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fafaf6';
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle top/bottom frame rule
+  ctx.strokeStyle = '#c8c5be';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(2, 2, w - 4, h - 4);
+
+  // Small red/green-blue city emblem accents flanking the title (matching _2016_1_Sano_City_Hall_on_Jan_1_2016.jpg)
+  ctx.fillStyle = '#c94032';
+  ctx.beginPath();
+  ctx.arc(w * 0.13, h * 0.5, 22, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#fafaf6';
+  ctx.beginPath();
+  ctx.arc(w * 0.13, h * 0.5, 11, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#1b66b2';
+  ctx.beginPath();
+  ctx.arc(w * 0.87, h * 0.5, 20, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#e0662a';
+  ctx.beginPath();
+  ctx.arc(w * 0.885, h * 0.44, 7, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#1d1f24';
+  ctx.font = '900 72px "Noto Sans JP", "Hiragino Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const chars = ['佐', '野', '市', '新', '庁', '舎'];
+  chars.forEach((ch, i) => {
+    ctx.fillText(ch, w * 0.24 + i * ((w * 0.52) / 5), h * 0.53);
+  });
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function createGraniteFlagstoneTexture(repeatX = 1, repeatY = 1) {
+  const size = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  // Mortar seam groove color
+  ctx.fillStyle = '#84867f';
+  ctx.fillRect(0, 0, size, size);
+
+  const slabColors = ['#c2c2ba', '#b8b8b0', '#cbcbc3', '#bebdb5', '#c6c5bd', '#b4b5ad'];
+  const cols = 4;
+  const rows = 8;
+  const cw = size / cols;
+  const ch = size / rows;
+  const gap = 3.5;
+
+  for (let r = 0; r < rows; r++) {
+    const off = (r % 2) * cw * 0.5;
+    for (let c = -1; c <= cols; c++) {
+      const sx = c * cw + off;
+      const sy = r * ch;
+      const hash = Math.abs(Math.sin(r * 13.7 + (c + 3) * 29.1));
+      ctx.fillStyle = slabColors[Math.floor(hash * slabColors.length) % slabColors.length];
+      ctx.fillRect(sx + gap * 0.5, sy + gap * 0.5, cw - gap, ch - gap);
+      // Subtle top/left chisel highlight
+      ctx.fillStyle = 'rgba(255,255,250,0.16)';
+      ctx.fillRect(sx + gap * 0.5, sy + gap * 0.5, cw - gap, 2.0);
+    }
+  }
+  // Fine granite mineral speckle grain
+  for (let i = 0; i < 3600; i++) {
+    const px = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+    const py = Math.abs(Math.sin(i * 78.233) * 19341.123) % 1;
+    ctx.fillStyle = i % 2 === 0 ? 'rgba(65,67,62,0.13)' : 'rgba(248,248,242,0.16)';
+    ctx.fillRect(px * size, py * size, 2, 2);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeatX, repeatY);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function createCityHallFasciaTexture(w = 1024, h = 128) {
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#c9c5be';
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle precast concrete seam lines
+  ctx.strokeStyle = 'rgba(110,106,99,0.28)';
+  ctx.lineWidth = 2;
+  for (let x = 128; x < w; x += 256) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, h);
+    ctx.stroke();
+  }
+
+  // Tri-color Sano City 'S' emblem (teal-green / blue / orange)
+  const ex = w * 0.305;
+  const ey = h * 0.5;
+  ctx.save();
+  ctx.translate(ex, ey);
+  ctx.lineWidth = 10;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = '#1b8a5a';
+  ctx.beginPath();
+  ctx.arc(-2, -11, 15, Math.PI * 0.65, Math.PI * 1.92);
+  ctx.stroke();
+  ctx.strokeStyle = '#1b66b2';
+  ctx.beginPath();
+  ctx.arc(2, 11, 15, -Math.PI * 0.35, Math.PI * 0.92);
+  ctx.stroke();
+  ctx.fillStyle = '#e0662a';
+  ctx.beginPath();
+  ctx.arc(16, -2, 6.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Dark bronze spaced lettering '佐 野 市 役 所'
+  ctx.fillStyle = '#3c342d';
+  ctx.font = '800 50px "Noto Sans JP", "Hiragino Sans", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const chars = ['佐', '野', '市', '役', '所'];
+  chars.forEach((ch, idx) => {
+    ctx.fillText(ch, w * 0.375 + idx * 82, ey + 2);
+  });
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function createPartedMakuTexture(w = 1024, h = 256) {
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, w, h);
+
+  // Draped two-wing parted ceremonial curtain (opening as inverted V in the center)
+  for (const side of [-1, 1]) {
+    ctx.save();
+    ctx.beginPath();
+    if (side < 0) {
+      ctx.moveTo(0, 0);
+      ctx.lineTo(w * 0.495, 0);
+      ctx.quadraticCurveTo(w * 0.36, h * 0.52, w * 0.14, h * 0.96);
+      ctx.lineTo(0, h * 0.88);
+    } else {
+      ctx.moveTo(w, 0);
+      ctx.lineTo(w * 0.505, 0);
+      ctx.quadraticCurveTo(w * 0.64, h * 0.52, w * 0.86, h * 0.96);
+      ctx.lineTo(w, h * 0.88);
+    }
+    ctx.closePath();
+    ctx.fillStyle = '#ebe9e2';
+    ctx.fill();
+
+    ctx.clip();
+    // Subtle soft fabric drape folds
+    for (let i = 0; i < 9; i++) {
+      const fx = side < 0 ? (i / 9) * w * 0.48 : w - (i / 9) * w * 0.48;
+      const g = ctx.createLinearGradient(fx, 0, fx + side * 42, h * 0.35);
+      g.addColorStop(0, 'rgba(0,0,0,0.09)');
+      g.addColorStop(0.5, 'rgba(255,255,255,0.08)');
+      g.addColorStop(1, 'rgba(0,0,0,0.08)');
+      ctx.fillStyle = g;
+      ctx.fillRect(side < 0 ? 0 : w * 0.5, 0, w * 0.5, h);
+    }
+    // Thin top rod hem
+    ctx.fillStyle = '#d3cfc6';
+    ctx.fillRect(0, 0, w, 12);
+    ctx.restore();
+  }
+
+  // Two large dark navy/indigo circular Tokugawa Aoi-mon crests (#1d2738)
+  drawAoiMon(ctx, w * 0.23, h * 0.46, h * 0.29, '#1d2738', '#ebe9e2');
+  drawAoiMon(ctx, w * 0.77, h * 0.46, h * 0.29, '#1d2738', '#ebe9e2');
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function createKaramonCarvingTexture(w = 512, h = 192) {
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+
+  // Deep swirling blue cloud backdrop
+  const bg = ctx.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, '#1e354f');
+  bg.addColorStop(1, '#122234');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Swirling cyan/teal cloud lines
+  ctx.strokeStyle = '#4e96a8';
+  ctx.lineWidth = 6;
+  for (let i = 0; i < 6; i++) {
+    ctx.beginPath();
+    const y0 = 32 + i * 28;
+    ctx.moveTo(16, y0);
+    ctx.bezierCurveTo(w * 0.28, y0 - 24, w * 0.58, y0 + 26, w - 16, y0 - 8);
+    ctx.stroke();
+  }
+
+  // Emerald carved foliage arcs
+  ctx.fillStyle = '#3a8c5c';
+  for (const [fx, fy, rx, ry, rot] of [
+    [w * 0.28, h * 0.52, 68, 28, -0.35],
+    [w * 0.72, h * 0.52, 68, 28, 0.35],
+    [w * 0.40, h * 0.42, 48, 22, -0.55],
+    [w * 0.60, h * 0.42, 48, 22, 0.55],
+    [w * 0.50, h * 0.35, 36, 20, 0],
+  ]) {
+    ctx.save();
+    ctx.translate(fx, fy);
+    ctx.rotate(rot);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#9fe0b0';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // White, crimson, and gold polychrome chrysanthemums
+  const drawMum = (mx, my, r, petalCol, centerCol) => {
+    ctx.save();
+    ctx.translate(mx, my);
+    for (let k = 0; k < 14; k++) {
+      ctx.rotate((Math.PI * 2) / 14);
+      ctx.fillStyle = petalCol;
+      ctx.beginPath();
+      ctx.ellipse(0, -r * 0.62, r * 0.22, r * 0.42, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = centerCol;
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  };
+  drawMum(w * 0.5, h * 0.58, 34, '#b82a2a', '#e4b842');
+  drawMum(w * 0.33, h * 0.55, 28, '#f5f2e9', '#d8a632');
+  drawMum(w * 0.67, h * 0.55, 28, '#f5f2e9', '#d8a632');
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function createBonjiRingTexture(w = 512, h = 256) {
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#a4a8a8';
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle granite grain & 5 horizontal seam rings
+  for (let i = 1; i < 5; i++) {
+    const ry = (i / 5) * h;
+    ctx.fillStyle = '#606464';
+    ctx.fillRect(0, ry - 3, w, 5);
+  }
+  const glyphs = ['अ', 'व', 'र', 'ह', 'ख'];
+  ctx.fillStyle = '#dfbb42';
+  ctx.strokeStyle = '#9c7818';
+  ctx.lineWidth = 2;
+  ctx.font = '700 34px serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  for (let c = 0; c < 4; c++) {
+    const cx = w * ((c + 0.5) / 4);
+    glyphs.forEach((g, r) => {
+      const cy = h * ((r + 0.5) / 5);
+      ctx.fillText(g, cx, cy);
+    });
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function createSanomaruDiecutTexture(w = 320, h = 480) {
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, w, h);
+
+  const cx = w * 0.5;
+  // White shaped die-cut backing card silhouette
+  ctx.fillStyle = '#f8f9fa';
+  ctx.strokeStyle = '#333638';
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(cx - 122, h - 10);
+  ctx.lineTo(cx + 122, h - 10);
+  ctx.lineTo(cx + 122, h - 120);
+  ctx.quadraticCurveTo(cx + 136, h - 220, cx + 108, h - 280);
+  ctx.quadraticCurveTo(cx + 148, 128, cx + 102, 58);
+  ctx.quadraticCurveTo(cx, 6, cx - 102, 58);
+  ctx.quadraticCurveTo(cx - 148, 128, cx - 108, h - 280);
+  ctx.quadraticCurveTo(cx - 136, h - 220, cx - 122, h - 120);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Imofurai skewer swords tucked into right hand
+  ctx.save();
+  ctx.translate(cx + 38, 290);
+  ctx.rotate(0.45);
+  ctx.strokeStyle = '#3b2e26';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(-40, 20);
+  ctx.lineTo(95, -20);
+  ctx.stroke();
+  ctx.fillStyle = '#eab642';
+  for (const bx of [10, 38, 66]) {
+    ctx.beginPath();
+    ctx.ellipse(bx, -bx * 0.25, 19, 14, -0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+  ctx.fillStyle = '#7e2a28';
+  ctx.fillRect(-5, -14, 72, 10);
+  ctx.restore();
+
+  // Brown pleated hakama skirt
+  ctx.fillStyle = '#8b7468';
+  ctx.strokeStyle = '#2d2825';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(cx - 72, 272);
+  ctx.lineTo(cx + 72, 272);
+  ctx.lineTo(cx + 96, 366);
+  ctx.lineTo(cx - 96, 366);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  for (const px of [-42, -16, 16, 42]) {
+    ctx.beginPath();
+    ctx.moveTo(cx + px * 0.72, 278);
+    ctx.lineTo(cx + px, 364);
+    ctx.stroke();
+  }
+  // Waist knot
+  ctx.fillStyle = '#7d6558';
+  ctx.fillRect(cx - 66, 268, 132, 16);
+  ctx.strokeRect(cx - 66, 268, 132, 16);
+
+  // Cute round head
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.ellipse(cx, 178, 86, 72, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Golden ramen noodle bangs
+  ctx.strokeStyle = '#c89e2e';
+  ctx.lineWidth = 5;
+  for (const nx of [-12, 0, 12]) {
+    ctx.beginPath();
+    ctx.moveTo(cx + nx, 126);
+    ctx.quadraticCurveTo(cx + nx - 5, 140, cx + nx, 152);
+    ctx.stroke();
+  }
+
+  // Eyes, pink cheeks, smile
+  ctx.fillStyle = '#1e1c1a';
+  ctx.beginPath();
+  ctx.arc(cx - 32, 176, 10, 0, Math.PI * 2);
+  ctx.arc(cx + 32, 176, 10, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.arc(cx - 35, 172, 3.2, 0, Math.PI * 2);
+  ctx.arc(cx + 29, 172, 3.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#f29eb0';
+  ctx.beginPath();
+  ctx.ellipse(cx - 54, 198, 14, 9, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx + 54, 198, 14, 9, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#1e1c1a';
+  ctx.beginPath();
+  ctx.ellipse(cx, 192, 9, 6, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#1e1c1a';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(cx - 12, 204, 12, 0, Math.PI * 0.9);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(cx + 12, 204, 12, Math.PI * 0.1, Math.PI);
+  ctx.stroke();
+
+  // Inverted white ramen bowl hat with red 'SANOSANOSAN' stripe
+  ctx.fillStyle = '#fcfcfc';
+  ctx.strokeStyle = '#2d2825';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.ellipse(cx, 120, 104, 62, 0, Math.PI, Math.PI * 2);
+  ctx.lineTo(cx + 104, 128);
+  ctx.quadraticCurveTo(cx, 106, cx - 104, 128);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.save();
+  ctx.fillStyle = '#d42e2a';
+  ctx.font = '900 18px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.translate(cx, 96);
+  ctx.rotate(-0.08);
+  ctx.fillText('SANOSANOSAN', 0, 0);
+  ctx.restore();
+
+  // Base label '佐野ブランドキャラクター さのまる'
+  ctx.fillStyle = '#222426';
+  ctx.textAlign = 'center';
+  ctx.font = '700 20px "Noto Sans JP", sans-serif';
+  ctx.fillText('佐野ブランドキャラクター', cx, h - 78);
+  ctx.font = '900 42px "Noto Sans JP", sans-serif';
+  ctx.fillText('さのまる', cx, h - 36);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function createBussanGlassDecalTexture(text, color = '#f2f3f5', w = 96, h = 384) {
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#243542';
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = color;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const chars = [...text];
+  const step = (h - 32) / Math.max(1, chars.length);
+  ctx.font = `900 ${Math.min(54, Math.round(step * 0.85))}px "Noto Sans JP", sans-serif`;
+  chars.forEach((ch, i) => ctx.fillText(ch, w * 0.5, 16 + step * (i + 0.5)));
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function createWhiteNorenCrestTexture(panels = 7, w = 700, h = 128) {
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#f0eee8';
+  ctx.fillRect(0, 0, w, h);
+
+  // Top hanging rod sleeve seam
+  ctx.fillStyle = 'rgba(0,0,0,0.14)';
+  ctx.fillRect(0, 0, w, 12);
+
+  const pw = w / panels;
+  for (let i = 0; i < panels; i++) {
+    if (i > 0) {
+      ctx.fillStyle = '#231c18';
+      ctx.fillRect(i * pw - 3, 20, 6, h - 20);
+    }
+    const cx = (i + 0.5) * pw;
+    const cy = h * 0.58;
+    const r = Math.min(pw, h) * 0.31;
+    ctx.strokeStyle = '#1f1d1b';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = '#1f1d1b';
+    ctx.font = `900 ${Math.round(r * 1.32)}px "Noto Sans JP", serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('林', cx, cy + 2);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function createAraiyaSignTexture(w = 1024, h = 256) {
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#2f1f18';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#1d1410';
+  ctx.lineWidth = 14;
+  ctx.strokeRect(7, 7, w - 14, h - 14);
+
+  // Top line '心楽し 新井屋の'
+  ctx.fillStyle = '#f4f2ec';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '800 54px "Noto Sans JP", "Hiragino Mincho ProN", serif';
+  ctx.fillText('心楽し 新井屋の', w * 0.52, h * 0.28);
+
+  // Circled (林) crest
+  ctx.strokeStyle = '#f4f2ec';
+  ctx.lineWidth = 7;
+  ctx.beginPath();
+  ctx.arc(w * 0.14, h * 0.66, 52, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.font = '900 66px "Noto Sans JP", serif';
+  ctx.fillText('林', w * 0.14, h * 0.67);
+
+  // Bold main line '味噌まんじゅう'
+  ctx.font = '900 94px "Noto Sans JP", serif';
+  ctx.fillText('味噌まんじゅう', w * 0.55, h * 0.68);
+
+  // Small red square seal at bottom-right
+  ctx.fillStyle = '#a82d26';
+  ctx.fillRect(w - 72, h - 68, 38, 38);
+  ctx.fillStyle = '#f4f2ec';
+  ctx.font = '900 22px serif';
+  ctx.fillText('林', w - 53, h - 48);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
 function createBrickTileTexture(baseHex, mortarHex, vertical = true, repeatX = 4, repeatY = 2) {
   const size = 256;
   const canvas = document.createElement('canvas');
@@ -801,17 +1424,17 @@ function createCorrugatedSteelNormal(w = 64, h = 128) {
  * Generates an authentic concave curved Japanese kawara/copper hipped roof (寄棟/入母屋 silhouette)
  * with upturned eaves corners (反り) and a flat central ridge line.
  */
-function createCurvedJapaneseRoofGeometry(width, depth, height, flair = 0.28, segU = 10, segV = 6) {
+function createCurvedJapaneseRoofGeometry(width, depth, height, flair = 0.28, segU = 10, segV = 6, curvePow = 1.48, uScaleOverride = null, ridgeHalfXOverride = null) {
   const halfW = width * 0.5;
   const halfD = depth * 0.5;
-  const ridgeHalfX = Math.max(0.18, halfW - halfD * 0.72);
+  const ridgeHalfX = ridgeHalfXOverride !== null ? ridgeHalfXOverride : Math.max(0.18, halfW - halfD * 0.72);
 
   const positions = [];
   const uvs = [];
   const indices = [];
 
   const evalPoint = (side, u, v) => {
-    const curveY = height * Math.pow(1 - v, 1.48);
+    const curveY = height * Math.pow(1 - v, curvePow);
     let x = 0;
     let z = 0;
     const cornerFactor = Math.pow(Math.abs(u * 2 - 1), 2.4) * Math.pow(v, 2.0);
@@ -849,7 +1472,11 @@ function createCurvedJapaneseRoofGeometry(width, depth, height, flair = 0.28, se
         const u = iu / uSteps;
         const [x, y, z] = evalPoint(side, u, v);
         positions.push(x, y, z);
-        uvs.push(u * (side < 2 ? width * 0.25 : depth * 0.25), v * depth * 0.25);
+        const uMul = uScaleOverride !== null
+          ? (side < 2 ? uScaleOverride : uScaleOverride * (depth / width))
+          : (side < 2 ? width * 0.25 : depth * 0.25);
+        const vMul = uScaleOverride !== null ? (depth * 0.14) : (depth * 0.25);
+        uvs.push(u * uMul, v * vMul);
       }
     }
     const stride = uSteps + 1;
@@ -1036,15 +1663,22 @@ export class SanoLandmarks {
     // Procedural architectural surface textures
     this.texKawaraDark = createRibbedRoofTexture('#343940', '#181b1f', 18, 4, 2);
     this.texKawaraCharcoal = createRibbedRoofTexture('#2d3136', '#15181c', 20, 4, 2);
+    this.texHondoKawara = createRibbedRoofTexture('#4f565f', '#191c22', 12, 1, 1);
+    this.texGraniteFlagstone = createGraniteFlagstoneTexture(1, 1);
     this.texVerdigris = createRibbedRoofTexture('#4b6f6a', '#2c4642', 16, 4, 2);
-    this.texVerdigrisBright = createRibbedRoofTexture('#3d6958', '#234236', 18, 4, 2);
-    this.texVerdigrisSoft = createRibbedRoofTexture('#587a70', '#38514a', 16, 4, 2);
-    this.texBussanBrick = createBrickTileTexture('#9b6344', '#c9bdb2', true, 5, 2);
+    this.texVerdigrisBright = createRibbedRoofTexture('#2e4e44', '#1d342d', 18, 4, 2);
+    this.texVerdigrisSoft = createRibbedRoofTexture('#8fb29d', '#5c7a69', 16, 4, 2);
+    this.texBussanBrick = createBrickTileTexture('#aa6b44', '#c9bdb2', true, 6, 2);
     this.texPalportBrick = createBrickTileTexture('#c89c78', '#dcd5c9', true, 4, 2);
-    this.texCityHallTile = createBrickTileTexture('#b46d52', '#d6c6ba', false, 5, 4);
+    this.texCityHallTile = createCityHallTileTexture(1, 1);
     this.texSanomaruBrick = createBrickTileTexture('#a85c44', '#d8cbbd', false, 3, 2);
     this.texChurchClapboard = createClapboardTexture('#dfb8b4', '#b88f8b', 3, 2);
-    this.texLattice = createLatticeTexture('#2e3330', '#ece8df', 2, 1);
+    this.texLattice = createLatticeTexture('#3d2f24', '#8e7864', 4, 3);
+
+    this.cityManager?.registerCustomHeroIds?.(
+      [1, 10, 27, 53, 90, 99, 466, 484, 503, 1582, 2141, 3080, 3696, 4274, 4488, 4621],
+      { keepFootprintCollider: false }
+    );
 
     this._buildAll();
     this._finalizeAtlasesAndDynamicBatches();
@@ -1072,10 +1706,11 @@ export class SanoLandmarks {
 
   _buildAll() {
     this._buildRailwaysAndTrain();
-    this._buildSanoStationAndPalport();
+    // Note: Sano Station / Palport / South Plaza are now built by SanoStationPlaza (stationPlaza.js)
     this._buildSanoCityHallAndSanomaru();
     this._buildNttSanoBuilding();
     this._buildReiheishiHeritageAndRamen();
+    this._buildOhashiBridge();
     this._buildSanoChurch();
     this._buildSanoYakuyokeDaishiAndBussankan();
     this._buildShiroyamaPark();
@@ -1462,9 +2097,9 @@ export class SanoLandmarks {
       ['NttSanoBuildingAndTower', -23.1, 397.1, 900, 140],
       ['SanoCityHall', -52.5, 204.5, 900, 140],
       ['ShiroyamaParkLandmarks', 0, -290, 900, 140],
-      ['SanoStationAndPalport', -2, -32, 480, 140],
       ['RailwaysAndTrain', 0, -58, 480, 140],
-      ['ReiheishiHeritageAndRamen', -260, 285, 480, 140],
+      ['ReiheishiHeritageAndRamen', -437.3, 280.0, 480, 140],
+      ['OhashiBridge', -817.6, 267.8, 900, 140],
       ['SanoChurchHeritage', -105.36, 573.04, 480, 140],
       ['SanoYakuyokeDaishiAndBussankan', -650, 565, 480, 140],
     ];
@@ -2221,186 +2856,505 @@ export class SanoLandmarks {
   }
 
   _buildSanoCityHallAndSanomaru() {
+    // 2015+ 7F Sano City Hall (b.id=1): warm terracotta-tile grid monolith, south (+Z) 12-bay facade,
+    // 3-bay x 4-story hollow central sky-atrium void, 5F glass skybridge, cantilevered concrete portico.
     const ch = new THREE.Group();
     ch.name = 'SanoCityHall';
-    const cx = -52.5;
-    const cz = 204.5;
+    const cx = -52.56;
+    const cz = 204.48;
+    const yaw = -0.0314; // +X tilts slightly south matching footprint [(-78.26,230.19) -> (-28.58,231.75)]
     const y0 = this.terrain.getHeightAt(cx, cz);
 
-    // Photo-accurate 7F seismic-isolated hall (28.5m): 小京都 vertical louvers + warm terracotta ceramic tile (#b46d52)
+    const bldg = new THREE.Group();
+    bldg.position.set(cx, y0, cz);
+    bldg.rotation.y = yaw;
+
     const terracottaMat = new THREE.MeshStandardMaterial({
       map: this.texCityHallTile,
-      roughness: 0.68,
+      roughness: 0.66,
+      metalness: 0.02,
+    });
+    const concreteMat = new THREE.MeshStandardMaterial({
+      color: '#d2cec7',
+      roughness: 0.62,
       normalMap: this.texFacadeNor,
+      normalScale: new THREE.Vector2(0.16, 0.16),
+    });
+    const cedarSoffitMat = new THREE.MeshStandardMaterial({
+      color: '#9c6d40',
+      roughness: 0.72,
+      normalMap: this.texBarkNor,
       normalScale: new THREE.Vector2(0.32, 0.32),
     });
-    const beigeFrameMat = new THREE.MeshStandardMaterial({
-      color: '#ddd6ca',
-      roughness: 0.6,
-      metalness: 0.08,
-      normalMap: this.texFacadeNor,
-      normalScale: new THREE.Vector2(0.24, 0.24),
-    });
-    const louverMat = new THREE.MeshStandardMaterial({
-      color: '#8e6b54',
-      roughness: 0.48,
-      metalness: 0.28,
-    });
-    const stonePlinthMat = new THREE.MeshStandardMaterial({
-      color: '#9c9e9f',
-      roughness: 0.82,
+    const graniteMat = new THREE.MeshStandardMaterial({
+      color: '#84878a',
+      roughness: 0.76,
       normalMap: this.texPaverNor,
-      normalScale: new THREE.Vector2(0.45, 0.45),
+      normalScale: new THREE.Vector2(0.4, 0.4),
+    });
+    const apronMat = new THREE.MeshStandardMaterial({
+      color: '#c4c3be',
+      roughness: 0.8,
+      normalMap: this.texPaverNor,
+      normalScale: new THREE.Vector2(0.35, 0.35),
       roughnessMap: this.texPaverRough,
     });
-    const darkTrimMat = new THREE.MeshStandardMaterial({ color: '#3b3530', roughness: 0.38, metalness: 0.48 });
-    const glassMat = new THREE.MeshStandardMaterial({
-      color: '#2d4b66',
-      emissive: new THREE.Color('#ffdca3'),
-      emissiveIntensity: 0.14,
-      roughness: 0.12,
-      metalness: 0.58,
+    const asphaltMat = new THREE.MeshStandardMaterial({
+      color: '#34363a',
+      roughness: 0.9,
+      normalMap: this.texAsphaltNor,
+      normalScale: new THREE.Vector2(0.35, 0.35),
     });
-    const obsGlassMat = new THREE.MeshStandardMaterial({
-      color: '#3c688c',
-      emissive: new THREE.Color('#ffe8bc'),
-      emissiveIntensity: 0.24,
+    const darkBronzeMat = new THREE.MeshStandardMaterial({ color: '#38322e', roughness: 0.42, metalness: 0.45 });
+    const silverMat = new THREE.MeshStandardMaterial({ color: '#cdd1d6', roughness: 0.28, metalness: 0.72 });
+    const whiteMullionMat = new THREE.MeshStandardMaterial({ color: '#eceae4', roughness: 0.34, metalness: 0.18 });
+    const louverMat = new THREE.MeshStandardMaterial({ color: '#a89270', roughness: 0.64 });
+    const blindMat = new THREE.MeshStandardMaterial({ color: '#be9a58', roughness: 0.58 });
+    const blindLowerMat = new THREE.MeshStandardMaterial({ color: '#a88a50', roughness: 0.66 });
+    const whiteSpandrelMat = new THREE.MeshStandardMaterial({ color: '#e6e8ec', roughness: 0.36, metalness: 0.15 });
+    const glassMat = new THREE.MeshStandardMaterial({
+      color: '#466178',
+      emissive: new THREE.Color('#ffdca3'),
+      emissiveIntensity: 0.08,
+      roughness: 0.1,
+      metalness: 0.62,
+    });
+    const atriumGlassMat = new THREE.MeshStandardMaterial({
+      color: '#2b424c',
+      emissive: new THREE.Color('#ffe2b0'),
+      emissiveIntensity: 0.12,
       roughness: 0.1,
       metalness: 0.65,
     });
-    const canopyGlassMat = new THREE.MeshStandardMaterial({
-      color: '#7da8cc',
-      roughness: 0.12,
-      metalness: 0.55,
+    const frostedGlassMat = new THREE.MeshStandardMaterial({
+      color: '#9db8b4',
+      roughness: 0.25,
+      metalness: 0.3,
       transparent: true,
       opacity: 0.68,
     });
-    const sanomaruBrickMat = new THREE.MeshStandardMaterial({
-      map: this.texSanomaruBrick,
-      roughness: 0.72,
-    });
-    const solarMat = new THREE.MeshStandardMaterial({
-      color: '#1f334a',
-      metalness: 0.68,
-      roughness: 0.22,
-    });
-    const poleMat = new THREE.MeshStandardMaterial({ color: '#d0d7de', metalness: 0.82, roughness: 0.24 });
+    const solarMat = new THREE.MeshStandardMaterial({ color: '#1b2d42', metalness: 0.7, roughness: 0.22 });
+    const hedgeMat = new THREE.MeshStandardMaterial({ color: '#3c5630', roughness: 0.88 });
     const goldFinialMat = new THREE.MeshStandardMaterial({ color: '#e5b842', metalness: 0.86, roughness: 0.2 });
 
-    this.emissiveMaterials.push({ mat: glassMat, day: 0.08, night: 0.88 });
-    this.emissiveMaterials.push({ mat: obsGlassMat, day: 0.14, night: 1.35 });
+    this.emissiveMaterials.push({ mat: glassMat, day: 0.07, night: 0.86 });
+    this.emissiveMaterials.push({ mat: atriumGlassMat, day: 0.12, night: 1.25 });
 
-    // Ground citizen podium with stone plinth
-    const podiumBase = new THREE.Mesh(new THREE.BoxGeometry(45.2, 1.1, 35.2), stonePlinthMat);
-    podiumBase.position.set(cx + 3, y0 + 0.45, cz);
-    const podium = new THREE.Mesh(new THREE.BoxGeometry(44, 7.6, 34), beigeFrameMat);
-    podium.position.set(cx + 3, y0 + 3.9, cz);
-    ch.add(podiumBase, podium);
+    const W = 49.8;
+    const D = 53.0;
+    const H = 31.0;
+    const halfW = W * 0.5;
+    const halfD = D * 0.5;
+    const bayW = W / 12; // 4.15m
+    const floorYs = [0, 4.6, 8.4, 12.2, 16.0, 19.8, 23.6, 27.6, 31.0];
+    const voidX0 = -halfW + 5 * bayW; // -4.15
+    const voidX1 = -halfW + 8 * bayW; // +8.30
+    const voidW = voidX1 - voidX0; // 12.45
+    const voidCenterX = (voidX0 + voidX1) * 0.5; // +2.075
+    const voidDepth = 11.0; // z from +15.5 to +26.5
 
-    // Warm terracotta lower corner accent bands
-    for (const tz of [-17.08, 17.08]) {
-      const tBand = new THREE.Mesh(new THREE.BoxGeometry(44.2, 3.2, 0.32), terracottaMat);
-      tBand.position.set(cx + 3, y0 + 5.9, cz + tz);
-      ch.add(tBand);
+    // === 4 solid structural terracotta blocks creating a TRUE HOLLOW 3F-6F sky-atrium void ===
+    const rearD = D - voidDepth; // 42.0
+    const rearBlock = new THREE.Mesh(makeWorldTiledBox(W, H, rearD, 2.0, 2.0), terracottaMat);
+    rearBlock.position.set(0, H * 0.5, -halfD + rearD * 0.5);
+    const leftW = voidX0 - (-halfW); // 20.75
+    const leftWing = new THREE.Mesh(makeWorldTiledBox(leftW, H, voidDepth, 2.0, 2.0), terracottaMat);
+    leftWing.position.set(-halfW + leftW * 0.5, H * 0.5, halfD - voidDepth * 0.5);
+    const rightW = halfW - voidX1; // 16.60
+    const rightWing = new THREE.Mesh(makeWorldTiledBox(rightW, H, voidDepth, 2.0, 2.0), terracottaMat);
+    rightWing.position.set(voidX1 + rightW * 0.5, H * 0.5, halfD - voidDepth * 0.5);
+    const lowerInfill = new THREE.Mesh(makeWorldTiledBox(voidW, 8.4, voidDepth, 2.0, 2.0), terracottaMat);
+    lowerInfill.position.set(voidCenterX, 4.2, halfD - voidDepth * 0.5);
+    const upperBridgeH = H - 23.6; // 7.4 (7F + parapet)
+    const upperBridge = new THREE.Mesh(makeWorldTiledBox(voidW, upperBridgeH, voidDepth, 2.0, 2.0), terracottaMat);
+    upperBridge.position.set(voidCenterX, 23.6 + upperBridgeH * 0.5, halfD - voidDepth * 0.5);
+    bldg.add(rearBlock, leftWing, rightWing, lowerInfill, upperBridge);
+
+    // Subtle roof slab slightly recessed behind parapet
+    const roofDeck = new THREE.Mesh(new THREE.BoxGeometry(W - 1.4, 0.3, D - 1.4), concreteMat);
+    roofDeck.position.set(0, H - 0.85, 0);
+    bldg.add(roofDeck);
+
+    // === Inside hollow atrium void: cedar soffit, glass curtain walls, oval skylight opening, 5F skybridge ===
+    const atriumCeiling = new THREE.Mesh(new THREE.BoxGeometry(voidW + 0.1, 0.24, voidDepth + 0.1), cedarSoffitMat);
+    atriumCeiling.position.set(voidCenterX, 23.5, halfD - voidDepth * 0.5);
+    bldg.add(atriumCeiling);
+
+    const skylightRing = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 3.8, 0.34, 24), whiteMullionMat);
+    skylightRing.scale.set(1.2, 1.0, 0.85);
+    skylightRing.position.set(voidCenterX, 23.45, halfD - voidDepth * 0.52);
+    const skylightGlow = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 0.36, 24), atriumGlassMat);
+    skylightGlow.scale.set(1.2, 1.0, 0.85);
+    skylightGlow.position.set(voidCenterX, 23.43, halfD - voidDepth * 0.52);
+    skylightGlow.userData.noShadowCast = true;
+    bldg.add(skylightRing, skylightGlow);
+
+    // Rear & side atrium curtain walls + dark steel mullions
+    const backCW = new THREE.Mesh(new THREE.BoxGeometry(voidW - 0.1, 15.1, 0.22), atriumGlassMat);
+    backCW.position.set(voidCenterX, 16.0, halfD - voidDepth + 0.12);
+    bldg.add(backCW);
+    for (const sx of [voidX0 + 0.12, voidX1 - 0.12]) {
+      const sideCW = new THREE.Mesh(new THREE.BoxGeometry(0.22, 15.1, voidDepth - 0.1), atriumGlassMat);
+      sideCW.position.set(sx, 16.0, halfD - voidDepth * 0.5);
+      bldg.add(sideCW);
+      for (let zOff = 2.0; zOff < voidDepth; zOff += 2.6) {
+        const mull = new THREE.Mesh(new THREE.BoxGeometry(0.32, 15.2, 0.16), darkBronzeMat);
+        mull.position.set(sx, 16.0, halfD - zOff);
+        bldg.add(mull);
+      }
     }
-
-    // Recessed podium glass curtain bays on East (+X) and North (-Z) facades
-    const eastLobbyGlass = new THREE.Mesh(new THREE.BoxGeometry(0.45, 5.2, 23.0), glassMat);
-    eastLobbyGlass.position.set(cx + 25.05, y0 + 3.3, cz - 1.5);
-    const northLobbyGlass = new THREE.Mesh(new THREE.BoxGeometry(28.0, 5.2, 0.45), glassMat);
-    northLobbyGlass.position.set(cx + 3, y0 + 3.3, cz - 17.05);
-    ch.add(eastLobbyGlass, northLobbyGlass);
-
-    // Main 7-story stepped glass & terracotta municipal tower (28.5m total height)
-    const tower = new THREE.Mesh(new THREE.BoxGeometry(36.2, 27.6, 24.2), glassMat);
-    tower.position.set(cx - 1, y0 + 14.3, cz);
-    ch.add(tower);
-
-    // Solid warm terracotta architectural corner piers & side frames
-    for (const px of [-18.8, 16.8]) {
-      for (const pz of [-11.8, 11.8]) {
-        const pier = new THREE.Mesh(new THREE.BoxGeometry(3.2, 28.4, 3.2), terracottaMat);
-        pier.position.set(cx - 1 + px, y0 + 14.2, cz + pz);
-        ch.add(pier);
+    for (let fl = 3; fl <= 6; fl++) {
+      const yBeam = floorYs[fl];
+      const beamBack = new THREE.Mesh(new THREE.BoxGeometry(voidW, 0.28, 0.36), darkBronzeMat);
+      beamBack.position.set(voidCenterX, yBeam, halfD - voidDepth + 0.2);
+      bldg.add(beamBack);
+      for (const sx of [voidX0 + 0.18, voidX1 - 0.18]) {
+        const beamSide = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.28, voidDepth), darkBronzeMat);
+        beamSide.position.set(sx, yBeam, halfD - voidDepth * 0.5);
+        bldg.add(beamSide);
       }
     }
 
-    // Horizontal floor slab bands + 7F panoramic Mt. Fuji observation gallery
-    for (let fl = 1; fl <= 6; fl++) {
-      const band = new THREE.Mesh(new THREE.BoxGeometry(37.2, 0.72, 25.2), beigeFrameMat);
-      band.position.set(cx - 1, y0 + fl * 3.62 + 1.0, cz);
-      ch.add(band);
+    // 5F Enclosed glass-and-steel skybridge (連絡通路) spanning across hollow atrium
+    const skybridgeY = 17.6;
+    const skyFloor = new THREE.Mesh(new THREE.BoxGeometry(voidW, 0.34, 2.9), silverMat);
+    skyFloor.position.set(voidCenterX, skybridgeY - 1.4, halfD - 4.4);
+    const skyRoof = new THREE.Mesh(new THREE.BoxGeometry(voidW, 0.3, 2.9), silverMat);
+    skyRoof.position.set(voidCenterX, skybridgeY + 1.4, halfD - 4.4);
+    const skyGlass = new THREE.Mesh(new THREE.BoxGeometry(voidW - 0.1, 2.52, 2.5), atriumGlassMat);
+    skyGlass.position.set(voidCenterX, skybridgeY, halfD - 4.4);
+    for (let smx = -5.0; smx <= 5.0; smx += 2.0) {
+      const sMull = new THREE.Mesh(new THREE.BoxGeometry(0.11, 2.6, 0.12), whiteMullionMat);
+      sMull.position.set(voidCenterX + smx, skybridgeY, halfD - 3.12);
+      bldg.add(sMull);
     }
-    const obsFloor = new THREE.Mesh(new THREE.BoxGeometry(35.6, 3.85, 23.6), obsGlassMat);
-    obsFloor.position.set(cx - 1, y0 + 25.2, cz);
-    ch.add(obsFloor);
+    const skyBannerTex = createCityHallSkybannerTexture(1024, 128);
+    const skyBannerMat = this._registerAtlasMat(this.signAtlas, skyBannerTex, '#fafaf6', { color: '#ffffff', roughness: 0.34 });
+    const skyBanner = new THREE.Mesh(new THREE.PlaneGeometry(10.6, 1.18), skyBannerMat);
+    skyBanner.position.set(voidCenterX, skybridgeY - 0.42, halfD - 2.96);
+    skyBanner.userData.noShadowCast = true;
+    const skyBannerBack = new THREE.Mesh(new THREE.BoxGeometry(10.7, 1.24, 0.08), whiteMullionMat);
+    skyBannerBack.position.set(voidCenterX, skybridgeY - 0.42, halfD - 3.01);
+    bldg.add(skyFloor, skyRoof, skyGlass, skyBannerBack, skyBanner);
 
-    // Signature 小京都 vertical grid louver fins wrapping the 2F–6F facade
-    for (let mx = -15.5; mx <= 13.5; mx += 1.45) {
-      for (const sz of [-12.35, 12.35]) {
-        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.16, 19.6, 0.44), louverMat);
-        fin.position.set(cx - 1 + mx, y0 + 13.4, cz + sz);
-        ch.add(fin);
+    // === South (+Z) main 12-bay recessed terracotta coffer grid & windows ===
+    for (let i = 0; i <= 12; i++) {
+      const px = -halfW + i * bayW;
+      const isVoidInner = i === 6 || i === 7;
+      if (!isVoidInner) {
+        const pier = new THREE.Mesh(makeWorldTiledBox(0.5, H, 0.56, 2.0, 2.0), terracottaMat);
+        pier.position.set(px, H * 0.5, halfD + 0.22);
+        bldg.add(pier);
+      } else {
+        // Pier only on 1F-2F and 7F-parapet around void
+        const pTop = new THREE.Mesh(makeWorldTiledBox(0.5, 7.4, 0.56, 2.0, 2.0), terracottaMat);
+        pTop.position.set(px, 27.3, halfD + 0.22);
+        bldg.add(pTop);
       }
     }
-    for (let mz = -9.6; mz <= 9.6; mz += 1.6) {
-      for (const sx of [-19.35, 17.35]) {
-        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.44, 19.6, 0.16), louverMat);
-        fin.position.set(cx - 1 + sx, y0 + 13.4, cz + mz);
-        ch.add(fin);
+    for (let fl = 0; fl < floorYs.length; fl++) {
+      const fy = floorYs[fl];
+      if (fl >= 3 && fl <= 5) {
+        const bL = new THREE.Mesh(makeWorldTiledBox(leftW, 0.54, 0.56, 2.0, 2.0), terracottaMat);
+        bL.position.set(-halfW + leftW * 0.5, fy, halfD + 0.22);
+        const bR = new THREE.Mesh(makeWorldTiledBox(rightW, 0.54, 0.56, 2.0, 2.0), terracottaMat);
+        bR.position.set(voidX1 + rightW * 0.5, fy, halfD + 0.22);
+        bldg.add(bL, bR);
+      } else {
+        const bh = fl === 8 ? 0.64 : 0.54;
+        const bFull = new THREE.Mesh(makeWorldTiledBox(W, bh, 0.58, 2.0, 2.0), terracottaMat);
+        bFull.position.set(0, fl === 8 ? fy - 0.3 : fy, halfD + 0.22);
+        bldg.add(bFull);
       }
     }
 
-    // Dark parapet crown at 28.5m + rooftop solar panel arrays & penthouse
-    const crown = new THREE.Mesh(new THREE.BoxGeometry(38.2, 1.35, 26.2), darkTrimMat);
-    crown.position.set(cx - 1, y0 + 27.85, cz);
-    const pent = new THREE.Mesh(new THREE.BoxGeometry(15.2, 3.2, 10.6), beigeFrameMat);
-    pent.position.set(cx - 4, y0 + 30.0, cz);
-    const pentCap = new THREE.Mesh(new THREE.BoxGeometry(15.8, 0.42, 11.2), darkTrimMat);
-    pentCap.position.set(cx - 4, y0 + 31.7, cz);
-    const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 5.2, 8), poleMat);
-    spire.position.set(cx + 2.5, y0 + 34.1, cz - 2.0);
-    ch.add(crown, pent, pentCap, spire);
-
-    for (let sx = 6; sx <= 14; sx += 3.6) {
-      const panel = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.12, 6.2), solarMat);
-      panel.position.set(cx + sx - 2, y0 + 29.0, cz);
-      panel.rotation.z = -0.26;
-      ch.add(panel);
+    // Window layout across South bays 0..11 with crisp off-white aluminum mullions (#eceae4)
+    for (let b = 0; b < 12; b++) {
+      const bx = -halfW + (b + 0.5) * bayW;
+      const isNarrow = b === 0 || b === 1 || b === 2 || b === 10 || b === 11;
+      const isVoidBay = b >= 5 && b <= 7;
+      for (let fl = 0; fl < 7; fl++) {
+        if (isVoidBay && fl >= 2 && fl <= 5) continue;
+        if (isVoidBay && fl <= 1) continue; // Covered by projecting 1F-2F concrete portico
+        const fy = floorYs[fl];
+        const fh = floorYs[fl + 1] - fy;
+        const wy = fy + fh * 0.5;
+        const winH = fh - 0.72;
+        if (isNarrow) {
+          const edgeSign = (b === 0 || b === 11) ? (b === 0 ? -1 : 1) : (b === 1 || b === 2 ? 1 : -1);
+          const wx = bx + edgeSign * (bayW * 0.31);
+          const nw = 0.88;
+          const frame = new THREE.Mesh(new THREE.BoxGeometry(nw + 0.14, winH + 0.08, 0.18), whiteMullionMat);
+          frame.position.set(wx, wy, halfD + 0.04);
+          const paneTop = new THREE.Mesh(new THREE.BoxGeometry(nw, winH * 0.48, 0.2), glassMat);
+          paneTop.position.set(wx, wy + winH * 0.24, halfD + 0.06);
+          const paneBot = new THREE.Mesh(new THREE.BoxGeometry(nw, winH * 0.48, 0.2), whiteSpandrelMat);
+          paneBot.position.set(wx, wy - winH * 0.24, halfD + 0.06);
+          const midTransom = new THREE.Mesh(new THREE.BoxGeometry(nw + 0.1, 0.12, 0.24), whiteMullionMat);
+          midTransom.position.set(wx, wy, halfD + 0.09);
+          bldg.add(frame, paneTop, paneBot, midTransom);
+        } else {
+          const winW = bayW - 0.76;
+          // Crisp dark reveal backing + off-white aluminum outer frame
+          const darkBacking = new THREE.Mesh(new THREE.BoxGeometry(winW + 0.14, winH + 0.1, 0.14), darkBronzeMat);
+          darkBacking.position.set(bx, wy, halfD + 0.02);
+          const frameTop = new THREE.Mesh(new THREE.BoxGeometry(winW + 0.1, 0.12, 0.24), whiteMullionMat);
+          frameTop.position.set(bx, wy + winH * 0.5 - 0.04, halfD + 0.09);
+          const frameBot = new THREE.Mesh(new THREE.BoxGeometry(winW + 0.1, 0.12, 0.24), whiteMullionMat);
+          frameBot.position.set(bx, wy - winH * 0.5 + 0.04, halfD + 0.09);
+          const frameL = new THREE.Mesh(new THREE.BoxGeometry(0.11, winH, 0.24), whiteMullionMat);
+          frameL.position.set(bx - winW * 0.5 + 0.04, wy, halfD + 0.09);
+          const frameR = new THREE.Mesh(new THREE.BoxGeometry(0.11, winH, 0.24), whiteMullionMat);
+          frameR.position.set(bx + winW * 0.5 - 0.04, wy, halfD + 0.09);
+          // Upper sky-reflecting glass & lower warm-tan blind/spandrel panel
+          const upperH = winH * 0.64;
+          const lowerH = winH * 0.30;
+          const transomY = wy - winH * 0.5 + lowerH + 0.06;
+          const pane = new THREE.Mesh(new THREE.BoxGeometry(winW - 0.06, upperH, 0.18), glassMat);
+          pane.position.set(bx, wy + winH * 0.5 - upperH * 0.5 - 0.06, halfD + 0.06);
+          const lower = new THREE.Mesh(new THREE.BoxGeometry(winW - 0.06, lowerH, 0.19), louverMat);
+          lower.position.set(bx, wy - winH * 0.5 + lowerH * 0.5 + 0.04, halfD + 0.065);
+          // Crisp off-white horizontal transom & vertical center aluminum mullions
+          const mullH = new THREE.Mesh(new THREE.BoxGeometry(winW + 0.04, 0.14, 0.25), whiteMullionMat);
+          mullH.position.set(bx, transomY, halfD + 0.105);
+          const mullV = new THREE.Mesh(new THREE.BoxGeometry(0.12, winH, 0.25), whiteMullionMat);
+          mullV.position.set(bx, wy, halfD + 0.105);
+          bldg.add(darkBacking, frameTop, frameBot, frameL, frameR, pane, lower, mullH, mullV);
+        }
+      }
     }
 
-    // East Entrance Atrium Canopy facing Ekimae-dori (+X)
-    const canopyFrame = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.34, 14.6), darkTrimMat);
-    canopyFrame.position.set(cx + 28.0, y0 + 4.85, cz - 2.2);
-    const canopyGlass = new THREE.Mesh(new THREE.BoxGeometry(8.5, 0.12, 13.6), canopyGlassMat);
-    canopyGlass.position.set(cx + 28.0, y0 + 5.05, cz - 2.2);
-    ch.add(canopyFrame, canopyGlass);
-    for (const czOff of [-8.2, 3.8]) {
-      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 4.85, 12), poleMat);
-      col.position.set(cx + 31.6, y0 + 2.42, cz + czOff);
-      ch.add(col);
+    // === Projecting 1F-2F crisp precast concrete portico box (#d2cec7) ===
+    const pW = 21.5;
+    const pProj = 4.2;
+    const pZFront = halfD + pProj;
+    const pCenterX = voidCenterX;
+    // Outer concrete frame: roof slab, side cheeks, fascia beam
+    const pRoof = new THREE.Mesh(new THREE.BoxGeometry(pW, 0.72, pProj + 0.4), concreteMat);
+    pRoof.position.set(pCenterX, 8.04, halfD + pProj * 0.5);
+    const pFascia = new THREE.Mesh(new THREE.BoxGeometry(pW, 0.92, 0.75), concreteMat);
+    pFascia.position.set(pCenterX, 4.18, pZFront - 0.36);
+    const pFasciaTex = createCityHallFasciaTexture(1024, 128);
+    const pFasciaSignMat = this._registerAtlasMat(this.signAtlas, pFasciaTex, '#d2cec7', { color: '#ffffff', roughness: 0.52 });
+    const pFasciaSign = new THREE.Mesh(new THREE.PlaneGeometry(pW - 0.6, 0.88), pFasciaSignMat);
+    pFasciaSign.position.set(pCenterX, 4.18, pZFront + 0.03);
+    pFasciaSign.userData.noShadowCast = true;
+    const pCeiling2F = new THREE.Mesh(new THREE.BoxGeometry(pW - 0.8, 0.24, pProj + 0.2), cedarSoffitMat);
+    pCeiling2F.position.set(pCenterX, 3.68, halfD + pProj * 0.5);
+    bldg.add(pRoof, pFascia, pFasciaSign, pCeiling2F);
+
+    for (const sx of [-1, 1]) {
+      const cheek = new THREE.Mesh(new THREE.BoxGeometry(0.95, 8.4, pProj + 0.4), concreteMat);
+      cheek.position.set(pCenterX + sx * (pW * 0.5 - 0.475), 4.2, halfD + pProj * 0.5);
+      bldg.add(cheek);
     }
 
-    // === 1F Relocated さのまるの家 (warm brick-style photo spot on 1F east-south plaza face) ===
-    const smGroup = new THREE.Group();
-    smGroup.position.set(cx + 25.4, y0, cz + 11.4);
-    const smFacade = new THREE.Mesh(new THREE.BoxGeometry(1.1, 4.2, 7.6), sanomaruBrickMat);
-    smFacade.position.y = 2.1;
-    const smWindow = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.15, 4.4), obsGlassMat);
-    smWindow.position.set(0.56, 1.95, 0);
-    const smAwning = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.18, 7.8), new THREE.MeshStandardMaterial({ color: '#d94f2b', roughness: 0.52 }));
-    smAwning.position.set(0.75, 3.35, 0);
-    smAwning.rotation.z = -0.22;
-    const smSignMat = this._makeLitSignMat('#ffffff', '#d94f2b', '#d94f2b', 'さのまるの家', '佐野市役所 1F', 384, 112);
-    const smSign = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.92, 4.6), smSignMat);
-    smSign.position.set(0.62, 4.02, 0);
-    // Wooden photo-spot bench in front
-    const smBench = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.46, 2.4), new THREE.MeshStandardMaterial({ color: '#8a5d3b', roughness: 0.72 }));
-    smBench.position.set(1.65, 0.23, 0);
-    smGroup.add(smFacade, smWindow, smAwning, smSign, smBench);
-    ch.add(smGroup);
+    // 2F continuous golden-blind glass ribbon w/ 6 prominent crisp white structural mullions + lower transom!
+    const p2FW = pW - 1.9;
+    const p2FH = 3.08;
+    const p2FY = 6.16;
+    const p2FGlass = new THREE.Mesh(new THREE.BoxGeometry(p2FW, p2FH, 0.16), glassMat);
+    p2FGlass.position.set(pCenterX, p2FY, pZFront - 0.46);
+    const p2FBlindsTop = new THREE.Mesh(new THREE.BoxGeometry(p2FW - 0.1, 2.02, 0.14), blindMat);
+    p2FBlindsTop.position.set(pCenterX, p2FY + 0.46, pZFront - 0.34);
+    const p2FBlindsBot = new THREE.Mesh(new THREE.BoxGeometry(p2FW - 0.1, 0.96, 0.14), blindLowerMat);
+    p2FBlindsBot.position.set(pCenterX, p2FY - 1.02, pZFront - 0.34);
+    // Crisp white perimeter rails + lower horizontal transom proudly in front of blinds (zero z-fighting)
+    const p2FTopRail = new THREE.Mesh(new THREE.BoxGeometry(p2FW + 0.08, 0.14, 0.24), whiteMullionMat);
+    p2FTopRail.position.set(pCenterX, p2FY + p2FH * 0.5 - 0.05, pZFront - 0.2);
+    const p2FBotRail = new THREE.Mesh(new THREE.BoxGeometry(p2FW + 0.08, 0.14, 0.24), whiteMullionMat);
+    p2FBotRail.position.set(pCenterX, p2FY - p2FH * 0.5 + 0.05, pZFront - 0.2);
+    const p2FTransom = new THREE.Mesh(new THREE.BoxGeometry(p2FW + 0.08, 0.16, 0.26), whiteMullionMat);
+    p2FTransom.position.set(pCenterX, p2FY - 0.52, pZFront - 0.18);
+    bldg.add(p2FGlass, p2FBlindsTop, p2FBlindsBot, p2FTopRail, p2FBotRail, p2FTransom);
+    // 6 prominent crisp vertical white structural mullions evenly spaced across the 7 ribbon bays
+    const p2FBays = 7;
+    for (let mi = 1; mi < p2FBays; mi++) {
+      const mx = -p2FW * 0.5 + (mi / p2FBays) * p2FW;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.18, p2FH + 0.06, 0.28), whiteMullionMat);
+      m.position.set(pCenterX + mx, p2FY, pZFront - 0.18);
+      bldg.add(m);
+    }
 
-    // Three Ceremonial Flagpoles on East forecourt
+    // 3F clear frameless glass balustrade terrace above portico roof
+    const pTerraceRail = new THREE.Mesh(new THREE.BoxGeometry(pW - 0.4, 1.05, 0.1), frostedGlassMat);
+    pTerraceRail.position.set(pCenterX, 8.95, pZFront - 0.25);
+    bldg.add(pTerraceRail);
+
+    // 1F colonnade: 3 flamed-granite square columns + bronze vertical strips & medallions + glass entry doors
+    for (const colOff of [-6.8, 0, 6.8]) {
+      const gCol = new THREE.Mesh(new THREE.BoxGeometry(0.76, 3.68, 0.76), graniteMat);
+      gCol.position.set(pCenterX + colOff, 1.84, pZFront - 0.52);
+      const bStrip = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.4, 0.8), darkBronzeMat);
+      bStrip.position.set(pCenterX + colOff, 1.78, pZFront - 0.52);
+      const med = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.28, 0.82), darkBronzeMat);
+      med.position.set(pCenterX + colOff, 3.22, pZFront - 0.52);
+      bldg.add(gCol, bStrip, med);
+    }
+    const entryDoor = new THREE.Mesh(new THREE.BoxGeometry(10.8, 3.2, 0.24), atriumGlassMat);
+    entryDoor.position.set(pCenterX, 1.6, halfD + 0.18);
+    bldg.add(entryDoor);
+
+    // Stainless bollards along portico apron
+    for (let bx = -14; bx <= 14; bx += 3.5) {
+      const boll = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.82, 8), silverMat);
+      boll.position.set(pCenterX + bx, 0.41, pZFront + 1.25);
+      bldg.add(boll);
+    }
+
+    // === East (+X), West (-X), North (-Z) facades: world-tiled terracotta grid + recessed white-mullioned windows ===
+    const addSideGrid = (isXFace, sign) => {
+      const span = isXFace ? D : W;
+      const bays = isXFace ? 10 : 12;
+      const step = span / bays;
+      const facePos = sign * (isXFace ? halfW : halfD);
+      for (let i = 0; i <= bays; i++) {
+        const t = -span * 0.5 + i * step;
+        const pier = new THREE.Mesh(
+          makeWorldTiledBox(isXFace ? 0.52 : 0.46, H, isXFace ? 0.46 : 0.52, 2.0, 2.0),
+          terracottaMat
+        );
+        pier.position.set(isXFace ? facePos + sign * 0.18 : t, H * 0.5, isXFace ? t : facePos + sign * 0.18);
+        bldg.add(pier);
+      }
+      for (let fl = 1; fl < floorYs.length; fl++) {
+        const fy = floorYs[fl];
+        const bh = fl === 8 ? 0.62 : 0.5;
+        const beam = new THREE.Mesh(
+          makeWorldTiledBox(isXFace ? 0.52 : span, bh, isXFace ? span : 0.52, 2.0, 2.0),
+          terracottaMat
+        );
+        beam.position.set(isXFace ? facePos + sign * 0.18 : 0, fl === 8 ? fy - 0.3 : fy, isXFace ? 0 : facePos + sign * 0.18);
+        bldg.add(beam);
+      }
+      for (let b = 0; b < bays; b++) {
+        const t = -span * 0.5 + (b + 0.5) * step;
+        const isCore = b >= 2 && b < bays - 2;
+        for (let fl = 0; fl < 7; fl++) {
+          const fy = floorYs[fl];
+          const fh = floorYs[fl + 1] - fy;
+          const wy = fy + fh * 0.5;
+          const winW = isCore ? step - 0.88 : 0.88;
+          const winH = fh - 0.82;
+          const win = new THREE.Mesh(
+            new THREE.BoxGeometry(isXFace ? 0.2 : winW, winH, isXFace ? winW : 0.2),
+            glassMat
+          );
+          win.position.set(isXFace ? facePos + sign * 0.05 : t, wy, isXFace ? t : facePos + sign * 0.05);
+          bldg.add(win);
+          if (isCore) {
+            // Crisp off-white aluminum horizontal transom & vertical center mullion
+            const hMull = new THREE.Mesh(
+              new THREE.BoxGeometry(isXFace ? 0.24 : winW + 0.04, 0.13, isXFace ? winW + 0.04 : 0.24),
+              whiteMullionMat
+            );
+            hMull.position.set(isXFace ? facePos + sign * 0.08 : t, wy - winH * 0.22, isXFace ? t : facePos + sign * 0.08);
+            const vMull = new THREE.Mesh(
+              new THREE.BoxGeometry(isXFace ? 0.24 : 0.11, winH, isXFace ? 0.11 : 0.24),
+              whiteMullionMat
+            );
+            vMull.position.set(isXFace ? facePos + sign * 0.08 : t, wy, isXFace ? t : facePos + sign * 0.08);
+            bldg.add(hMull, vMull);
+          }
+          if (isCore && fl <= 2) {
+            const louv = new THREE.Mesh(
+              new THREE.BoxGeometry(isXFace ? 0.22 : winW, 0.72, isXFace ? winW : 0.22),
+              louverMat
+            );
+            louv.position.set(isXFace ? facePos + sign * 0.06 : t, fy + 0.78, isXFace ? t : facePos + sign * 0.06);
+            bldg.add(louv);
+          }
+        }
+      }
+    };
+    addSideGrid(true, 1);   // East (+X) facing 駅前通り
+    addSideGrid(true, -1);  // West (-X)
+    addSideGrid(false, -1); // North (-Z)
+
+    // East side low flat grey entrance canopy walkway facing 駅前通り
+    const eCanopy = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.32, 11.4), concreteMat);
+    eCanopy.position.set(halfW + 1.6, 3.8, -1.5);
+    bldg.add(eCanopy);
+    for (const czOff of [-6.0, 3.0]) {
+      const ecPost = new THREE.Mesh(new THREE.BoxGeometry(0.28, 3.8, 0.28), darkBronzeMat);
+      ecPost.position.set(halfW + 2.9, 1.9, czOff);
+      bldg.add(ecPost);
+    }
+
+    // === Rooftop: west solar arrays, oval skylight dome, low penthouse, 3 lightning rods ===
+    for (let sx = -18.5; sx <= -5.5; sx += 4.0) {
+      for (const sz of [-14, -4, 6]) {
+        const panel = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.1, 5.2), solarMat);
+        panel.position.set(sx, H - 0.1, sz);
+        panel.rotation.x = 0.24;
+        bldg.add(panel);
+      }
+    }
+    const penthouse = new THREE.Mesh(new THREE.BoxGeometry(11.0, 2.2, 9.5), concreteMat);
+    penthouse.position.set(11.0, H + 0.2, -11.0);
+    bldg.add(penthouse);
+    const roofSkylight = new THREE.Mesh(new THREE.CylinderGeometry(4.0, 4.4, 0.8, 24), atriumGlassMat);
+    roofSkylight.scale.set(1.2, 1.0, 0.85);
+    roofSkylight.position.set(voidCenterX, H - 0.2, halfD - voidDepth * 0.52);
+    bldg.add(roofSkylight);
+    for (const lx of [-6.2, 0.4, 7.2]) {
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.08, 6.2, 6), silverMat);
+      rod.position.set(lx, H + 2.9, halfD - 0.5);
+      bldg.add(rod);
+    }
+
+    ch.add(bldg);
+
+    // === Civic Plaza South Forecourt (drop-off loop, frosted glass windscreen, clock monument, 3 west flagpoles, milestone) ===
+    const plazaY = this.terrain.getHeightAt(cx, 240.0);
+    const apron = new THREE.Mesh(new THREE.BoxGeometry(46.0, 0.14, 14.0), apronMat);
+    apron.position.set(cx + 2.0, plazaY + 0.05, 237.5);
+    apron.userData.noShadowCast = true;
+    const dropOffRoad = new THREE.Mesh(new THREE.BoxGeometry(34.0, 0.08, 6.2), asphaltMat);
+    dropOffRoad.position.set(cx + 2.0, plazaY + 0.04, 242.2);
+    dropOffRoad.userData.noShadowCast = true;
+    ch.add(apron, dropOffRoad);
+
+    // Curved frosted-glass entrance wind-break screen island right in front of South portico
+    const islandCurb = new THREE.Mesh(new THREE.BoxGeometry(10.8, 0.22, 2.4), graniteMat);
+    islandCurb.position.set(cx + 2.0, plazaY + 0.11, 239.2);
+    const windScreen = new THREE.Mesh(new THREE.BoxGeometry(9.6, 1.75, 0.14), frostedGlassMat);
+    windScreen.position.set(cx + 2.0, plazaY + 1.08, 239.2);
+    const windFrame = new THREE.Mesh(new THREE.BoxGeometry(9.8, 0.12, 0.2), silverMat);
+    windFrame.position.set(cx + 2.0, plazaY + 1.98, 239.2);
+    ch.add(islandCurb, windScreen, windFrame);
+
+    // Double-arch brushed stainless-steel clock monument (SE forecourt, sano_cityhall_sw_2014.jpg)
+    const clkX = -37.2;
+    const clkZ = 240.2;
+    const clkY = this.terrain.getHeightAt(clkX, clkZ);
+    const clkPlinth = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.35, 1.4), graniteMat);
+    clkPlinth.position.set(clkX, clkY + 0.67, clkZ);
+    const archGeom = new THREE.TorusGeometry(0.95, 0.09, 10, 24, Math.PI);
+    const arch1 = new THREE.Mesh(archGeom, silverMat);
+    arch1.position.set(clkX, clkY + 2.65, clkZ - 0.18);
+    const arch2 = new THREE.Mesh(archGeom, silverMat);
+    arch2.position.set(clkX, clkY + 2.65, clkZ + 0.18);
+    for (const sx of [-0.95, 0.95]) {
+      for (const sz of [-0.18, 0.18]) {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 1.35, 8), silverMat);
+        leg.position.set(clkX + sx, clkY + 2.0, clkZ + sz);
+        ch.add(leg);
+      }
+    }
+    const clkFaceTex = createClockFaceTexture(128);
+    const clkFaceMat = this._registerAtlasMat(this.signAtlas, clkFaceTex, '#f1ecde', { color: '#ffffff', roughness: 0.3 });
+    const clkDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.24, 18), darkBronzeMat);
+    clkDrum.rotation.x = Math.PI * 0.5;
+    clkDrum.position.set(clkX, clkY + 3.85, clkZ);
+    const clkF = new THREE.Mesh(new THREE.CircleGeometry(0.42, 18), clkFaceMat);
+    clkF.position.set(clkX, clkY + 3.85, clkZ + 0.13);
+    const clkB = new THREE.Mesh(new THREE.CircleGeometry(0.42, 18), clkFaceMat);
+    clkB.rotation.y = Math.PI;
+    clkB.position.set(clkX, clkY + 3.85, clkZ - 0.13);
+    ch.add(clkPlinth, arch1, arch2, clkDrum, clkF, clkB);
+
+    // Three ceremonial tall silver flagpoles along WEST forecourt edge (sano_cityhall_sw_2014.jpg)
     const flagCols = ['#1b5e43', '#1c4f91', '#c82b2e'];
     const cityFlagMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.72, side: THREE.DoubleSide });
     const cityFlagGeom = new THREE.PlaneGeometry(1.75, 1.05, 4, 1);
@@ -2411,18 +3365,19 @@ export class SanoLandmarks {
     const cityFlagEntries = [];
     const flagInitMat = new THREE.Matrix4();
     for (let i = 0; i < 3; i++) {
-      const fz = cz + 6.4 + i * 2.25;
-      const fx = cx + 28.6;
-      const fPlinth = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.4, 0.5, 10), stonePlinthMat);
-      fPlinth.position.set(fx, y0 + 0.25, fz);
-      const fPole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.085, 9.6, 8), poleMat);
-      fPole.position.set(fx, y0 + 5.0, fz);
+      const fx = -80.2;
+      const fz = 233.5 + i * 2.8;
+      const fy = this.terrain.getHeightAt(fx, fz);
+      const fPlinth = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.36, 0.45, 10), graniteMat);
+      fPlinth.position.set(fx, fy + 0.22, fz);
+      const fPole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.085, 10.2, 8), silverMat);
+      fPole.position.set(fx, fy + 5.2, fz);
       const fBall = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 10), goldFinialMat);
-      fBall.position.set(fx, y0 + 9.88, fz);
+      fBall.position.set(fx, fy + 10.42, fz);
       ch.add(fPlinth, fPole, fBall);
 
       const x = fx + 0.92;
-      const y = y0 + 8.95;
+      const y = fy + 9.4;
       flagInitMat.makeTranslation(x, y, fz);
       cityFlagMesh.setMatrixAt(i, flagInitMat);
       cityFlagMesh.setColorAt(i, new THREE.Color(flagCols[i]));
@@ -2433,23 +3388,37 @@ export class SanoLandmarks {
     ch.add(cityFlagMesh);
     this._cityFlagInstances = { mesh: cityFlagMesh, entries: cityFlagEntries };
 
-    // Crisp Granite Monument Sign ("佐野市役所 / さのまるの家")
-    const monPlinth = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.55, 6.2), stonePlinthMat);
-    monPlinth.position.set(cx + 29.5, y0 + 0.26, cz - 11.2);
-    const monFrame = new THREE.Mesh(new THREE.BoxGeometry(0.58, 2.35, 5.6), darkTrimMat);
-    monFrame.position.set(cx + 29.5, y0 + 1.55, cz - 11.2);
-    const signMat = this._makeLitSignMat('#3d3530', '#f5f2eb', '#b46d52', '佐野市役所', 'SANO CITY HALL ・ 1F さのまるの家', 512, 160);
-    const signFaceE = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 2.0), signMat);
-    signFaceE.rotation.y = Math.PI * 0.5;
-    signFaceE.position.set(cx + 29.81, y0 + 1.55, cz - 11.2);
-    signFaceE.userData.noShadowCast = true;
-    const signFaceW = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 2.0), signMat);
-    signFaceW.rotation.y = -Math.PI * 0.5;
-    signFaceW.position.set(cx + 29.19, y0 + 1.55, cz - 11.2);
-    signFaceW.userData.noShadowCast = true;
-    ch.add(monPlinth, monFrame, signFaceE, signFaceW);
+    // Covered steel bicycle shelter on east edge + low boxwood hedges
+    const bikeRoof = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.14, 2.8), frostedGlassMat);
+    bikeRoof.position.set(-25.8, plazaY + 2.35, 239.0);
+    ch.add(bikeRoof);
+    for (const bx of [-28.8, -22.8]) {
+      const bp = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 2.35, 8), silverMat);
+      bp.position.set(bx, plazaY + 1.18, 239.0);
+      ch.add(bp);
+    }
+    for (const hx of [-74.0, -68.0, -32.0]) {
+      const hedge = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.68, 1.1), hedgeMat);
+      hedge.position.set(hx, plazaY + 0.34, 240.0);
+      ch.add(hedge);
+    }
 
-    this.cityManager.addCustomBoxCollider(cx + 2, cz, 23.0, 17.5);
+    // 佐野町道路元標 (Historic carved granite milestone at -53.73, 296.38 bordering 例幣使街道)
+    const msX = -53.73;
+    const msZ = 296.38;
+    const msY = this.terrain.getHeightAt(msX, msZ);
+    const msBase = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.24, 0.68), graniteMat);
+    msBase.position.set(msX, msY + 0.12, msZ);
+    const msPillar = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.92, 0.32), apronMat);
+    msPillar.position.set(msX, msY + 0.66, msZ);
+    const msTex = createVerticalSignTexture('#c8c5bc', '#262420', '#7c786e', ['佐野町道路元標'], 96, 256);
+    const msMat = this._registerAtlasMat(this.decalAtlas, msTex, '#c8c5bc', { color: '#ffffff', roughness: 0.78 });
+    const msFace = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.74), msMat);
+    msFace.position.set(msX, msY + 0.68, msZ + 0.17);
+    msFace.userData.noShadowCast = true;
+    ch.add(msBase, msPillar, msFace);
+
+    this.cityManager.addCustomBoxCollider(cx, cz, 24.9, 26.5, yaw);
     this.group.add(ch);
   }
 
@@ -2483,7 +3452,9 @@ export class SanoLandmarks {
     // 4F modernist telecom core shell + upper mechanical deck (cleanly wraps 56.1m x 31.6m OSM footprint)
     const body = new THREE.Mesh(new THREE.BoxGeometry(32.0, 17.2, 56.8), concreteMat);
     body.position.set(nx, y0 + 8.6, nz);
-    ntt.add(body);
+    const mainParapet = new THREE.Mesh(new THREE.BoxGeometry(32.6, 0.6, 57.4), darkMetalMat);
+    mainParapet.position.set(nx, y0 + 17.3, nz);
+    ntt.add(body, mainParapet);
 
     const upperDeck = new THREE.Mesh(new THREE.BoxGeometry(27.6, 6.2, 39.0), concreteMat);
     upperDeck.position.set(nx, y0 + 20.3, nz - 2.0);
@@ -2491,16 +3462,37 @@ export class SanoLandmarks {
     roofParapet.position.set(nx, y0 + 23.6, nz - 2.0);
     ntt.add(upperDeck, roofParapet);
 
-    // Vertical modernist louver fins on West street facade (-X)
-    for (let fz = -25; fz <= 25; fz += 3.2) {
-      const fin = new THREE.Mesh(new THREE.BoxGeometry(0.65, 16.4, 0.32), concreteMat);
-      fin.position.set(nx - 16.15, y0 + 8.6, nz + fz);
-      ntt.add(fin);
+    // Wrap vertical modernist concrete louver fins & recessed dark-blue ribbon windows on ALL 4 facades!
+    for (const sx of [-1, 1]) {
+      for (let fz = -25.6; fz <= 25.6; fz += 3.2) {
+        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.65, 16.4, 0.32), concreteMat);
+        fin.position.set(nx + sx * 16.15, y0 + 8.6, nz + fz);
+        ntt.add(fin);
+      }
+      for (const fy of [5.8, 10.2, 14.4]) {
+        const win = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.9, 50.0), glassMat);
+        win.position.set(nx + sx * 16.05, y0 + fy, nz);
+        ntt.add(win);
+      }
+      // Upper deck ventilation louver bands
+      const uVent = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.4, 34.0), darkMetalMat);
+      uVent.position.set(nx + sx * 13.86, y0 + 20.6, nz - 2.0);
+      ntt.add(uVent);
     }
-    for (const fy of [5.8, 10.2, 14.4]) {
-      const win = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.9, 50.0), glassMat);
-      win.position.set(nx - 16.05, y0 + fy, nz);
-      ntt.add(win);
+    for (const sz of [-1, 1]) {
+      for (let fx = -12.8; fx <= 12.8; fx += 3.2) {
+        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.32, 16.4, 0.65), concreteMat);
+        fin.position.set(nx + fx, y0 + 8.6, nz + sz * 28.55);
+        ntt.add(fin);
+      }
+      for (const fy of [5.8, 10.2, 14.4]) {
+        const win = new THREE.Mesh(new THREE.BoxGeometry(27.0, 1.9, 0.28), glassMat);
+        win.position.set(nx, y0 + fy, nz + sz * 28.45);
+        ntt.add(win);
+      }
+      const uVentZ = new THREE.Mesh(new THREE.BoxGeometry(23.0, 1.4, 0.28), darkMetalMat);
+      uVentZ.position.set(nx, y0 + 20.6, nz - 2.0 + sz * 19.56);
+      ntt.add(uVentZ);
     }
 
     // Crisp NTT blue corporate fascia sign facing West (-X) and North (-Z)
@@ -2511,7 +3503,7 @@ export class SanoLandmarks {
     nttSignN.position.set(nx, y0 + 15.8, nz - 28.55);
     ntt.add(nttSignW, nttSignN);
 
-    // Iconic 7-band Red-and-White Steel Lattice Microwave Telecom Tower rising above roof (y0+23.8 -> y0+56.5)
+    // Iconic 7-band Red-and-White Steel Lattice Microwave Telecom Tower rising above roof (y0+23.6 -> y0+55.8 + 5.2m mast = 61m)
     const tower = new THREE.Group();
     const towerBaseY = y0 + 23.6;
     tower.position.set(nx - 1.5, towerBaseY, nz - 4.0);
@@ -2531,7 +3523,6 @@ export class SanoLandmarks {
       const legLen = Math.hypot(bandH, rBot - rTop);
       const tilt = Math.atan2(rBot - rTop, bandH);
 
-      // 4 tapered corner steel legs
       const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
       for (const [sx, sz] of corners) {
         const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, legLen + 0.12, 8), mat);
@@ -2541,7 +3532,6 @@ export class SanoLandmarks {
         tower.add(leg);
       }
 
-      // Horizontal ring beams & diagonal X-braces on all 4 faces
       const span = rTop * 2;
       const diagLen = Math.hypot(span, bandH);
       const diagAng = Math.atan2(bandH, span);
@@ -2564,7 +3554,6 @@ export class SanoLandmarks {
       }
     }
 
-    // Two maintenance steel catwalk platforms + 6 parabolic microwave drum antennas
     const totalH = bands * bandH;
     for (const [py, pRad, dishCount] of [[totalH * 0.62, 3.6, 3], [totalH * 0.90, 2.75, 3]]) {
       const plat = new THREE.Mesh(new THREE.CylinderGeometry(pRad, pRad, 0.24, 8), darkMetalMat);
@@ -2589,7 +3578,6 @@ export class SanoLandmarks {
       }
     }
 
-    // Lightning mast & blinking red aviation obstruction beacon
     const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.18, 5.2, 8), whiteTowerMat);
     mast.position.y = totalH + 2.6;
     const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.38, 12, 10), beaconMat);
@@ -2598,7 +3586,7 @@ export class SanoLandmarks {
     tower.add(mast, beacon);
 
     ntt.add(tower);
-    this.cityManager.addCustomBoxCollider(nx, nz, 15.8, 27.0);
+    this.cityManager.addCustomBoxCollider(nx, nz, 16.0, 28.4);
     this.group.add(ntt);
   }
 
@@ -2606,25 +3594,28 @@ export class SanoLandmarks {
     const rg = new THREE.Group();
     rg.name = 'ReiheishiHeritageAndRamen';
 
-    const poleMat = new THREE.MeshStandardMaterial({
-      color: '#2b201b',
+    const woodDarkMat = new THREE.MeshStandardMaterial({
+      color: '#2f1f18',
       roughness: 0.72,
       normalMap: this.texBarkNor,
       normalScale: new THREE.Vector2(0.35, 0.35),
     });
-    const plasterMat = new THREE.MeshStandardMaterial({
-      color: '#ebe6db',
-      roughness: 0.82,
+    const cedarWainscotMat = new THREE.MeshStandardMaterial({
+      color: '#4a3222',
+      roughness: 0.78,
+      normalMap: this.texBarkNor,
+      normalScale: new THREE.Vector2(0.32, 0.32),
+    });
+    const darkAgedWallMat = new THREE.MeshStandardMaterial({ color: '#322e2b', roughness: 0.76 });
+    const gablePlasterMat = new THREE.MeshStandardMaterial({
+      color: '#4f5156',
+      roughness: 0.84,
       normalMap: this.texFacadeNor,
       normalScale: new THREE.Vector2(0.35, 0.35),
     });
-    const blackPlasterMat = new THREE.MeshStandardMaterial({
-      color: '#242529',
-      roughness: 0.62,
-      metalness: 0.16,
-    });
+    const plasterWhiteMat = new THREE.MeshStandardMaterial({ color: '#ece9e2', roughness: 0.82 });
     const stoneBaseMat = new THREE.MeshStandardMaterial({
-      color: '#88857d',
+      color: '#8e8c86',
       roughness: 0.86,
       normalMap: this.texPaverNor,
       normalScale: new THREE.Vector2(0.55, 0.55),
@@ -2635,303 +3626,354 @@ export class SanoLandmarks {
       roughness: 0.48,
       side: THREE.DoubleSide,
     });
-    const kuraDarkMat = new THREE.MeshStandardMaterial({ color: '#242222', roughness: 0.56, metalness: 0.22 });
+    const onigawaraMat = new THREE.MeshStandardMaterial({ color: '#6b6f75', roughness: 0.55, metalness: 0.18 });
     const shojiMat = new THREE.MeshStandardMaterial({
       color: '#fff2d8',
       emissive: new THREE.Color('#ffbe6b'),
-      emissiveIntensity: 0.32,
-      roughness: 0.42,
+      emissiveIntensity: 0.34,
+      roughness: 0.38,
     });
-    const namakoTex = createNamakoWallTexture(256, 128);
-    const namakoMat = new THREE.MeshStandardMaterial({ map: namakoTex, roughness: 0.78 });
-    const goldMat = new THREE.MeshStandardMaterial({ color: '#e2b544', metalness: 0.78, roughness: 0.28 });
+    const redBenchMat = new THREE.MeshStandardMaterial({ color: '#b82824', roughness: 0.72 });
+    const hakamaMat = new THREE.MeshStandardMaterial({ color: '#6e5849', roughness: 0.78 });
+    const bowlRedMat = new THREE.MeshStandardMaterial({ color: '#cf2d24', roughness: 0.42 });
+    const darkIronMat = new THREE.MeshStandardMaterial({ color: '#242628', roughness: 0.48, metalness: 0.55 });
+    const solarMat = new THREE.MeshStandardMaterial({ color: '#203246', roughness: 0.22, metalness: 0.65 });
+    const poleMat = new THREE.MeshStandardMaterial({ color: '#d0d5db', metalness: 0.65, roughness: 0.35 });
+    this.emissiveMaterials.push({ mat: shojiMat, day: 0.16, night: 1.25 });
 
-    this.emissiveMaterials.push({ mat: shojiMat, day: 0.14, night: 1.25 });
-
-    // === 1. 国登録有形文化財『味噌まんじゅう 新井屋 佐野本町店』(OSM w735686561 / streetfront parcel facing 日光例幣使街道) ===
-    // Align with 例幣使街道 tangent (-498.8, 290.86) -> (-428.67, 292.54) so 格子戸, 暖簾, and carved signboard
-    // face directly onto the main heritage street without being buried behind the front-half parcel (bldg 344).
-    const araiyaYaw = -Math.atan2(292.54 - 290.86, -428.67 - (-498.8));
-    const ax = -459.5;
-    const az = 278.0;
+    // === 味噌まんじゅう 新井屋 佐野本町店 (EXACT corner parcel b.id=3080, cx=-437.26, cz=282.60, roofYaw=0.0115) ===
+    const ax = -437.26;
+    const az = 282.60;
     const ay = this.terrain.getHeightAt(ax, az);
+    const araiyaYaw = 0.0115;
     const araiya = new THREE.Group();
     araiya.position.set(ax, ay, az);
     araiya.rotation.y = araiyaYaw;
-    // Storefront faces South (+Z) directly onto 日光例幣使街道 north sidewalk (z ≈ 285.4..288.2)
-    const aBase = new THREE.Mesh(new THREE.BoxGeometry(14.2, 0.55, 15.6), stoneBaseMat);
-    aBase.position.y = 0.27;
-    const aLower = new THREE.Mesh(new THREE.BoxGeometry(13.8, 3.3, 15.2), poleMat);
-    aLower.position.y = 2.18;
-    const aUpper = new THREE.Mesh(new THREE.BoxGeometry(13.9, 4.1, 15.3), blackPlasterMat);
-    aUpper.position.y = 5.88;
+
+    // 11.7m (E-W) x 7.1m (N-S) hirairi kura-machiya facing South (+Z) onto 例幣使街道
+    const w = 11.7;
+    const d = 7.1;
+    const aBase = new THREE.Mesh(new THREE.BoxGeometry(w + 0.2, 0.36, d + 0.2), stoneBaseMat);
+    aBase.position.y = 0.18;
+    const aLower = new THREE.Mesh(new THREE.BoxGeometry(w, 3.0, d), cedarWainscotMat);
+    aLower.position.y = 1.86;
+    const aUpper = new THREE.Mesh(new THREE.BoxGeometry(w, 2.35, d), darkAgedWallMat);
+    aUpper.position.y = 4.52;
     araiya.add(aBase, aLower, aUpper);
 
-    // Contrasting white plaster band & flanking udatsu firewalls (うだつ)
-    const whiteBelt = new THREE.Mesh(new THREE.BoxGeometry(14.1, 0.48, 15.5), plasterMat);
-    whiteBelt.position.y = 3.92;
-    araiya.add(whiteBelt);
-    for (const sx of [-7.05, 7.05]) {
-      const udatsu = new THREE.Mesh(new THREE.BoxGeometry(0.55, 3.2, 15.7), plasterMat);
-      udatsu.position.set(sx, 6.3, 0);
-      const uCap = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.35, 16.2), kawaraMat);
-      uCap.position.set(sx, 7.92, 0);
-      araiya.add(udatsu, uCap);
+    // East gable weathered dark charcoal-grey plaster (#4f5156) framed by dark timber corner posts
+    const ePlaster = new THREE.Mesh(new THREE.BoxGeometry(0.14, 5.1, d - 0.5), gablePlasterMat);
+    ePlaster.position.set(w * 0.5 + 0.04, 2.9, 0);
+    araiya.add(ePlaster);
+    for (const pz of [-d * 0.5 + 0.12, d * 0.5 - 0.12]) {
+      const cPost = new THREE.Mesh(new THREE.BoxGeometry(0.24, 5.45, 0.24), woodDarkMat);
+      cPost.position.set(w * 0.5 + 0.05, 2.9, pz);
+      araiya.add(cPost);
     }
 
-    // Ground wooden lattice doors (格子戸) + glowing shoji panes
-    const aShoji = new THREE.Mesh(new THREE.BoxGeometry(11.0, 2.35, 0.16), shojiMat);
-    aShoji.position.set(0, 1.75, 7.65);
+    // Heavy いぶし瓦 gabled roof (ridge E-W), thick stacked ridge + sculpted grey-white 鬼瓦 at East peak
+    const aRoof = createGabledRoofMesh(w + 0.9, d + 1.35, 2.25, kawaraMat, gablePlasterMat);
+    aRoof.position.y = 5.65;
+    const aRidge = new THREE.Mesh(new THREE.BoxGeometry(w + 1.1, 0.42, 0.44), kawaraMat);
+    aRidge.position.y = 7.98;
+    const oniE = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.85, 0.72), onigawaraMat);
+    oniE.position.set(w * 0.5 + 0.52, 8.15, 0);
+    const oniW = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.72, 0.6), onigawaraMat);
+    oniW.position.set(-w * 0.5 - 0.52, 8.08, 0);
+    araiya.add(aRoof, aRidge, oniE, oniW);
+
+    // Full-width 1F 下屋庇 tiled eave (proj 1.15m) + espresso wooden fascia + copper-cup rain chain (鎖樋) at west end
+    const aEave = new THREE.Mesh(new THREE.BoxGeometry(w + 0.6, 0.2, 1.48), kawaraMat);
+    aEave.position.set(0, 3.22, d * 0.5 + 0.58);
+    aEave.rotation.x = 0.25;
+    const aFascia = new THREE.Mesh(new THREE.BoxGeometry(w + 0.65, 0.2, 0.14), woodDarkMat);
+    aFascia.position.set(0, 3.0, d * 0.5 + 1.24);
+    araiya.add(aEave, aFascia);
+
+    // Copper-cup rain chain hanging at west eave corner
+    for (let cy = 0.35; cy <= 2.9; cy += 0.24) {
+      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.032, 0.12, 8), darkIronMat);
+      cup.position.set(-w * 0.5 + 0.25, cy, d * 0.5 + 1.12);
+      araiya.add(cup);
+    }
+
+    // Leaning dark espresso roof signboard ('心楽し 新井屋の (林) 味噌まんじゅう') + LED uplights
+    const signTex = createAraiyaSignTexture(1024, 256);
+    const signMat = this._registerAtlasMat(this.signAtlas, signTex, '#2f1f18', { color: '#ffffff', roughness: 0.42 });
+    const signGroup = new THREE.Group();
+    signGroup.position.set(0.2, 4.32, d * 0.5 + 0.35);
+    signGroup.rotation.x = -0.14;
+    const signBoard = new THREE.Mesh(new THREE.BoxGeometry(7.2, 1.65, 0.18), woodDarkMat);
+    const signFace = new THREE.Mesh(new THREE.PlaneGeometry(7.05, 1.54), signMat);
+    signFace.position.z = 0.1;
+    signFace.userData.noShadowCast = true;
+    signGroup.add(signBoard, signFace);
+    for (const lx of [-2.4, 0, 2.4]) {
+      const lampArm = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.1, 0.28), darkIronMat);
+      lampArm.position.set(lx, -0.82, 0.22);
+      signGroup.add(lampArm);
+    }
+    araiya.add(signGroup);
+
+    // Warm espresso sliding lattice/glass doors (引き戸)
+    const aShoji = new THREE.Mesh(new THREE.BoxGeometry(8.2, 2.2, 0.14), shojiMat);
+    aShoji.position.set(0.3, 1.38, d * 0.5 + 0.03);
     araiya.add(aShoji);
-    for (let lx = -5.3; lx <= 5.3; lx += 0.42) {
-      const slat = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.42, 0.22), poleMat);
-      slat.position.set(lx, 1.75, 7.7);
+    for (let lx = -3.7; lx <= 4.3; lx += 0.52) {
+      const slat = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.28, 0.18), woodDarkMat);
+      slat.position.set(lx, 1.38, d * 0.5 + 0.06);
       araiya.add(slat);
     }
 
-    // Heavy projecting tiled lower awning (下屋庇) + double-sided forward-reading noren curtain
-    const aEave = new THREE.Mesh(new THREE.BoxGeometry(14.4, 0.24, 2.0), kawaraMat);
-    aEave.position.set(0, 3.55, 8.42);
-    aEave.rotation.x = 0.26;
-    araiya.add(aEave);
+    // Crisp WHITE/OFF-WHITE cotton noren (#f0eee8) with repeating black circular (林) crests (7 split panels)
+    const wNorenTex = createWhiteNorenCrestTexture(7, 700, 128);
+    const wNorenMat = this._registerAtlasMat(this.decalAtlas, wNorenTex, '#f0eee8', { color: '#ffffff', roughness: 0.78, side: THREE.FrontSide });
+    const wNorenF = new THREE.Mesh(new THREE.PlaneGeometry(7.8, 0.58), wNorenMat);
+    wNorenF.position.set(0.3, 2.66, d * 0.5 + 1.15);
+    wNorenF.userData.skipGtao = true;
+    wNorenF.userData.noShadowCast = true;
+    const wNorenB = new THREE.Mesh(new THREE.PlaneGeometry(7.8, 0.58), wNorenMat);
+    wNorenB.rotation.y = Math.PI;
+    wNorenB.position.set(0.3, 2.66, d * 0.5 + 1.13);
+    wNorenB.userData.skipGtao = true;
+    wNorenB.userData.noShadowCast = true;
+    araiya.add(wNorenF, wNorenB);
 
-    const aNorenTex = createNorenTexture('#5e3426', '#f7f1e1', '新井屋', 4);
-    const aNorenMat = this._registerAtlasMat(this.decalAtlas, aNorenTex, '#5e3426', { color: '#ffffff', roughness: 0.8, side: THREE.FrontSide });
-    const aNorenF = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 0.92), aNorenMat);
-    aNorenF.position.set(0, 2.86, 8.86);
-    aNorenF.userData.skipGtao = true;
-    aNorenF.userData.noShadowCast = true;
-    const aNorenB = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 0.92), aNorenMat);
-    aNorenB.rotation.y = Math.PI;
-    aNorenB.position.set(0, 2.86, 8.84);
-    aNorenB.userData.skipGtao = true;
-    aNorenB.userData.noShadowCast = true;
-    araiya.add(aNorenF, aNorenB);
+    // West black vertical wood signboard + 'P ←' sign
+    const wSignTex = createVerticalSignTexture('#1f1916', '#f4f2ec', '#4a3a2e', ['味噌まんじゅう', '新井屋', 'P←'], 144, 512);
+    const wSignMat = this._registerAtlasMat(this.decalAtlas, wSignTex, '#1f1916', { color: '#ffffff', roughness: 0.55 });
+    const wSignPost = new THREE.Mesh(new THREE.BoxGeometry(0.62, 2.45, 0.14), woodDarkMat);
+    wSignPost.position.set(-w * 0.5 + 0.5, 1.48, d * 0.5 + 1.05);
+    const wSignFace = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 2.34), wSignMat);
+    wSignFace.position.set(-w * 0.5 + 0.5, 1.48, d * 0.5 + 1.13);
+    wSignFace.userData.noShadowCast = true;
+    araiya.add(wSignPost, wSignFace);
 
-    // Carved wooden signboard + Registered Cultural Property plaque
-    const aSignMat = this._makeLitSignMat('#2b211b', '#f7f1e1', '#c79f4b', '味噌まんじゅう 新井屋', '創業昭和四年・佐野本町店', 512, 140);
-    const aSign = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.15, 0.18), aSignMat);
-    aSign.position.set(0, 4.45, 7.92);
-    const aPlaqueMat = this._makeLitSignMat('#6e5538', '#f8f2e4', '#d9b968', '登録有形文化財', '旧土佐屋薬局店舗兼主屋', 256, 112);
-    const aPlaque = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.72, 0.12), aPlaqueMat);
-    aPlaque.position.set(-5.5, 2.3, 7.82);
-    araiya.add(aSign, aPlaque);
+    // East full-height white cotton hanging shade banner (日よけ幕)
+    const eBannerTex = createVerticalSignTexture('#f4f2ec', '#1d1b18', '#d2cdc2', ['味噌まんじゅう', '心楽し 新井屋の'], 192, 512);
+    const eBannerMat = this._registerAtlasMat(this.decalAtlas, eBannerTex, '#f4f2ec', { color: '#ffffff', roughness: 0.82 });
+    const eBanner = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 2.8), eBannerMat);
+    eBanner.position.set(w * 0.5 - 0.85, 1.62, d * 0.5 + 1.05);
+    eBanner.userData.noShadowCast = true;
+    const eBannerE = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 2.8), eBannerMat);
+    eBannerE.rotation.y = Math.PI * 0.5;
+    eBannerE.position.set(w * 0.5 + 0.18, 1.62, 2.2);
+    eBannerE.userData.noShadowCast = true;
+    araiya.add(eBanner, eBannerE);
 
-    // Second-floor kura shuttered windows (土蔵窓)
-    for (const wx of [-3.4, 0, 3.4]) {
-      const inner = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.38, 0.16), shojiMat);
-      inner.position.set(wx, 6.05, 7.68);
-      araiya.add(inner);
-      for (const sd of [-1, 1]) {
-        const sh = new THREE.Mesh(new THREE.BoxGeometry(0.66, 1.48, 0.14), kuraDarkMat);
-        sh.position.set(wx + sd * 1.0, 6.05, 7.8);
-        sh.rotation.y = sd * 0.48;
-        araiya.add(sh);
+    // Two wooden benches draped in bright red cloth (#b82824) + seated 3D さのまる mascot on east bench!
+    for (const bx of [-1.8, 1.7]) {
+      const benchCloth = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.08, 0.56), redBenchMat);
+      benchCloth.position.set(bx, 0.44, d * 0.5 + 0.65);
+      araiya.add(benchCloth);
+      for (const lx of [-0.65, 0.65]) {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.42, 0.46), woodDarkMat);
+        leg.position.set(bx + lx, 0.21, d * 0.5 + 0.65);
+        araiya.add(leg);
       }
     }
+    // Small solar panel leaning beside west bench (visible in t05116.jpg)
+    const miniSolar = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.44, 0.04), solarMat);
+    miniSolar.position.set(-2.95, 0.46, d * 0.5 + 0.68);
+    miniSolar.rotation.x = -0.35;
+    araiya.add(miniSolar);
 
-    // Heavy clay kawara gabled roof with raised ridge tiles & oni-gawara caps
-    const aRoof = createGabledRoofMesh(15.2, 16.8, 3.45, kawaraMat, blackPlasterMat);
-    aRoof.position.y = 7.92;
-    const aRidge = new THREE.Mesh(new THREE.BoxGeometry(15.6, 0.46, 0.48), kawaraMat);
-    aRidge.position.y = 11.48;
-    araiya.add(aRoof, aRidge);
-    for (const rx of [-7.75, 7.75]) {
-      const oni = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.78, 0.6), kuraDarkMat);
-      oni.position.set(rx, 11.65, 0);
-      araiya.add(oni);
-    }
-    this.cityManager.addCustomBoxCollider(ax, az, 7.1, 7.8, araiyaYaw);
+    // Seated white-and-brown さのまる statue on east red bench
+    const smX = 1.72;
+    const smZ = d * 0.5 + 0.64;
+    const smBody = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.4, 12), hakamaMat);
+    smBody.position.set(smX, 0.68, smZ);
+    const smHead = new THREE.Mesh(new THREE.SphereGeometry(0.26, 14, 12), plasterWhiteMat);
+    smHead.scale.set(1.06, 0.92, 0.95);
+    smHead.position.set(smX, 1.04, smZ);
+    const smHat = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.31, 0.22, 14), plasterWhiteMat);
+    smHat.position.set(smX, 1.28, smZ);
+    const smRim = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.05, 14), bowlRedMat);
+    smRim.position.set(smX, 1.18, smZ);
+    araiya.add(smBody, smHead, smHat, smRim);
+
+    // Dark crimson vertical のぼり flag ('味噌まんじゅう')
+    addNoboriFlag(rg, ax + 5.9, ay, az + 5.1, 0, '#7e2226', '#fff6e8', '#d8b343', '味噌まんじゅう', poleMat, this.flagMeshes, 0.4, this.noboriAtlas, this._noboriEntries);
+
+    // Carved grey granite pillar reading '星宮神社 参道' at SE corner sidewalk (t051115.jpg)
+    const stX = ax + 6.15;
+    const stZ = az + 4.35;
+    const stY = this.terrain.getHeightAt(stX, stZ);
+    const hoshiBase = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.24, 0.46), stoneBaseMat);
+    hoshiBase.position.set(stX, stY + 0.12, stZ);
+    const hoshiPillar = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.72, 0.28), stoneBaseMat);
+    hoshiPillar.position.set(stX, stY + 1.08, stZ);
+    const hoshiTex = createVerticalSignTexture('#9a9892', '#262420', '#66645e', ['星宮神社 参道'], 96, 384);
+    const hoshiMat = this._registerAtlasMat(this.decalAtlas, hoshiTex, '#9a9892', { color: '#ffffff', roughness: 0.8 });
+    const hoshiFace = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 1.48), hoshiMat);
+    hoshiFace.position.set(stX, stY + 1.1, stZ + 0.145);
+    hoshiFace.userData.noShadowCast = true;
+    rg.add(hoshiBase, hoshiPillar, hoshiFace);
+
+    // === Rear 2F kawara annex b.id=2141 (cx=-437.44, cz=274.87, w=11.6, d=12.2) ===
+    const rx = -437.44;
+    const rz = 274.87;
+    const ry = this.terrain.getHeightAt(rx, rz);
+    const annex = new THREE.Group();
+    annex.position.set(rx, ry, rz);
+    annex.rotation.y = 0.0115;
+    const annBody = new THREE.Mesh(new THREE.BoxGeometry(11.6, 5.4, 8.6), darkAgedWallMat);
+    annBody.position.y = 2.7;
+    const annRoof = createGabledRoofMesh(12.2, 9.4, 2.25, kawaraMat, gablePlasterMat);
+    annRoof.position.y = 5.4;
+    annex.add(annBody, annRoof);
+    rg.add(annex);
+
+    this.cityManager.addCustomBoxCollider(ax, az, 5.9, 3.6, araiyaYaw);
+    this.cityManager.addCustomBoxCollider(rx, rz, 5.8, 4.3, 0.0115);
     rg.add(araiya);
-
-    // === 2. Traditional Kura-zukuri ramen corner along Reiheishi Kaido (-64.0, 294.2) ===
-    const kx = -64.0;
-    const kz = 294.2;
-    const ky = this.terrain.getHeightAt(kx, kz);
-    const roadYaw = -Math.atan2(304.5 - 309.8, -137.8 - (-41.6));
-
-    const kura = new THREE.Group();
-    kura.position.set(kx, ky, kz);
-    kura.rotation.y = roadYaw;
-
-    const kBase = new THREE.Mesh(new THREE.BoxGeometry(12.8, 0.58, 7.6), stoneBaseMat);
-    kBase.position.y = 0.29;
-    const lowerWall = new THREE.Mesh(new THREE.BoxGeometry(12.2, 2.9, 7.0), namakoMat);
-    lowerWall.position.y = 2.0;
-    const upperWall = new THREE.Mesh(new THREE.BoxGeometry(12.2, 3.35, 7.0), plasterMat);
-    upperWall.position.y = 5.1;
-    kura.add(kBase, lowerWall, upperWall);
-
-    const lowerEave = new THREE.Mesh(new THREE.BoxGeometry(13.0, 0.26, 1.55), kawaraMat);
-    lowerEave.position.set(0, 3.38, 4.1);
-    lowerEave.rotation.x = 0.28;
-    kura.add(lowerEave);
-
-    const shojiPanel = new THREE.Mesh(new THREE.BoxGeometry(9.8, 2.15, 0.14), shojiMat);
-    shojiPanel.position.set(0, 1.72, 3.52);
-    kura.add(shojiPanel);
-    for (let lx = -4.8; lx <= 4.8; lx += 0.55) {
-      const slat = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.22, 0.22), poleMat);
-      slat.position.set(lx, 1.72, 3.55);
-      kura.add(slat);
-    }
-
-    const norenMat = this._makeLitSignMat('#961e1a', '#fff6e3', '#e8b948', '佐野らーめん', '例幣使街道', 384, 112);
-    const noren = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.78, 0.08), norenMat);
-    noren.position.set(0, 2.75, 4.45);
-    kura.add(noren);
-
-    for (const wx of [-3.3, 0, 3.3]) {
-      const wInner = new THREE.Mesh(new THREE.BoxGeometry(1.45, 1.32, 0.16), shojiMat);
-      wInner.position.set(wx, 5.18, 3.52);
-      kura.add(wInner);
-      for (const sd of [-1, 1]) {
-        const shutter = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.42, 0.14), kuraDarkMat);
-        shutter.position.set(wx + sd * 1.02, 5.18, 3.62);
-        shutter.rotation.y = sd * 0.45;
-        kura.add(shutter);
-      }
-    }
-
-    // Tuck udatsu firewalls cleanly beneath the curved hipped roof eaves (y = 6.55) so no corner pokes through
-    for (const sx of [-6.15, 6.15]) {
-      const udatsu = new THREE.Mesh(new THREE.BoxGeometry(0.5, 2.05, 7.2), plasterMat);
-      udatsu.position.set(sx, 5.05, 0);
-      const udatsuCap = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.28, 7.5), kawaraMat);
-      udatsuCap.position.set(sx, 6.14, 0);
-      kura.add(udatsu, udatsuCap);
-    }
-
-    const kuraRoofGeom = createCurvedJapaneseRoofGeometry(14.4, 9.6, 2.85, 0.1, 12, 8);
-    const kuraRoof = new THREE.Mesh(kuraRoofGeom, kawaraMat);
-    kuraRoof.position.y = 6.55;
-    kura.add(kuraRoof);
-    addRafterEaves(kura, 13.4, 8.6, 6.48, poleMat, 0.85);
-
-    const kRidge = new THREE.Mesh(new THREE.BoxGeometry(7.8, 0.42, 0.44), kawaraMat);
-    kRidge.position.y = 9.48;
-    kura.add(kRidge);
-    for (const rx of [-3.95, 3.95]) {
-      const oni = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.72, 0.56), kuraDarkMat);
-      oni.position.set(rx, 9.62, 0);
-      kura.add(oni);
-    }
-
-    this.cityManager.addCustomBoxCollider(kx, kz, 6.4, 3.8, roadYaw);
-    rg.add(kura);
-
-    // Overhead Welcome Archway spanning Reiheishi Kaido at (-50.0, 309.3)
-    const archX = -50.0;
-    const archZ = 309.3;
-    const archY = this.terrain.getHeightAt(archX, archZ);
-    const archBannerMat = this._makeLitSignMat('#8c1d18', '#fff8e7', '#f1c24b', '佐野らーめん・歴史街道', '日光例幣使街道 県道67号', 512, 160);
-
-    for (const side of [-1, 1]) {
-      const pz = archZ + side * 5.2;
-      const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.65, 0.75), stoneBaseMat);
-      plinth.position.set(archX, archY + 0.32, pz);
-      const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 5.8, 12), poleMat);
-      pillar.position.set(archX, archY + 3.05, pz);
-      const brace = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.35, 0.16), poleMat);
-      brace.position.set(archX, archY + 4.35, pz - side * 0.55);
-      brace.rotation.x = side * 0.72;
-      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), goldMat);
-      cap.position.set(archX, archY + 6.05, pz);
-      rg.add(plinth, pillar, brace, cap);
-    }
-    const bannerBox = new THREE.Mesh(new THREE.BoxGeometry(0.46, 1.56, 10.6), archBannerMat);
-    bannerBox.position.set(archX, archY + 5.05, archZ);
-    const bannerRoof = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.22, 11.4), kawaraMat);
-    bannerRoof.position.set(archX, archY + 5.95, archZ);
-    rg.add(bannerBox, bannerRoof);
-
-    // Festive swaying red & amber chouchin lanterns along 例幣使街道 sidewalk
-    const makeChouchinTex = (bg, stripe, kanji) => {
-      const c = document.createElement('canvas');
-      c.width = 128; c.height = 128;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, 128, 128);
-      ctx.strokeStyle = stripe; ctx.globalAlpha = 0.25; ctx.lineWidth = 2;
-      for (let y = 10; y < 128; y += 11) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(128, y); ctx.stroke(); }
-      ctx.globalAlpha = 1.0; ctx.fillStyle = '#fff8ea';
-      ctx.font = '900 28px "Noto Sans JP", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      for (const cx of [32, 96]) {
-        for (let i = 0; i < kanji.length; i++) ctx.fillText(kanji[i], cx, 46 + i * 34, 42);
-      }
-      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
-    };
-    const redChouchinTex = makeChouchinTex('#c9261d', '#3e0e0c', '佐野');
-    const amberChouchinTex = makeChouchinTex('#f2a230', '#5a2e0a', '拉麺');
-    const redLanternMat = new THREE.MeshStandardMaterial({ map: redChouchinTex, emissiveMap: redChouchinTex, emissive: new THREE.Color('#ff5a2a'), emissiveIntensity: 0.35, roughness: 0.4 });
-    const amberLanternMat = new THREE.MeshStandardMaterial({ map: amberChouchinTex, emissiveMap: amberChouchinTex, emissive: new THREE.Color('#ffab38'), emissiveIntensity: 0.35, roughness: 0.4 });
-    this.emissiveMaterials.push({ mat: redLanternMat, day: 0.22, night: 1.55 });
-    this.emissiveMaterials.push({ mat: amberLanternMat, day: 0.22, night: 1.65 });
-
-    const lanternSpots = [[-57, 304.2], [-57, 313.8], [-71, 303.5], [-71, 313.1], [-86, 302.7], [-86, 312.3], [-101, 302.0], [-101, 311.6]];
-    const lanternEntries = [];
-    let redIdx = 0;
-    let amberIdx = 0;
-    lanternSpots.forEach(([lx, lz], idx) => {
-      const ly = this.terrain.getHeightAt(lx, lz);
-      const armDir = idx % 2 === 0 ? 1 : -1;
-      const postBase = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.17, 0.35, 8), stoneBaseMat);
-      postBase.position.set(lx, ly + 0.17, lz);
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 3.65, 8), poleMat);
-      post.position.set(lx, ly + 1.85, lz);
-      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.56), poleMat);
-      arm.position.set(lx, ly + 3.55, lz + armDir * 0.24);
-      rg.add(postBase, post, arm);
-
-      const isRed = idx % 2 === 0;
-      lanternEntries.push({
-        x: lx,
-        y: ly + 3.52,
-        z: lz + armDir * 0.45,
-        phase: idx * 0.9,
-        isRed,
-        subIdx: isRed ? redIdx++ : amberIdx++,
-      });
-    });
-
-    const bulbGeom = new THREE.SphereGeometry(0.3, 12, 10);
-    bulbGeom.scale(1.0, 1.32, 1.0);
-    bulbGeom.translate(0, -0.45, 0);
-
-    const topCapGeom = new THREE.CylinderGeometry(0.14, 0.17, 0.08, 10);
-    topCapGeom.translate(0, -0.04, 0);
-    const botCapGeom = new THREE.CylinderGeometry(0.16, 0.13, 0.08, 10);
-    botCapGeom.translate(0, -0.87, 0);
-    const capPairGeom = mergeGeometries([topCapGeom, botCapGeom], false);
-    topCapGeom.dispose();
-    botCapGeom.dispose();
-
-    const capsMesh = new THREE.InstancedMesh(capPairGeom, kuraDarkMat, lanternEntries.length);
-    capsMesh.userData.dynamic = true;
-    capsMesh.frustumCulled = false;
-    const redMesh = new THREE.InstancedMesh(bulbGeom, redLanternMat, redIdx);
-    redMesh.userData.noShadowCast = true;
-    redMesh.userData.dynamic = true;
-    redMesh.frustumCulled = false;
-    const amberMesh = new THREE.InstancedMesh(bulbGeom, amberLanternMat, amberIdx);
-    amberMesh.userData.noShadowCast = true;
-    amberMesh.userData.dynamic = true;
-    amberMesh.frustumCulled = false;
-
-    const initMat = new THREE.Matrix4();
-    lanternEntries.forEach((e, i) => {
-      initMat.makeTranslation(e.x, e.y, e.z);
-      capsMesh.setMatrixAt(i, initMat);
-      if (e.isRed) redMesh.setMatrixAt(e.subIdx, initMat);
-      else amberMesh.setMatrixAt(e.subIdx, initMat);
-    });
-    capsMesh.instanceMatrix.needsUpdate = true;
-    redMesh.instanceMatrix.needsUpdate = true;
-    amberMesh.instanceMatrix.needsUpdate = true;
-
-    rg.add(capsMesh, redMesh, amberMesh);
-    this._lanternInstances = { parent: rg, capsMesh, redMesh, amberMesh, entries: lanternEntries };
-
     this.group.add(rg);
+  }
+
+  _buildOhashiBridge() {
+    // 大橋（秋山川）: spans (-838.63, 264.96) west to (-796.65, 270.60) east (t051216.jpg, t051217.jpg)
+    const br = new THREE.Group();
+    br.name = 'OhashiBridge';
+
+    const wx = -838.63;
+    const wz = 264.96;
+    const ex = -796.65;
+    const ez = 270.60;
+    const cx = 0.5 * (wx + ex);
+    const cz = 0.5 * (wz + ez);
+    const span = Math.hypot(ex - wx, ez - wz); // ~42.36m
+    const yaw = -Math.atan2(ez - wz, ex - wx); // ~ -0.1335 rad
+    const deckY = Math.max(this.terrain.getHeightAt(wx, wz), this.terrain.getHeightAt(ex, ez)) + 0.14;
+
+    const grp = new THREE.Group();
+    grp.position.set(cx, deckY, cz);
+    grp.rotation.y = yaw;
+
+    const concreteMat = new THREE.MeshStandardMaterial({
+      color: '#b4b2ac',
+      roughness: 0.84,
+      normalMap: this.texPaverNor,
+      normalScale: new THREE.Vector2(0.42, 0.42),
+    });
+    const pierDarkMat = new THREE.MeshStandardMaterial({ color: '#82817c', roughness: 0.88 });
+    const tealSteelMat = new THREE.MeshStandardMaterial({ color: '#4b7c84', roughness: 0.48, metalness: 0.42 });
+    const verdigrisLanternMat = new THREE.MeshStandardMaterial({ color: '#6d8e92', roughness: 0.45, metalness: 0.38 });
+    const rustTrimMat = new THREE.MeshStandardMaterial({ color: '#9e4a38', roughness: 0.65, metalness: 0.25 });
+    const pedDeckMat = new THREE.MeshStandardMaterial({
+      color: '#8c423c',
+      roughness: 0.86,
+      normalMap: this.texAsphaltNor,
+      normalScale: new THREE.Vector2(0.3, 0.3),
+    });
+    const glassGlowMat = new THREE.MeshStandardMaterial({
+      color: '#e8efd9',
+      emissive: new THREE.Color('#ffda92'),
+      emissiveIntensity: 0.18,
+      roughness: 0.28,
+    });
+    this.emissiveMaterials.push({ mat: glassGlowMat, day: 0.08, night: 1.35 });
+
+    // Art Deco reinforced concrete parapet walls with vertical cutout balustrade slots on North (-6.5) and South (+6.5)
+    for (const sz of [-6.5, 6.5]) {
+      const curb = new THREE.Mesh(new THREE.BoxGeometry(span, 0.32, 0.46), concreteMat);
+      curb.position.set(0, 0.16, sz);
+      const topRailCap = new THREE.Mesh(new THREE.BoxGeometry(span, 0.2, 0.46), concreteMat);
+      topRailCap.position.set(0, 0.98, sz);
+      const topTube = new THREE.Mesh(new THREE.BoxGeometry(span, 0.08, 0.12), tealSteelMat);
+      topTube.position.set(0, 1.18, sz);
+      grp.add(curb, topRailCap, topTube);
+
+      for (let bx = -span * 0.5 + 2.2; bx <= span * 0.5 - 2.2; bx += 1.05) {
+        const bal = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.62, 0.32), concreteMat);
+        bal.position.set(bx, 0.58, sz);
+        grp.add(bal);
+      }
+
+      // 4 heavy fluted concrete end piers (親柱) with bronze '秋山川' plaque & verdigris cylindrical steel lantern caps
+      const plaqueTex = createVerticalSignTexture('#383129', '#d2bc88', '#685940', ['秋山川'], 64, 192);
+      const plaqueMat = this._registerAtlasMat(this.decalAtlas, plaqueTex, '#383129', { color: '#ffffff', roughness: 0.42, metalness: 0.55 });
+      for (const sx of [-1, 1]) {
+        const px = sx * (span * 0.5 - 0.7);
+        const pylon = new THREE.Mesh(new THREE.BoxGeometry(1.15, 2.15, 1.15), concreteMat);
+        pylon.position.set(px, 1.07, sz);
+        const pylonCap = new THREE.Mesh(new THREE.BoxGeometry(1.28, 0.22, 1.28), concreteMat);
+        pylonCap.position.set(px, 2.22, sz);
+        grp.add(pylon, pylonCap);
+
+        // Fluted vertical ribs on outer end faces
+        for (const rOff of [-0.36, -0.12, 0.12, 0.36]) {
+          const rib = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.85, 1.2), concreteMat);
+          rib.position.set(px + sx * 0.02, 1.65, sz + rOff * 0.85);
+          grp.add(rib);
+        }
+
+        const plaque = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.72), plaqueMat);
+        plaque.rotation.y = sx > 0 ? Math.PI * 0.5 : -Math.PI * 0.5;
+        plaque.position.set(px + sx * 0.59, 1.05, sz);
+        plaque.userData.noShadowCast = true;
+        grp.add(plaque);
+
+        // Verdigris cylindrical steel lantern cap with lattice glass windows
+        const lBase = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.34, 0.55, 12), verdigrisLanternMat);
+        lBase.position.set(px, 2.6, sz);
+        const lGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.29, 0.62, 12), glassGlowMat);
+        lGlass.position.set(px, 3.16, sz);
+        lGlass.userData.noShadowCast = true;
+        const lTop = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.14, 12), verdigrisLanternMat);
+        lTop.position.set(px, 3.54, sz);
+        grp.add(lBase, lGlass, lTop);
+      }
+    }
+
+    // Separate parallel steel truss-girder pedestrian footbridge immediately on SOUTH side (z=+8.3m)
+    const pedZ = 8.3;
+    const pedDeck = new THREE.Mesh(new THREE.BoxGeometry(span + 0.6, 0.26, 2.5), pedDeckMat);
+    pedDeck.position.set(0, 0.02, pedZ);
+    const pedGirder = new THREE.Mesh(new THREE.BoxGeometry(span + 0.6, 0.58, 0.22), tealSteelMat);
+    pedGirder.position.set(0, -0.32, pedZ + 1.18);
+    const pedRustTrim = new THREE.Mesh(new THREE.BoxGeometry(span + 0.6, 0.16, 2.62), rustTrimMat);
+    pedRustTrim.position.set(0, 0.18, pedZ);
+    grp.add(pedDeck, pedGirder, pedRustTrim);
+
+    for (const rz of [pedZ - 1.18, pedZ + 1.18]) {
+      const topR = new THREE.Mesh(new THREE.BoxGeometry(span + 0.6, 0.1, 0.1), tealSteelMat);
+      topR.position.set(0, 1.24, rz);
+      const botR = new THREE.Mesh(new THREE.BoxGeometry(span + 0.6, 0.08, 0.08), tealSteelMat);
+      botR.position.set(0, 0.38, rz);
+      grp.add(topR, botR);
+      for (let px = -span * 0.5; px <= span * 0.5; px += 2.65) {
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.05, 0.1), tealSteelMat);
+        post.position.set(px, 0.72, rz);
+        grp.add(post);
+      }
+      for (let px = -span * 0.5 + 0.5; px <= span * 0.5 - 0.5; px += 0.52) {
+        const picket = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.84, 0.03), tealSteelMat);
+        picket.position.set(px, 0.8, rz);
+        grp.add(picket);
+      }
+    }
+
+    // 4 cylindrical concrete river piers standing beneath bridge + concrete energy-dissipating riverbed blocks
+    for (const px of [-13.5, -4.5, 4.5, 13.5]) {
+      const pierCap = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.8, 17.2), pierDarkMat);
+      pierCap.position.set(px, -0.58, 1.1);
+      grp.add(pierCap);
+      for (const pz of [-4.2, 2.2, 8.1]) {
+        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.82, 4.8, 12), pierDarkMat);
+        col.position.set(px, -3.2, pz);
+        grp.add(col);
+      }
+    }
+    for (let bx = -15; bx <= 15; bx += 3.2) {
+      for (const bz of [-8.8, -11.4, 11.2, 13.8]) {
+        const blk = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.9, 1.15), pierDarkMat);
+        blk.position.set(bx, -5.0, bz);
+        grp.add(blk);
+      }
+    }
+
+    br.add(grp);
+    this.group.add(br);
   }
 
   _buildSanoChurch() {
@@ -3030,282 +4072,916 @@ export class SanoLandmarks {
     const tg = new THREE.Group();
     tg.name = 'SanoYakuyokeDaishiAndBussankan';
 
-    // Photo-verified palette from pois_daishi_castle.json (lifted warm keyaki/hinoki so rafters show 3D woodwork)
-    const espressoWoodMat = new THREE.MeshStandardMaterial({
-      color: '#5c4636',
-      roughness: 0.72,
-      emissive: new THREE.Color('#160f0a'),
-      emissiveIntensity: 0.35,
+    // Shared photo-verified materials (reused across all temple halls to keep draw calls minimal)
+    const keyakiDarkMat = new THREE.MeshStandardMaterial({
+      color: '#2e241d',
+      roughness: 0.76,
+      emissive: new THREE.Color('#0f0a06'),
+      emissiveIntensity: 0.25,
       normalMap: this.texBarkNor,
       normalScale: new THREE.Vector2(0.45, 0.45),
     });
+    const espressoWoodMat = new THREE.MeshStandardMaterial({
+      color: '#3b281c',
+      roughness: 0.72,
+      normalMap: this.texBarkNor,
+      normalScale: new THREE.Vector2(0.42, 0.42),
+    });
     const vermilionMat = new THREE.MeshStandardMaterial({
-      color: '#9a1e18',
+      color: '#92211b',
       roughness: 0.44,
       metalness: 0.08,
       normalMap: this.texBarkNor,
       normalScale: new THREE.Vector2(0.22, 0.22),
     });
+    const fenceVermilionMat = new THREE.MeshStandardMaterial({ color: '#be1f1c', roughness: 0.48 });
     const plasterMat = new THREE.MeshStandardMaterial({
-      color: '#ebe8e0',
+      color: '#eeece7',
       roughness: 0.8,
       normalMap: this.texFacadeNor,
-      normalScale: new THREE.Vector2(0.32, 0.32),
+      normalScale: new THREE.Vector2(0.3, 0.3),
     });
     const stoneBaseMat = new THREE.MeshStandardMaterial({
-      color: '#8e8c86',
+      color: '#94938d',
       roughness: 0.86,
       normalMap: this.texPaverNor,
-      normalScale: new THREE.Vector2(0.58, 0.58),
+      normalScale: new THREE.Vector2(0.55, 0.55),
       roughnessMap: this.texPaverRough,
     });
+    const graniteLightMat = new THREE.MeshStandardMaterial({
+      color: '#c6c5be',
+      roughness: 0.78,
+      normalMap: this.texPaverNor,
+      normalScale: new THREE.Vector2(0.4, 0.4),
+    });
+    const boulderDarkMat = new THREE.MeshStandardMaterial({ color: '#4a4b49', roughness: 0.92 });
     const kawaraCharcoalMat = new THREE.MeshStandardMaterial({
       map: this.texKawaraCharcoal,
       metalness: 0.28,
-      roughness: 0.46,
+      roughness: 0.44,
       side: THREE.DoubleSide,
     });
     const verdigrisMat = new THREE.MeshStandardMaterial({
       map: this.texVerdigris,
       metalness: 0.36,
-      roughness: 0.52,
+      roughness: 0.5,
       side: THREE.DoubleSide,
     });
-    const verdigrisSoftMat = new THREE.MeshStandardMaterial({
+    const verdigrisMintMat = new THREE.MeshStandardMaterial({
       map: this.texVerdigrisSoft,
       metalness: 0.32,
-      roughness: 0.56,
+      roughness: 0.48,
       side: THREE.DoubleSide,
     });
     const goldMat = new THREE.MeshStandardMaterial({
-      color: '#d8b343',
+      color: '#e0bc46',
       metalness: 0.9,
       roughness: 0.18,
       emissive: new THREE.Color('#6a4508'),
-      emissiveIntensity: 0.14,
+      emissiveIntensity: 0.12,
     });
     const bellGoldMat = new THREE.MeshStandardMaterial({
-      color: '#c9a02a',
+      color: '#d6b042',
       metalness: 0.92,
       roughness: 0.16,
       emissive: new THREE.Color('#7a5206'),
-      emissiveIntensity: 0.18,
+      emissiveIntensity: 0.16,
     });
+    const darkIronMat = new THREE.MeshStandardMaterial({ color: '#2b2d30', metalness: 0.65, roughness: 0.38 });
+    const poleMat = new THREE.MeshStandardMaterial({ color: '#d8dde2', metalness: 0.68, roughness: 0.32 });
+    const yellowBarrierMat = new THREE.MeshStandardMaterial({ color: '#e2b82a', roughness: 0.48, metalness: 0.22 });
+    const polyCanopyMat = new THREE.MeshStandardMaterial({
+      color: '#e4e8ea',
+      roughness: 0.36,
+      metalness: 0.1,
+      transparent: true,
+      opacity: 0.62,
+      side: THREE.DoubleSide,
+    });
+    const foliageMat = new THREE.MeshStandardMaterial({ color: '#274624', roughness: 0.9 });
+    const foliageMidMat = new THREE.MeshStandardMaterial({ color: '#35592e', roughness: 0.88 });
+    const foliageLightMat = new THREE.MeshStandardMaterial({ color: '#456b35', roughness: 0.86 });
+    const azaleaBlossomMat = new THREE.MeshStandardMaterial({ color: '#cf5e82', roughness: 0.82 });
+    const azaleaBlossomSoftMat = new THREE.MeshStandardMaterial({ color: '#e287a4', roughness: 0.8 });
+    const hondoKawaraMat = new THREE.MeshStandardMaterial({
+      map: this.texHondoKawara,
+      metalness: 0.36,
+      roughness: 0.38,
+      side: THREE.DoubleSide,
+    });
+    const sandoGraniteMat = new THREE.MeshStandardMaterial({
+      map: this.texGraniteFlagstone,
+      roughness: 0.8,
+      metalness: 0.04,
+      normalMap: this.texPaverNorFine,
+      normalScale: new THREE.Vector2(0.26, 0.26),
+    });
+    const sandoCurbMat = new THREE.MeshStandardMaterial({ color: '#8a8d87', roughness: 0.82 });
+    const sanctuaryDarkMat = new THREE.MeshStandardMaterial({ color: '#1b130e', roughness: 0.92 });
+    const altarGlowMat = new THREE.MeshStandardMaterial({
+      color: '#f5cf6e',
+      emissive: new THREE.Color('#ffaa38'),
+      emissiveIntensity: 0.72,
+      roughness: 0.32,
+      metalness: 0.55,
+    });
+    this.emissiveMaterials.push({ mat: altarGlowMat, day: 0.65, night: 1.85 });
+    const bambooMat = new THREE.MeshStandardMaterial({ color: '#b79a5e', roughness: 0.82 });
+    const hempRopeMat = new THREE.MeshStandardMaterial({ color: '#c4b18a', roughness: 0.9 });
+    const postboxRedMat = new THREE.MeshStandardMaterial({ color: '#cc2922', roughness: 0.4, metalness: 0.25 });
+
     const aoiMedallionTex = createAoiMonMedallionTexture(256);
     const aoiMedallionMat = this._registerAtlasMat(this.decalAtlas, aoiMedallionTex, '#2d3136', { color: '#ffffff', roughness: 0.32, metalness: 0.55 });
-    const aoiMakuTex = createAoiMakuTexture(512, 128);
-    const aoiMakuMat = this._registerAtlasMat(this.decalAtlas, aoiMakuTex, '#f2eee4', { color: '#ffffff', roughness: 0.72, side: THREE.FrontSide });
-    const poleMat = new THREE.MeshStandardMaterial({ color: '#d8dde2', metalness: 0.65, roughness: 0.35 });
-    this.emissiveMaterials.push({ mat: goldMat, day: 0.1, night: 0.52 });
-    this.emissiveMaterials.push({ mat: bellGoldMat, day: 0.12, night: 0.65 });
+    const partedMakuTex = createPartedMakuTexture(1024, 256);
+    const partedMakuMat = new THREE.MeshStandardMaterial({
+      map: partedMakuTex,
+      alphaTest: 0.5,
+      roughness: 0.78,
+      side: THREE.DoubleSide,
+    });
+    this.emissiveMaterials.push({ mat: goldMat, day: 0.12, night: 0.5 });
+    this.emissiveMaterials.push({ mat: bellGoldMat, day: 0.14, night: 0.65 });
 
-    // Granite ishidatami approach walkway connecting 大師通り through 山門 into central courtyard
-    const path1Y = this.terrain.getHeightAt(-630.5, 560.0);
-    const path1 = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.12, 54.0), stoneBaseMat);
-    path1.position.set(-630.5, path1Y + 0.05, 558.0);
-    path1.userData.noShadowCast = true;
-    const path2 = new THREE.Mesh(new THREE.BoxGeometry(48.0, 0.12, 8.6), stoneBaseMat);
-    path2.position.set(-654.0, this.terrain.getHeightAt(-654.0, 589.7) + 0.05, 589.7);
-    path2.userData.noShadowCast = true;
-    tg.add(path1, path2);
+    // Helper: gold-tipped circular 軒丸瓦 eave tiles & rectangular 垂木鼻 rafter ends along eaves
+    const addGoldEaveTips = (parent, width, depth, yPos, spacing = 0.52, includeSides = false) => {
+      const tileG = new THREE.CylinderGeometry(0.085, 0.085, 0.06, 8);
+      tileG.rotateX(Math.PI * 0.5);
+      const rafterG = new THREE.BoxGeometry(0.075, 0.075, 0.06);
+      const countX = Math.max(4, Math.floor(width / spacing));
+      for (let i = 0; i <= countX; i++) {
+        const x = -width * 0.5 + (i / countX) * width;
+        for (const s of [-1, 1]) {
+          const t = new THREE.Mesh(tileG, goldMat);
+          t.position.set(x, yPos + 0.14, s * (depth * 0.5 + 0.02));
+          const r = new THREE.Mesh(rafterG, goldMat);
+          r.position.set(x, yPos - 0.16, s * (depth * 0.5 - 0.12));
+          parent.add(t, r);
+        }
+      }
+      if (includeSides) {
+        const tileGS = tileG.clone();
+        tileGS.rotateY(Math.PI * 0.5);
+        const countZ = Math.max(4, Math.floor(depth / spacing));
+        for (let i = 0; i <= countZ; i++) {
+          const z = -depth * 0.5 + (i / countZ) * depth;
+          for (const s of [-1, 1]) {
+            const t = new THREE.Mesh(tileGS, goldMat);
+            t.position.set(s * (width * 0.5 + 0.02), yPos + 0.14, z);
+            parent.add(t);
+          }
+        }
+      }
+    };
 
-    // === 1. 山門 (OSM way/450070902: -630.54, 534.73, facing North onto 大師通り) ===
+    // Helper: organic multi-cluster Japanese black pine (黒松 niwaki) w/ gnarled multi-segment trunk & layered needle pads
+    const addNiwakiPine = (parent, x, y, z, scale = 1.0, yawSeed = 0) => {
+      const tree = new THREE.Group();
+      tree.position.set(x, y, z);
+      tree.rotation.y = yawSeed;
+      const gMats = [foliageMat, foliageMidMat, foliageLightMat];
+      // Gnarled 3-segment curved trunk
+      const tSegs = [
+        [0.0, 0.55, 0.0, 0.22, 0.17, 1.25, 0.0, 0.24],
+        [0.18, 1.55, 0.06, 0.17, 0.13, 1.1, 0.08, -0.34],
+        [-0.08, 2.48, 0.02, 0.13, 0.09, 1.0, -0.06, 0.28],
+      ];
+      for (const [sx, sy, sz, rb, rt, len, rx, rz] of tSegs) {
+        const seg = new THREE.Mesh(new THREE.CylinderGeometry(rt * scale, rb * scale, len * scale, 7), keyakiDarkMat);
+        seg.position.set(sx * scale, sy * scale, sz * scale);
+        seg.rotation.set(rx, 0, rz);
+        tree.add(seg);
+      }
+      // Spreading angular branches + overlapping irregular foliage tuft clusters per pad
+      const padDefs = [
+        [-0.95, 1.82, 0.42, 0.72, 0.14, 0.65],
+        [0.98, 2.15, -0.28, 0.78, -0.1, 0.68],
+        [-0.38, 2.65, -0.62, 0.68, 0.12, 0.6],
+        [0.32, 3.08, 0.26, 0.76, -0.05, 0.68],
+        [0.0, 3.45, -0.08, 0.64, 0.0, 0.58],
+      ];
+      padDefs.forEach(([px, py, pz, pr], pi) => {
+        const brLen = Math.hypot(px, py * 0.25, pz) * scale;
+        const br = new THREE.Mesh(new THREE.CylinderGeometry(0.045 * scale, 0.085 * scale, brLen, 6), keyakiDarkMat);
+        br.position.set(px * 0.48 * scale, (py - 0.25) * scale, pz * 0.48 * scale);
+        br.rotation.set(pz * 0.75, 0, -px * 0.85);
+        tree.add(br);
+        // Cluster 5 irregular flat needle tufts per pad (organic silhouette, zero pancake spheres!)
+        for (let ti = 0; ti < 5; ti++) {
+          const ang = ti * 1.256 + pi * 0.9;
+          const dist = (ti === 0 ? 0.0 : pr * 0.42) * scale;
+          const tr = (ti === 0 ? pr * 0.58 : pr * (0.36 + ((ti + pi) % 3) * 0.06)) * scale;
+          const tuft = new THREE.Mesh(
+            new THREE.IcosahedronGeometry(tr, 0),
+            gMats[(ti + pi) % gMats.length]
+          );
+          tuft.scale.set(1.25 + (ti % 2) * 0.2, 0.34 + (ti % 3) * 0.06, 1.05 + ((ti + 1) % 2) * 0.22);
+          tuft.position.set(
+            px * scale + Math.cos(ang) * dist,
+            py * scale + (ti === 0 ? 0.08 : -0.02 + (ti % 2) * 0.09) * scale,
+            pz * scale + Math.sin(ang) * dist
+          );
+          tuft.rotation.set(((ti % 3) - 1) * 0.12, ang, (((ti + pi) % 3) - 1) * 0.1);
+          tree.add(tuft);
+        }
+      });
+      parent.add(tree);
+    };
+
+    // Helper: lush deep-green clipped azalea & boxwood hedge bank w/ delicate natural pink blossom sprigs behind rope border
+    const addClippedAzaleaBank = (parent, xStart, xEnd, zEdge, sideSign = -1) => {
+      const gMats = [foliageMat, foliageMidMat, foliageLightMat];
+      const len = Math.abs(xEnd - xStart);
+      const xMin = Math.min(xStart, xEnd);
+      const steps = Math.max(4, Math.floor(len / 1.15));
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const px = xMin + t * len;
+        const pz = zEdge + sideSign * (1.05 + Math.sin(i * 2.1) * 0.18);
+        const py = this.terrain.getHeightAt(px, pz);
+        // Layered rounded boxwood/azalea base mound (3 natural greens)
+        for (let tier = 0; tier < 3; tier++) {
+          const rad = (0.86 - tier * 0.16) + Math.abs(Math.sin(i * 3.7 + tier * 1.9)) * 0.2;
+          const m = new THREE.Mesh(
+            new THREE.IcosahedronGeometry(rad, 1),
+            gMats[(i + tier) % gMats.length]
+          );
+          m.scale.set(1.22, 0.56 + tier * 0.08, 1.05);
+          m.position.set(
+            px + (tier - 1) * 0.28,
+            py + 0.34 + tier * 0.22 + (tier === 2 ? Math.abs(Math.sin(i * 1.7)) * 0.16 : 0),
+            pz + sideSign * (tier * 0.42 + (i % 2) * 0.12)
+          );
+          m.rotation.set(tier * 0.18, i * 1.1, 0.12 * (tier - 1));
+          parent.add(m);
+        }
+        // Subtle natural scattered small pink blossom sprigs tucked across the sunlit green face (Soushuuji_001.jpg!)
+        const sprigCount = (i % 2 === 0) ? 5 : 4;
+        for (let b = 0; b < sprigCount; b++) {
+          const hash = Math.sin(i * 17.3 + b * 41.7);
+          const br = 0.1 + Math.abs(Math.cos(i * 7.1 + b * 11.3)) * 0.08;
+          const sprig = new THREE.Mesh(
+            new THREE.IcosahedronGeometry(br, 0),
+            (i + b) % 2 === 0 ? azaleaBlossomMat : azaleaBlossomSoftMat
+          );
+          sprig.scale.set(1.15, 0.72, 1.0);
+          sprig.position.set(
+            px + hash * 0.62,
+            py + 0.42 + ((b % 3) * 0.22) + Math.abs(hash) * 0.14,
+            pz - sideSign * (0.38 + (b % 2) * 0.24)
+          );
+          sprig.userData.noShadowCast = true;
+          parent.add(sprig);
+        }
+      }
+      // Low cedar post-and-double-hemp-rope border hugging the sando curb edge
+      const postCount = Math.max(3, Math.floor(len / 2.2));
+      for (let p = 0; p <= postCount; p++) {
+        const px = xMin + (p / postCount) * len;
+        const py = this.terrain.getHeightAt(px, zEdge);
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.86, 6), espressoWoodMat);
+        post.position.set(px, py + 0.46, zEdge);
+        parent.add(post);
+        if (p < postCount) {
+          const nx = xMin + ((p + 1) / postCount) * len;
+          const ny = this.terrain.getHeightAt(nx, zEdge);
+          const segLen = Math.hypot(nx - px, ny - py);
+          const slopeAng = Math.atan2(ny - py, nx - px);
+          for (const ry of [0.46, 0.76]) {
+            const rope = new THREE.Mesh(new THREE.BoxGeometry(segLen, 0.032, 0.032), hempRopeMat);
+            rope.position.set((px + nx) * 0.5, (py + ny) * 0.5 + ry, zEdge);
+            rope.rotation.z = slopeAng;
+            rope.userData.noShadowCast = true;
+            parent.add(rope);
+          }
+        }
+      }
+    };
+
+    // Shared alpha-cutout botanical zelkova/camphor leaf-sprig texture for temple & Bussankan trees (1 shared draw call)
+    const leafCanvas = document.createElement('canvas');
+    leafCanvas.width = 256;
+    leafCanvas.height = 256;
+    const lctx = leafCanvas.getContext('2d');
+    if (lctx) {
+      lctx.clearRect(0, 0, 256, 256);
+      lctx.strokeStyle = '#3b2f24';
+      lctx.lineCap = 'round';
+      const twig = (x0, y0, x1, y1, w) => {
+        lctx.lineWidth = w;
+        lctx.beginPath();
+        lctx.moveTo(x0, y0);
+        lctx.quadraticCurveTo((x0 + x1) * 0.5, (y0 + y1) * 0.5 - 8, x1, y1);
+        lctx.stroke();
+      };
+      twig(128, 244, 128, 38, 4.5);
+      twig(128, 190, 48, 108, 3.0);
+      twig(128, 178, 208, 98, 3.0);
+      twig(128, 126, 60, 56, 2.4);
+      twig(128, 118, 196, 52, 2.4);
+      const greens = ['#23361b', '#2d4422', '#38522a', '#446133', '#52703c', '#5f7d45', '#314925'];
+      for (let i = 0; i < 165; i++) {
+        const s1 = Math.sin(i * 12.9898) * 43758.5453;
+        const r1 = s1 - Math.floor(s1);
+        const s2 = Math.sin(i * 78.233 + 1.7) * 29431.13;
+        const r2 = s2 - Math.floor(s2);
+        const s3 = Math.sin(i * 39.41 + 3.1) * 19387.71;
+        const r3 = s3 - Math.floor(s3);
+        const ang = r1 * Math.PI * 2;
+        const dist = Math.pow(r2, 0.62) * 96;
+        const lx = 128 + Math.cos(ang) * dist;
+        const ly = 126 + Math.sin(ang) * dist * 0.92;
+        lctx.save();
+        lctx.translate(lx, ly);
+        lctx.rotate(ang + (r3 - 0.5) * 1.2);
+        lctx.fillStyle = greens[i % greens.length];
+        lctx.beginPath();
+        lctx.ellipse(0, 0, 12 + r3 * 7, 6 + r1 * 3.5, 0, 0, Math.PI * 2);
+        lctx.fill();
+        lctx.restore();
+      }
+    }
+    const templeLeafTex = new THREE.CanvasTexture(leafCanvas);
+    templeLeafTex.colorSpace = THREE.SRGBColorSpace;
+    templeLeafTex.anisotropy = 4;
+    const templeLeafCardMat = new THREE.MeshStandardMaterial({
+      map: templeLeafTex,
+      alphaTest: 0.42,
+      roughness: 0.84,
+      metalness: 0.01,
+      side: THREE.DoubleSide,
+    });
+
+    // Helper: tall mature zelkova/ginkgo shade tree framing temple approach (Soushuuji_001.jpg)
+    const addMatureShadeTree = (parent, x, z, height = 10.6, yawSeed = 0) => {
+      const y = this.terrain.getHeightAt(x, z);
+      const tree = new THREE.Group();
+      tree.position.set(x, y, z);
+      tree.rotation.y = yawSeed;
+      // Flared base root collar + tall straight sturdy trunk
+      const root = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.56, 1.4, 8), keyakiDarkMat);
+      root.position.y = 0.65;
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.39, height * 0.58, 9), keyakiDarkMat);
+      trunk.position.y = height * 0.31;
+      tree.add(root, trunk);
+      // 4 spreading primary boughs reaching high so sightlines stay open to 本堂!
+      const boughs = [
+        [1.9, height * 0.66, 0.8, 0.14],
+        [-1.7, height * 0.7, -0.9, 0.13],
+        [0.6, height * 0.74, -1.8, 0.12],
+        [-0.9, height * 0.72, 1.6, 0.12],
+      ];
+      boughs.forEach(([bx, by, bz, br], bi) => {
+        const bLen = Math.hypot(bx, by - height * 0.5, bz);
+        const limb = new THREE.Mesh(new THREE.CylinderGeometry(br * 0.55, br, bLen, 7), keyakiDarkMat);
+        limb.position.set(bx * 0.5, (by + height * 0.5) * 0.5, bz * 0.5);
+        limb.rotation.set(bz * 0.32, 0, -bx * 0.32);
+        tree.add(limb);
+        for (let ci = 0; ci < 9; ci++) {
+          const ang = ci * 0.98 + bi * 1.15;
+          const cardSize = 2.05 + ((ci + bi) % 3) * 0.38;
+          const d = ci === 0 ? 0.15 : 0.85 + (ci % 3) * 0.52;
+          const px = bx + Math.cos(ang) * d;
+          const py = by + 0.45 + (ci % 4) * 0.46;
+          const pz = bz + Math.sin(ang) * d;
+          for (const cross of [0, Math.PI * 0.48]) {
+            const card = new THREE.Mesh(new THREE.PlaneGeometry(cardSize, cardSize), templeLeafCardMat);
+            card.position.set(px, py, pz);
+            card.rotation.set((ci % 3 - 1) * 0.28, ang + cross, ((bi + ci) % 3 - 1) * 0.22);
+            card.userData.skipGtao = true;
+            tree.add(card);
+          }
+        }
+      });
+      parent.add(tree);
+    };
+
+    // Helper: continuous terrain-following scored ashlar granite flagstone 参道 ribbon w/ border curbs
+    const addTerrainSandoRibbon = (parent, x0, z0, x1, z1, width, topOffset = 0.18, curbLeft = true, curbRight = true) => {
+      const dx = x1 - x0;
+      const dz = z1 - z0;
+      const totalLen = Math.hypot(dx, dz);
+      const segs = Math.max(4, Math.ceil(totalLen / 3.0));
+      const nx = -dz / totalLen;
+      const nz = dx / totalLen;
+
+      const buildStrip = (wStart, wEnd, yTopOff, yBotOff, mat, tileU, tileV) => {
+        const positions = [];
+        const uvs = [];
+        const indices = [];
+        const pushQuad = (a, b, c, d, uva, uvb, uvc, uvd) => {
+          const base = positions.length / 3;
+          positions.push(...a, ...b, ...c, ...d);
+          uvs.push(...uva, ...uvb, ...uvc, ...uvd);
+          indices.push(base, base + 1, base + 2, base, base + 2, base + 3);
+        };
+        for (let i = 0; i < segs; i++) {
+          const t0 = i / segs;
+          const t1 = (i + 1) / segs;
+          const l0 = t0 * totalLen;
+          const l1 = t1 * totalLen;
+          const ax = x0 + dx * t0;
+          const az = z0 + dz * t0;
+          const bx = x0 + dx * t1;
+          const bz = z0 + dz * t1;
+          const p0L = [ax + nx * wStart, this.terrain.getHeightAt(ax + nx * wStart, az + nz * wStart) + yTopOff, az + nz * wStart];
+          const p0R = [ax + nx * wEnd, this.terrain.getHeightAt(ax + nx * wEnd, az + nz * wEnd) + yTopOff, az + nz * wEnd];
+          const p1R = [bx + nx * wEnd, this.terrain.getHeightAt(bx + nx * wEnd, bz + nz * wEnd) + yTopOff, bz + nz * wEnd];
+          const p1L = [bx + nx * wStart, this.terrain.getHeightAt(bx + nx * wStart, bz + nz * wStart) + yTopOff, bz + nz * wStart];
+          const u0 = wStart / tileU;
+          const u1 = wEnd / tileU;
+          const v0 = l0 / tileV;
+          const v1 = l1 / tileV;
+          // Top face (CCW facing +Y)
+          pushQuad(p0L, p0R, p1R, p1L, [u0, v0], [u1, v0], [u1, v1], [u0, v1]);
+          // Side skirts grounded solidly into terrain
+          const s0L = [p0L[0], p0L[1] - (yTopOff - yBotOff), p0L[2]];
+          const s1L = [p1L[0], p1L[1] - (yTopOff - yBotOff), p1L[2]];
+          const s0R = [p0R[0], p0R[1] - (yTopOff - yBotOff), p0R[2]];
+          const s1R = [p1R[0], p1R[1] - (yTopOff - yBotOff), p1R[2]];
+          pushQuad(s0L, p0L, p1L, s1L, [0, v0], [0.2, v0], [0.2, v1], [0, v1]);
+          pushQuad(p0R, s0R, s1R, p1R, [0, v0], [0.2, v0], [0.2, v1], [0, v1]);
+        }
+        const geom = new THREE.BufferGeometry();
+        geom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        geom.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+        geom.setIndex(indices);
+        geom.computeVertexNormals();
+        const mesh = new THREE.Mesh(geom, mat);
+        mesh.userData.noShadowCast = true;
+        parent.add(mesh);
+      };
+
+      const hw = width * 0.5;
+      buildStrip(-hw, hw, topOffset, -0.26, sandoGraniteMat, 2.8, 3.6);
+      if (curbLeft) buildStrip(-hw - 0.36, -hw, topOffset + 0.025, -0.28, sandoCurbMat, 1.0, 2.0);
+      if (curbRight) buildStrip(hw, hw + 0.36, topOffset + 0.025, -0.28, sandoCurbMat, 1.0, 2.0);
+    };
+
+    // Helper: wooden sotoba memorial tablet cluster
+    const addSotobaCluster = (parent, x, y, z, count = 6, yaw = 0) => {
+      const g = new THREE.Group();
+      g.position.set(x, y, z);
+      g.rotation.y = yaw;
+      for (let i = 0; i < count; i++) {
+        const st = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.55 + (i % 3) * 0.18, 0.025), bambooMat);
+        st.position.set((i - count * 0.5) * 0.14, 0.78, (i % 2) * 0.04);
+        st.rotation.z = (i % 2 === 0 ? 1 : -1) * 0.04;
+        g.add(st);
+      }
+      parent.add(g);
+    };
+
+    // Continuous scored light-grey ashlar granite flagstone 参道 (y = terrainY + 0.18m, covering any underlying road patch!)
+    // Main E-W 参道 from east gate straight west to 本堂's granite steps
+    addTerrainSandoRibbon(tg, -618.0, 589.67, -674.2, 589.67, 7.2, 0.185, true, true);
+    // N-S 参道 from 山門 meeting main E-W 参道 flush (avoiding overlap z-fighting)
+    addTerrainSandoRibbon(tg, -630.5, 530.5, -630.5, 586.05, 6.8, 0.18, true, true);
+    // South spur toward 金銅大梵鐘
+    addTerrainSandoRibbon(tg, -630.5, 593.3, -630.5, 600.0, 5.2, 0.18, true, true);
+    // West south spur toward 水子地蔵尊堂 & 聖衆倶会楽の塔
+    addTerrainSandoRibbon(tg, -675.45, 593.3, -675.45, 617.0, 5.6, 0.18, true, true);
+
+    // === 1. 山門（四脚門） (b.id=3696: -630.54, 534.73, dark espresso keyaki wood, daishi_bell.jpg, t05312.jpg) ===
     const gx = -630.54;
     const gz = 534.73;
     const gy = this.terrain.getHeightAt(gx, gz);
     const sanmon = new THREE.Group();
     sanmon.position.set(gx, gy, gz);
 
-    // Warm weathered keyaki four-pillar gate (四脚門)
+    // Chamfered square dark keyaki pillars w/ GOLD base kickplates (根巻金具) & GOLD capital brackets
     for (const px of [-4.6, -2.4, 2.4, 4.6]) {
       for (const pz of [-2.2, 2.2]) {
-        const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.52, 0.34, 10), stoneBaseMat);
-        pad.position.set(px, 0.17, pz);
-        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.33, 5.2, 14), espressoWoodMat);
-        col.position.set(px, 2.75, pz);
-        sanmon.add(pad, col);
+        const pad = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.28, 0.76), stoneBaseMat);
+        pad.position.set(px, 0.14, pz);
+        const col = new THREE.Mesh(new THREE.BoxGeometry(0.54, 5.1, 0.54), keyakiDarkMat);
+        col.position.set(px, 2.7, pz);
+        const kick = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.62, 0.58), goldMat);
+        kick.position.set(px, 0.58, pz);
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.36, 0.66), goldMat);
+        cap.position.set(px, 4.78, pz);
+        sanmon.add(pad, col, kick, cap);
       }
     }
-    const lintel = new THREE.Mesh(new THREE.BoxGeometry(11.0, 0.72, 5.2), espressoWoodMat);
+    const lintel = new THREE.Mesh(new THREE.BoxGeometry(11.0, 0.72, 5.2), keyakiDarkMat);
     lintel.position.y = 5.3;
     sanmon.add(lintel);
 
-    // Flanking wooden screen wings (outside walkable center bay)
+    // Double-leaf dark wood side doors studded with 3x4 GOLD boss studs (乳金具) + hinge straps
     for (const side of [-3.5, 3.5]) {
-      const wing = new THREE.Mesh(new THREE.BoxGeometry(1.9, 3.6, 2.4), espressoWoodMat);
-      wing.position.set(side, 1.9, 0);
+      const wing = new THREE.Mesh(new THREE.BoxGeometry(1.9, 3.8, 0.36), keyakiDarkMat);
+      wing.position.set(side, 2.05, 0);
       sanmon.add(wing);
+      for (const fz of [-0.2, 0.2]) {
+        for (const hy of [0.85, 2.65]) {
+          const strap = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.08, 0.04), goldMat);
+          strap.position.set(side, hy, fz);
+          sanmon.add(strap);
+        }
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 4; c++) {
+            const stud = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 6), goldMat);
+            stud.position.set(side - 0.6 + c * 0.4, 1.1 + r * 0.72, fz);
+            sanmon.add(stud);
+          }
+        }
+      }
     }
 
-    // Heavy charcoal ribbed gable roof with 3 gilded Tokugawa Aoi-mon crest medallions
-    addRafterEaves(sanmon, 12.0, 7.6, 5.55, espressoWoodMat, 0.65);
-    const sanmonRoof = createGabledRoofMesh(12.6, 8.2, 2.85, kawaraCharcoalMat, espressoWoodMat);
+    // Subtle dark carved wood plaque under lintel ('春日岡山 惣宗寺') — unlit carved look!
+    const gatePlaqueTex = createSignCanvasTexture('#211712', '#d4b24e', '#4c3824', '春日岡山 惣宗寺', null, 512, 128, true);
+    const gatePlaqueMat = this._registerAtlasMat(this.decalAtlas, gatePlaqueTex, '#211712', { color: '#ffffff', roughness: 0.62 });
+    for (const fz of [-2.42, 2.42]) {
+      const pq = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.85), gatePlaqueMat);
+      pq.position.set(0, 4.92, fz);
+      if (fz < 0) pq.rotation.y = Math.PI;
+      pq.userData.noShadowCast = true;
+      sanmon.add(pq);
+    }
+
+    // Heavy charcoal ribbed gable roof + 3 SMALL crisp PURE-GOLD Aoi-mon circles (r=0.24m) on ridge
+    addRafterEaves(sanmon, 12.0, 7.6, 5.55, keyakiDarkMat, 0.6);
+    const sanmonRoof = createGabledRoofMesh(12.6, 8.2, 2.85, kawaraCharcoalMat, keyakiDarkMat);
     sanmonRoof.position.y = 5.65;
-    sanmon.add(sanmonRoof);
+    const sRidge = new THREE.Mesh(new THREE.BoxGeometry(13.0, 0.52, 0.52), kawaraCharcoalMat);
+    sRidge.position.y = 8.6;
+    sanmon.add(sanmonRoof, sRidge);
+    addGoldEaveTips(sanmon, 12.4, 8.4, 5.72, 0.48, false);
 
-    const sRidge = new THREE.Mesh(new THREE.BoxGeometry(13.0, 0.48, 0.52), kawaraCharcoalMat);
-    sRidge.position.y = 8.58;
-    const sRidgeGold = new THREE.Mesh(new THREE.BoxGeometry(13.15, 0.16, 0.56), goldMat);
-    sRidgeGold.position.y = 8.84;
-    sanmon.add(sRidge, sRidgeGold);
-
-    // 3 Gilded Aoi-mon medallions along ridge / front roof fascia facing North (-Z) and South (+Z)
+    // Gold ridge gable bargeboard trim + 3 pure-gold Aoi-mon medallions (r=0.24m)
     for (const mx of [-3.4, 0, 3.4]) {
-      for (const fz of [-0.32, 0.32]) {
-        const med = new THREE.Mesh(new THREE.CircleGeometry(0.46, 20), aoiMedallionMat);
-        med.position.set(mx, 8.48, fz);
+      for (const fz of [-0.28, 0.28]) {
+        const med = new THREE.Mesh(new THREE.CircleGeometry(0.24, 16), goldMat);
+        med.position.set(mx, 8.62, fz);
         if (fz < 0) med.rotation.y = Math.PI;
         med.userData.noShadowCast = true;
         sanmon.add(med);
       }
     }
+    for (const sx of [-1, 1]) {
+      const oniCap = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.86, 0.62), kawaraCharcoalMat);
+      oniCap.position.set(sx * 6.52, 8.75, 0);
+      const oniDot = new THREE.Mesh(new THREE.CircleGeometry(0.16, 12), goldMat);
+      oniDot.position.set(sx * 6.7, 8.72, 0);
+      oniDot.rotation.y = sx > 0 ? Math.PI * 0.5 : -Math.PI * 0.5;
+      sanmon.add(oniCap, oniDot);
+      for (const sz of [-1, 1]) {
+        const barg = new THREE.Mesh(new THREE.BoxGeometry(0.16, 5.0, 0.22), goldMat);
+        barg.position.set(sx * 6.38, 7.1, sz * 2.08);
+        barg.rotation.x = sz * 0.96;
+        sanmon.add(barg);
+      }
+    }
 
-    // Flanking white-plaster / dark-timber earthen wing walls (築地塀) lining 大師通り
+    // Flanking white-plaster / dark-lattice wing walls (築地塀) lining 大師通り w/ gold eave tips
     for (const wx of [-12.0, 12.0]) {
-      const wBase = new THREE.Mesh(new THREE.BoxGeometry(11.6, 1.05, 0.72), espressoWoodMat);
+      const wBase = new THREE.Mesh(new THREE.BoxGeometry(11.6, 1.05, 0.72), keyakiDarkMat);
       wBase.position.set(wx, 0.52, 0);
       const wPlaster = new THREE.Mesh(new THREE.BoxGeometry(11.6, 1.9, 0.62), plasterMat);
       wPlaster.position.set(wx, 1.98, 0);
-      const wCap = new THREE.Mesh(new THREE.BoxGeometry(12.0, 0.38, 1.25), kawaraCharcoalMat);
-      wCap.position.set(wx, 3.1, 0);
+      const wCap = new THREE.Mesh(new THREE.BoxGeometry(12.0, 0.36, 1.2), kawaraCharcoalMat);
+      wCap.position.set(wx, 3.08, 0);
       sanmon.add(wBase, wPlaster, wCap);
+      for (let tx = wx - 5.6; tx <= wx + 5.6; tx += 0.65) {
+        const gTip = new THREE.Mesh(new THREE.CircleGeometry(0.065, 6), goldMat);
+        gTip.position.set(tx, 3.0, -0.62);
+        gTip.rotation.y = Math.PI;
+        sanmon.add(gTip);
+      }
     }
 
-    // Single crisp white vertical monument pillar (寺号標) positioned cleanly inward of BLDG 2256
-    // (south of BLDG 2256 z_max=533.09, ~1.8m center clearance east of wall, clear of west 四脚門 pad & nobori)
-    const pilSignTex = createVerticalSignTexture('#f2efe9', '#1e1b18', '#5c4636', ['関東の三大師', '佐野厄よけ大師', '佐野水子地蔵尊'], 160, 512);
-    const pilSignMat = this._registerAtlasMat(this.decalAtlas, pilSignTex, '#f2efe9', { color: '#ffffff', roughness: 0.5 });
-    const mpPlinth = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.28, 0.72), stoneBaseMat);
-    mpPlinth.position.set(-5.75, 0.14, -1.15);
-    const monumentPillar = new THREE.Mesh(new THREE.BoxGeometry(1.0, 4.46, 0.54), plasterMat);
-    monumentPillar.position.set(-5.75, 2.51, -1.15);
-    const mpCap = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.14, 0.66), kawaraCharcoalMat);
-    mpCap.position.set(-5.75, 4.81, -1.15);
-    const mpFaceN = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 4.16), pilSignMat);
-    mpFaceN.rotation.y = Math.PI;
-    mpFaceN.position.set(-5.75, 2.51, -1.43);
-    mpFaceN.userData.noShadowCast = true;
-    const mpFaceS = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 4.16), pilSignMat);
-    mpFaceS.position.set(-5.75, 2.51, -0.87);
-    mpFaceS.userData.noShadowCast = true;
-    sanmon.add(mpPlinth, monumentPillar, mpCap, mpFaceN, mpFaceS);
+    // West outer pillar white notice ('千社札厳禁')
+    const chishaTex = createVerticalSignTexture('#ecebe6', '#1e1b18', '#55524d', ['千社札厳禁'], 64, 224);
+    const chishaMat = this._registerAtlasMat(this.decalAtlas, chishaTex, '#ecebe6', { color: '#ffffff', roughness: 0.7 });
+    const chisha = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 1.15), chishaMat);
+    chisha.position.set(-4.6, 1.75, -2.5);
+    chisha.rotation.y = Math.PI;
+    chisha.userData.noShadowCast = true;
+    sanmon.add(chisha);
 
-    const gatePlaqueMat = this._makeLitSignMat('#241812', '#f0c858', '#d8b343', '春日岡山 惣宗寺', '佐野厄よけ大師', 512, 140);
-    for (const fz of [-2.68, 2.68]) {
-      const pq = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.05, 0.16), gatePlaqueMat);
-      pq.position.set(0, 5.25, fz);
-      sanmon.add(pq);
+    // Slim WEST monument signboard ('関東の三大師 佐野厄よけ大師 佐野水子地蔵尊') + 2 stone steles + yellow A-frame barrier
+    const monBoardTex = createVerticalSignTexture('#ecebe6', '#1e1b18', '#9c9a94', ['関東の三大師', '佐野厄よけ大師', '佐野水子地蔵尊'], 160, 448);
+    const monBoardMat = this._registerAtlasMat(this.decalAtlas, monBoardTex, '#ecebe6', { color: '#ffffff', roughness: 0.55 });
+    const mbPost = new THREE.Mesh(new THREE.BoxGeometry(1.18, 2.9, 0.24), graniteLightMat);
+    mbPost.position.set(-10.8, 1.45, -3.2);
+    const mbFace = new THREE.Mesh(new THREE.PlaneGeometry(1.06, 2.72), monBoardMat);
+    mbFace.rotation.y = Math.PI;
+    mbFace.position.set(-10.8, 1.45, -3.33);
+    mbFace.userData.noShadowCast = true;
+    sanmon.add(mbPost, mbFace);
+
+    for (const [sx, sh, sw] of [[-7.2, 2.2, 0.72], [-8.8, 2.75, 0.56]]) {
+      const steleBase = new THREE.Mesh(new THREE.BoxGeometry(sw + 0.35, 0.45, sw + 0.35), stoneBaseMat);
+      steleBase.position.set(sx, 0.22, -2.2);
+      const stele = new THREE.Mesh(new THREE.BoxGeometry(sw, sh, sw * 0.65), stoneBaseMat);
+      stele.position.set(sx, 0.45 + sh * 0.5, -2.2);
+      sanmon.add(steleBase, stele);
     }
-
-    // Nobori banners flanking approach (both faces read forward via back-to-back FrontSide pair)
-    addNoboriFlag(tg, gx - 5.2, gy, gz - 4.4, 0, '#c62828', '#fff8eb', '#e2be4a', '厄除け大師', poleMat, this.flagMeshes, 0.3, this.noboriAtlas, this._noboriEntries);
-    addNoboriFlag(tg, gx + 5.2, gy, gz - 4.4, 0, '#f7f3e8', '#1e1b18', '#c62828', '方位除祈願', poleMat, this.flagMeshes, 1.1, this.noboriAtlas, this._noboriEntries);
+    // Yellow steel A-frame barrier in front of steles
+    const barRail = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.1, 0.08), yellowBarrierMat);
+    barRail.position.set(-8.0, 0.85, -3.6);
+    sanmon.add(barRail);
+    for (const lx of [-9.4, -6.6]) {
+      for (const lz of [-3.35, -3.85]) {
+        const aLeg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.92, 0.08), yellowBarrierMat);
+        aLeg.position.set(lx, 0.45, lz);
+        aLeg.rotation.x = lz > -3.6 ? -0.22 : 0.22;
+        sanmon.add(aLeg);
+      }
+    }
+    // Twin-globe white streetlamp marked 金井通り
+    const lampPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 3.9, 8), poleMat);
+    lampPole.position.set(-6.1, 1.95, -3.4);
+    const lampArm = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.06, 0.06), poleMat);
+    lampArm.position.set(-6.1, 3.65, -3.4);
+    sanmon.add(lampPole, lampArm);
+    for (const ox of [-0.55, 0.55]) {
+      const globe = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), plasterMat);
+      globe.position.set(-6.1 + ox, 3.88, -3.4);
+      sanmon.add(globe);
+    }
     tg.add(sanmon);
 
-    // === 2. 本堂（惣宗寺） (OSM way/450070921: -684.15, 589.67, facing East +X toward courtyard) ===
+    // === 2. 本堂（惣宗寺） (b.id=90: -684.15, 589.67, facing East +X, Soshu-ji_Temple.JPG, Soushuuji_001.jpg) ===
     const hx = -684.15;
     const hz = 589.67;
     const hy = this.terrain.getHeightAt(hx, hz);
     const hondo = new THREE.Group();
     hondo.position.set(hx, hy, hz);
-    hondo.rotation.y = Math.PI * 0.5; // Front (+Z local) faces East (+X world) toward courtyard
+    hondo.rotation.y = Math.PI * 0.5; // Front (+Z local) faces East (+X world); +X local = North (-Z world)
 
-    const hPodium = new THREE.Mesh(new THREE.BoxGeometry(24.8, 1.9, 21.8), stoneBaseMat);
-    hPodium.position.y = 0.95;
+    const eaveY = 5.35;
+    const podH = 1.45;
+    const wallH = eaveY - podH; // 3.90m cozy authentic lower wall under massive steep roof
+
+    const hPodium = new THREE.Mesh(new THREE.BoxGeometry(24.6, podH, 19.6), stoneBaseMat);
+    hPodium.position.y = podH * 0.5;
     hondo.add(hPodium);
     for (let s = 0; s < 6; s++) {
-      const stp = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.32, 4.4 - s * 0.52), espressoWoodMat);
-      stp.position.set(0, 0.16 + s * 0.3, 10.9 + (5 - s) * 0.22);
+      const stp = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.24, 2.8 - s * 0.36), graniteLightMat);
+      stp.position.set(0, 0.24 + s * 0.21, 9.8 + (5 - s) * 0.18);
       hondo.add(stp);
     }
 
-    const hWalls = new THREE.Mesh(new THREE.BoxGeometry(22.2, 7.0, 18.2), plasterMat);
-    hWalls.position.y = 5.4;
-    hondo.add(hWalls);
-    for (let px = -9.6; px <= 9.6; px += 3.84) {
-      const pCol = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 7.0, 12), espressoWoodMat);
-      pCol.position.set(px, 5.4, 9.25);
-      hondo.add(pCol);
+    // Rear solid body + Left/Right dark-keyaki side wings creating a TRUE DEEP SHADOWED SANCTUARY OPENING (内陣)
+    const hRear = new THREE.Mesh(new THREE.BoxGeometry(22.8, wallH, 11.2), keyakiDarkMat);
+    hRear.position.set(0, podH + wallH * 0.5, -2.4); // z: -8.0 .. +3.2
+    const wingW = 7.4;
+    const wingD = 4.9; // z: +3.2 .. +8.1
+    const hWingL = new THREE.Mesh(new THREE.BoxGeometry(wingW, wallH, wingD), keyakiDarkMat);
+    hWingL.position.set(-4.0 - wingW * 0.5, podH + wallH * 0.5, 5.65);
+    const hWingR = new THREE.Mesh(new THREE.BoxGeometry(wingW, wallH, wingD), keyakiDarkMat);
+    hWingR.position.set(4.0 + wingW * 0.5, podH + wallH * 0.5, 5.65);
+    hondo.add(hRear, hWingL, hWingR);
+
+    // Deep shadowed sanctuary chamber (内陣, #1b130e) directly behind the parted white 幕 curtain
+    const innerBack = new THREE.Mesh(new THREE.BoxGeometry(8.2, wallH, 0.3), sanctuaryDarkMat);
+    innerBack.position.set(0, podH + wallH * 0.5, 3.32);
+    const innerFloor = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.16, 5.2), sanctuaryDarkMat);
+    innerFloor.position.set(0, podH + 0.04, 5.75);
+    const innerCeil = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.22, 5.2), sanctuaryDarkMat);
+    innerCeil.position.set(0, eaveY - 0.1, 5.75);
+    const innerSideL = new THREE.Mesh(new THREE.BoxGeometry(0.24, wallH, 5.0), sanctuaryDarkMat);
+    innerSideL.position.set(-3.98, podH + wallH * 0.5, 5.65);
+    const innerSideR = new THREE.Mesh(new THREE.BoxGeometry(0.24, wallH, 5.0), sanctuaryDarkMat);
+    innerSideR.position.set(3.98, podH + wallH * 0.5, 5.65);
+    hondo.add(innerBack, innerFloor, innerCeil, innerSideL, innerSideR);
+
+    // Warm golden inner altar glow (須弥壇 / 本尊 silhouette) + twin hanging brass 釣灯籠 lanterns inside darkness
+    const altarBase = new THREE.Mesh(new THREE.BoxGeometry(4.4, 1.1, 1.2), espressoWoodMat);
+    altarBase.position.set(0, podH + 0.55, 4.0);
+    const altarBack = new THREE.Mesh(new THREE.BoxGeometry(2.8, 2.05, 0.2), altarGlowMat);
+    altarBack.position.set(0, podH + 2.05, 3.68);
+    altarBack.userData.noShadowCast = true;
+    const altarArch = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.24, 0.4), bellGoldMat);
+    altarArch.position.set(0, podH + 3.12, 3.74);
+    for (const sx of [-1.48, 1.48]) {
+      const aCol = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 2.2, 8), bellGoldMat);
+      aCol.position.set(sx, podH + 2.05, 3.76);
+      hondo.add(aCol);
+    }
+    hondo.add(altarBase, altarBack, altarArch);
+    for (const lx of [-1.95, 1.95]) {
+      const lChain = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.15, 6), darkIronMat);
+      lChain.position.set(lx, 4.55, 6.45);
+      const lCap = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.16, 6), goldMat);
+      lCap.position.set(lx, 3.98, 6.45);
+      const lCore = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.26, 6), altarGlowMat);
+      lCore.position.set(lx, 3.78, 6.45);
+      lCore.userData.noShadowCast = true;
+      hondo.add(lChain, lCap, lCore);
     }
 
-    // White ceremonial entry curtain (幕) printed with Tokugawa Aoi-mon crests (front+back pair)
-    const makuMesh = new THREE.Mesh(new THREE.PlaneGeometry(18.8, 2.05), aoiMakuMat);
-    makuMesh.position.set(0, 7.25, 9.65);
+    // Left & Right front timber bays: dark wooden 格子 lattice screens + wainscot + subtle plaster clerestory bands
+    for (const side of [-1, 1]) {
+      const bayCx = side * 7.6;
+      const wainscot = new THREE.Mesh(new THREE.BoxGeometry(6.8, 1.05, 0.18), espressoWoodMat);
+      wainscot.position.set(bayCx, podH + 0.52, 8.15);
+      const backing = new THREE.Mesh(new THREE.BoxGeometry(6.8, 2.15, 0.1), sanctuaryDarkMat);
+      backing.position.set(bayCx, podH + 2.12, 8.12);
+      const transom = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.55, 0.16), plasterMat);
+      transom.position.set(bayCx, podH + 3.48, 8.15);
+      const topBeam = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.24, 0.26), espressoWoodMat);
+      topBeam.position.set(bayCx, podH + 3.8, 8.2);
+      hondo.add(wainscot, backing, transom, topBeam);
+      // Crisp dark wooden vertical 格子 lattice bars across side bays
+      for (let gxOff = -3.1; gxOff <= 3.1; gxOff += 0.44) {
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(0.065, 2.15, 0.14), espressoWoodMat);
+        bar.position.set(bayCx + gxOff, podH + 2.12, 8.18);
+        hondo.add(bar);
+      }
+      for (const gyOff of [podH + 1.48, podH + 2.48, podH + 3.16]) {
+        const hBar = new THREE.Mesh(new THREE.BoxGeometry(6.85, 0.08, 0.16), espressoWoodMat);
+        hBar.position.set(bayCx, gyOff, 8.2);
+        hondo.add(hBar);
+      }
+    }
+
+    // Front porch dark espresso cylindrical pillars along facade
+    for (const px of [-10.8, -7.4, -4.0, 4.0, 7.4, 10.8]) {
+      const pCol = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, wallH, 12), espressoWoodMat);
+      pCol.position.set(px, podH + wallH * 0.5, 8.38);
+      const pBase = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.16, 0.62), stoneBaseMat);
+      pBase.position.set(px, podH + 0.08, 8.38);
+      hondo.add(pCol, pBase);
+    }
+
+    // Parted triangular ceremonial WHITE 幕 curtain framed cleanly over the dark shadowed 内陣 opening!
+    const makuMesh = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 2.18), partedMakuMat);
+    makuMesh.position.set(0, 3.68, 9.65);
     makuMesh.userData.noShadowCast = true;
     makuMesh.userData.skipGtao = true;
-    const makuMeshB = new THREE.Mesh(new THREE.PlaneGeometry(18.8, 2.05), aoiMakuMat);
-    makuMeshB.rotation.y = Math.PI;
-    makuMeshB.position.set(0, 7.25, 9.63);
-    makuMeshB.userData.noShadowCast = true;
-    makuMeshB.userData.skipGtao = true;
-    hondo.add(makuMesh, makuMeshB);
+    hondo.add(makuMesh);
 
-    // Offering box (賽銭箱), incense burner (大香炉), & hanging bell rope
-    const saisen = new THREE.Mesh(new THREE.BoxGeometry(4.4, 1.2, 1.45), espressoWoodMat);
-    saisen.position.set(0, 2.5, 10.35);
-    const saisenGold = new THREE.Mesh(new THREE.BoxGeometry(4.48, 0.14, 1.52), goldMat);
-    saisenGold.position.set(0, 3.1, 10.35);
-    const bellRope = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.16, 3.8, 10), plasterMat);
-    bellRope.position.set(0, 5.1, 10.2);
-    const waniguchi = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 10), bellGoldMat);
+    // Dark wooden 賽銭箱 offering box w/ gold trim, offering rail, braided bell rope & golden waniguchi gong
+    const saisen = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.92, 1.15), espressoWoodMat);
+    saisen.position.set(0, podH + 0.46, 8.75);
+    const saisenGold = new THREE.Mesh(new THREE.BoxGeometry(3.88, 0.1, 1.22), goldMat);
+    saisenGold.position.set(0, podH + 0.94, 8.75);
+    const offerRail = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.85, 0.2), plasterMat);
+    offerRail.position.set(0, podH + 0.42, 9.62);
+    const bellRope = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.13, 2.35, 10), plasterMat);
+    bellRope.position.set(0, 3.45, 9.35);
+    const waniguchi = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), bellGoldMat);
     waniguchi.scale.set(1.0, 1.0, 0.55);
-    waniguchi.position.set(0, 7.1, 10.2);
-    const daikoro = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.65, 1.05, 14), new THREE.MeshStandardMaterial({ color: '#3b3c3d', metalness: 0.72, roughness: 0.35 }));
-    daikoro.position.set(0, 0.52, 14.8);
-    hondo.add(saisen, saisenGold, bellRope, waniguchi, daikoro);
+    waniguchi.position.set(0, 4.72, 9.35);
+    // Low glass lantern display stand centered at foot of steps (Soshu-ji_Temple.JPG)
+    const dispBase = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.85, 0.95), plasterMat);
+    dispBase.position.set(0, 0.48, 11.45);
+    const dispCase = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.92, 0.8), polyCanopyMat);
+    dispCase.position.set(0, 1.36, 11.45);
+    hondo.add(saisen, saisenGold, offerRail, bellRope, waniguchi, dispBase, dispCase);
 
-    // Iconic curved karahafu (唐破風) front porch canopy with bright gold trim
-    const khShape = new THREE.Shape();
-    khShape.moveTo(-5.2, 0);
-    khShape.quadraticCurveTo(-2.4, 0.35, 0, 2.05);
-    khShape.quadraticCurveTo(2.4, 0.35, 5.2, 0);
-    khShape.lineTo(5.2, -0.35);
-    khShape.quadraticCurveTo(2.4, 0.0, 0, 1.65);
-    khShape.quadraticCurveTo(-2.4, 0.0, -5.2, -0.35);
-    khShape.closePath();
-    const khRoof = new THREE.Mesh(new THREE.ExtrudeGeometry(khShape, { depth: 4.8, bevelEnabled: false }), kawaraCharcoalMat);
-    khRoof.position.set(0, 8.2, 8.4);
-    const khGoldTrim = new THREE.Mesh(new THREE.ExtrudeGeometry(khShape, { depth: 0.25, bevelEnabled: false }), goldMat);
-    khGoldTrim.position.set(0, 8.2, 13.08);
-    hondo.add(khRoof, khGoldTrim);
-    for (const px of [-3.9, 3.9]) {
-      const pPost = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 6.4, 12), espressoWoodMat);
-      pPost.position.set(px, 5.1, 11.4);
-      hondo.add(pPost);
+    // Flanking white vertical pillar signboards ('← 厄よけ受付' left, '大師おみくじ' right)
+    const signLeftTex = createVerticalSignTexture('#f2f0ea', '#1e1b18', '#c03228', ['← 厄よけ受付'], 112, 384);
+    const signLeftMat = this._registerAtlasMat(this.decalAtlas, signLeftTex, '#f2f0ea', { color: '#ffffff', roughness: 0.5 });
+    const signRightTex = createVerticalSignTexture('#f2f0ea', '#1e1b18', '#55524d', ['大師おみくじ'], 112, 384);
+    const signRightMat = this._registerAtlasMat(this.decalAtlas, signRightTex, '#f2f0ea', { color: '#ffffff', roughness: 0.5 });
+    const sLeft = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 2.35), signLeftMat);
+    sLeft.position.set(-4.35, 2.95, 10.12);
+    sLeft.userData.noShadowCast = true;
+    const sRight = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 2.35), signRightMat);
+    sRight.position.set(4.35, 2.95, 10.12);
+    sRight.userData.noShadowCast = true;
+    hondo.add(sLeft, sRight);
+
+    // Tucked slim translucent side rain eaves directly under main eaves (zero awkward protruding grey tie-rods!)
+    for (const side of [-1, 1]) {
+      const rCanopy = new THREE.Mesh(new THREE.BoxGeometry(6.0, 0.06, 2.3), polyCanopyMat);
+      rCanopy.position.set(side * 7.5, 4.68, 9.35);
+      rCanopy.rotation.x = 0.2;
+      rCanopy.userData.noShadowCast = true;
+      hondo.add(rCanopy);
     }
 
-    // Sweeping charcoal-black ribbed main hall roof with BRIGHT GOLD ridge & bargeboards
-    addRafterEaves(hondo, 26.8, 22.8, 8.85, espressoWoodMat, 0.9, 0.14, 0.12);
-    const mainRoofGeom = createCurvedJapaneseRoofGeometry(29.2, 25.0, 6.6, 0.56, 12, 7);
-    const mainRoof = new THREE.Mesh(mainRoofGeom, kawaraCharcoalMat);
-    mainRoof.position.y = 8.95;
-    const ridgeBase = new THREE.Mesh(new THREE.BoxGeometry(14.2, 0.65, 0.68), kawaraCharcoalMat);
-    ridgeBase.position.y = 15.65;
-    const ridgeGold = new THREE.Mesh(new THREE.BoxGeometry(14.6, 0.32, 0.78), goldMat);
-    ridgeGold.position.y = 16.05;
-    hondo.add(mainRoof, ridgeBase, ridgeGold);
+    // Ornate carved curved karahafu (唐破風) portico gable projecting forward over steps w/ gold dot arch trim & carved 懸魚!
+    const evalKhY = (xNorm) => {
+      const t = Math.abs(xNorm);
+      return 2.05 * Math.pow(1 - t, 1.85) + 0.12 * (1 - Math.cos(t * Math.PI));
+    };
+    const khHalfW = 4.9;
+    const khShape = new THREE.Shape();
+    for (let i = 0; i <= 20; i++) {
+      const u = -1 + (i / 20) * 2;
+      const x = u * khHalfW;
+      const y = evalKhY(u);
+      if (i === 0) khShape.moveTo(x, y);
+      else khShape.lineTo(x, y);
+    }
+    for (let i = 20; i >= 0; i--) {
+      const u = -1 + (i / 20) * 2;
+      khShape.lineTo(u * khHalfW, evalKhY(u) - 0.34);
+    }
+    khShape.closePath();
 
-    // Bright gold hip bargeboard ribs hugging the exact concave curved hip seams
+    const khBaseY = 5.15;
+    const khRoof = new THREE.Mesh(new THREE.ExtrudeGeometry(khShape, { depth: 4.5, bevelEnabled: false }), kawaraCharcoalMat);
+    khRoof.position.set(0, khBaseY, 7.2);
+    const khGoldTrim = new THREE.Mesh(new THREE.ExtrudeGeometry(khShape, { depth: 0.26, bevelEnabled: false }), goldMat);
+    khGoldTrim.position.set(0, khBaseY, 11.58);
+    // Gold 軒丸瓦 circular dots tracing the exact wave curve of the karahafu arch!
+    const khDotG = new THREE.CylinderGeometry(0.09, 0.09, 0.08, 8);
+    khDotG.rotateX(Math.PI * 0.5);
+    for (let i = 0; i <= 16; i++) {
+      const u = -0.96 + (i / 16) * 1.92;
+      const dot = new THREE.Mesh(khDotG, goldMat);
+      dot.position.set(u * khHalfW, khBaseY + evalKhY(u) - 0.14, 11.86);
+      hondo.add(dot);
+    }
+    // Ornate multi-lobe sculpted gold 懸魚 (gegyo) under gable peak + gold ridge crest finial + dark 虹梁 beam w/ gold cloud relief
+    const khApexFinial = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.42, 0.48), goldMat);
+    khApexFinial.position.set(0, khBaseY + 2.15, 11.65);
+    const gegyoCore = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.55, 0.24), goldMat);
+    gegyoCore.position.set(0, khBaseY + 1.32, 11.52);
+    const gegyoLobeC = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.22, 0.52, 8), bellGoldMat);
+    gegyoLobeC.position.set(0, khBaseY + 0.92, 11.54);
+    gegyoLobeC.scale.set(1.2, 1.0, 0.45);
+    for (const sx of [-0.62, 0.62]) {
+      const gLobe = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.18, 0.42, 8), goldMat);
+      gLobe.position.set(sx, khBaseY + 1.12, 11.54);
+      gLobe.scale.set(1.1, 1.0, 0.4);
+      gLobe.rotation.z = sx > 0 ? -0.35 : 0.35;
+      hondo.add(gLobe);
+    }
+    const khCrest = new THREE.Mesh(new THREE.CircleGeometry(0.26, 16), aoiMedallionMat);
+    khCrest.position.set(0, khBaseY + 1.32, 11.66);
+    khCrest.userData.noShadowCast = true;
+    // Heavy dark carved 虹梁 tie-beam across forward karahafu columns w/ gold cloud relief accents & projecting 木鼻 brackets
+    const kouryou = new THREE.Mesh(new THREE.BoxGeometry(8.1, 0.48, 0.44), espressoWoodMat);
+    kouryou.position.set(0, 4.78, 10.1);
+    for (const kxOff of [-1.85, 0, 1.85]) {
+      const kGold = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.16, 0.48), goldMat);
+      kGold.position.set(kxOff, 4.78, 10.1);
+      hondo.add(kGold);
+    }
+    hondo.add(khRoof, khGoldTrim, khApexFinial, gegyoCore, gegyoLobeC, khCrest, kouryou);
+    for (const px of [-3.75, 3.75]) {
+      const pPost = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.29, eaveY - podH, 12), espressoWoodMat);
+      pPost.position.set(px, podH + (eaveY - podH) * 0.5, 10.1);
+      const pStone = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.18, 0.66), stoneBaseMat);
+      pStone.position.set(px, podH + 0.09, 10.1);
+      const kibana = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.38, 0.36), goldMat);
+      kibana.position.set(px + (px > 0 ? 0.58 : -0.58), 4.78, 10.1);
+      const kibanaTop = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.22, 0.34), bellGoldMat);
+      kibanaTop.position.set(px + (px > 0 ? 0.42 : -0.42), 5.04, 10.1);
+      hondo.add(pPost, pStone, kibana, kibanaTop);
+    }
+
+    // MASSIVE STEEP 7.3m-tall dark ribbed いぶし瓦 irimoya roof (eaveY=5.35 -> ridgeY=12.65, filling >55% of elevation!)
+    const roofW = 29.2;
+    const roofD = 22.8;
+    const roofH = 7.3;
+    const roofFlair = 0.52;
+    const roofCurvePow = 1.22;
+    const roofRidgeHalfX = 9.2;
+    addRafterEaves(hondo, 26.8, 20.6, eaveY - 0.1, espressoWoodMat, 0.85, 0.14, 0.12);
+    const mainRoofGeom = createCurvedJapaneseRoofGeometry(roofW, roofD, roofH, roofFlair, 14, 8, roofCurvePow, 5.0, roofRidgeHalfX);
+    const mainRoof = new THREE.Mesh(mainRoofGeom, hondoKawaraMat);
+    mainRoof.position.y = eaveY;
+    // Bold wide gleaming GOLD main ridge beam (金色大棟)
+    const ridgeY = eaveY + roofH; // 12.65m
+    const ridgeBase = new THREE.Mesh(new THREE.BoxGeometry(roofRidgeHalfX * 2 + 0.4, 0.72, 0.72), goldMat);
+    ridgeBase.position.y = ridgeY + 0.32;
+    const ridgeTop = new THREE.Mesh(new THREE.BoxGeometry(roofRidgeHalfX * 2 + 0.8, 0.32, 0.92), bellGoldMat);
+    ridgeTop.position.y = ridgeY + 0.78;
+    hondo.add(mainRoof, ridgeBase, ridgeTop);
+    addGoldEaveTips(hondo, roofW - 0.4, roofD - 0.3, eaveY + 0.04, 0.82, true);
+
+    // 3 bold embossed gold Aoi-mon medallions along 大棟 ridge (both front & back)
+    for (const rx of [-5.6, 0, 5.6]) {
+      for (const fz of [-0.38, 0.38]) {
+        const rm = new THREE.Mesh(new THREE.CircleGeometry(0.36, 18), bellGoldMat);
+        rm.position.set(rx, ridgeY + 0.34, fz);
+        if (fz < 0) rm.rotation.y = Math.PI;
+        const rim = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.38, 18), goldMat);
+        rim.position.set(rx, ridgeY + 0.34, fz + (fz > 0 ? 0.01 : -0.01));
+        if (fz < 0) rim.rotation.y = Math.PI;
+        hondo.add(rm, rim);
+      }
+    }
+
+    // Stepped square GOLD onigawara/hakomune end finials + descending gold hip ridges hugging exact curvePow=1.22 slope
     const upVec = new THREE.Vector3(0, 1, 0);
     for (const sx of [-1, 1]) {
-      const shibi = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.42, 1.25, 10), goldMat);
-      shibi.position.set(sx * 7.15, 16.38, 0);
-      hondo.add(shibi);
+      const oniLow = new THREE.Mesh(new THREE.BoxGeometry(0.52, 1.05, 1.12), goldMat);
+      oniLow.position.set(sx * (roofRidgeHalfX + 0.25), ridgeY + 0.56, 0);
+      const oniHigh = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.78, 0.8), bellGoldMat);
+      oniHigh.position.set(sx * (roofRidgeHalfX + 0.25), ridgeY + 1.32, 0);
+      hondo.add(oniLow, oniHigh);
       for (const sz of [-1, 1]) {
-        const segs = 5;
+        const segs = 7;
         for (let i = 0; i < segs; i++) {
           const v0 = i / segs;
           const v1 = (i + 1) / segs;
           const evalHip = (v) => new THREE.Vector3(
-            sx * THREE.MathUtils.lerp(5.6, 14.55, v),
-            8.95 + 6.6 * Math.pow(1 - v, 1.48) + 0.56 * Math.pow(v, 2.0) + 0.08,
-            sz * (v * 12.45)
+            sx * THREE.MathUtils.lerp(roofRidgeHalfX, roofW * 0.5 - 0.05, v),
+            eaveY + roofH * Math.pow(1 - v, roofCurvePow) + roofFlair * Math.pow(v, 2.0) + 0.09,
+            sz * (v * (roofD * 0.5 - 0.05))
           );
           const p0 = evalHip(v0);
           const p1 = evalHip(v1);
           const dir = new THREE.Vector3().subVectors(p1, p0);
           const len = dir.length();
-          const segMesh = new THREE.Mesh(new THREE.BoxGeometry(0.26, len + 0.14, 0.28), goldMat);
+          const segMesh = new THREE.Mesh(new THREE.BoxGeometry(0.32, len + 0.16, 0.34), goldMat);
           segMesh.position.addVectors(p0, p1).multiplyScalar(0.5);
           segMesh.quaternion.setFromUnitVectors(upVec, dir.normalize());
           hondo.add(segMesh);
@@ -3313,57 +4989,86 @@ export class SanoLandmarks {
       }
     }
 
-    // Vertical banners ("厄除け・方位除け" & "大師おみくじ")
-    addNoboriFlag(tg, hx + 13.6, hy, hz - 6.8, Math.PI * 0.5, '#c62828', '#fff8eb', '#d8b343', '厄除け祈願', poleMat, this.flagMeshes, 0.2, this.noboriAtlas, this._noboriEntries);
-    addNoboriFlag(tg, hx + 13.6, hy, hz + 6.8, Math.PI * 0.5, '#1b4f8a', '#ffffff', '#e2be4a', '大師おみくじ', poleMat, this.flagMeshes, 1.6, this.noboriAtlas, this._noboriEntries);
+    // Organic temple garden flanking 参道: lush clipped green azalea/boxwood banks + delicate pink sprigs + niwaki pines + 2 mature shade trees!
+    addClippedAzaleaBank(tg, -670.2, -650.5, 585.35, -1);
+    addClippedAzaleaBank(tg, -670.8, -662.2, 594.0, 1);
+    addNiwakiPine(tg, -667.2, this.terrain.getHeightAt(-667.2, 581.8), 581.8, 1.18, 0.4);
+    addNiwakiPine(tg, -666.8, this.terrain.getHeightAt(-666.8, 597.4), 597.4, 1.12, 2.1);
+    addNiwakiPine(tg, -656.8, this.terrain.getHeightAt(-656.8, 581.5), 581.5, 1.05, 1.2);
+    // Two tall mature zelkova/ginkgo shade trees flanking the approach corridor (matching Soshu-ji_Temple.JPG & Soushuuji_001.jpg!)
+    addMatureShadeTree(tg, -660.0, 582.6, 11.2, 0.6);
+    addMatureShadeTree(tg, -660.5, 596.4, 10.8, 2.4);
 
-    this.cityManager.addCustomBoxCollider(hx, hz, 12.6, 11.4);
+    this.cityManager.addCustomBoxCollider(hx, hz, 12.6, 10.0);
     tg.add(hondo);
 
-    // === 3. 金銅大梵鐘（鐘楼堂） (OSM way/450070891: -631.31, 603.24) — Vermilion belfry + 24K golden bronze bell! ===
+    // === 3. 金銅大梵鐘（鐘楼堂） (b.id=4274: -631.31, 603.24, Soushuuji_003.jpg) ===
     const bx = -631.31;
     const bz = 603.24;
     const by = this.terrain.getHeightAt(bx, bz);
     const shoro = new THREE.Group();
     shoro.position.set(bx, by, bz);
 
-    // Stone base + white plaster lower base panels + deep vermilion-crimson belfry
-    const bPlinth = new THREE.Mesh(new THREE.BoxGeometry(8.2, 1.35, 6.8), stoneBaseMat);
-    bPlinth.position.y = 0.68;
-    const bWhitePanel = new THREE.Mesh(new THREE.BoxGeometry(7.2, 1.35, 5.8), plasterMat);
-    bWhitePanel.position.y = 1.98;
-    const bTrim = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.24, 6.2), vermilionMat);
-    bTrim.position.y = 2.68;
-    shoro.add(bPlinth, bWhitePanel, bTrim);
+    // Clean ashlar granite podium (NO white lower box!) directly supporting vermilion kouran balustrade
+    const bPlinth = new THREE.Mesh(new THREE.BoxGeometry(8.2, 1.25, 6.8), graniteLightMat);
+    bPlinth.position.y = 0.625;
+    shoro.add(bPlinth);
 
-    // Vermilion kouran balustrade railings (高欄)
-    for (const sz of [-2.95, 2.95]) {
-      const rTop = new THREE.Mesh(new THREE.BoxGeometry(7.5, 0.14, 0.16), vermilionMat);
-      rTop.position.set(0, 3.45, sz);
-      const rMid = new THREE.Mesh(new THREE.BoxGeometry(7.5, 0.1, 0.12), vermilionMat);
-      rMid.position.set(0, 3.05, sz);
+    // Vermilion kouran balustrade w/ gold circular rivet studs & 4 gold giboshi finials
+    const kouranY = 1.25;
+    for (const sz of [-3.05, 3.05]) {
+      const rTop = new THREE.Mesh(new THREE.BoxGeometry(7.7, 0.14, 0.18), vermilionMat);
+      rTop.position.set(0, kouranY + 0.85, sz);
+      const rMid = new THREE.Mesh(new THREE.BoxGeometry(7.7, 0.1, 0.14), vermilionMat);
+      rMid.position.set(0, kouranY + 0.42, sz);
       shoro.add(rTop, rMid);
-    }
-    for (const sx of [-3.65, 3.65]) {
-      const rTop = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.14, 5.9), vermilionMat);
-      rTop.position.set(sx, 3.45, 0);
-      shoro.add(rTop);
-    }
-
-    // Deep vermilion-crimson lacquered corner columns
-    for (const sx of [-2.6, 2.6]) {
-      for (const sz of [-2.1, 2.1]) {
-        const vCol = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 3.7, 14), vermilionMat);
-        vCol.position.set(sx, 4.4, sz);
-        shoro.add(vCol);
+      for (let gxS = -3.0; gxS <= 3.0; gxS += 1.5) {
+        const stud = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.22, 8), goldMat);
+        stud.rotation.x = Math.PI * 0.5;
+        stud.position.set(gxS, kouranY + 0.42, sz);
+        shoro.add(stud);
       }
     }
-    const vLintel = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.45, 4.8), vermilionMat);
-    vLintel.position.y = 6.2;
-    shoro.add(vLintel);
-    addRafterEaves(shoro, 7.6, 6.4, 6.38, plasterMat, 0.62, 0.1, 0.09);
+    for (const sx of [-3.75, 3.75]) {
+      const rTop = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.14, 6.2), vermilionMat);
+      rTop.position.set(sx, kouranY + 0.85, 0);
+      const rMid = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.1, 6.2), vermilionMat);
+      rMid.position.set(sx, kouranY + 0.42, 0);
+      shoro.add(rTop, rMid);
+    }
+    for (const sx of [-3.75, 3.75]) {
+      for (const sz of [-3.05, 3.05]) {
+        const kp = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 1.05, 10), vermilionMat);
+        kp.position.set(sx, kouranY + 0.52, sz);
+        const gib = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8), goldMat);
+        gib.scale.set(1, 1.28, 1);
+        gib.position.set(sx, kouranY + 1.16, sz);
+        shoro.add(kp, gib);
+      }
+    }
 
-    // Gleaming 24K golden bronze temple bell (梵鐘)
+    // Corner vermilion columns paired w/ white vertical plaster inset panels edged in thin gold trim strips
+    for (const sx of [-2.6, 2.6]) {
+      for (const sz of [-2.1, 2.1]) {
+        const vCol = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 4.9, 14), vermilionMat);
+        vCol.position.set(sx, kouranY + 2.45, sz);
+        const wInset = new THREE.Mesh(new THREE.BoxGeometry(0.42, 3.8, 0.12), plasterMat);
+        wInset.position.set(sx * 0.72, kouranY + 2.4, sz);
+        const gEdge = new THREE.Mesh(new THREE.BoxGeometry(0.48, 3.9, 0.08), goldMat);
+        gEdge.position.set(sx * 0.72, kouranY + 2.4, sz * 1.02);
+        const gKibana = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.32, 0.24), goldMat);
+        gKibana.position.set(sx + (sx > 0 ? 0.38 : -0.38), kouranY + 4.45, sz);
+        shoro.add(vCol, wInset, gEdge, gKibana);
+      }
+    }
+    const vLintel = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.5, 4.8), vermilionMat);
+    vLintel.position.y = kouranY + 4.9;
+    const whiteCeiling = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.12, 6.8), plasterMat);
+    whiteCeiling.position.y = kouranY + 5.18;
+    shoro.add(vLintel, whiteCeiling);
+    addRafterEaves(shoro, 7.8, 6.6, kouranY + 5.1, vermilionMat, 0.58, 0.1, 0.09);
+
+    // 24K golden bronze temple bell + embossed Aoi-mon + chain-hung long dark wooden striker (撞木)
     const bellPts = [
       new THREE.Vector2(0.0, 1.15),
       new THREE.Vector2(0.38, 1.08),
@@ -3374,21 +5079,30 @@ export class SanoLandmarks {
       new THREE.Vector2(1.06, -0.98),
     ];
     const goldenBell = new THREE.Mesh(new THREE.LatheGeometry(bellPts, 24), bellGoldMat);
-    goldenBell.position.y = 4.5;
-    const striker = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 2.25, 10), espressoWoodMat);
-    striker.rotation.x = Math.PI * 0.5;
-    striker.position.set(0, 3.92, 1.85);
-    shoro.add(goldenBell, striker);
+    goldenBell.position.y = kouranY + 2.95;
+    const bellCrest = new THREE.Mesh(new THREE.CircleGeometry(0.22, 14), goldMat);
+    bellCrest.position.set(0, kouranY + 2.5, 0.94);
+    const striker = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 3.4, 10), keyakiDarkMat);
+    striker.rotation.z = Math.PI * 0.5;
+    striker.position.set(-2.35, kouranY + 2.35, 0);
+    for (const cxOff of [-1.4, -3.1]) {
+      const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 2.75, 6), darkIronMat);
+      chain.position.set(cxOff, kouranY + 3.72, 0);
+      shoro.add(chain);
+    }
+    shoro.add(goldenBell, bellCrest, striker);
 
-    const bellRoof = createGabledRoofMesh(9.0, 7.6, 2.75, kawaraCharcoalMat, vermilionMat);
-    bellRoof.position.y = 6.42;
+    const bellRoof = createGabledRoofMesh(9.0, 7.6, 2.75, kawaraCharcoalMat, plasterMat);
+    bellRoof.position.y = kouranY + 5.25;
     const bRidgeGold = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.24, 0.48), goldMat);
-    bRidgeGold.position.y = 9.28;
+    bRidgeGold.position.y = kouranY + 8.1;
     shoro.add(bellRoof, bRidgeGold);
+    addGoldEaveTips(shoro, 8.9, 7.8, kouranY + 5.25, 0.55, false);
+
     this.cityManager.addCustomBoxCollider(bx, bz, 4.1, 3.4);
     tg.add(shoro);
 
-    // === 4. 佐野東照宮（唐門・社殿） (OSM way/450070936: -684.15, 555.34) — oxidized copper verdigris + vermilion/gold ===
+    // === 4. 佐野東照宮・向唐門 (b.id=484: shrine at -684.15, 555.34; Karamon at -684.1, 525.5 facing North -Z onto 金井通り, t05316.jpg) ===
     const tx = -684.15;
     const tz = 555.34;
     const ty = this.terrain.getHeightAt(tx, tz);
@@ -3406,39 +5120,167 @@ export class SanoLandmarks {
     const tRidge = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.42, 0.5), goldMat);
     tRidge.position.y = 9.1;
     toshogu.add(tBase, tBody, tTrim, tRoof, tRidge);
-
-    // Ornate East-facing Karamon gate trim (+X)
-    const kGateRoof = new THREE.Mesh(createCurvedJapaneseRoofGeometry(3.8, 5.8, 1.35, 0.22, 8, 4), verdigrisMat);
-    kGateRoof.position.set(8.2, 3.85, 0);
-    for (const pz of [-2.0, 2.0]) {
-      const kCol = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 3.9, 10), vermilionMat);
-      kCol.position.set(8.2, 1.95, pz);
-      toshogu.add(kCol);
-    }
-    toshogu.add(kGateRoof);
     this.cityManager.addCustomBoxCollider(tx, tz, 6.9, 7.2);
     tg.add(toshogu);
 
-    // === 5. 水子地蔵尊堂 (way/450070889: -675.45, 616.59) & レイ明殿 (-661.52, 643.02) ===
+    // Ornate North-facing vermilion 向唐門 on 金井通り (-684.1, 525.5) w/ polychrome chrysanthemum carving & vermilion 玉垣 picket fences
+    const kx = -684.1;
+    const kz = 525.5;
+    const ky = this.terrain.getHeightAt(kx, kz);
+    const karamon = new THREE.Group();
+    karamon.position.set(kx, ky, kz);
+
+    for (const px of [-2.2, 2.2]) {
+      for (const pz of [-1.2, 1.2]) {
+        const kCol = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 3.85, 10), vermilionMat);
+        kCol.position.set(px, 1.92, pz);
+        karamon.add(kCol);
+      }
+    }
+    const kmLintel = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.45, 3.0), vermilionMat);
+    kmLintel.position.y = 3.95;
+    const kmRoofShape = new THREE.Shape();
+    kmRoofShape.moveTo(-3.4, 0);
+    kmRoofShape.quadraticCurveTo(-1.5, 0.3, 0, 1.65);
+    kmRoofShape.quadraticCurveTo(1.5, 0.3, 3.4, 0);
+    kmRoofShape.lineTo(3.4, -0.32);
+    kmRoofShape.quadraticCurveTo(1.5, 0.0, 0, 1.32);
+    kmRoofShape.quadraticCurveTo(-1.5, 0.0, -3.4, -0.32);
+    kmRoofShape.closePath();
+    const kmRoof = new THREE.Mesh(new THREE.ExtrudeGeometry(kmRoofShape, { depth: 3.6, bevelEnabled: false }), kawaraCharcoalMat);
+    kmRoof.position.set(0, 4.15, -1.8);
+    const kmGold = new THREE.Mesh(new THREE.ExtrudeGeometry(kmRoofShape, { depth: 0.16, bevelEnabled: false }), goldMat);
+    kmGold.position.set(0, 4.15, -1.94);
+    const kmCarvingTex = createKaramonCarvingTexture(512, 192);
+    const kmCarvingMat = this._registerAtlasMat(this.decalAtlas, kmCarvingTex, '#1e354f', { color: '#ffffff', roughness: 0.45 });
+    const kmCarving = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 1.25), kmCarvingMat);
+    kmCarving.rotation.y = Math.PI;
+    kmCarving.position.set(0, 4.65, -1.96);
+    kmCarving.userData.noShadowCast = true;
+    karamon.add(kmLintel, kmRoof, kmGold, kmCarving);
+
+    // 3 gold Aoi-mon plaques on Karamon gable
+    for (const [ax, ay] of [[-1.6, 4.55], [0, 5.45], [1.6, 4.55]]) {
+      const kp = new THREE.Mesh(new THREE.CircleGeometry(0.2, 14), goldMat);
+      kp.rotation.y = Math.PI;
+      kp.position.set(ax, ay, -1.98);
+      karamon.add(kp);
+    }
+
+    // Flanking bright vermilion wooden picket 玉垣 fences (h=1.65m)
+    for (const side of [-1, 1]) {
+      for (const ry of [0.55, 1.25]) {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.1, 0.12), fenceVermilionMat);
+        rail.position.set(side * 5.2, ry, -0.4);
+        karamon.add(rail);
+      }
+      for (let fx = 0; fx < 12; fx++) {
+        const picket = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.65, 0.08), fenceVermilionMat);
+        picket.position.set(side * (2.6 + fx * 0.46), 0.825, -0.4);
+        karamon.add(picket);
+      }
+    }
+    tg.add(karamon);
+
+    // === 5. 水子地蔵尊堂 (b.id=503/99: -675.45, 616.59, 2-STORY red-and-white pagoda hall facing North -Z! Soushuuji_002.jpg) ===
     const mx = -675.45;
     const mz = 616.59;
     const my = this.terrain.getHeightAt(mx, mz);
     const mizuko = new THREE.Group();
     mizuko.position.set(mx, my, mz);
-    const mBase = new THREE.Mesh(new THREE.BoxGeometry(28.0, 1.1, 10.6), stoneBaseMat);
-    mBase.position.y = 0.55;
-    const mWalls = new THREE.Mesh(new THREE.BoxGeometry(26.2, 5.2, 9.2), plasterMat);
-    mWalls.position.y = 3.7;
-    const mPortico = new THREE.Mesh(new THREE.BoxGeometry(7.2, 4.4, 2.2), vermilionMat);
-    mPortico.position.set(0, 3.1, 5.2);
-    const mRoof = new THREE.Mesh(createCurvedJapaneseRoofGeometry(30.4, 13.8, 4.2, 0.36, 12, 6), verdigrisMat);
-    mRoof.position.y = 6.25;
-    const mRidge = new THREE.Mesh(new THREE.BoxGeometry(19.5, 0.38, 0.45), goldMat);
-    mRidge.position.y = 10.5;
-    mizuko.add(mBase, mWalls, mPortico, mRoof, mRidge);
-    this.cityManager.addCustomBoxCollider(mx, mz, 14.0, 5.3);
+
+    const mBase = new THREE.Mesh(new THREE.BoxGeometry(15.6, 1.25, 14.2), graniteLightMat);
+    mBase.position.y = 0.625;
+    // 1F white plaster body framed in bold vermilion pillars & tie beams
+    const m1F = new THREE.Mesh(new THREE.BoxGeometry(13.2, 5.2, 12.2), plasterMat);
+    m1F.position.y = 3.85;
+    mizuko.add(mBase, m1F);
+    for (const sx of [-6.65, -2.2, 2.2, 6.65]) {
+      const vp = new THREE.Mesh(new THREE.BoxGeometry(0.38, 5.3, 12.4), vermilionMat);
+      vp.position.set(sx, 3.85, 0);
+      mizuko.add(vp);
+    }
+    for (const vy of [1.45, 4.15, 6.35]) {
+      const vb = new THREE.Mesh(new THREE.BoxGeometry(13.6, 0.34, 12.6), vermilionMat);
+      vb.position.set(0, vy, 0);
+      mizuko.add(vb);
+    }
+    // 1F north entrance doors + dark vertical-barred transom window + 2 gold octagonal Aoi-mon plaques
+    const mDoor = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.6, 0.2), keyakiDarkMat);
+    mDoor.position.set(0, 2.75, -6.18);
+    const mTransom = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.15, 0.2), darkIronMat);
+    mTransom.position.set(0, 5.05, -6.18);
+    mizuko.add(mDoor, mTransom);
+    for (const sx of [-2.2, 2.2]) {
+      const oct = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.12, 8), goldMat);
+      oct.rotation.x = Math.PI * 0.5;
+      oct.position.set(sx, 4.15, -6.34);
+      mizuko.add(oct);
+    }
+    // Lower charcoal kawara eave roof w/ verdigris edge trim
+    const mLowRoof = new THREE.Mesh(createCurvedJapaneseRoofGeometry(17.4, 16.0, 2.1, 0.28, 10, 5), kawaraCharcoalMat);
+    mLowRoof.position.y = 6.5;
+    const mLowTrim = new THREE.Mesh(new THREE.BoxGeometry(17.6, 0.18, 16.2), verdigrisMat);
+    mLowTrim.position.y = 6.45;
+    mizuko.add(mLowRoof, mLowTrim);
+
+    // 2F recessed octagonal/stepped white-and-vermilion drum w/ dark-barred window
+    const m2F = new THREE.Mesh(new THREE.BoxGeometry(9.6, 3.0, 8.8), plasterMat);
+    m2F.position.y = 9.45;
+    const m2FWin = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.45, 0.2), darkIronMat);
+    m2FWin.position.set(0, 9.5, -4.48);
+    mizuko.add(m2F, m2FWin);
+    for (const sx of [-4.85, -1.6, 1.6, 4.85]) {
+      const vp2 = new THREE.Mesh(new THREE.BoxGeometry(0.32, 3.1, 9.0), vermilionMat);
+      vp2.position.set(sx, 9.45, 0);
+      mizuko.add(vp2);
+    }
+    // Steep upper MINT-VERDIGRIS copper-green hipped roof crowned by GOLD ridge & GOLD 宝珠 finial!
+    const mUpRoof = new THREE.Mesh(createCurvedJapaneseRoofGeometry(13.8, 12.8, 3.65, 0.34, 10, 5), verdigrisMintMat);
+    mUpRoof.position.y = 10.95;
+    const mGoldRidge = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.38, 0.44), goldMat);
+    mGoldRidge.position.y = 14.68;
+    const mHoju = new THREE.Mesh(new THREE.SphereGeometry(0.45, 14, 12), bellGoldMat);
+    mHoju.scale.set(1.0, 1.32, 1.0);
+    mHoju.position.y = 15.25;
+    mizuko.add(mUpRoof, mGoldRidge, mHoju);
+
+    // 4-post dark bronze-iron incense burner pavilion (常香炉) directly in front (North -Z)
+    const jx = 0;
+    const jz = -9.6;
+    for (const sx of [-1.25, 1.25]) {
+      for (const sz of [-1.25, 1.25]) {
+        const jPost = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 2.85, 8), darkIronMat);
+        jPost.position.set(jx + sx, 1.42, jz + sz);
+        mizuko.add(jPost);
+      }
+    }
+    const jRoof = new THREE.Mesh(new THREE.ConeGeometry(2.35, 1.15, 4), darkIronMat);
+    jRoof.rotation.y = Math.PI * 0.25;
+    jRoof.position.set(jx, 3.32, jz);
+    const jFin = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), bellGoldMat);
+    jFin.position.set(jx, 4.02, jz);
+    const cauldron = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.56, 0.88, 16), darkIronMat);
+    cauldron.position.set(jx, 0.64, jz);
+    const cCrest = new THREE.Mesh(new THREE.CircleGeometry(0.22, 12), goldMat);
+    cCrest.rotation.y = Math.PI;
+    cCrest.position.set(jx, 0.72, jz - 0.72);
+    mizuko.add(jRoof, jFin, cauldron, cCrest);
+
+    // Flanking sculpted evergreen trees & small white canvas tent booth on west edge (t05313.jpg)
+    addNiwakiPine(tg, mx - 10.5, my, mz - 10.2, 1.35);
+    addNiwakiPine(tg, mx + 9.5, my, mz - 10.0, 1.3);
+    const tentRoof = new THREE.Mesh(new THREE.ConeGeometry(2.8, 0.9, 4), plasterMat);
+    tentRoof.rotation.y = Math.PI * 0.25;
+    tentRoof.position.set(mx - 6.8, my + 2.85, mz - 9.2);
+    const tentWall = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.0, 3.6), plasterMat);
+    tentWall.position.set(mx - 6.8, my + 0.5, mz - 9.2);
+    tg.add(tentRoof, tentWall);
+
+    this.cityManager.addCustomBoxCollider(mx, mz, 8.2, 7.6);
     tg.add(mizuko);
 
+    // レイ明殿 (-661.52, 643.02)
     const rx = -661.52;
     const rz = 643.02;
     const ry = this.terrain.getHeightAt(rx, rz);
@@ -3446,7 +5288,7 @@ export class SanoLandmarks {
     reimei.position.set(rx, ry, rz);
     const rWalls = new THREE.Mesh(new THREE.BoxGeometry(23.0, 7.6, 12.6), plasterMat);
     rWalls.position.y = 3.8;
-    const rRoof = new THREE.Mesh(createCurvedJapaneseRoofGeometry(25.2, 15.0, 3.4, 0.24, 10, 5), verdigrisSoftMat);
+    const rRoof = new THREE.Mesh(createCurvedJapaneseRoofGeometry(25.2, 15.0, 3.4, 0.24, 10, 5), verdigrisMintMat);
     rRoof.position.y = 7.55;
     for (const fy of [2.5, 5.6]) {
       const band = new THREE.Mesh(new THREE.BoxGeometry(23.2, 0.9, 0.22), espressoWoodMat);
@@ -3457,21 +5299,98 @@ export class SanoLandmarks {
     this.cityManager.addCustomBoxCollider(rx, rz, 11.5, 6.4);
     tg.add(reimei);
 
-    // Memorial Stupa / Pagoda (聖衆倶会楽の塔) at (-641.3, 626.9)
+    // === 6. 聖衆倶会楽の塔 (concave flaring granite stupa w/ 5 gold 梵字 rings & gold flame halo! Soushuuji_004.jpg) ===
     const px = -641.3;
     const pz = 626.9;
     const py = this.terrain.getHeightAt(px, pz);
-    const stupaBase = new THREE.Mesh(new THREE.BoxGeometry(4.0, 1.35, 4.0), stoneBaseMat);
-    stupaBase.position.set(px, py + 0.67, pz);
-    const stupaBody = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.45, 3.2, 12), stoneBaseMat);
-    stupaBody.position.set(px, py + 2.95, pz);
-    const stupaDome = new THREE.Mesh(new THREE.SphereGeometry(1.18, 12, 10), stoneBaseMat);
-    stupaDome.position.set(px, py + 4.55, pz);
-    const stupaSpire = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.26, 2.9, 10), goldMat);
-    stupaSpire.position.set(px, py + 6.95, pz);
-    tg.add(stupaBase, stupaBody, stupaDome, stupaSpire);
+    const stupaTerrace = new THREE.Mesh(new THREE.BoxGeometry(4.8, 1.5, 4.8), graniteLightMat);
+    stupaTerrace.position.set(px, py + 0.75, pz);
+    const stupaAltar = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.88, 0.72), graniteLightMat);
+    stupaAltar.position.set(px, py + 0.44, pz - 2.95);
+    tg.add(stupaTerrace, stupaAltar);
 
-    // === 6. 佐野市観光物産会館 (OSM way/450070923: -611.62, 482.28, dual South +Z & East +X storefronts!) ===
+    // Concave trumpet-shaped granite LatheGeometry (total ~8.0m high!)
+    const stupaPts = [
+      new THREE.Vector2(1.42, 0.0),
+      new THREE.Vector2(1.22, 0.8),
+      new THREE.Vector2(1.02, 1.6),
+      new THREE.Vector2(0.82, 2.4),
+      new THREE.Vector2(0.62, 3.2),
+      new THREE.Vector2(0.46, 4.1),
+      new THREE.Vector2(0.44, 4.9),
+      new THREE.Vector2(0.56, 5.55),
+      new THREE.Vector2(0.68, 5.82),
+    ];
+    const stupaBody = new THREE.Mesh(new THREE.LatheGeometry(stupaPts, 24), graniteLightMat);
+    stupaBody.position.set(px, py + 1.5, pz);
+    // 5 stepped circular bands embossed with vertical GOLD Sanskrit 梵字
+    const bonjiTex = createBonjiRingTexture(512, 256);
+    const bonjiMat = this._registerAtlasMat(this.decalAtlas, bonjiTex, '#a4a8a8', { color: '#ffffff', roughness: 0.72 });
+    const bonjiBand = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 1.4, 2.8, 24, 1, true), bonjiMat);
+    bonjiBand.position.set(px, py + 2.92, pz);
+    // Granite jewel orb inside ornate gold flame halo (火炎宝珠)
+    const sOrb = new THREE.Mesh(new THREE.SphereGeometry(0.44, 14, 12), graniteLightMat);
+    sOrb.position.set(px, py + 7.62, pz);
+    const flameHalo = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.075, 8, 20), bellGoldMat);
+    flameHalo.position.set(px, py + 7.65, pz);
+    const flameTip = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.45, 8), bellGoldMat);
+    flameTip.position.set(px, py + 8.32, pz);
+    tg.add(stupaBody, bonjiBand, sOrb, flameHalo, flameTip);
+    addSotobaCluster(tg, px - 2.65, py, pz - 1.2, 7, 0.2);
+    addSotobaCluster(tg, px + 2.65, py, pz - 1.2, 6, -0.2);
+
+    // === 7. 田中正造墓所 (分骨墓所: -609.9, 619.2, Grave_of_Tanaka_Shozo_at_Sano-Yakuyoke.jpg) ===
+    const tsX = -609.9;
+    const tsZ = 619.2;
+    const tsY = this.terrain.getHeightAt(tsX, tsZ);
+    const grave = new THREE.Group();
+    grave.position.set(tsX, tsY, tsZ);
+    // Stacked natural dark boulders mound
+    const moundPts = [[0, 0.9, 0, 1.5], [-0.9, 0.55, 0.5, 0.85], [0.85, 0.6, -0.4, 0.9], [0.2, 0.45, 1.1, 0.78], [-0.4, 0.5, -1.0, 0.82]];
+    for (const [bx, by, bz, r] of moundPts) {
+      const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), boulderDarkMat);
+      rock.scale.set(1.2, 0.82, 1.1);
+      rock.position.set(bx, by, bz);
+      grave.add(rock);
+    }
+    // Rough-hewn vertical slate-granite stele inscribed '嗚呼 田中翁之墓'
+    const tsStele = new THREE.Mesh(new THREE.DodecahedronGeometry(0.75, 1), stoneBaseMat);
+    tsStele.scale.set(0.78, 1.95, 0.48);
+    tsStele.position.set(0, 2.75, 0);
+    const tsTex = createVerticalSignTexture('#6f7370', '#eceae2', '#4a4b49', ['嗚呼 田中翁之墓'], 96, 320);
+    const tsMat = this._registerAtlasMat(this.decalAtlas, tsTex, '#6f7370', { color: '#ffffff', roughness: 0.85 });
+    const tsFace = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 1.45), tsMat);
+    tsFace.rotation.y = Math.PI;
+    tsFace.position.set(0, 2.8, -0.37);
+    tsFace.userData.noShadowCast = true;
+    // 4 stone enclosure posts + warm bamboo fence backdrop (#b79a5e) + sotoba sticks
+    for (const sx of [-1.8, 1.8]) {
+      for (const sz of [-1.8, 1.8]) {
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.2, 0.24), stoneBaseMat);
+        post.position.set(sx, 0.6, sz);
+        grave.add(post);
+      }
+    }
+    const bambooFence = new THREE.Mesh(new THREE.BoxGeometry(5.2, 1.8, 0.14), bambooMat);
+    bambooFence.position.set(0, 0.9, 2.4);
+    grave.add(tsStele, tsFace, bambooFence);
+    addSotobaCluster(grave, -1.25, 0, -1.35, 3, 0);
+    tg.add(grave);
+
+    // === 8. お守り所・子育地蔵尊 corridor (-672.4, 581.8) ===
+    const omX = -672.4;
+    const omZ = 581.8;
+    const omY = this.terrain.getHeightAt(omX, omZ);
+    const omRoof = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.12, 2.8), polyCanopyMat);
+    omRoof.position.set(omX, omY + 2.8, omZ);
+    tg.add(omRoof);
+    for (const ox of [-2.4, 2.4]) {
+      const op = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.8, 8), vermilionMat);
+      op.position.set(omX + ox, omY + 1.4, omZ);
+      tg.add(op);
+    }
+
+    // === 9. 佐野市観光物産会館 (b.id=27: -611.62, 482.28, bussan.jpg) ===
     const bkx = -611.62;
     const bkz = 482.28;
     const bky = this.terrain.getHeightAt(bkx, bkz);
@@ -3482,200 +5401,135 @@ export class SanoLandmarks {
       map: this.texBussanBrick,
       roughness: 0.72,
       normalMap: this.texFacadeNor,
-      normalScale: new THREE.Vector2(0.35, 0.35),
+      normalScale: new THREE.Vector2(0.32, 0.32),
     });
     const smokedGlassMat = new THREE.MeshStandardMaterial({
-      color: '#2c4150',
-      emissive: new THREE.Color('#d8ecff'),
-      emissiveIntensity: 0.08,
-      roughness: 0.14,
-      metalness: 0.45,
+      color: '#243542',
+      emissive: new THREE.Color('#c8e2ff'),
+      emissiveIntensity: 0.06,
+      roughness: 0.12,
+      metalness: 0.52,
     });
-    const displayGlassMat = new THREE.MeshStandardMaterial({
-      color: '#fff2d8',
-      emissive: new THREE.Color('#ffd386'),
-      emissiveIntensity: 0.3,
-      roughness: 0.22,
-    });
-    const bkFrameMat = new THREE.MeshStandardMaterial({ color: '#272c32', metalness: 0.65, roughness: 0.34 });
-    const bkSteelMat = new THREE.MeshStandardMaterial({ color: '#d5dce2', metalness: 0.85, roughness: 0.24 });
+    const bkFrameMat = new THREE.MeshStandardMaterial({ color: '#272c32', metalness: 0.62, roughness: 0.34 });
+    const bkSilverMat = new THREE.MeshStandardMaterial({ color: '#cfd5dc', metalness: 0.78, roughness: 0.25 });
     const bkConcreteMat = new THREE.MeshStandardMaterial({ color: '#c8ccd0', roughness: 0.72 });
-    const bkCanopyWhiteMat = new THREE.MeshStandardMaterial({ color: '#eef0f3', roughness: 0.5 });
-    const bkRoofMat = new THREE.MeshStandardMaterial({ color: '#54524d', roughness: 0.8 });
-    const bkShelfRedMat = new THREE.MeshStandardMaterial({ color: '#c63d2c', roughness: 0.62 });
-    const bkShelfGoldMat = new THREE.MeshStandardMaterial({ color: '#e2b24a', roughness: 0.56 });
-    const bkShelfNavyMat = new THREE.MeshStandardMaterial({ color: '#275382', roughness: 0.6 });
+    const bkCanopyWhiteMat = new THREE.MeshStandardMaterial({ color: '#f2f3f5', roughness: 0.48 });
+    const bkRoofMat = new THREE.MeshStandardMaterial({ color: '#4f4e4a', roughness: 0.8 });
     this.emissiveMaterials.push({ mat: smokedGlassMat, day: 0.06, night: 0.72 });
-    this.emissiveMaterials.push({ mat: displayGlassMat, day: 0.28, night: 1.05 });
 
-    const bkFasciaMat = this._makeLitSignMat('#f2f3f5', '#15181c', '#d0d3d6', '佐野市観光物産会館', '特産品・おみやげ・観光案内', 640, 140, true);
-    const sanomaruTex = createSanomaruWelcomeTexture(256, 384);
-    const sanomaruPanelMat = this._registerAtlasMat(this.signAtlas, sanomaruTex, '#fff6e0', { color: '#ffffff', roughness: 0.35 });
+    // Canopy fascia reads ONLY '佐野市観光物産会館' in bold BLACK kanji — NO fabricated subtitle!
+    const bkFasciaMat = this._makeLitSignMat('#f2f3f5', '#181a1c', '#d0d3d6', '佐野市観光物産会館', null, 640, 112, true);
 
-    // Ground 1F recessed structural core + exposed concrete piers (open center entrance bays on South & East)
-    const bk1F = new THREE.Mesh(new THREE.BoxGeometry(26.8, 4.4, 38.4), bkConcreteMat);
-    bk1F.position.y = 2.2;
-    bussan.add(bk1F);
+    // 1F structural core + upper 2F/3F stepped warm russet-amber vertical mosaic brick (#aa6b44)
+    const bk1F = new THREE.Mesh(new THREE.BoxGeometry(26.8, 4.3, 38.4), bkConcreteMat);
+    bk1F.position.y = 2.15;
+    const bkUpper = new THREE.Mesh(new THREE.BoxGeometry(27.4, 7.6, 39.2), bussanBrickMat);
+    bkUpper.position.y = 8.1;
+    const bkRoof = new THREE.Mesh(new THREE.BoxGeometry(27.8, 0.52, 39.6), bkRoofMat);
+    bkRoof.position.y = 12.1;
+    bussan.add(bk1F, bkUpper, bkRoof);
 
-    // Upper 2F warm russet-terracotta vertical brick-tile facade (#9b6344) + roof parapet
-    const bk2F = new THREE.Mesh(new THREE.BoxGeometry(27.4, 5.1, 39.2), bussanBrickMat);
-    bk2F.position.y = 6.95;
-    const bkRoof = new THREE.Mesh(new THREE.BoxGeometry(27.8, 0.55, 39.6), bkRoofMat);
-    bkRoof.position.y = 9.7;
-    bussan.add(bk2F, bkRoof);
+    // Open-frame EAST rooftop terrace cutouts (bussan.jpg & t05310.jpg iconic east corner!)
+    const exWingX = 14.9;
+    const efCol1 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 11.9, 1.1), bkConcreteMat);
+    efCol1.position.set(exWingX, 5.95, 18.9);
+    const efCol2 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 11.9, 1.1), bkConcreteMat);
+    efCol2.position.set(exWingX, 5.95, 12.2);
+    const efTop = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.1, 8.0), bussanBrickMat);
+    efTop.position.set(exWingX - 0.8, 11.35, 15.55);
+    const efMid = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.85, 8.0), bussanBrickMat);
+    efMid.position.set(exWingX - 0.8, 7.8, 15.55);
+    const efLow = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.9, 8.0), bkConcreteMat);
+    efLow.position.set(exWingX - 0.8, 4.3, 15.55);
+    bussan.add(efCol1, efCol2, efTop, efMid, efLow);
 
-    // Helper: add a framed smoked-glass double sliding automatic door portal facing +Z inside a local Group
-    const buildEntranceDoors = (parent, width = 4.6, height = 2.95) => {
-      const dg = new THREE.Group();
-      // Outer dark anodized frame
-      const topBar = new THREE.Mesh(new THREE.BoxGeometry(width + 0.36, 0.22, 0.28), bkFrameMat);
-      topBar.position.y = height + 0.11;
-      const transom = new THREE.Mesh(new THREE.BoxGeometry(width + 0.2, 0.72, 0.16), displayGlassMat);
-      transom.position.set(0, height + 0.56, 0.02);
-      const transTop = new THREE.Mesh(new THREE.BoxGeometry(width + 0.36, 0.16, 0.28), bkFrameMat);
-      transTop.position.y = height + 0.98;
-      dg.add(topBar, transom, transTop);
-      for (const sx of [-1, 1]) {
-        const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.18, height + 1.0, 0.28), bkFrameMat);
-        jamb.position.set(sx * (width * 0.5 + 0.09), (height + 1.0) * 0.5, 0);
-        dg.add(jamb);
-      }
-      // Two sliding smoked-glass door leaves + outer sidelights
-      const glassBacking = new THREE.Mesh(new THREE.BoxGeometry(width, height, 0.12), smokedGlassMat);
-      glassBacking.position.set(0, height * 0.5, 0);
-      const centerStile = new THREE.Mesh(new THREE.BoxGeometry(0.1, height, 0.22), bkFrameMat);
-      centerStile.position.set(0, height * 0.5, 0.04);
-      const kickPlate = new THREE.Mesh(new THREE.BoxGeometry(width, 0.24, 0.2), bkFrameMat);
-      kickPlate.position.set(0, 0.12, 0.04);
-      const safetyBand = new THREE.Mesh(new THREE.BoxGeometry(width - 0.1, 0.08, 0.2), bkCanopyWhiteMat);
-      safetyBand.position.set(0, 1.18, 0.06);
-      dg.add(glassBacking, centerStile, kickPlate, safetyBand);
-      for (const lx of [-width * 0.25, width * 0.25]) {
-        const divider = new THREE.Mesh(new THREE.BoxGeometry(0.08, height, 0.2), bkFrameMat);
-        divider.position.set(lx, height * 0.5, 0.04);
-        dg.add(divider);
-      }
-      // Brushed-steel pull handles flanking center meeting stile
-      for (const hx of [-0.22, 0.22]) {
-        const handle = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.78, 0.08), bkSteelMat);
-        handle.position.set(hx, 1.25, 0.13);
-        dg.add(handle);
-      }
-      parent.add(dg);
-      return dg;
-    };
-
-    // Helper: add a warm lit souvenir display window bay facing +Z
-    const buildDisplayBay = (parent, width = 4.4, height = 2.85) => {
-      const wg = new THREE.Group();
-      const sill = new THREE.Mesh(new THREE.BoxGeometry(width + 0.2, 0.52, 0.26), bkConcreteMat);
-      sill.position.y = 0.26;
-      const pane = new THREE.Mesh(new THREE.BoxGeometry(width, height, 0.14), displayGlassMat);
-      pane.position.set(0, 0.52 + height * 0.5, 0.02);
-      // Warm souvenir product shelf accent bands visible behind window glass
-      const s1 = new THREE.Mesh(new THREE.BoxGeometry(width - 0.4, 0.26, 0.08), bkShelfRedMat);
-      s1.position.set(0, 1.18, 0.09);
-      const s2 = new THREE.Mesh(new THREE.BoxGeometry(width - 0.5, 0.24, 0.08), bkShelfGoldMat);
-      s2.position.set(0, 1.88, 0.09);
-      const s3 = new THREE.Mesh(new THREE.BoxGeometry(width - 0.45, 0.22, 0.08), bkShelfNavyMat);
-      s3.position.set(0, 2.52, 0.09);
-      // Dark aluminum window mullions
-      const frameTop = new THREE.Mesh(new THREE.BoxGeometry(width + 0.2, 0.14, 0.24), bkFrameMat);
-      frameTop.position.set(0, 0.52 + height + 0.07, 0.06);
-      const frameMid = new THREE.Mesh(new THREE.BoxGeometry(width + 0.14, 0.08, 0.2), bkFrameMat);
-      frameMid.position.set(0, 0.52 + height * 0.5, 0.1);
-      wg.add(sill, pane, s1, s2, s3, frameTop, frameMid);
-      for (const mx of [-width * 0.5, 0, width * 0.5]) {
-        const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.09, height + 0.14, 0.22), bkFrameMat);
-        mullion.position.set(mx, 0.52 + height * 0.5, 0.08);
-        wg.add(mullion);
-      }
-      parent.add(wg);
-      return wg;
-    };
-
-    // Helper: add a framed Sanomaru welcome panel facing +Z
-    const buildSanomaruPanel = (parent, x, z, rotY = 0) => {
-      const sg = new THREE.Group();
-      sg.position.set(x, 0, z);
-      sg.rotation.y = rotY;
-      const frame = new THREE.Mesh(new THREE.BoxGeometry(1.42, 2.1, 0.16), bkFrameMat);
-      frame.position.y = 1.15;
-      const face = new THREE.Mesh(new THREE.BoxGeometry(1.28, 1.94, 0.04), sanomaruPanelMat);
-      face.position.set(0, 1.15, 0.08);
-      const base = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.18, 0.42), bkConcreteMat);
-      base.position.y = 0.09;
-      sg.add(base, frame, face);
-      parent.add(sg);
-    };
-
-    // --- SOUTH (+Z) PRIMARY STOREFRONT (facing 山門 across 大師通り) ---
-    for (const cxOff of [-13.4, -8.8, -3.4, 3.4, 8.8, 13.4]) {
-      const col = new THREE.Mesh(new THREE.BoxGeometry(0.9, 4.5, 0.9), bkConcreteMat);
-      col.position.set(cxOff, 2.25, 19.35);
-      bussan.add(col);
+    // Continuous floor-to-ceiling dark-mullioned SMOKED GLASS 1F curtain wall on South (+Z)
+    const sGlass = new THREE.Mesh(new THREE.BoxGeometry(25.2, 3.8, 0.18), smokedGlassMat);
+    sGlass.position.set(-0.6, 1.9, 19.28);
+    bussan.add(sGlass);
+    for (let mx = -13.0; mx <= 12.0; mx += 2.5) {
+      const mull = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.9, 0.24), bkFrameMat);
+      mull.position.set(mx, 1.95, 19.34);
+      bussan.add(mull);
     }
-    const sDoors = buildEntranceDoors(bussan, 5.2, 2.95);
-    sDoors.position.set(0, 0, 19.3);
-    for (const bx of [-11.1, -6.1, 6.1, 11.1]) {
-      const bay = buildDisplayBay(bussan, 4.2, 2.85);
-      bay.position.set(bx, 0, 19.24);
+    // Vertical glass kanji decals ('佐野市観光物産会館', '観光情報', '特産おみやげ')
+    const decals = [
+      [3.8, '佐野市観光物産会館', '#f2f3f5'],
+      [6.2, '観光情報', '#ffd052'],
+      [8.6, '特産おみやげ', '#ffdf8a'],
+    ];
+    for (const [dx, txt, col] of decals) {
+      const dt = createBussanGlassDecalTexture(txt, col, 96, 384);
+      const dm = this._registerAtlasMat(this.decalAtlas, dt, '#243542', { color: '#ffffff', roughness: 0.22 });
+      const dp = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 2.7), dm);
+      dp.position.set(dx, 2.25, 19.42);
+      dp.userData.noShadowCast = true;
+      bussan.add(dp);
     }
-    buildSanomaruPanel(bussan, 3.45, 20.15, 0);
 
-    // Crisp WHITE South entrance canopy fascia (#f2f3f5) reading '佐野市観光物産会館' in bold BLACK kanji
-    const bkCanopyS = new THREE.Mesh(new THREE.BoxGeometry(22.4, 0.34, 3.8), bkCanopyWhiteMat);
-    bkCanopyS.position.set(0, 4.55, 21.1);
-    const bkFasciaS = new THREE.Mesh(new THREE.BoxGeometry(16.8, 1.52, 0.24), bkFasciaMat);
-    bkFasciaS.position.set(0, 5.2, 23.02);
+    // Crisp WHITE entrance canopy fascia reading ONLY '佐野市観光物産会館'
+    const bkCanopyS = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.34, 3.6), bkCanopyWhiteMat);
+    bkCanopyS.position.set(-2.2, 4.15, 20.9);
+    const bkFasciaS = new THREE.Mesh(new THREE.BoxGeometry(7.8, 1.08, 0.22), bkFasciaMat);
+    bkFasciaS.position.set(-2.2, 4.55, 22.72);
     bussan.add(bkCanopyS, bkFasciaS);
 
-    // --- EAST (+X) SECONDARY STOREFRONT (centered at z = -2.0, clear north of 大師庵) ---
-    for (const czOff of [-18.9, -11.6, -5.6, 1.6, 8.6, 18.9]) {
-      const colE = new THREE.Mesh(new THREE.BoxGeometry(0.9, 4.5, 0.9), bkConcreteMat);
-      colE.position.set(13.55, 2.25, czOff);
-      bussan.add(colE);
+    // TWO upper horizontal ribbon window tiers on South (+Z) main wing (2F dark-tinted + 3F bright-silver framed)
+    const win2F = new THREE.Mesh(new THREE.BoxGeometry(19.6, 1.85, 0.22), smokedGlassMat);
+    win2F.position.set(-2.2, 6.45, 19.66);
+    const frame2F = new THREE.Mesh(new THREE.BoxGeometry(19.9, 2.02, 0.16), bkFrameMat);
+    frame2F.position.set(-2.2, 6.45, 19.62);
+    const win3F = new THREE.Mesh(new THREE.BoxGeometry(19.6, 1.75, 0.22), smokedGlassMat);
+    win3F.position.set(-2.2, 9.55, 19.66);
+    const frame3F = new THREE.Mesh(new THREE.BoxGeometry(19.9, 1.96, 0.16), bkSilverMat);
+    frame3F.position.set(-2.2, 9.55, 19.62);
+    bussan.add(frame2F, win2F, frame3F, win3F);
+
+    // East/West upper ribbon windows
+    for (const [sx, wOff] of [[-13.72, 0], [13.72, -2.0]]) {
+      const rw = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.8, 28.0), smokedGlassMat);
+      rw.position.set(sx, 6.45, wOff);
+      const rw3 = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.7, 28.0), smokedGlassMat);
+      rw3.position.set(sx, 9.55, wOff);
+      bussan.add(rw, rw3);
     }
-    const eDoors = buildEntranceDoors(bussan, 5.4, 2.95);
-    eDoors.rotation.y = Math.PI * 0.5;
-    eDoors.position.set(13.5, 0, -2.0);
-    for (const [bz, bw] of [[-15.2, 5.4], [-8.6, 4.6], [5.1, 5.4]]) {
-      const bayE = buildDisplayBay(bussan, bw, 2.85);
-      bayE.rotation.y = Math.PI * 0.5;
-      bayE.position.set(13.44, 0, bz);
+
+    // Shaped die-cut WHITE さのまる mascot standee on front plaza left (bussan.jpg!)
+    const diecutTex = createSanomaruDiecutTexture(320, 480);
+    const diecutMat = new THREE.MeshStandardMaterial({
+      map: diecutTex,
+      alphaTest: 0.5,
+      roughness: 0.42,
+      side: THREE.DoubleSide,
+    });
+    const diecutMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 2.65), diecutMat);
+    diecutMesh.position.set(-7.6, 1.32, 22.8);
+    bussan.add(diecutMesh);
+
+    // Blue/white '営業中' A-frame stand sign beside entrance
+    const openTex = createVerticalSignTexture('#f2f5f8', '#1b4e94', '#1b4e94', ['営業中'], 80, 224);
+    const openMat = this._registerAtlasMat(this.decalAtlas, openTex, '#f2f5f8', { color: '#ffffff', roughness: 0.45 });
+    const openSign = new THREE.Mesh(new THREE.BoxGeometry(0.46, 1.05, 0.08), openMat);
+    openSign.position.set(1.2, 0.56, 20.6);
+    bussan.add(openSign);
+
+    // Row of low round WHITE concrete bollards along south curb + red cylindrical postbox on west edge
+    for (let bx = -10.5; bx <= 13.5; bx += 2.6) {
+      const boll = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.52, 12), bkCanopyWhiteMat);
+      boll.position.set(bx, 0.26, 24.4);
+      bussan.add(boll);
     }
-    // Warm smoked-glass bay behind south-east corner facing +X (clear alley alongside 大師庵)
-    const eSouthGlass = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.85, 8.6), smokedGlassMat);
-    eSouthGlass.position.set(13.44, 1.95, 13.75);
-    bussan.add(eSouthGlass);
-    buildSanomaruPanel(bussan, 14.3, -5.45, Math.PI * 0.5);
+    const postbox = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.28, 1.35, 12), postboxRedMat);
+    postbox.position.set(-12.2, 0.68, 22.6);
+    bussan.add(postbox);
 
-    // Crisp WHITE East entrance canopy fascia (projects 1.85m, leaving ~1.17m alley clearance to 大師庵 at x=-595)
-    const bkCanopyE = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.34, 14.8), bkCanopyWhiteMat);
-    bkCanopyE.position.set(14.52, 4.55, -2.0);
-    const bkFasciaE = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.48, 13.8), bkFasciaMat);
-    bkFasciaE.position.set(15.46, 5.18, -2.0);
-    bussan.add(bkCanopyE, bkFasciaE);
+    // Huge mature dark-green evergreen broad-leaf tree anchoring SW front plaza corner (t05311.jpg)
+    addMatureShadeTree(tg, bkx - 10.8, bkz + 23.0, 9.8, 1.4);
 
-    // Framed 2F aluminum ribbon windows on South (+Z), East (+X), and West (-X) faces
-    const bkRibWinS = new THREE.Mesh(new THREE.BoxGeometry(23.8, 1.55, 0.25), smokedGlassMat);
-    bkRibWinS.position.set(0, 7.15, 19.62);
-    const bkRibFrameS = new THREE.Mesh(new THREE.BoxGeometry(24.1, 1.76, 0.16), bkFrameMat);
-    bkRibFrameS.position.set(0, 7.15, 19.58);
-    const bkRibWinE = new THREE.Mesh(new THREE.BoxGeometry(0.25, 1.55, 30.0), smokedGlassMat);
-    bkRibWinE.position.set(13.72, 7.15, -1.0);
-    const bkRibFrameE = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.76, 30.3), bkFrameMat);
-    bkRibFrameE.position.set(13.68, 7.15, -1.0);
-    const bkRibWinW = new THREE.Mesh(new THREE.BoxGeometry(0.25, 1.55, 30.0), smokedGlassMat);
-    bkRibWinW.position.set(-13.72, 7.15, 0);
-    const bkRibFrameW = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.76, 30.3), bkFrameMat);
-    bkRibFrameW.position.set(-13.68, 7.15, 0);
-    bussan.add(bkRibFrameS, bkRibWinS, bkRibFrameE, bkRibWinE, bkRibFrameW, bkRibWinW);
-
-    // Vibrant nobori flags out front on the south plaza (flanking entrance doors & Sanomaru panel cleanly)
-    addNoboriFlag(tg, bkx - 8.5, bky, bkz + 21.8, 0, '#c62828', '#ffffff', '#f4c030', '佐野らーめん', poleMat, this.flagMeshes, 0.5, this.noboriAtlas, this._noboriEntries);
-    addNoboriFlag(tg, bkx - 6.0, bky, bkz + 21.8, 0, '#d96b1f', '#ffffff', '#fff2c2', 'いもフライ', poleMat, this.flagMeshes, 1.3, this.noboriAtlas, this._noboriEntries);
-    addNoboriFlag(tg, bkx + 6.5, bky, bkz + 21.8, 0, '#1d5d9b', '#ffffff', '#b8dcff', 'おみやげ', poleMat, this.flagMeshes, 2.2, this.noboriAtlas, this._noboriEntries);
+    // Vibrant nobori flags ('特産おみやげ', '観光情報', '営業中')
+    addNoboriFlag(tg, bkx + 4.4, bky, bkz + 23.6, 0, '#c62828', '#ffffff', '#f4c030', '特産おみやげ', poleMat, this.flagMeshes, 0.5, this.noboriAtlas, this._noboriEntries);
+    addNoboriFlag(tg, bkx + 6.9, bky, bkz + 23.6, 0, '#1d5d9b', '#ffffff', '#b8dcff', '観光情報', poleMat, this.flagMeshes, 1.4, this.noboriAtlas, this._noboriEntries);
+    addNoboriFlag(tg, bkx + 9.4, bky, bkz + 23.6, 0, '#d9487a', '#ffffff', '#ffe6f0', '営業中', poleMat, this.flagMeshes, 2.1, this.noboriAtlas, this._noboriEntries);
 
     this.cityManager.addCustomBoxCollider(bkx, bkz, 13.7, 19.6);
     tg.add(bussan);
@@ -3716,14 +5570,16 @@ export class SanoLandmarks {
   _buildShiroyamaPark() {
     const pg = new THREE.Group();
     pg.name = 'ShiroyamaParkLandmarks';
+
     const woodMat = new THREE.MeshStandardMaterial({
       color: '#5b3c27',
       roughness: 0.78,
       normalMap: this.texBarkNor,
       normalScale: new THREE.Vector2(0.48, 0.48),
     });
+    const timberDarkMat = new THREE.MeshStandardMaterial({ color: '#332820', roughness: 0.76 });
     const sageRoofMat = new THREE.MeshStandardMaterial({
-      color: '#6c877c',
+      color: '#587266',
       roughness: 0.52,
       metalness: 0.24,
       side: THREE.DoubleSide,
@@ -3734,15 +5590,32 @@ export class SanoLandmarks {
       metalness: 0.36,
       side: THREE.DoubleSide,
     });
+    const kinenFasciaMat = new THREE.MeshStandardMaterial({ color: '#2f6b55', roughness: 0.46, metalness: 0.38 });
     const kinenWallMat = new THREE.MeshStandardMaterial({
-      color: '#bfb8aa',
+      color: '#c8c2b4',
       roughness: 0.74,
       normalMap: this.texFacadeNor,
       normalScale: new THREE.Vector2(0.32, 0.32),
     });
+    const soffitMat = new THREE.MeshStandardMaterial({ color: '#d8d4c8', roughness: 0.78 });
+    const plazaMat = new THREE.MeshStandardMaterial({
+      color: '#d2cfc6',
+      roughness: 0.82,
+      normalMap: this.texPaverNor,
+      normalScale: new THREE.Vector2(0.38, 0.38),
+    });
+    const graniteSeatMat = new THREE.MeshStandardMaterial({ color: '#aba598', roughness: 0.8 });
+    const kawaraDarkMat = new THREE.MeshStandardMaterial({
+      map: this.texKawaraDark,
+      metalness: 0.25,
+      roughness: 0.48,
+      side: THREE.DoubleSide,
+    });
+    const glassMat = new THREE.MeshStandardMaterial({ color: '#2e414c', roughness: 0.18, metalness: 0.52 });
     const latticeMat = new THREE.MeshStandardMaterial({ map: this.texLattice, roughness: 0.65 });
     const bronzeMat = new THREE.MeshStandardMaterial({ color: '#8f723b', metalness: 0.75, roughness: 0.28 });
-    const darkIronMat = new THREE.MeshStandardMaterial({ color: '#272a2e', metalness: 0.55, roughness: 0.42 });
+    const darkIronMat = new THREE.MeshStandardMaterial({ color: '#202426', metalness: 0.55, roughness: 0.42 });
+    const silverMat = new THREE.MeshStandardMaterial({ color: '#cdd3d9', metalness: 0.72, roughness: 0.28 });
     const stoneMat = new THREE.MeshStandardMaterial({
       color: '#7c7b74',
       roughness: 0.9,
@@ -3750,13 +5623,22 @@ export class SanoLandmarks {
       normalScale: new THREE.Vector2(0.72, 0.72),
       roughnessMap: this.texPaverRough,
     });
+    const whiteStoneMat = new THREE.MeshStandardMaterial({ color: '#e6e4dc', roughness: 0.82 });
+    const pinkGraniteMat = new THREE.MeshStandardMaterial({ color: '#c2a69c', roughness: 0.72 });
     const earthMat = new THREE.MeshStandardMaterial({
-      color: '#5a503f',
+      color: '#4f4a3c',
       roughness: 0.94,
       normalMap: this.texGrassNor,
       normalScale: new THREE.Vector2(0.65, 0.65),
     });
-    const azaleaMat = new THREE.MeshStandardMaterial({ color: '#d63e7c', roughness: 0.85 });
+    const trailMat = new THREE.MeshStandardMaterial({ color: '#5c554c', roughness: 0.92 });
+    const azaleaMat = new THREE.MeshStandardMaterial({ color: '#c83c7a', roughness: 0.85 });
+    const hedgeGreenMat = new THREE.MeshStandardMaterial({ color: '#2e4f28', roughness: 0.88 });
+    const mapleMat = new THREE.MeshStandardMaterial({ color: '#8c6a38', roughness: 0.88 });
+    const pineMat = new THREE.MeshStandardMaterial({ color: '#2d522e', roughness: 0.86 });
+    const terracottaPotMat = new THREE.MeshStandardMaterial({ color: '#b46a46', roughness: 0.8 });
+    const parkFenceMat = new THREE.MeshStandardMaterial({ color: '#8ca338', roughness: 0.52, metalness: 0.2 });
+    const asahiBlueMat = new THREE.MeshStandardMaterial({ color: '#1b4e94', roughness: 0.38, metalness: 0.3 });
     const lampGlowMat = new THREE.MeshStandardMaterial({
       color: '#fff6de',
       emissive: new THREE.Color('#ffbe66'),
@@ -3765,98 +5647,276 @@ export class SanoLandmarks {
     });
     this.emissiveMaterials.push({ mat: lampGlowMat, day: 0.1, night: 1.55 });
 
-    // === 1. 万葉の里・城山記念館 (OSM centroid: -4.68, -186.37) ===
+    // === 1. 万葉の里・城山記念館 (b.id=53: -4.68, -186.37, yaw=0.188) — FIXED: WEST (-X) portico + N-S ridge! ===
     const kmx = -4.68;
     const kmz = -186.37;
     const kmy = this.terrain.getHeightAt(kmx, kmz);
     const kinen = new THREE.Group();
     kinen.position.set(kmx, kmy, kmz);
-    kinen.rotation.y = 0.188; // Matches actual 10.8 deg park alignment
+    kinen.rotation.y = 0.188;
 
-    const kPlinth = new THREE.Mesh(new THREE.BoxGeometry(24.8, 0.62, 34.0), stoneMat);
-    kPlinth.position.y = 0.31;
-    const kBody = new THREE.Mesh(new THREE.BoxGeometry(23.2, 4.4, 29.0), kinenWallMat);
-    kBody.position.y = 2.8;
+    const kPlinth = new THREE.Mesh(new THREE.BoxGeometry(24.4, 0.55, 40.8), graniteSeatMat);
+    kPlinth.position.y = 0.275;
+    // Recessed main building body leaving 3.8m deep portico colonnade on WEST (-X) side
+    const kBody = new THREE.Mesh(new THREE.BoxGeometry(19.6, 4.15, 38.6), kinenWallMat);
+    kBody.position.set(1.8, 2.6, 0);
     kinen.add(kPlinth, kBody);
 
-    // 4 rough-aggregate cylindrical stone columns supporting deep porch overhang (ピロティ) facing South/West
-    for (const cxOff of [-8.4, -2.8, 2.8, 8.4]) {
-      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.46, 4.5, 14), stoneMat);
-      col.position.set(cxOff, 2.75, 15.8);
+    // WEST (-X) entrance portico: 4 round rough-aggregate granite columns, soffit, sliding glass lobby, left windows, Asahi vending machine!
+    for (const czOff of [-7.2, -2.4, 2.4, 7.2]) {
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 4.1, 14), graniteSeatMat);
+      col.position.set(-10.8, 2.6, czOff);
       kinen.add(col);
     }
-    const kSoffit = new THREE.Mesh(new THREE.BoxGeometry(23.8, 0.28, 3.8), new THREE.MeshStandardMaterial({ color: '#ece7dc', roughness: 0.78 }));
-    kSoffit.position.set(0, 4.95, 15.2);
-    const kGlass = new THREE.Mesh(new THREE.BoxGeometry(11.6, 2.85, 0.26), new THREE.MeshStandardMaterial({ color: '#2e414c', roughness: 0.2, metalness: 0.48 }));
-    kGlass.position.set(0, 2.1, 14.55);
-    kinen.add(kSoffit, kGlass);
+    const kSoffit = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.28, 39.0), soffitMat);
+    kSoffit.position.set(-9.6, 4.55, 0);
+    const kLobbyGlass = new THREE.Mesh(new THREE.BoxGeometry(0.24, 3.1, 12.2), glassMat);
+    kLobbyGlass.position.set(-8.05, 2.08, 0.6);
+    const kWinL1 = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.1, 1.35), glassMat);
+    kWinL1.position.set(-8.05, 2.2, -11.5);
+    const kWinL2 = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.1, 1.35), glassMat);
+    kWinL2.position.set(-8.05, 2.2, -14.2);
+    const asahiVend = new THREE.Mesh(new THREE.BoxGeometry(0.85, 1.85, 1.05), asahiBlueMat);
+    asahiVend.position.set(-8.65, 1.45, 7.4);
+    kinen.add(kSoffit, kLobbyGlass, kWinL1, kWinL2, asahiVend);
 
-    // Patina verdigris copper-green horizontal gable roof (#3d6958) + white latticework pediment (格子)
-    const kRoof = createGabledRoofMesh(35.0, 25.6, 3.65, kinenRoofMat, kinenWallMat);
-    kRoof.rotation.y = Math.PI * 0.5;
-    kRoof.position.y = 5.0;
-    kinen.add(kRoof);
-
-    // Centered front latticework pediment gable facing +Z (south entrance)
-    const pedShape = new THREE.Shape();
-    pedShape.moveTo(-6.2, 0);
-    pedShape.lineTo(0, 2.65);
-    pedShape.lineTo(6.2, 0);
-    pedShape.closePath();
-    const ped = new THREE.Mesh(new THREE.ExtrudeGeometry(pedShape, { depth: 0.35, bevelEnabled: false }), latticeMat);
-    ped.position.set(0, 5.05, 17.58);
-    kinen.add(ped);
-
-    // Low stone name plinth + magenta azalea shrubs out front
-    const kSignMat = this._makeLitSignMat('#8c7a69', '#faf7f0', '#d9d2c4', '万葉の里・城山記念館', '佐野城跡 三の丸・二の丸', 384, 112);
-    const kSign = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.88, 0.45), kSignMat);
-    kSign.position.set(-7.5, 1.05, 17.6);
-    kinen.add(kSign);
-    for (const ax of [-10.5, -5.2, 5.4, 9.8]) {
-      const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(0.68, 0), azaleaMat);
-      bush.scale.set(1.4, 0.65, 1.1);
-      bush.position.set(ax, 0.68, 17.2);
-      kinen.add(bush);
+    // SOUTH (+Z) gable end wall facing Sannomaru lawn (t05518.jpg): two broad dark-framed lobby/hall windows!
+    for (const wx of [-4.2, 4.6]) {
+      const sWin = new THREE.Mesh(new THREE.BoxGeometry(5.6, 2.35, 0.24), glassMat);
+      sWin.position.set(wx, 2.75, 19.34);
+      kinen.add(sWin);
     }
-    this.cityManager.addCustomBoxCollider(kmx, kmz, 12.2, 16.0, 0.188);
+
+    // N-S ridge standing-seam verdigris copper gabled roof + oxidized green fascia trim
+    const kRoof = createGabledRoofMesh(42.0, 26.8, 3.45, kinenRoofMat, kinenWallMat);
+    kRoof.rotation.y = Math.PI * 0.5;
+    kRoof.position.y = 4.65;
+    kinen.add(kRoof);
+    for (const sx of [-13.35, 13.35]) {
+      const fascia = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.36, 42.4), kinenFasciaMat);
+      fascia.position.set(sx, 4.68, 0);
+      kinen.add(fascia);
+    }
+
+    // Triangular gable dormer (千鳥破風) facing WEST (-X) with dark-brown wooden lattice grid & verdigris bargeboards!
+    const dormerShape = new THREE.Shape();
+    dormerShape.moveTo(-3.9, 0);
+    dormerShape.lineTo(0, 2.35);
+    dormerShape.lineTo(3.9, 0);
+    dormerShape.closePath();
+    const dormerLattice = new THREE.Mesh(new THREE.ExtrudeGeometry(dormerShape, { depth: 0.3, bevelEnabled: false }), latticeMat);
+    dormerLattice.rotation.y = -Math.PI * 0.5;
+    dormerLattice.position.set(-12.2, 4.85, 0);
+    kinen.add(dormerLattice);
+    for (const sz of [-1, 1]) {
+      const dBarge = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.28, 4.75), kinenFasciaMat);
+      dBarge.position.set(-12.38, 6.08, sz * 1.98);
+      dBarge.rotation.x = sz * 0.54;
+      kinen.add(dBarge);
+    }
+
+    // West forecourt interlocking block apron + LOW horizontal pink-granite name plaque ('万葉の里 城山記念館')
+    const westApron = new THREE.Mesh(new THREE.BoxGeometry(11.0, 0.14, 24.0), plazaMat);
+    westApron.position.set(-16.8, 0.05, 0);
+    westApron.userData.noShadowCast = true;
+    const kSignTex = createSignCanvasTexture('#c2a69c', '#2d2420', '#967c72', '万葉の里 城山記念館', null, 512, 112, true);
+    const kSignMat = this._registerAtlasMat(this.decalAtlas, kSignTex, '#c2a69c', { color: '#ffffff', roughness: 0.65 });
+    const kSignBlock = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.85, 3.6), pinkGraniteMat);
+    kSignBlock.position.set(-13.8, 0.48, 0.0);
+    const kSignFace = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 0.72), kSignMat);
+    kSignFace.rotation.y = -Math.PI * 0.5;
+    kSignFace.position.set(-14.04, 0.52, 0.0);
+    kSignFace.userData.noShadowCast = true;
+    kinen.add(westApron, kSignBlock, kSignFace);
+
+    // SW corner rounded green azalea mound, blooming magenta azaleas, and sculpted black pine
+    const mound = new THREE.Mesh(new THREE.DodecahedronGeometry(2.4, 1), hedgeGreenMat);
+    mound.scale.set(1.3, 0.65, 1.8);
+    mound.position.set(-12.5, 0.6, 12.2);
+    kinen.add(mound);
+    for (const azPos of [[-14.2, 14.5], [-15.8, 12.0], [-14.0, -10.5]]) {
+      const az = new THREE.Mesh(new THREE.DodecahedronGeometry(0.95, 1), azaleaMat);
+      az.scale.set(1.2, 0.72, 1.1);
+      az.position.set(azPos[0], 0.6, azPos[1]);
+      kinen.add(az);
+    }
+    const pTrunk = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.3, 3.8, 8), timberDarkMat);
+    pTrunk.position.set(-12.8, 2.2, 11.4);
+    pTrunk.rotation.z = 0.22;
+    kinen.add(pTrunk);
+    for (const [px, py, pz, r] of [[-13.8, 4.2, 11.0, 1.8], [-11.8, 4.6, 12.2, 1.5], [-14.4, 3.7, 13.0, 1.3]]) {
+      const pPad = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), pineMat);
+      pPad.scale.set(1.25, 0.45, 1.1);
+      pPad.position.set(px, py, pz);
+      kinen.add(pPad);
+    }
+
+    this.cityManager.addCustomBoxCollider(kmx, kmz, 12.2, 20.4, 0.188);
     pg.add(kinen);
 
-    // === 2. 本丸・二の丸間の堀切と木橋 (Dry Moat Horikiri & Timber Footbridge at 9.78, -269.86) ===
+    // === 2. 三の丸広場: 4-post dark-timber 鐘楼 bell pavilion (16.5, -128.0), multi-trunk cherry w/ granite seats, planters, 佐野城址碑 ===
+    const bellX = 16.5;
+    const bellZ = -128.0;
+    const bellY = this.terrain.getHeightAt(bellX, bellZ);
+    const bellPav = new THREE.Group();
+    bellPav.position.set(bellX, bellY, bellZ);
+    const bBase = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.35, 4.6), stoneMat);
+    bBase.position.y = 0.17;
+    bellPav.add(bBase);
+    for (const sx of [-1.65, 1.65]) {
+      for (const sz of [-1.65, 1.65]) {
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 2.8, 10), timberDarkMat);
+        post.position.set(sx, 1.65, sz);
+        bellPav.add(post);
+      }
+    }
+    for (const sy of [1.2, 2.85]) {
+      for (const s of [-1.65, 1.65]) {
+        const tX = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.18, 0.18), timberDarkMat);
+        tX.position.set(0, sy, s);
+        const tZ = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 3.6), timberDarkMat);
+        tZ.position.set(s, sy, 0);
+        bellPav.add(tX, tZ);
+      }
+    }
+    const bRoof = new THREE.Mesh(createCurvedJapaneseRoofGeometry(5.8, 5.8, 2.25, 0.28, 8, 4), kawaraDarkMat);
+    bRoof.position.y = 3.0;
+    const bRidge = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.28, 0.34), kawaraDarkMat);
+    bRidge.position.y = 5.3;
+    bellPav.add(bRoof, bRidge);
+    pg.add(bellPav);
+
+    // Multi-trunk cherry tree encircled by 6 rough-cut granite seat blocks (-9.5, -122.0)
+    const chX = -9.5;
+    const chZ = -122.0;
+    const chY = this.terrain.getHeightAt(chX, chZ);
+    const chPad = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 3.7, 0.1, 18), plazaMat);
+    chPad.position.set(chX, chY + 0.04, chZ);
+    chPad.userData.noShadowCast = true;
+    pg.add(chPad);
+    for (let t = 0; t < 3; t++) {
+      const a = t * 2.1;
+      const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.2, 3.6, 8), timberDarkMat);
+      tr.position.set(chX + Math.cos(a) * 0.22, chY + 1.7, chZ + Math.sin(a) * 0.22);
+      tr.rotation.z = Math.cos(a) * 0.22;
+      tr.rotation.x = Math.sin(a) * 0.22;
+      pg.add(tr);
+    }
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.44, 0.56), graniteSeatMat);
+      seat.position.set(chX + Math.cos(a) * 2.35, chY + 0.22, chZ + Math.sin(a) * 2.35);
+      seat.rotation.y = a;
+      pg.add(seat);
+    }
+
+    // Line of 8 low rectangular terracotta planters along north edge of Sannomaru lawn
+    for (let px = -14.0; px <= 14.0; px += 4.0) {
+      const pyP = this.terrain.getHeightAt(px, -142.0);
+      const pot = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.36, 0.48), terracottaPotMat);
+      pot.position.set(px, pyP + 0.18, -142.0);
+      pg.add(pot);
+    }
+
+    // 史跡 佐野城址 white stone pillar + silver pipe bollard barrier + roofed wooden info board + yellow-green tubular fence (Sano_Shiroyama_Park.JPG)
+    const entX = 8.0;
+    const entZ = -146.0;
+    const entY = this.terrain.getHeightAt(entX, entZ);
+    const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.54, 2.75, 0.54), whiteStoneMat);
+    pillar.position.set(entX - 5.2, entY + 1.38, entZ);
+    const pTex = createVerticalSignTexture('#ecebe6', '#24221e', '#a8a69e', ['史跡 佐野城址'], 80, 320);
+    const pMat = this._registerAtlasMat(this.decalAtlas, pTex, '#ecebe6', { color: '#ffffff', roughness: 0.72 });
+    const pFace = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 2.1), pMat);
+    pFace.position.set(entX - 5.2, entY + 1.45, entZ + 0.28);
+    pFace.userData.noShadowCast = true;
+    pg.add(pillar, pFace);
+
+    // Silver U-pipe bollard gate
+    for (const bx of [-0.9, 0.9]) {
+      const uPost = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.92, 6), silverMat);
+      uPost.position.set(entX - 1.5 + bx, entY + 0.46, entZ + 0.5);
+      pg.add(uPost);
+    }
+    const uTop = new THREE.Mesh(new THREE.BoxGeometry(1.88, 0.08, 0.08), silverMat);
+    uTop.position.set(entX - 1.5, entY + 0.9, entZ + 0.5);
+    pg.add(uTop);
+
+    // Yellow-green tubular park guard fence (#8ca338)
+    for (let fx = 0.0; fx <= 8.0; fx += 2.0) {
+      const fp = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.65, 0.06), parkFenceMat);
+      fp.position.set(entX + fx, entY + 0.32, entZ + 0.8);
+      pg.add(fp);
+    }
+    const fTop = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.06, 0.06), parkFenceMat);
+    fTop.position.set(entX + 4.0, entY + 0.62, entZ + 0.8);
+    pg.add(fTop);
+
+    // Dark-brown roofed wooden park map info board (高札風案内板)
+    const ibX = entX + 6.4;
+    const ibZ = entZ + 0.4;
+    for (const lx of [-1.0, 1.0]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.2, 0.14), woodMat);
+      leg.position.set(ibX + lx, entY + 1.1, ibZ);
+      pg.add(leg);
+    }
+    const ibPanel = new THREE.Mesh(new THREE.BoxGeometry(2.05, 1.18, 0.1), whiteStoneMat);
+    ibPanel.position.set(ibX, entY + 1.32, ibZ);
+    const ibRoof = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.16, 0.85), woodMat);
+    ibRoof.position.set(ibX, entY + 2.22, ibZ);
+    pg.add(ibPanel, ibRoof);
+
+    // === 3. 本丸・二の丸間の堀切（空堀）・木橋 (9.78, -269.86, shiroyama_karabori.jpg) ===
     const mxB = 9.78;
     const mzB = -269.86;
     const myB = this.terrain.getHeightAt(mxB, mzB);
     const moat = new THREE.Group();
     moat.position.set(mxB, myB, mzB);
 
-    // Sloped earthen V-shaped dry moat banks (土塁) flanking the timber bridge
-    for (const sz of [-4.2, 4.2]) {
-      const bank = new THREE.Mesh(new THREE.BoxGeometry(20.0, 1.85, 3.2), earthMat);
-      bank.position.set(0, -0.55, sz);
-      bank.rotation.x = sz > 0 ? -0.35 : 0.35;
-      moat.add(bank);
+    // Deep V-cut dry moat bottom gravel trail + stone curbing + steep earthen banks
+    const bottomTrail = new THREE.Mesh(new THREE.BoxGeometry(24.0, 0.18, 2.3), trailMat);
+    bottomTrail.position.set(0, -2.15, 0);
+    moat.add(bottomTrail);
+    for (const sz of [-1.25, 1.25]) {
+      const curb = new THREE.Mesh(new THREE.BoxGeometry(24.0, 0.25, 0.24), stoneMat);
+      curb.position.set(0, -2.02, sz);
+      const bank = new THREE.Mesh(new THREE.BoxGeometry(24.0, 3.2, 4.2), earthMat);
+      bank.position.set(0, -0.75, sz * 3.1);
+      bank.rotation.x = sz > 0 ? -0.62 : 0.62;
+      moat.add(curb, bank);
     }
-    // Timber pedestrian footbridge crossing north-south over the dry moat
-    for (let i = 0; i < 16; i++) {
-      const plank = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.14, 0.48), woodMat);
-      plank.position.set(0, 0.32, -4.4 + i * 0.58);
-      moat.add(plank);
+    // Overhanging maple/cherry canopy framing the dry moat
+    for (const [tx, tz, cMat] of [[-6.5, -3.8, mapleMat], [5.8, 3.6, pineMat], [-7.2, 4.1, pineMat], [7.0, -4.0, mapleMat]]) {
+      const mTrunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 3.8, 8), timberDarkMat);
+      mTrunk.position.set(tx, 1.2, tz);
+      mTrunk.rotation.x = tz > 0 ? -0.3 : 0.3;
+      const mCrown = new THREE.Mesh(new THREE.DodecahedronGeometry(2.1, 1), cMat);
+      mCrown.scale.set(1.25, 0.65, 1.15);
+      mCrown.position.set(tx, 3.2, tz * 0.55);
+      moat.add(mTrunk, mCrown);
     }
-    for (const sx of [-1.32, 1.32]) {
-      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 9.6), woodMat);
-      rail.position.set(sx, 1.32, 0);
+    // N-S Timber pedestrian bridge (w=2.9m, l=10.5m, rail_h=1.08m)
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.22, 10.5), woodMat);
+    deck.position.set(0, 0.3, 0);
+    moat.add(deck);
+    for (const sx of [-1.38, 1.38]) {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 10.5), woodMat);
+      rail.position.set(sx, 1.38, 0);
       moat.add(rail);
-      for (const pz of [-4.2, -1.4, 1.4, 4.2]) {
+      for (const pz of [-4.8, -1.6, 1.6, 4.8]) {
         const post = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.15, 0.12), woodMat);
-        post.position.set(sx, 0.82, pz);
+        post.position.set(sx, 0.85, pz);
         moat.add(post);
       }
     }
-    const horikiriSign = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.72, 0.12), this._makeLitSignMat('#382c22', '#f7f3e8', '#c8a962', '堀切（空堀）・土塁', '佐野城跡', 256, 112));
-    horikiriSign.position.set(2.4, 1.1, -4.2);
+    const horikiriSign = new THREE.Mesh(
+      new THREE.BoxGeometry(1.4, 0.72, 0.12),
+      this._makeLitSignMat('#382c22', '#f7f3e8', '#c8a962', '堀切（空堀）・土塁', '佐野城跡', 256, 112)
+    );
+    horikiriSign.position.set(2.4, 1.1, -4.6);
     moat.add(horikiriSign);
     pg.add(moat);
 
-    // === 3. Battered castle-ruin stone wall (石垣) accents flanking the summit rim ===
+    // === 4. Battered castle-ruin stone wall (石垣) accents flanking the summit rim ===
     const ishigakiSpecs = [
       { x: -24.5, z: -297.5, w: 12.0, h: 3.4, d: 3.2, yaw: 0.45 },
       { x: 12.5, z: -288.5, w: 9.5, h: 2.8, d: 2.8, yaw: -0.52 },
@@ -3883,7 +5943,7 @@ export class SanoLandmarks {
       pg.add(wallGroup);
     }
 
-    // === 4. Helper for Hexagonal Sage-Green Observation Gazebos ===
+    // === 5. Hexagonal Sage-Green Observation Gazebos (本丸 b.id=4488 & 北出丸 b.id=1582) ===
     const addGazebo = (gx, gz, radius = 3.15, labelText = null) => {
       const gy = this.terrain.getHeightAt(gx, gz);
       const gBaseLow = new THREE.Mesh(new THREE.CylinderGeometry(radius + 1.35, radius + 1.6, 0.34, 8), stoneMat);
@@ -3931,18 +5991,23 @@ export class SanoLandmarks {
       pg.add(lowerRoof, upperRoof, fin);
 
       if (labelText) {
-        const sign = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.65, 0.12), this._makeLitSignMat('#3a2d21', '#f7f4ea', '#c8a962', labelText, 'SHIROYAMA PARK', 320, 96));
+        const sign = new THREE.Mesh(
+          new THREE.BoxGeometry(2.2, 0.65, 0.12),
+          this._makeLitSignMat('#3a2d21', '#f7f4ea', '#c8a962', labelText, 'SHIROYAMA PARK', 320, 96)
+        );
         sign.position.set(gx + radius + 1.2, gy + 1.25, gz + radius * 0.5);
         pg.add(sign);
       }
     };
 
-    // Honmaru scenic gazebo & real Kitademaru Observation Gazebo (北出丸 展望あずまや: 38.86, -449.25)
-    addGazebo(-14.0, -292.0, 3.15, null);
+    // Exact coords: Honmaru b.id=4488 (-11.68, -300.7) & Kitademaru b.id=1582 (38.86, -449.25)
+    addGazebo(-11.68, -300.7, 3.15, null);
     addGazebo(38.86, -449.25, 4.4, '北出丸 展望あずまや');
 
-    // Classic Park Lamps
+    // Vintage black cast-iron hexagonal gas-lantern park lamps
     for (const [lx, lz] of [
+      [-18.8, -182.0],
+      [-20.5, -193.0],
       [-6.8, -284.5],
       [7.8, -278.0],
       [-19.5, -283.5],
@@ -3961,7 +6026,7 @@ export class SanoLandmarks {
       pg.add(lBase, lPost, lGlass, lCap);
     }
 
-    // Crisp Park Monument Sign ("史跡 佐野城跡 城山公園") at (4.5, -281)
+    // Park Monument Sign ("史跡 佐野城跡 城山公園") at (4.5, -281)
     const mx = 4.5;
     const mz = -281.0;
     const my = this.terrain.getHeightAt(mx, mz);

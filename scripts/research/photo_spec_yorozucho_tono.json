@@ -1,0 +1,1171 @@
+{
+  "metadata": {
+    "surveyor": "survey-yorozucho-tono",
+    "created": "2026-12-30",
+    "zone": "万町・殿町通り・あいさつ通り（例幣使街道）・三日月通り・ギオン小路・伊賀町",
+    "archetype_taxonomy_ref": "/home/antigravity/sano-walk/scripts/research/photo_spec_archetypes.md",
+    "photos_viewed_count": 30,
+    "photos_viewed": {
+      "sano9_html": [
+        "t05817.jpg",
+        "t05818.jpg",
+        "t05901.jpg",
+        "t05902.jpg",
+        "t05903.jpg",
+        "t05904.jpg",
+        "t05905.jpg",
+        "t05906.jpg",
+        "t05907.jpg",
+        "t05908.jpg"
+      ],
+      "sano9_html_missing_on_disk": [
+        "t05909.jpg",
+        "t05910.jpg",
+        "t05911.jpg",
+        "t05912.jpg",
+        "t05913.jpg",
+        "t05914.jpg",
+        "t05915.jpg",
+        "t05916.jpg"
+      ],
+      "sano10_html": [
+        "t051001.jpg",
+        "t051002.jpg",
+        "t051003.jpg",
+        "t051004.jpg",
+        "t051005.jpg",
+        "t051006.jpg",
+        "t051007.jpg",
+        "t051008.jpg",
+        "t051009.jpg",
+        "t051010.jpg",
+        "t051011.jpg",
+        "t051012.jpg",
+        "t051013.jpg",
+        "t051014.jpg",
+        "t051015.jpg",
+        "t051103.jpg",
+        "t051104.jpg"
+      ],
+      "bonus_adjacent_verified": [
+        "t051101.jpg",
+        "t051102.jpg",
+        "wikimedia/gunma_bank_sano.jpg"
+      ]
+    },
+    "note_missing_cache": "sano9.html references 18 unique jpgs (19 entries counting og:image duplicate t05903.jpg): 10 present on disk (t05817, t05818, t05901..t05908) were viewed directly via view_file; t05909..t05916 (southern Mikazuki-dori / Nakamachi-dori) are not present on disk in scripts/.cache/townphoto/. sano10.html references 17 unique jpgs (18 entries counting og:image duplicate t051003.jpg): all 17 were viewed directly via view_file. Plus 3 bonus adjacent photos (t051101 Osakaya, t051102 Ashikaga Bank, wikimedia/gunma_bank_sano.jpg) = 30 unique image files viewed directly."
+  },
+  "data_bugs_found": [
+    {
+      "severity": "critical",
+      "type": "poi_wrong_coordinates_and_building_misclassification",
+      "entity": "足利銀行 佐野支店 (ekimae_ashikaga_bank)",
+      "current": "sano_pois.json places ekimae_ashikaga_bank at (151.5, 362.3); chunk -2_1 b.id=45 at (-326.0, 269.5) is flagged levels=1, h=3.8, style=residential, roof=flat",
+      "photo_evidence": "t051101.jpg, t051102.jpg, t051104.jpg",
+      "fix": "Move ekimae_ashikaga_bank POI to (-326.0, 272.0) directly across 例幣使街道 from 大坂屋本店 (-316.6, 311.7). Upgrade b.id=45 to 2F modernist RC bank (archId=6, h=8.8m, crisp white precast concrete with 12 vertical recessed bronze windows, drive-through portal, ATM annex, blue vertical pylon sign)."
+    },
+    {
+      "severity": "high",
+      "type": "road_marking_mismatch",
+      "entity": "殿町通り (x≈-234..-238.6, z=157.6..300.7)",
+      "current": "centerLine='yellow_solid' in chunks_core.json",
+      "photo_evidence": "t051008.jpg, t051010.jpg, t051011.jpg",
+      "fix": "Change centerLine to 'dashed' (white dashed centerline) with ~6.8m carriageway + pale grey block-paved sidewalks and camellia tree planters on both sides."
+    },
+    {
+      "severity": "high",
+      "type": "road_surface_and_marking_mismatch",
+      "entity": "ギオン小路 (x≈-163.7..-170.5, z=200.0..303.1)",
+      "current": "asphalt roadway with centerLine='yellow_solid' (south) and 'dashed' (north)",
+      "photo_evidence": "t051002.jpg, t051003.jpg, t051004.jpg",
+      "fix": "Convert entire corridor to full-width grey herringbone interlocking brick paver shared street (centerLine='none', flush curbs, zero asphalt). Add south-gate charcoal perforated-mesh uplight bollards and dark forest-green double-arm scroll lamps."
+    },
+    {
+      "severity": "high",
+      "type": "road_marking_mismatch",
+      "entity": "例幣使街道 / あいさつ通り (x≈-354.3..-137.8, z≈295.1..304.5)",
+      "current": "single 'yellow_solid' centerline",
+      "photo_evidence": "t05901.jpg, t05902.jpg, t05903.jpg, t05904.jpg, t051001.jpg, t051006.jpg, t051014.jpg, t051104.jpg, t051101.jpg, t051102.jpg",
+      "fix": "Use double solid orange centerline (二本黄実線, two 0.14m lines with 0.14m gap) across the 万町商店会 / 群馬銀行〜大坂屋本店 section, transitioning east of 群馬銀行 near 佐野駅入口 to single orange line with white diagonal hatching at T-junctions (t05905.jpg). Add muted reddish-terracotta sidewalk/shoulder apron (#905858) west of 殿町通り (x < -240)."
+    },
+    {
+      "severity": "high",
+      "type": "building_height_and_style_error",
+      "entity": "b.id=462 (NE corner of 殿町通り × 例幣使街道)",
+      "current": "levels=2, h=6.9, commercial flat",
+      "photo_evidence": "t051001.jpg, t051006.jpg, t051012.jpg, t051013.jpg",
+      "fix": "Upgrade to 4-story (levels=4, h=14.6m) curved-corner blush-pink tile commercial tower with 4 bright orange (#df5b25) curved horizontal spandrel ribbon bands and curved rooftop tubular parapet railing."
+    },
+    {
+      "severity": "high",
+      "type": "building_height_error",
+      "entity": "b.id=67 (群馬銀行 佐野支店)",
+      "current": "levels=3, h=12.0",
+      "photo_evidence": "t05901.jpg, t05902.jpg, wikimedia/gunma_bank_sano.jpg",
+      "fix": "Monumental double-height 2F RC bank (levels=2, h=9.2m). Update facade color to current repainted pale off-white (#e6e7e4) with warm taupe-grey spandrel bands (#9a968b) (formerly dusty taupe in 2014 t05901.jpg)."
+    },
+    {
+      "severity": "high",
+      "type": "missing_parking_lot_and_landmark",
+      "entity": "佐野市万町駐車場 (SW corner of 例幣使街道 × 殿町通り)",
+      "current": "Empty 34m×28m gap (x=-269..-235, z=310..338) absent from chunk -2_1 parking array",
+      "photo_evidence": "t051007.jpg, t051015.jpg",
+      "fix": "Register asphalt surface parking lot with perimeter fence, blue vertical sign '佐野市万町駐車場 (2時間無料)', and small '交通安全監視所' window booth containing traffic-safety mannequin."
+    },
+    {
+      "severity": "medium",
+      "type": "building_height_and_archetype_error",
+      "entity": "b.id=4338 (地久稲荷神社), b.id=4102 (味菜亭 JISATEI), b.id=602 (ヤシカア 看板建築)",
+      "current": "4338=1F residential gabled, 4102=2F residential hipped, 602=1F residential gabled",
+      "photo_evidence": "t051003.jpg, t051005.jpg, t05908.jpg",
+      "fix": "4338 -> archId=10 (temple_shrine_hall) with grey granite 神明鳥居, slate 流造 hall, stone lantern, white curved pipe rail; 4102 -> 3F (h=9.6m) 2-tone ochre/forest-green/butter-yellow corner building; 602 -> 2F (h=7.2m) chocolate brick-tile 看板建築 (archId=3)."
+    },
+    {
+      "severity": "medium",
+      "type": "missing_road_north_half",
+      "entity": "三日月通り north segment (x≈-184..-189, z≈303..384)",
+      "current": "Only southern tip [-184.1,384.4]->[-184.4,423.2] (w=3.9m, cl='none') appears in chunk road export",
+      "photo_evidence": "t05906.jpg, t05907.jpg, t05908.jpg",
+      "fix": "Ensure full-length ~4.0–4.2m single-lane asphalt alley from 例幣使街道 (z≈303) to 仲町通り (z≈423) with 0.45m concrete L-gutters, stop bar + '止まれ' marking at north entrance, and alternating mint/ochre tiered jellyfish pendant lamps."
+    }
+  ],
+  "custom_hero_buildings": [
+    {
+      "key": "toseki_museum",
+      "building_id": 409,
+      "chunk": "-2_1",
+      "name": "佐野東石美術館（東京石灰工業株式会社）",
+      "coords": { "cx": -247.9, "cz": 280.8, "w": 8.9, "d": 25.5, "h": 11.4, "levels": 3 },
+      "archId": 6,
+      "photo_refs": ["t051006.jpg", "t051007.jpg"],
+      "geometry": {
+        "massing": "Tall chamfered-corner 3-story white RC museum/HQ tower facing SE/S into 東石美術館 intersection",
+        "facade_hex": "#ecebe6",
+        "portal_frame_hex": "#5c3329",
+        "side_bay_tile_hex": "#6a584c",
+        "clock_frame_hex": "#b88854",
+        "clock_face_hex": "#f7f3ea",
+        "roof": "flat_with_cornice_parapet",
+        "features": [
+          "1F polished dark reddish-brown granite rectangular portal frame (4.6m wide × 4.2m tall) with recessed double glass doors & sign '佐野東石美術館'",
+          "2F centered circular gold company crest emblem above raised gold text '東京石灰工業株式会社'",
+          "3F giant square gold-framed wall clock (~2.8m × 2.8m) centered under parapet with uplight spotlights",
+          "Recessed flanking east/south bays clad in dark bronze-brown mosaic tile framed by thick white piers",
+          "Low stainless steel corner bollards along sidewalk"
+        ]
+      }
+    },
+    {
+      "key": "orange_ribbon_corner_bldg",
+      "building_id": 462,
+      "chunk": "-2_1",
+      "name": "東石美術館東向かい 4Fオレンジ帯ビル",
+      "coords": { "cx": -223.0, "cz": 283.6, "w": 14.7, "d": 15.1, "h": 14.6, "levels": 4 },
+      "archId": 5,
+      "photo_refs": ["t051001.jpg", "t051006.jpg", "t051012.jpg", "t051013.jpg"],
+      "geometry": {
+        "massing": "4-story curved-corner RC commercial tower on NE corner of 殿町通り × 例幣使街道",
+        "facade_hex": "#dcc0bc",
+        "ribbon_band_hex": "#df5b25",
+        "ground_pier_hex": "#9c625b",
+        "door_frame_hex": "#e8e3be",
+        "window_tint_hex": "#4f5e6e",
+        "roof": "flat_with_curved_tubular_rail",
+        "features": [
+          "Four sweeping bright orange (#df5b25) curved horizontal spandrel ribbon bands wrapping the SW/S rounded corner (ending as protruding orange end-tabs on east blush-pink tile wall)",
+          "Continuous dark-tinted panoramic ribbon glazing on 2F–4F with fine vertical silver mullions",
+          "1F dark salmon piers framing tall pale-cream vertical multi-pane double entrance doors",
+          "Curved rooftop horizontal tubular steel parapet fence above 4F cornice",
+          "East wall features vertical stack of dark grey louvered HVAC/stairwell vents"
+        ]
+      }
+    },
+    {
+      "key": "osakaya_honten",
+      "building_id": 721,
+      "chunk": "-2_1",
+      "name": "大坂屋本店（創業弘化元年）",
+      "coords": { "cx": -317.9, "cz": 314.1, "w": 8.7, "d": 20.5, "h": 7.6, "levels": 2 },
+      "archId": 4,
+      "photo_refs": ["t051101.jpg"],
+      "geometry": {
+        "massing": "Traditional 2F dark-charcoal timber merchant townhouse (見世蔵/町家) with prominent tiled 1F 下屋 eave",
+        "facade_hex": "#2b2623",
+        "plaster_band_hex": "#dedcd4",
+        "roof_hex": "#3d3f42",
+        "sign_lacquer_hex": "#1b1c1f",
+        "sign_gold_hex": "#c9a44b",
+        "roof": "gabled_ibushi_kawara",
+        "features": [
+          "Heavy dark いぶし瓦 tiled 下屋 lower roof eave projecting ~1.1m over street frontage with decorative ridge tiles",
+          "Iconic curved-top black lacquered wooden signboard centered above 下屋 ridge reading '佐野御菓子司 大坂屋 創業弘化元年' with gold circular crest",
+          "Upper 2F dark-stained vertical timber board cladding",
+          "Crisp white recessed plaster frieze right below 1F eave soffit with recessed downlights",
+          "Dark wood vertical-grid 格子 sliding glass entrance doors flanked by polished dark granite piers and vertical paper poster '佐野名物 天明最中'",
+          "Sidewalk A-frame sign '大坂屋 P ↰ この先左折'"
+        ]
+      }
+    },
+    {
+      "key": "ashikaga_bank_sano",
+      "building_id": 45,
+      "chunk": "-2_1",
+      "name": "足利銀行 佐野支店",
+      "coords": { "cx": -326.0, "cz": 269.5, "w": 24.5, "d": 38.7, "h": 8.8, "levels": 2 },
+      "archId": 6,
+      "photo_refs": ["t051101.jpg", "t051102.jpg", "t051104.jpg"],
+      "geometry": {
+        "massing": "Monumental 2F modernist white precast concrete bank set back slightly behind small accessible parking forecourt",
+        "facade_hex": "#eceef0",
+        "window_tint_hex": "#5f5b52",
+        "sign_blue_hex": "#236bb3",
+        "warning_yellow_hex": "#f0c419",
+        "roof": "flat_with_parapet",
+        "features": [
+          "2F rhythmic facade with 12 tall narrow recessed bronze-tinted windows framed by projecting crisp white vertical precast piers",
+          "1F recessed plate-glass banking hall with flat brushed-silver entrance canopy and neatly trimmed round shrub beds",
+          "West-side projecting 1F covered ATM annex box with white fascia sign '足利銀行' and translucent arched bicycle shelter",
+          "East-side wide drive-through tunnel portal with yellow clearance bar labeled '最徐行'",
+          "Tall blue vertical pylon sign '足利銀行' with white bird/wing emblem at street edge"
+        ]
+      }
+    },
+    {
+      "key": "gunma_bank_sano",
+      "building_id": 67,
+      "chunk": "-1_1",
+      "name": "群馬銀行 佐野支店（田沼支店同居）",
+      "coords": { "cx": -153.2, "cz": 278.9, "w": 19.6, "d": 30.7, "h": 9.2, "levels": 2 },
+      "archId": 6,
+      "photo_refs": ["t05901.jpg", "t05902.jpg", "t051002.jpg", "wikimedia/gunma_bank_sano.jpg"],
+      "geometry": {
+        "massing": "Double-height monumental 2F precast RC bank on NW corner of 例幣使街道 × eastern driveway",
+        "facade_hex": "#e6e7e4",
+        "spandrel_hex": "#9a968b",
+        "historic_2014_facade_note": "Repainted off-white with taupe spandrels in recent Wikimedia photo; appeared warm dusty taupe-brown in 2014 t05901.jpg",
+        "sign_teal_hex": "#009f7f",
+        "canopy_hex": "#6a645d",
+        "roof": "flat_with_deep_parapet",
+        "features": [
+          "4 deep structural bay piers framing tall floor-to-ceiling 1F & 2F tinted glass bays with vertical interior blinds/drapes",
+          "Crisp horizontal spandrel fascia band between 1F and 2F",
+          "Flat bronze-grey cantilevered entrance canopy over recessed glass automatic doors & stainless handrail steps",
+          "White corrugated curved-roof bulletin/bike shelter on right front plaza",
+          "Tall emerald-teal vertical sign 'GB 群馬銀行 Gunma Bank' mounted on cylindrical grey pole",
+          "West rear facade (along ギオン小路, t051002.jpg): pale cream concrete wall with vertical slatted security louver grilles over 1F windows",
+          "East driveway lane with painted white arrows leading to rear lot"
+        ]
+      }
+    },
+    {
+      "key": "nakada_pan_honten",
+      "building_id": 491,
+      "chunk": "-1_1",
+      "name": "ナカダのパン 本店",
+      "coords": { "cx": -190.0, "cz": 323.9, "w": 9.0, "d": 26.5, "h": 7.0, "levels": 2 },
+      "archId": 3,
+      "photo_refs": ["t05901.jpg", "t05906.jpg", "t05907.jpg", "t05908.jpg"],
+      "geometry": {
+        "massing": "Rounded-corner pale cream 1F storefront facing 例幣使街道 extending south down 三日月通り with glazed 2F ribbon extension",
+        "facade_hex": "#dfd8ca",
+        "base_trim_hex": "#1e4b8f",
+        "shutter_hex": "#2a4f8a",
+        "fascia_hex": "#c8cbcf",
+        "accent_red_hex": "#b83028",
+        "roof": "flat_parapet_with_rear_brick_wing",
+        "features": [
+          "Curved NE corner plate-glass showcase windows with thin dark-steel mullions, interior white sheer curtains, and blue plinth band",
+          "East wall along 三日月通り: flat silver fascia canopy with red raised letters 'ナカダ', two dark-blue ribbed roller shutters, and red vertical banner sign '桜あんぱん'",
+          "Continuous angled-glass 2F ribbon window extension above silver canopy running south into dark brown-brick annex"
+        ]
+      }
+    },
+    {
+      "key": "shiseido_books",
+      "building_id": 1949,
+      "chunk": "-2_1",
+      "name": "至誠堂書店",
+      "coords": { "cx": -225.2, "cz": 271.6, "w": 11.9, "d": 9.7, "h": 7.1, "levels": 2 },
+      "archId": 2,
+      "photo_refs": ["t051008.jpg", "t051009.jpg", "t051010.jpg"],
+      "geometry": {
+        "massing": "2F warm dusty mauve-taupe bookshop immediately north of orange-banded tower along east side of 殿町通り",
+        "facade_hex": "#9d7e76",
+        "lower_tile_hex": "#d8d5ce",
+        "frame_hex": "#443a35",
+        "roof": "flat_shallow_gable_behind_parapet",
+        "features": [
+          "Wide 1F dark-bronze-framed gridded glass display windows covered with colorful regional book posters ('さのまるのたいせつなたからもの', '栃木ふるさと地図', '教科書販売店', '足利・佐野の昭和')",
+          "Light-grey grooved stone/ALC corner pier beside sliding aluminum double door",
+          "Small projecting sheet-metal entrance rain hood canopy"
+        ]
+      }
+    },
+    {
+      "key": "yamaguchi_kajitsu",
+      "building_id": 799,
+      "chunk": "-2_1",
+      "name": "山口果実店",
+      "coords": { "cx": -231.5, "cz": 323.1, "w": 7.2, "d": 26.4, "h": 8.0, "levels": 2 },
+      "archId": 3,
+      "photo_refs": ["t051006.jpg", "t051012.jpg", "t051013.jpg"],
+      "geometry": {
+        "massing": "Narrow 2F sky-blue gable 看板建築 on SE corner of 殿町通り × 例幣使街道",
+        "facade_hex": "#b4cdd6",
+        "stripe_hex": "#a1bcc7",
+        "apple_emblem_hex": "#b82d26",
+        "roof_hex": "#4d4c49",
+        "roof": "gabled_front_facing",
+        "features": [
+          "Iconic giant 3D red apple emblem (~1.3m tall) centered in upper sky-blue gable pediment",
+          "Horizontal wide bank of 2F multi-pane sliding sash windows",
+          "Dark recessed kanji shop signage '山口果実店' above light-blue curved awning over glazed 1F storefront"
+        ]
+      }
+    },
+    {
+      "key": "konuma_gofuku",
+      "building_id": 1841,
+      "chunk": "-2_1",
+      "name": "小沼呉服店（明治21年建築）",
+      "coords": { "cx": -283.7, "cz": 259.5, "w": 8.4, "d": 16.6, "h": 7.4, "levels": 2 },
+      "archId": 4,
+      "photo_refs": ["t051014.jpg", "t051015.jpg"],
+      "geometry": {
+        "massing": "Historic Meiji 21 (1888) dark-timber 2F machiya along north side of 例幣使街道 (border of 万町・本町)",
+        "facade_hex": "#302822",
+        "roof_hex": "#4a4b4c",
+        "noren_hex": "#f2f1ec",
+        "roof": "gabled_ibushi_kawara",
+        "features": [
+          "Heavy smoked-grey いぶし瓦 roof and lower tiled 下屋 eave with ornate wooden mini-gable signboard shrine perched on upper slope",
+          "Row of continuous short crisp white cotton noren curtains hanging under the full width of the 1F eave",
+          "Dark-stained vertical timber sliding 格子 doors and horizontal 2F sliding glass windows"
+        ]
+      }
+    },
+    {
+      "key": "chikyu_inari_shrine",
+      "building_id": 4338,
+      "chunk": "-1_1",
+      "name": "正一位 地久稲荷神社",
+      "coords": { "cx": -182.8, "cz": 258.9, "w": 8.4, "d": 5.3, "h": 5.8, "levels": 1 },
+      "archId": 10,
+      "photo_refs": ["t051003.jpg", "t051005.jpg"],
+      "geometry": {
+        "massing": "Pocket neighborhood Shinto shrine facing east directly onto brick-paved ギオン小路",
+        "wall_hex": "#5f4736",
+        "roof_hex": "#45494e",
+        "torii_hex": "#c8c9c4",
+        "roof": "temple_curved_nagarezukuri",
+        "features": [
+          "Light-grey rough-dressed granite 神明鳥居 (straight horizontal lintel, ~3.8m tall) with carved stone tablet reading '正一位 地久稲荷神社'",
+          "Compact dark-brown timber shrine hall raised on granite base with stepped wood stair, offering box (賽銭箱), thick white braided bell rope (鈴緒), and wood lattice double doors",
+          "Smooth curved dark-slate/copper-grey roof slope with ridge finial caps",
+          "Carved granite stone lantern (石燈籠) on right corner of gravel court",
+          "Two framing mature trees (tall bare deciduous + dense evergreen) rising from clipped azalea shrub beds bordered by low white curved-pipe steel guardrails"
+        ]
+      }
+    },
+    {
+      "key": "jisatei_gion",
+      "building_id": 4102,
+      "chunk": "-1_1",
+      "name": "味菜亭（JISATEI）",
+      "coords": { "cx": -175.6, "cz": 241.1, "w": 9.6, "d": 5.8, "h": 9.6, "levels": 3 },
+      "archId": 0,
+      "photo_refs": ["t051003.jpg", "t051004.jpg"],
+      "geometry": {
+        "massing": "Distinctive 3-story tri-color modern corner building immediately north of 地久稲荷神社",
+        "level1_hex": "#dfbe82",
+        "level2_hex": "#356e51",
+        "level3_hex": "#e5d282",
+        "roof_hex": "#6a655a",
+        "roof": "gabled_with_3f_terrace",
+        "features": [
+          "1F warm ochre-cream horizontal stone/tile wall with charcoal-framed windows & dark wooden signboard 'JISATEI 味菜亭'",
+          "2F bold deep forest-green (#356e51) horizontal lap-siding projecting box",
+          "3F pale butter-yellow (#e5d282) recessed gable attic with small wooden-railed rooftop terrace balcony"
+        ]
+      }
+    },
+    {
+      "key": "shibata_minoru_salon",
+      "building_id": 1879,
+      "chunk": "-2_1",
+      "name": "柴田みのる美容室",
+      "coords": { "cx": -293.0, "cz": 283.4, "w": 8.2, "d": 15.7, "h": 10.6, "levels": 3 },
+      "archId": 5,
+      "photo_refs": ["t051104.jpg"],
+      "geometry": {
+        "massing": "Crisp 3F white ceramic-tiled modern salon building immediately east of dark timber machiya",
+        "facade_hex": "#eff0ee",
+        "accent_soffit_hex": "#c95f2e",
+        "roof": "flat_with_white_tubular_rail",
+        "features": [
+          "White square ceramic tile grid across all 3 levels with warm orange-terracotta (#c95f2e) recessed balcony soffits/reveals on 2F & 3F",
+          "Raised white dimensional lettering '柴田みのる美容室' across 2F-3F spandrel band",
+          "Wide 2F dark-framed glass salon window, white 1F shutter + glazed entry with potted flowers"
+        ]
+      }
+    },
+    {
+      "key": "yamadaya_saketen",
+      "building_id": 843,
+      "chunk": "-1_1",
+      "name": "山田屋酒店",
+      "coords": { "cx": -181.3, "cz": 320.4, "w": 9.5, "d": 22.8, "h": 7.0, "levels": 2 },
+      "archId": 2,
+      "photo_refs": ["t05906.jpg", "t05907.jpg"],
+      "geometry": {
+        "massing": "Retro Showa 2F rough-grey mortar shophouse on SE corner of 例幣使街道 × 三日月通り",
+        "facade_hex": "#8a8d91",
+        "roof_hex": "#4c4d50",
+        "roof": "flat_parapet_with_gable_rear",
+        "features": [
+          "Embossed concrete fascia lettering '山田屋酒店' above dark aluminum-framed 1F sliding glass doors lined with potted plants",
+          "2F horizontal sliding windows behind ornate dark wrought-iron scroll balcony railing",
+          "White vertical blade sign '清酒 松竹梅 山田屋酒店' + classic black square enamel '塩' sign",
+          "Bare windowless grey-mortar north side wall facing 例幣使街道 with small metal chain lot border"
+        ]
+      }
+    },
+    {
+      "key": "yashikaa_mikazuki",
+      "building_id": 602,
+      "chunk": "-2_1",
+      "name": "ヤシカア（男子服・婦人服）",
+      "coords": { "cx": -202.6, "cz": 346.6, "w": 10.8, "d": 20.5, "h": 7.2, "levels": 2 },
+      "archId": 3,
+      "photo_refs": ["t05907.jpg", "t05908.jpg"],
+      "geometry": {
+        "massing": "2F chocolate-brown brick-tile 看板建築 immediately south of ナカダのパン on west side of 三日月通り",
+        "facade_hex": "#5f4335",
+        "pilaster_hex": "#9b5038",
+        "fascia_hex": "#6c2420",
+        "roof": "flat_front_parapet",
+        "features": [
+          "Deep chocolate-brown tile upper facade with burgundy cornice band and 3-bay 2F sliding windows under flat steel hood",
+          "Red-orange glazed brick 1F corner pilasters framing closed grey slatted steel roller shutters",
+          "White sign boards '男子服' / '婦人服' above weathered pale canvas awning"
+        ]
+      }
+    },
+    {
+      "key": "omocha_kyoya",
+      "building_id": 955,
+      "chunk": "-2_1",
+      "name": "おもちゃの京屋",
+      "coords": { "cx": -293.0, "cz": 314.9, "w": 8.4, "d": 19.1, "h": 6.8, "levels": 2 },
+      "archId": 2,
+      "photo_refs": ["t051103.jpg", "t051104.jpg"],
+      "geometry": {
+        "massing": "Nostalgic Showa 2F pale grey mortar toy shop on south side of 例幣使街道 near 大坂屋本店",
+        "facade_hex": "#b7b4ad",
+        "awning_hex": "#302b2a",
+        "roof": "flat_parapet",
+        "features": [
+          "Dark scalloped canvas awning shading open deep toy-display arcade",
+          "Silver aluminum-framed sliding glass entry, kids' tricycles, inflatable punch toys, gacha machines, and vibrant 'さのまる はっしん。' poster",
+          "2F dark-framed horizontal sliding windows"
+        ]
+      }
+    },
+    {
+      "key": "super_obana",
+      "building_id": 106,
+      "chunk": "-1_1",
+      "name": "スーパーオバナ",
+      "coords": { "cx": -93.3, "cz": 270.1, "w": 12.8, "d": 35.6, "h": 7.6, "levels": 2 },
+      "archId": 7,
+      "photo_refs": ["t05817.jpg", "t05818.jpg"],
+      "geometry": {
+        "massing": "2F wide-gable neighborhood supermarket set back behind asphalt surface parking along north side of あいさつ通り",
+        "facade_hex": "#dce5e8",
+        "fascia_hex": "#cfe0da",
+        "roof_hex": "#5f605d",
+        "roof": "gabled_front_facing",
+        "features": [
+          "Front-facing pale blue-grey pitched gable with thick pale-mint horizontal fascia overhang above wide open 1F glass supermarket bay",
+          "Three 2F sliding windows with slender balcony guards",
+          "Tall freestanding white vertical sign 'スーパーオバナ' + bright red vending machine along street edge"
+        ]
+      }
+    },
+    {
+      "key": "qualier_sano",
+      "building_id": 1645,
+      "chunk": "-1_1",
+      "name": "進学塾QUALIER",
+      "coords": { "cx": -112.1, "cz": 290.6, "w": 8.8, "d": 13.8, "h": 7.4, "levels": 2 },
+      "archId": 5,
+      "photo_refs": ["t05817.jpg", "t05905.jpg"],
+      "geometry": {
+        "massing": "2F flat-roofed boxy cram-school building in warm greige/taupe stucco flush to north sidewalk",
+        "facade_hex": "#b7a99f",
+        "tile_accent_hex": "#c9bca7",
+        "sign_blue_hex": "#1d6ab0",
+        "roof": "flat_parapet",
+        "features": [
+          "Side east wall mostly solid warm taupe stucco with small high horizontal slit windows",
+          "South street-facing entrance bay with recessed glass doors, blue fascia, and bright blue vertical 'QUALIER' blade sign + exam result banner"
+        ]
+      }
+    }
+  ],
+  "building_id_overrides": {
+    "45": {
+      "name": "足利銀行 佐野支店",
+      "archId": 6,
+      "levels": 2,
+      "h": 8.8,
+      "roof": "flat",
+      "wallHex": "#eceef0",
+      "roofHex": "#b5b8bc",
+      "frontEdgeDir": "south",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051101.jpg", "t051102.jpg", "t051104.jpg"],
+      "notes": "Fixes misclassified 1F residential box AND displaced POI coordinate (x=151.5 -> -326.0)."
+    },
+    "67": {
+      "name": "群馬銀行 佐野支店",
+      "archId": 6,
+      "levels": 2,
+      "h": 9.2,
+      "roof": "flat",
+      "wallHex": "#e6e7e4",
+      "roofHex": "#9a968b",
+      "frontEdgeDir": "south",
+      "confidence": "photo_verified",
+      "photo_refs": ["t05901.jpg", "t05902.jpg", "t051002.jpg", "wikimedia/gunma_bank_sano.jpg"],
+      "notes": "Monumental 2F precast RC bank; off-white walls with taupe spandrels, emerald-teal vertical GB sign."
+    },
+    "106": {
+      "name": "スーパーオバナ",
+      "archId": 7,
+      "levels": 2,
+      "h": 7.6,
+      "roof": "gabled",
+      "wallHex": "#dce5e8",
+      "roofHex": "#5f605d",
+      "frontEdgeDir": "south",
+      "confidence": "photo_verified",
+      "photo_refs": ["t05817.jpg", "t05818.jpg"],
+      "notes": "Wide gable front, pale-mint canopy fascia, parking lot in front, red vending machine."
+    },
+    "159": {
+      "name": "ギオン小路東側 ピンクRC商業ビル",
+      "archId": 5,
+      "levels": 2,
+      "h": 8.0,
+      "roof": "flat",
+      "wallHex": "#d8978b",
+      "roofHex": "#5a5c60",
+      "frontEdgeDir": "west",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051002.jpg", "t051003.jpg", "t051004.jpg"],
+      "notes": "Dusty salmon-pink 2F modern curved-balcony bar building with dark charcoal recessed side bays and curved rooftop louver screen."
+    },
+    "168": {
+      "name": "精養軒 万店",
+      "archId": 2,
+      "levels": 2,
+      "h": 6.8,
+      "roof": "gabled",
+      "wallHex": "#d8d1c4",
+      "roofHex": "#4d4c49",
+      "frontEdgeDir": "east",
+      "confidence": "poi_mapped_unphotographed_in_sano9_10",
+      "notes": "Historic Showa 町中華 Sano ramen shop (万町50); glimpsed only distantly by white sign edge in t051004.jpg."
+    },
+    "183": {
+      "name": "ギオン小路西側 タイル帯商業ビル（中華赤高付近）",
+      "archId": 5,
+      "levels": 3,
+      "h": 10.2,
+      "roof": "flat",
+      "wallHex": "#8a7a72",
+      "roofHex": "#4a4b4f",
+      "frontEdgeDir": "east",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051004.jpg"],
+      "notes": "Warm taupe-brown vertical ribbed tile building with heavy horizontal portico fascia & adjacent white 2F 中華赤高."
+    },
+    "212": {
+      "name": "万町北側 黒板塀町家（足利銀行東隣）",
+      "archId": 4,
+      "levels": 2,
+      "h": 7.0,
+      "roof": "gabled",
+      "wallHex": "#3b322b",
+      "roofHex": "#434447",
+      "frontEdgeDir": "south",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051104.jpg"],
+      "notes": "Traditional dark timber machiya with いぶし瓦 roof, white side うだつ fire wall, and yellow 'エプロン' sign."
+    },
+    "354": {
+      "name": "かまだや",
+      "archId": 2,
+      "levels": 2,
+      "h": 6.8,
+      "roof": "gabled",
+      "wallHex": "#cfc8ba",
+      "roofHex": "#4f4a45",
+      "frontEdgeDir": "west",
+      "confidence": "poi_mapped_unphotographed_in_sano9_10",
+      "notes": "伊賀町21 local Sano ramen shop with 2 parking spaces; Showa 2F shophouse."
+    },
+    "409": {
+      "name": "佐野東石美術館（東京石灰工業株式会社）",
+      "archId": 6,
+      "levels": 3,
+      "h": 11.4,
+      "roof": "flat",
+      "wallHex": "#ecebe6",
+      "roofHex": "#9a9b99",
+      "frontEdgeDir": "south",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051006.jpg", "t051007.jpg"],
+      "notes": "Hero landmark: chamfered white tower, giant square gold wall clock, granite portal."
+    },
+    "433": {
+      "name": "岩佐写真館",
+      "archId": 2,
+      "levels": 2,
+      "h": 7.1,
+      "roof": "flat",
+      "wallHex": "#dcd6cb",
+      "roofHex": "#787a7c",
+      "frontEdgeDir": "north",
+      "confidence": "poi_mapped_unphotographed_in_sano9_10",
+      "notes": "伊賀町 classic photo studio near 満州園."
+    },
+    "458": {
+      "name": "万町北側 町家（藍・古道具付近）",
+      "archId": 4,
+      "levels": 2,
+      "h": 6.8,
+      "roof": "gabled",
+      "wallHex": "#4a433d",
+      "roofHex": "#444548",
+      "frontEdgeDir": "south",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051014.jpg"],
+      "notes": "Older corrugated/timber machiya along north side of 例幣使街道 west of 東石美術館."
+    },
+    "462": {
+      "name": "東石美術館東向かい 4Fオレンジ帯ビル",
+      "archId": 5,
+      "levels": 4,
+      "h": 14.6,
+      "roof": "flat",
+      "wallHex": "#dcc0bc",
+      "roofHex": "#62605d",
+      "frontEdgeDir": "south",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051001.jpg", "t051006.jpg", "t051012.jpg", "t051013.jpg"],
+      "notes": "Height upgraded 2F->4F! Curved bright orange (#df5b25) spandrel bands + blush pink tile."
+    },
+    "491": {
+      "name": "ナカダのパン 本店",
+      "archId": 3,
+      "levels": 2,
+      "h": 7.0,
+      "roof": "flat",
+      "wallHex": "#dfd8ca",
+      "roofHex": "#696d72",
+      "frontEdgeDir": "north",
+      "confidence": "photo_verified",
+      "photo_refs": ["t05901.jpg", "t05906.jpg", "t05907.jpg", "t05908.jpg"],
+      "notes": "Curved corner showroom, blue shutters, red 桜あんぱん vertical sign, glazed 2F ribbon."
+    },
+    "494": {
+      "name": "山口果実店東隣 BEAUTY SALON / COSMETICS",
+      "archId": 3,
+      "levels": 2,
+      "h": 7.0,
+      "roof": "flat",
+      "wallHex": "#e6e5e2",
+      "roofHex": "#8a8c90",
+      "frontEdgeDir": "north",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051013.jpg"],
+      "notes": "Clean crisp white flat-parapet 2F 看板建築 immediately east of 山口果実店."
+    },
+    "511": {
+      "name": "例幣使街道南側 古町家（ブルーシート補修）",
+      "archId": 4,
+      "levels": 2,
+      "h": 6.4,
+      "roof": "gabled",
+      "wallHex": "#3b3029",
+      "roofHex": "#3e3f42",
+      "frontEdgeDir": "north",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051006.jpg", "t051013.jpg"],
+      "notes": "Dark weathered timber 2F machiya with heavy いぶし瓦 roof."
+    },
+    "514": {
+      "name": "石井眼科",
+      "archId": 1,
+      "levels": 2,
+      "h": 7.4,
+      "roof": "hipped",
+      "wallHex": "#e5e4df",
+      "roofHex": "#4d5258",
+      "frontEdgeDir": "south",
+      "confidence": "photo_verified",
+      "photo_refs": ["t05817.jpg", "t05818.jpg"],
+      "notes": "White 2F hipped-tile clinic set back behind parking lot with green monolith sign."
+    },
+    "602": {
+      "name": "ヤシカア（男子服・婦人服）",
+      "archId": 3,
+      "levels": 2,
+      "h": 7.2,
+      "roof": "flat",
+      "wallHex": "#5f4335",
+      "roofHex": "#494745",
+      "frontEdgeDir": "east",
+      "confidence": "photo_verified",
+      "photo_refs": ["t05907.jpg", "t05908.jpg"],
+      "notes": "Upgraded 1F->2F! Chocolate-brown brick-tile 看板建築 with burgundy cornice & grey shutters."
+    },
+    "671": {
+      "name": "殿町通り東側 金子（3Fレンガタイル看板建築）",
+      "archId": 3,
+      "levels": 3,
+      "h": 9.8,
+      "roof": "gabled",
+      "wallHex": "#6a4a3f",
+      "roofHex": "#3a3c3f",
+      "frontEdgeDir": "west",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051008.jpg", "t051010.jpg"],
+      "notes": "Tall narrow 3F brown brick-tile gable front with white horizontal siding east side, 2F/3F black rails, gold '金子' letters."
+    },
+    "721": {
+      "name": "大坂屋本店",
+      "archId": 4,
+      "levels": 2,
+      "h": 7.6,
+      "roof": "gabled",
+      "wallHex": "#2b2623",
+      "roofHex": "#3d3f42",
+      "frontEdgeDir": "north",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051101.jpg"],
+      "notes": "Historic 1844 wagashi shop; dark timber, heavy kawara 下屋, curved black lacquer gold signboard."
+    },
+    "746": {
+      "name": "孫太郎神社・孫太郎公園",
+      "archId": 10,
+      "levels": 1,
+      "h": 6.2,
+      "roof": "temple",
+      "wallHex": "#694f3c",
+      "roofHex": "#3f4448",
+      "frontEdgeDir": "south",
+      "confidence": "poi_mapped_unphotographed_in_sano9_10",
+      "notes": "伊賀町 neighborhood shrine hall."
+    },
+    "799": {
+      "name": "山口果実店",
+      "archId": 3,
+      "levels": 2,
+      "h": 8.0,
+      "roof": "gabled",
+      "wallHex": "#b4cdd6",
+      "roofHex": "#4d4c49",
+      "frontEdgeDir": "north",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051006.jpg", "t051012.jpg", "t051013.jpg"],
+      "notes": "Sky-blue 2F gable 看板建築 with giant 3D red apple emblem."
+    },
+    "803": {
+      "name": "内藤せんべい",
+      "archId": 2,
+      "levels": 2,
+      "h": 6.8,
+      "roof": "gabled",
+      "wallHex": "#d2c8b6",
+      "roofHex": "#4c4a46",
+      "frontEdgeDir": "east",
+      "confidence": "poi_mapped_unphotographed_in_sano9_10",
+      "notes": "Historic senbei shop on west side of 殿町通り."
+    },
+    "843": {
+      "name": "山田屋酒店",
+      "archId": 2,
+      "levels": 2,
+      "h": 7.0,
+      "roof": "flat",
+      "wallHex": "#8a8d91",
+      "roofHex": "#4c4d50",
+      "frontEdgeDir": "west",
+      "confidence": "photo_verified",
+      "photo_refs": ["t05906.jpg", "t05907.jpg"],
+      "notes": "Rough grey mortar shophouse, embossed lettering, wrought-iron scroll balcony rail, 松竹梅 & 塩 signs."
+    },
+    "899": {
+      "name": "小島プロパン(株)",
+      "archId": 3,
+      "levels": 2,
+      "h": 7.8,
+      "roof": "flat",
+      "wallHex": "#e6e4de",
+      "roofHex": "#626468",
+      "frontEdgeDir": "north",
+      "confidence": "photo_verified",
+      "photo_refs": ["t05903.jpg", "t05905.jpg"],
+      "notes": "Tall stepped white 看板建築 parapet wall visible east from 群馬銀行."
+    },
+    "955": {
+      "name": "おもちゃの京屋",
+      "archId": 2,
+      "levels": 2,
+      "h": 6.8,
+      "roof": "flat",
+      "wallHex": "#b7b4ad",
+      "roofHex": "#5a5b5e",
+      "frontEdgeDir": "north",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051103.jpg", "t051104.jpg"],
+      "notes": "Scalloped dark canvas awning, open retro toy display, aluminum sliding glass doors."
+    },
+    "1504": {
+      "name": "ギオン小路西側 レンガ1F・2Fサイディング店舗",
+      "archId": 2,
+      "levels": 2,
+      "h": 7.0,
+      "roof": "gabled",
+      "wallHex": "#e2ddd2",
+      "roofHex": "#56534f",
+      "frontEdgeDir": "east",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051004.jpg"],
+      "notes": "Red-brown brick 1F + cream siding 2F with external steel stair rising up side wall."
+    },
+    "1645": {
+      "name": "進学塾QUALIER",
+      "archId": 5,
+      "levels": 2,
+      "h": 7.4,
+      "roof": "flat",
+      "wallHex": "#b7a99f",
+      "roofHex": "#8a8682",
+      "frontEdgeDir": "south",
+      "confidence": "photo_verified",
+      "photo_refs": ["t05817.jpg", "t05905.jpg"],
+      "notes": "Warm taupe stucco 2F box with blue vertical QUALIER sign."
+    },
+    "1841": {
+      "name": "小沼呉服店（明治21年築）",
+      "archId": 4,
+      "levels": 2,
+      "h": 7.4,
+      "roof": "gabled",
+      "wallHex": "#302822",
+      "roofHex": "#4a4b4c",
+      "frontEdgeDir": "south",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051014.jpg", "t051015.jpg"],
+      "notes": "Dark timber 2F machiya with mini ridge signboard canopy and continuous crisp white noren."
+    },
+    "1879": {
+      "name": "柴田みのる美容室",
+      "archId": 5,
+      "levels": 3,
+      "h": 10.6,
+      "roof": "flat",
+      "wallHex": "#eff0ee",
+      "roofHex": "#9a9ca0",
+      "frontEdgeDir": "south",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051104.jpg"],
+      "notes": "White square ceramic tile 3F building with orange-terracotta balcony soffits & rooftop railing."
+    },
+    "1949": {
+      "name": "至誠堂書店",
+      "archId": 2,
+      "levels": 2,
+      "h": 7.1,
+      "roof": "flat",
+      "wallHex": "#9d7e76",
+      "roofHex": "#5c5957",
+      "frontEdgeDir": "west",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051008.jpg", "t051009.jpg", "t051010.jpg"],
+      "notes": "Dusty mauve-taupe 2F bookstore with gridded poster-filled 1F display windows."
+    },
+    "2030": {
+      "name": "群馬銀行東隣 2F店舗（ハンコ等）",
+      "archId": 2,
+      "levels": 2,
+      "h": 7.0,
+      "roof": "flat",
+      "wallHex": "#dcdcd8",
+      "roofHex": "#787c80",
+      "frontEdgeDir": "south",
+      "confidence": "photo_verified",
+      "photo_refs": ["t05901.jpg", "t05903.jpg"],
+      "notes": "Light grey 2F commercial facade with red vertical ハンコ sign."
+    },
+    "2227": {
+      "name": "佐野商工会議所",
+      "archId": 6,
+      "levels": 3,
+      "h": 10.7,
+      "roof": "flat",
+      "wallHex": "#e4e3df",
+      "roofHex": "#8d9094",
+      "frontEdgeDir": "north",
+      "confidence": "directional_sign_verified",
+      "photo_refs": ["t051007.jpg"],
+      "notes": "Overhead sign '← 佐野商工会議所会館入口' sits at 東石美術館 intersection."
+    },
+    "2280": {
+      "name": "殿町通り西側 3F店舗（ガスセンター北）",
+      "archId": 3,
+      "levels": 2,
+      "h": 7.2,
+      "roof": "flat",
+      "wallHex": "#4d4e50",
+      "roofHex": "#414346",
+      "frontEdgeDir": "east",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051008.jpg", "t051010.jpg"],
+      "notes": "Dark grey mortar 2F 看板建築 with dark green striped awning."
+    },
+    "2469": {
+      "name": "リオネットセンター佐野（補聴器）",
+      "archId": 5,
+      "levels": 2,
+      "h": 7.4,
+      "roof": "flat",
+      "wallHex": "#dfe1e3",
+      "roofHex": "#7d8084",
+      "frontEdgeDir": "south",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051001.jpg", "t051002.jpg"],
+      "notes": "Pale grey horizontal-tile 2F corner building with projecting cantilevered east balcony, blue fascia, red 補聴器 blade sign."
+    },
+    "3132": {
+      "name": "殿町通り西側 2Fオレンジスリット店舗",
+      "archId": 3,
+      "levels": 2,
+      "h": 7.4,
+      "roof": "flat",
+      "wallHex": "#c96134",
+      "roofHex": "#5a463c",
+      "frontEdgeDir": "east",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051010.jpg"],
+      "notes": "Narrow terracotta-orange 2F modern facade with tall vertical slit windows and bright lime-green awning."
+    },
+    "3311": {
+      "name": "満州園",
+      "archId": 2,
+      "levels": 2,
+      "h": 6.8,
+      "roof": "gabled",
+      "wallHex": "#d8cfc2",
+      "roofHex": "#4a433d",
+      "frontEdgeDir": "north",
+      "confidence": "poi_mapped_unphotographed_in_sano9_10",
+      "notes": "伊賀町704 Chinese restaurant / Sano ramen."
+    },
+    "3358": {
+      "name": "いもフライ 飯島商店",
+      "archId": 2,
+      "levels": 2,
+      "h": 6.6,
+      "roof": "gabled",
+      "wallHex": "#d9cfb8",
+      "roofHex": "#524c45",
+      "frontEdgeDir": "south",
+      "confidence": "poi_mapped_unphotographed_in_sano9_10",
+      "notes": "伊賀町705 famous local imofry shop."
+    },
+    "3446": {
+      "name": "殿町通り東側 フジヤ付近（クリーム・水色看板建築）",
+      "archId": 3,
+      "levels": 2,
+      "h": 7.8,
+      "roof": "gabled",
+      "wallHex": "#d5d8dc",
+      "roofHex": "#6c7682",
+      "frontEdgeDir": "west",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051008.jpg", "t051010.jpg", "t051011.jpg"],
+      "notes": "Cream & periwinkle-blue trim gable shopfront with KOKUYO / SHISEIDO / KOSE / Kanebo vertical blade signs."
+    },
+    "3635": {
+      "name": "群馬銀行東隣 クリーニング・洋服のリフォーム",
+      "archId": 5,
+      "levels": 3,
+      "h": 10.3,
+      "roof": "flat",
+      "wallHex": "#e6e5e0",
+      "roofHex": "#7d8084",
+      "frontEdgeDir": "south",
+      "confidence": "photo_verified",
+      "photo_refs": ["t05901.jpg", "t05903.jpg"],
+      "notes": "White tiled 3F building with curved balcony & bright pink fascia sign 'クリーニング & 洋服のリフォーム'."
+    },
+    "4102": {
+      "name": "味菜亭（JISATEI）",
+      "archId": 0,
+      "levels": 3,
+      "h": 9.6,
+      "roof": "gabled",
+      "wallHex": "#356e51",
+      "roofHex": "#6a655a",
+      "frontEdgeDir": "east",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051003.jpg", "t051004.jpg"],
+      "notes": "Upgraded 2F->3F! Tri-color ochre 1F, forest-green 2F, butter-yellow 3F gable terrace."
+    },
+    "4338": {
+      "name": "正一位 地久稲荷神社",
+      "archId": 10,
+      "levels": 1,
+      "h": 5.8,
+      "roof": "temple",
+      "wallHex": "#5f4736",
+      "roofHex": "#45494e",
+      "frontEdgeDir": "east",
+      "confidence": "photo_verified",
+      "photo_refs": ["t051003.jpg", "t051005.jpg"],
+      "notes": "Pocket shrine with granite 神明鳥居, slate 流造 hall, stone lantern, white pipe rail."
+    },
+    "5054": {
+      "name": "大橋商事",
+      "archId": 3,
+      "levels": 2,
+      "h": 7.0,
+      "roof": "flat",
+      "wallHex": "#6f7b89",
+      "roofHex": "#4e5358",
+      "frontEdgeDir": "west",
+      "confidence": "photo_verified",
+      "photo_refs": ["t05906.jpg", "t05907.jpg", "t05908.jpg"],
+      "notes": "Blue-grey vertical fluted metal siding 2F 看板建築 immediately south of 山田屋酒店."
+    }
+  },
+  "street_arches_and_props": [
+    {
+      "id": "gion_koji_south_gate_bollards",
+      "type": "illuminated_entrance_monument_pair",
+      "location": { "x": -170.5, "z": 294.5, "span_w": 6.4 },
+      "photo_refs": ["t051001.jpg"],
+      "spec": "Two 3.8m tall square dark-charcoal steel-and-stone monument columns (#3f4246) framing ギオン小路 south entrance; vertical engraved 'ギオン小路' text on base; flared trapezoidal perforated silver wire-mesh uplight canopy tops."
+    },
+    {
+      "id": "gion_koji_vintage_lamps",
+      "type": "streetlamp_row",
+      "corridor": "ギオン小路 (x≈-164..-170, z=200..294)",
+      "photo_refs": ["t051002.jpg", "t051003.jpg", "t051004.jpg"],
+      "spec": "Deep forest-green (#1d5e43) ornate double-arm scroll vintage lamps with green conical bell shades, frosted teardrop globes, and hanging vertical brown/gold blade signs reading 'ギオン小路'; spacing ~14m staggered both sides."
+    },
+    {
+      "id": "mikazuki_jellyfish_lamps",
+      "type": "streetlamp_row",
+      "corridor": "三日月通り (x≈-184..-190, z=306..422) & south side of 例幣使街道 near 京屋",
+      "photo_refs": ["t05906.jpg", "t05907.jpg", "t05908.jpg", "t051104.jpg", "t051101.jpg"],
+      "spec": "Iconic retro Showa curved silver steel poles supporting tiered translucent 'jellyfish' circular pendant shades alternating pale mint-green (#88b5a6) and pale yellow-ochre (#cbb364), with small blank/lettered vertical white '三日月通り' blade signs; spacing ~11m staggered."
+    },
+    {
+      "id": "aisatsu_dori_lamps_and_banners",
+      "type": "streetlamp_row_with_banners",
+      "corridor": "例幣使街道 / あいさつ通り (x=-240..-60, z≈296..308)",
+      "photo_refs": ["t05817.jpg", "t05901.jpg", "t05902.jpg", "t05903.jpg", "t051001.jpg", "t051006.jpg", "t051007.jpg"],
+      "spec": "Sage-olive (#6f755a) vintage European single/twin scroll-arm lamps with inverted bell frosted glass globes, hanging triangular Sanomaru 'あいさつ通り 祝グランプリおめでとう' banners, low evergreen hedge planters & terracotta flower pots along north curb."
+    },
+    {
+      "id": "ohanashi_bronze_statue",
+      "type": "bronze_sculpture_on_plinth",
+      "location": { "x": -156.5, "z": 295.0 },
+      "photo_refs": ["t05902.jpg", "t05903.jpg", "wikimedia/gunma_bank_sano.jpg"],
+      "spec": "Dark patinated bronze statue 'お話し' (crouching boy talking to two standing rabbits) mounted on rectangular pale speckled granite plinth (~1.2m × 0.65m × 0.85m high) nestled in green hedge planter directly in front of 群馬銀行."
+    },
+    {
+      "id": "aisatsu_dori_info_plaque",
+      "type": "heritage_info_board",
+      "location": { "x": -159.8, "z": 295.0 },
+      "photo_refs": ["t05902.jpg", "t05904.jpg"],
+      "spec": "Angled brushed stainless-steel historic info board (~1.6m wide) with small bronze pine/wave relief emblem at top, '駅南地区案内図' map on left, and bilingual heading 'あいさつ通り Aisatsu-dori St.' explaining Nikko 例幣使街道 & 本陣 history."
+    },
+    {
+      "id": "yorozucho_parking_and_kiosk",
+      "type": "surface_parking_with_guard_booth",
+      "location": { "x": -252.0, "z": 324.0, "w": 34.0, "d": 28.0 },
+      "photo_refs": ["t051007.jpg", "t051015.jpg"],
+      "spec": "Gravel/asphalt public lot '佐野市万町駐車場' on SW corner of 東石美術館 intersection with white pipe fence, blue vertical sign '佐野市万町駐車場 (2時間無料)', and small 2.2m × 1.8m window kiosk '交通安全監視所' (brown aluminum sliding windows, corrugated eave, yellow sign '交通ルールを守ろう', mannequin in uniform inside)."
+    },
+    {
+      "id": "tonomachi_street_props_and_signs",
+      "type": "signs_and_planters",
+      "corridor": "殿町通り (x≈-233..-239, z=100..298)",
+      "photo_refs": ["t051007.jpg", "t051008.jpg", "t051010.jpg", "t051011.jpg"],
+      "spec": "Rectangular low stone planters with blooming pink-red camellia shrubs (カンツバキ) and pruned deciduous street trees; sage-green vintage single-globe lamps; overhead white sign '← 佐野商工会議所会館入口' at south corner; blue oval gas-flame sign 'ガスセンター' on west side; vertical blade signs 'KOKUYO', 'SHISEIDO', 'KOSE', 'Kanebo' (east), '金井楽器' & 'アメリカヤ靴店' (west)."
+    },
+    {
+      "id": "utility_poles_and_overhead_wires",
+      "type": "utility_network",
+      "corridor": "All corridors in 万町・殿町通り・あいさつ通り・三日月通り・ギオン小路",
+      "photo_refs": ["t05817.jpg", "t05901.jpg", "t05905.jpg", "t05906.jpg", "t051001.jpg", "t051006.jpg", "t051007.jpg", "t051008.jpg", "t051011.jpg", "t051014.jpg", "t051104.jpg"],
+      "spec": "Density: HIGH at intersections (dense multi-tier overhead wire webs crossing 東石美術館 intersection in t051007.jpg & 群馬銀行 T-junction in t05901.jpg), MEDIUM-HIGH along 例幣使街道 & 殿町通り (cylindrical concrete poles ~10m–11m tall with transformers every ~32m), MEDIUM along 三日月通り & ギオン小路 (closer service drops spanning across narrow ~4m–6m street)."
+    }
+  ],
+  "roadway_spec": {
+    "aisatsu_dori_reihesihi_kaido": {
+      "label": "例幣使街道（あいさつ通り・万町商店会・高砂町中央通り）",
+      "world_span": "x=-354..-42, z≈295..310",
+      "carriageway_width_m": 7.6,
+      "sidewalk_width_m": 2.6,
+      "lanes": 2,
+      "surface": "medium_grey_weathered_asphalt",
+      "centerline_marking": "double_orange_solid",
+      "centerline_note": "Two parallel solid orange lines (#e89b1e, 0.14m wide, 0.14m gap) from 群馬銀行 west past 大坂屋本店 (t05901..t05903, t051001, t051006, t051014, t051104, t051101, t051102). East near 佐野駅入口 (t05817, t05905) shows single orange line with white diagonal hatching zones approaching T-junctions.",
+      "shoulder_and_sidewalk_spec": "East section (x > -240): wide light-grey interlocking brick apron strip (1.2m) on north edge + grey square concrete slab sidewalk (2.6m) + evergreen hedge curb strip. West section (x < -240, t051014, t051104, t051101, t051102): muted reddish-terracotta colored asphalt sidewalk/shoulder apron (#905858, ~1.4m wide) on both sides inside crisp white outer edge lines.",
+      "crosswalks": "White zebra stripe crossings at 三日月通り, ギオン小路 (with grey brick flush apron), and 東石美術館 intersection (with bike stencil on asphalt)."
+    },
+    "tonomachi_dori": {
+      "label": "殿町通り",
+      "world_span": "x≈-233..-239, z=82..300.7",
+      "carriageway_width_m": 6.8,
+      "sidewalk_width_m": 2.2,
+      "lanes": 2,
+      "surface": "smooth_medium_grey_asphalt",
+      "centerline_marking": "white_dashed",
+      "centerline_note": "CORRECTS chunks_core.json bug ('yellow_solid' -> 'dashed' white dashed centerline verified across t051008.jpg, t051010.jpg, t051011.jpg).",
+      "edge_lines": "crisp white solid outer lines (0.15m)",
+      "sidewalk_spec": "Pale grey interlocking block-paved sidewalks (~2.2m both sides) with raised stone curb, low rectangular camellia shrub planters + pruned street trees."
+    },
+    "gion_koji": {
+      "label": "ギオン小路",
+      "world_span": "x≈-163.7..-170.5, z=200..303.1",
+      "total_shared_width_m": 6.0,
+      "sidewalk_width_m": 0.0,
+      "lanes": 1,
+      "surface": "interlocking_brick_paver_herringbone",
+      "surface_hex": "#9b9d9e",
+      "border_band_hex": "#7c7e80",
+      "centerline_marking": "none",
+      "centerline_note": "CORRECTS chunks_core.json bug (asphalt + 'yellow_solid'/'dashed' -> full-width flush herringbone concrete block shared street verified in t051002.jpg, t051003.jpg, t051004.jpg!). Includes darker grey decorative stone gutter border bands and zero raised curbs."
+    },
+    "mikazuki_dori": {
+      "label": "三日月通り",
+      "world_span": "x≈-184..-190, z=303..423",
+      "carriageway_width_m": 4.1,
+      "gutter_width_m": 0.45,
+      "sidewalk_width_m": 0.0,
+      "lanes": 1,
+      "surface": "narrow_weathered_asphalt",
+      "centerline_marking": "none",
+      "markings_note": "Narrow single-lane one-way shopping alley with NO centerline, NO white edge lines, 0.45m flush concrete L-gutters both sides, white stop bar + painted '止まれ' kanji at north intersection (t05906.jpg)."
+    }
+  }
+}

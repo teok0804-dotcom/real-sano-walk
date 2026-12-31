@@ -13,58 +13,93 @@
   },
   "chunkSize": 200.0,
   "stats": {
-    "buildings": 6523,
-    "roads": 1149,
-    "signboards": 320,
-    "poiSigns": 91,
+    "buildings": 6501,
+    "roads": 1142,
+    "signboards": 275,
+    "poiSigns": 92,
     "pois": 110,
-    "parking": 10,
+    "parking": 11,
     "intersections": 27,
+    "railwayCrossings": 12,
+    "photoOverrides": 261,
+    "suppressedPolygons": 22,
     "chunks": 64,
     "ekimaeHeightStats": {
-      "count": 78,
-      "avg": 6.59,
-      "p50": 6.9,
-      "p90": 10.35,
-      "max": 17.8
+      "count": 77,
+      "avg": 6.99,
+      "p50": 7.0,
+      "p90": 10.7,
+      "max": 14.8
+    },
+    "archetypeCounts": {
+      "0": 3418,
+      "1": 1133,
+      "2": 83,
+      "3": 66,
+      "4": 56,
+      "5": 76,
+      "6": 93,
+      "7": 8,
+      "8": 54,
+      "9": 1469,
+      "10": 34,
+      "11": 11
     }
   },
   "destinations": [
     {
       "id": "sano_station",
-      "name": "佐野駅南口 駅前通り",
-      "subtitle": "橋上駅舎・ペデストリアンデッキと駅前ロータリー",
-      "x": -10.2,
-      "z": 33.5,
-      "yaw": 0.02,
-      "y": -0.56
+      "name": "佐野駅南口広場",
+      "subtitle": "橋上駅舎・ぱるぽーと・おしどり噴水と二重リングの駅前広場",
+      "x": -8.4,
+      "z": 16.6,
+      "yaw": 3.1416,
+      "y": -0.3
+    },
+    {
+      "id": "ekimae_dori",
+      "name": "駅前通り（佐野駅入口）",
+      "subtitle": "佐野駅南口へ一直線に伸びる2車線のメインストリート",
+      "x": -10.5,
+      "z": 160.0,
+      "yaw": 3.1,
+      "y": -0.75
     },
     {
       "id": "city_hall",
-      "name": "佐野市役所前 交差点",
-      "subtitle": "近代的な7階建て市庁舎とケヤキ並木のメインストリート",
+      "name": "佐野市役所・高砂町",
+      "subtitle": "2015年竣工の7階建て新庁舎と高砂町中央通り",
       "x": -11.5,
-      "z": 168.0,
-      "yaw": -0.85,
+      "z": 180.0,
+      "yaw": -0.95,
       "y": -0.74
     },
     {
+      "id": "yorozucho_tono",
+      "name": "万町・殿町通り",
+      "subtitle": "看板建築が連なる殿町通りとあいさつ通りの街角",
+      "x": -238.0,
+      "z": 298.0,
+      "yaw": 3.1,
+      "y": -0.83
+    },
+    {
       "id": "ramen_street",
-      "name": "例幣使街道・大町（ラーメン横丁）",
-      "subtitle": "青竹手打ち佐野らーめん・名物いもフライの看板が並ぶ歴史街道",
-      "x": -36.0,
-      "z": 309.6,
-      "yaw": -1.62,
-      "y": -1.34
+      "name": "本町・日光例幣使街道",
+      "subtitle": "新井屋の味噌まんじゅう・佐野信用金庫と伝統的な町家が並ぶ歴史街道",
+      "x": -428.0,
+      "z": 293.0,
+      "yaw": -2.41,
+      "y": -1.56
     },
     {
       "id": "yakuyoke_daishi",
-      "name": "佐野厄除け大師（惣宗寺）前",
-      "subtitle": "朱塗りの山門・黄金の鐘楼・本堂と石灯籠の参道",
+      "name": "佐野厄除け大師・観光物産会館",
+      "subtitle": "欅造りの山門と金棟の本堂・黄金の鐘楼・観光物産会館",
       "x": -598.0,
-      "z": 540.0,
-      "yaw": -0.87,
-      "y": -2.5
+      "z": 525.0,
+      "yaw": -1.28,
+      "y": -2.49
     },
     {
       "id": "shiroyama_park",
@@ -265,6 +300,140 @@
       "z": 498.0,
       "angle": -3.073,
       "width": 12.8
+    }
+  ],
+  "railwayCrossings": [
+    {
+      "id": "rc_02",
+      "name": "東武佐野線 踏切（城山公園西・北）",
+      "x": -267.87,
+      "z": -310.5,
+      "line": "Tobu_Sano",
+      "roadWidth": 6.5,
+      "railYaw": -1.6389,
+      "roadYaw": -3.1084,
+      "gateType": "standard_bar"
+    },
+    {
+      "id": "rc_03",
+      "name": "東武佐野線 踏切（城山公園西・中）",
+      "x": -226.99,
+      "z": -180.86,
+      "line": "Tobu_Sano",
+      "roadWidth": 6.5,
+      "railYaw": -2.1939,
+      "roadYaw": -1.5743,
+      "gateType": "standard_bar"
+    },
+    {
+      "id": "rc_04",
+      "name": "東武佐野線 踏切（城山公園南西・駅西）",
+      "x": -114.94,
+      "z": -82.3,
+      "line": "Tobu_Sano",
+      "roadWidth": 6.5,
+      "railYaw": -2.7437,
+      "roadYaw": 2.0647,
+      "gateType": "standard_bar"
+    },
+    {
+      "id": "rc_05",
+      "name": "JR両毛線 踏切（朝日町・西端）",
+      "x": -714.68,
+      "z": -17.28,
+      "line": "JR_Ryomo",
+      "roadWidth": 12.8,
+      "railYaw": -0.0367,
+      "roadYaw": -1.5656,
+      "gateType": "wide_double_bar"
+    },
+    {
+      "id": "rc_06",
+      "name": "JR両毛線 踏切（朝日町・中）",
+      "x": -484.33,
+      "z": -25.88,
+      "line": "JR_Ryomo",
+      "roadWidth": 6.5,
+      "railYaw": -0.0367,
+      "roadYaw": 1.6266,
+      "gateType": "standard_bar"
+    },
+    {
+      "id": "rc_07",
+      "name": "JR両毛線 踏切（主要県道・カワチ薬品西）",
+      "x": -345.34,
+      "z": -31.85,
+      "line": "JR_Ryomo",
+      "roadWidth": 12.8,
+      "railYaw": -0.0436,
+      "roadYaw": -1.5272,
+      "gateType": "wide_double_bar"
+    },
+    {
+      "id": "rc_08",
+      "name": "JR両毛線 踏切（若松町・駅西）",
+      "x": -230.66,
+      "z": -38.15,
+      "line": "JR_Ryomo",
+      "roadWidth": 6.5,
+      "railYaw": -0.0698,
+      "roadYaw": 1.583,
+      "gateType": "standard_bar"
+    },
+    {
+      "id": "rc_09",
+      "name": "JR両毛線 踏切（相生町・駅東）",
+      "x": 251.93,
+      "z": -54.48,
+      "line": "JR_Ryomo",
+      "roadWidth": 6.5,
+      "railYaw": -0.0297,
+      "roadYaw": -1.5289,
+      "gateType": "standard_bar"
+    },
+    {
+      "id": "rc_10",
+      "name": "東武佐野線 踏切（北東分岐・駅東）",
+      "x": 253.45,
+      "z": -90.1,
+      "line": "Tobu_Sano",
+      "roadWidth": 6.5,
+      "railYaw": 2.8554,
+      "roadYaw": -1.5289,
+      "gateType": "standard_bar"
+    },
+    {
+      "id": "rc_11",
+      "name": "JR両毛線 踏切（東端・南線）",
+      "x": 415.8,
+      "z": -60.39,
+      "line": "JR_Ryomo",
+      "roadWidth": 6.5,
+      "railYaw": -0.0349,
+      "roadYaw": 1.5167,
+      "gateType": "standard_bar"
+    },
+    {
+      "id": "rc_12",
+      "name": "東武佐野線 踏切（東端・北分岐）",
+      "x": 410.79,
+      "z": -165.41,
+      "line": "Tobu_Sano",
+      "roadWidth": 6.5,
+      "railYaw": 2.8972,
+      "roadYaw": 1.5237,
+      "gateType": "standard_bar"
+    },
+    {
+      "id": "rc_13",
+      "name": "東武佐野線 踏切（上台町南・主要道路）",
+      "x": 318.99,
+      "z": 749.56,
+      "line": "Tobu_Sano",
+      "roadWidth": 12.8,
+      "railYaw": -0.3456,
+      "roadYaw": 1.1781,
+      "gateType": "wide_double_bar"
     }
   ],
   "parks": [
@@ -2744,7 +2913,7 @@
   "landmarks": [
     {
       "hero": "city_hall",
-      "name": "佐野市役所",
+      "name": "佐野市役所（2015年新庁舎）",
       "cx": -52.56,
       "cz": 204.48,
       "y": -0.45,
@@ -2762,11 +2931,11 @@
     },
     {
       "hero": "ntt_sano",
-      "name": "NTT東日本 佐野ビル（電波塔ランドマーク）",
+      "name": "NTT東日本 佐野ビル",
       "cx": -23.1,
       "cz": 397.08,
       "y": -1.91,
-      "h": 16.5,
+      "h": 17.2,
       "area": 1431.6
     },
     {
@@ -2775,7 +2944,7 @@
       "cx": -611.62,
       "cz": 482.28,
       "y": -2.29,
-      "h": 7.1,
+      "h": 6.9,
       "area": 934.1
     },
     {
@@ -2784,25 +2953,25 @@
       "cx": -4.68,
       "cz": -186.37,
       "y": 15.99,
-      "h": 3.4,
+      "h": 7.6,
       "area": 608.8
     },
     {
       "hero": "yakuyoke_temple",
-      "name": "佐野厄除け大師 本堂（惣宗寺）",
+      "name": "佐野厄除け大師 本堂",
       "cx": -684.15,
       "cz": 589.67,
       "y": -2.21,
-      "h": 6.8,
+      "h": 6.9,
       "area": 442.9
     },
     {
-      "hero": "yakuyoke_temple",
-      "name": "佐野厄除け大師",
+      "hero": "daishi_reimeiden",
+      "name": "水子地蔵尊堂（南翼）",
       "cx": -675.24,
       "cz": 621.14,
       "y": -2.2,
-      "h": 13.5,
+      "h": 6.9,
       "area": 413.7
     },
     {
@@ -2815,49 +2984,31 @@
       "area": 360.0
     },
     {
-      "hero": "daishi_reimeiden",
-      "name": "daishi_reimeiden",
-      "cx": -661.52,
-      "cz": 643.02,
-      "y": -2.79,
-      "h": 10.9,
-      "area": 267.0
-    },
-    {
-      "hero": "araiya_honmachi",
-      "name": "araiya_honmachi",
-      "cx": -459.27,
-      "cz": 275.16,
-      "y": -1.73,
-      "h": 8.0,
-      "area": 218.1
+      "hero": "sano_church",
+      "name": "日本キリスト教団 佐野教会（礼拝堂）",
+      "cx": -102.56,
+      "cz": 559.77,
+      "y": -2.58,
+      "h": 7.5,
+      "area": 190.5
     },
     {
       "hero": "daishi_toshogu",
-      "name": "佐野東照宮（唐門・拝殿・本殿）",
+      "name": "佐野東照宮",
       "cx": -684.15,
       "cz": 555.34,
       "y": -2.31,
-      "h": 3.4,
+      "h": 3.45,
       "area": 186.5
     },
     {
-      "hero": "yakuyoke_temple",
-      "name": "佐野厄除け大師",
+      "hero": "daishi_reimeiden",
+      "name": "水子地蔵尊堂",
       "cx": -675.45,
       "cz": 616.59,
       "y": -2.16,
-      "h": 13.5,
+      "h": 6.9,
       "area": 182.3
-    },
-    {
-      "hero": "araiya_honmachi",
-      "name": "araiya_honmachi",
-      "cx": -458.83,
-      "cz": 261.02,
-      "y": -1.62,
-      "h": 8.0,
-      "area": 129.9
     },
     {
       "hero": "shiroyama_kitademaru",
@@ -2865,8 +3016,26 @@
       "cx": 38.86,
       "cz": -449.25,
       "y": 14.37,
-      "h": 3.4,
+      "h": 5.8,
       "area": 113.5
+    },
+    {
+      "hero": "araiya_honmachi",
+      "name": "新井屋 佐野本町店 奥棟",
+      "cx": -437.44,
+      "cz": 274.87,
+      "y": -1.63,
+      "h": 7.6,
+      "area": 98.1
+    },
+    {
+      "hero": "araiya_honmachi",
+      "name": "味噌まんじゅう 新井屋 佐野本町店",
+      "cx": -437.26,
+      "cz": 282.6,
+      "y": -1.63,
+      "h": 7.4,
+      "area": 76.2
     },
     {
       "hero": "daishi_sanmon",
@@ -2874,7 +3043,7 @@
       "cx": -630.54,
       "cz": 534.73,
       "y": -2.56,
-      "h": 3.4,
+      "h": 3.45,
       "area": 60.2
     },
     {
@@ -2883,107 +3052,35 @@
       "cx": -631.31,
       "cz": 603.24,
       "y": -2.58,
-      "h": 3.4,
+      "h": 3.45,
       "area": 43.1
     },
     {
-      "hero": "yakuyoke_temple",
-      "name": "yakuyoke_temple",
-      "cx": -672.39,
-      "cz": 581.83,
-      "y": -2.25,
-      "h": 7.8,
-      "area": 42.0
+      "hero": "sano_station",
+      "name": "佐野駅南口西 公衆トイレ",
+      "cx": -52.51,
+      "cz": -19.12,
+      "y": 0.36,
+      "h": 3.6,
+      "area": 38.4
     },
     {
-      "hero": "yakuyoke_temple",
-      "name": "yakuyoke_temple",
-      "cx": -671.82,
-      "cz": 597.47,
-      "y": -2.23,
-      "h": 7.8,
-      "area": 39.3
+      "hero": "shiroyama_kitademaru",
+      "name": "shiroyama_kitademaru",
+      "cx": -11.68,
+      "cz": -300.7,
+      "y": 19.66,
+      "h": 5.8,
+      "area": 36.9
     },
     {
       "hero": "sano_church",
-      "name": "sano_church",
+      "name": "日本キリスト教団 佐野教会（鐘塔棟）",
       "cx": -105.36,
       "cz": 573.04,
       "y": -2.6,
-      "h": 7.0,
-      "area": 33.0
-    },
-    {
-      "hero": "sano_station",
-      "name": "sano_station",
-      "cx": -0.16,
-      "cz": -22.34,
-      "y": 0.35,
-      "h": 5.8,
-      "area": 20.2
-    },
-    {
-      "hero": "daishi_toshogu",
-      "name": "daishi_toshogu",
-      "cx": -675.52,
-      "cz": 551.02,
-      "y": -2.35,
-      "h": 9.1,
-      "area": 15.6
-    },
-    {
-      "hero": "daishi_toshogu",
-      "name": "daishi_toshogu",
-      "cx": -675.88,
-      "cz": 561.07,
-      "y": -2.31,
-      "h": 9.1,
-      "area": 14.4
-    },
-    {
-      "hero": "yakuyoke_temple",
-      "name": "佐野厄除け大師",
-      "cx": -658.85,
-      "cz": 619.31,
-      "y": -2.43,
       "h": 7.8,
-      "area": 11.6
-    },
-    {
-      "hero": "sano_station",
-      "name": "sano_station",
-      "cx": -2.45,
-      "cz": -33.5,
-      "y": 0.42,
-      "h": 5.8,
-      "area": 10.1
-    },
-    {
-      "hero": "sano_station",
-      "name": "sano_station",
-      "cx": -1.3,
-      "cz": -29.23,
-      "y": 0.43,
-      "h": 5.8,
-      "area": 8.1
-    },
-    {
-      "hero": "sano_station",
-      "name": "sano_station",
-      "cx": -3.5,
-      "cz": -25.04,
-      "y": 0.39,
-      "h": 5.8,
-      "area": 7.6
-    },
-    {
-      "hero": "sano_station",
-      "name": "sano_station",
-      "cx": 5.52,
-      "cz": -20.42,
-      "y": 0.3,
-      "h": 5.8,
-      "area": 7.3
+      "area": 33.0
     }
   ],
   "chunks": [
@@ -3079,7 +3176,7 @@
       "cx": -4,
       "cz": 1,
       "key": "-4_1",
-      "bCount": 156,
+      "bCount": 155,
       "rCount": 19,
       "pCount": 0
     },
@@ -3087,15 +3184,15 @@
       "cx": -4,
       "cz": 2,
       "key": "-4_2",
-      "bCount": 115,
-      "rCount": 17,
+      "bCount": 105,
+      "rCount": 13,
       "pCount": 0
     },
     {
       "cx": -4,
       "cz": 3,
       "key": "-4_3",
-      "bCount": 95,
+      "bCount": 91,
       "rCount": 13,
       "pCount": 1
     },
@@ -3217,7 +3314,7 @@
       "key": "-2_1",
       "bCount": 167,
       "rCount": 9,
-      "pCount": 0
+      "pCount": 1
     },
     {
       "cx": -2,
@@ -3263,8 +3360,8 @@
       "cx": -1,
       "cz": -1,
       "key": "-1_-1",
-      "bCount": 92,
-      "rCount": 18,
+      "bCount": 88,
+      "rCount": 16,
       "pCount": 0
     },
     {
@@ -3272,7 +3369,7 @@
       "cz": 0,
       "key": "-1_0",
       "bCount": 140,
-      "rCount": 52,
+      "rCount": 51,
       "pCount": 0
     },
     {
@@ -3280,7 +3377,7 @@
       "cz": 1,
       "key": "-1_1",
       "bCount": 106,
-      "rCount": 22,
+      "rCount": 23,
       "pCount": 1
     },
     {
@@ -3327,15 +3424,15 @@
       "cx": 0,
       "cz": -1,
       "key": "0_-1",
-      "bCount": 104,
-      "rCount": 30,
+      "bCount": 102,
+      "rCount": 29,
       "pCount": 1
     },
     {
       "cx": 0,
       "cz": 0,
       "key": "0_0",
-      "bCount": 212,
+      "bCount": 211,
       "rCount": 51,
       "pCount": 0
     },

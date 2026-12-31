@@ -1,187 +1,42 @@
 /**
- * Real-map 2D Canvas Minimap & shared Sano POI loader/taxonomy.
+ * Clean Architectural 2D Street & Rail Minimap for Real Sano Walk.
  * Positioned at Top-Left (leaving Bottom-Left 100% dedicated to the mobile Walking Lever).
- * Renders real Sano City parks, water, parking lots, buildings, road hierarchy,
- * hatched JR/Tobu railway tracks, and color-coded real shop POIs from ./data/sano_pois.json.
+ * Renders surveyed Sano City water, parks, building footprints, road hierarchy,
+ * hatched JR Ryomo / Tobu Sano railway tracks, camera view cone, and accurate
+ * town/street readout without tourist shop pins or popup clutter.
  */
 
-export const POI_CATEGORIES = {
-  ramen: { label: '佐野らーめん', short: '麺', color: '#e85a32' },
-  imofry: { label: 'いもフライ・名物', short: '名', color: '#e09124' },
-  sweets: { label: '老舗・甘味', short: '甘', color: '#c96488' },
-  temple: { label: '寺社・歴史', short: '史', color: '#c2463d' },
-  park: { label: '観光・公園', short: '観', color: '#3f9b64' },
-  retail: { label: '商業・銀行・宿', short: '商', color: '#4b84c4' },
-  civic: { label: '駅・公共施設', short: '公', color: '#8393a8' },
+// Surveyed Sano City central district town centroids (world meters relative to Sano Station).
+const SANO_TOWN_ANCHORS = [
+  { name: '若松町', x: 17, z: -42 },
+  { name: '高砂町', x: 3, z: 263 },
+  { name: '伊賀町', x: -251, z: 77 },
+  { name: '朝日町', x: -374, z: -74 },
+  { name: '亀井町', x: 53, z: 389 },
+  { name: '相生町', x: 296, z: 348 },
+  { name: '本町', x: -353, z: 268 },
+  { name: '大和町', x: -285, z: 431 },
+  { name: '天明町', x: -673, z: 461 },
+  { name: '金屋仲町', x: -104, z: 573 },
+  { name: '大蔵町', x: -528, z: 100 },
+  { name: '大町', x: -653, z: 260 },
+  { name: '万町', x: -226, z: 264 },
+  { name: '上台町', x: 312, z: 816 },
+  { name: '金井上町', x: -612, z: 565 },
+  { name: '金屋下町', x: -246, z: 693 },
+  { name: '金吹町', x: -73, z: 638 },
+];
+
+// Clean concise street/area labels & proximity radii (meters) for key viewpoints.
+const DESTINATION_SHORT_LABELS = {
+  sano_station: { label: '若松町 · 佐野駅南口広場', radius: 46 },
+  ekimae_dori: { label: '若松町 · 駅前通り', radius: 42 },
+  city_hall: { label: '高砂町 · 佐野市役所前', radius: 52 },
+  yorozucho_tono: { label: '万町 · 日光例幣使街道', radius: 42 },
+  ramen_street: { label: '本町 · 日光例幣使街道', radius: 46 },
+  yakuyoke_daishi: { label: '金井上町 · 佐野厄除け大師', radius: 75 },
+  shiroyama_park: { label: '若松町 · 城山公園（佐野城跡）', radius: 85 },
 };
-
-const RAW_CATEGORY_MAP = {
-  // Ramen
-  ramen: 'ramen',
-  sano_ramen: 'ramen',
-  ramen_izakaya: 'ramen',
-  // Imofry & local specialties
-  imofry: 'imofry',
-  imofurai: 'imofry',
-  street_food: 'imofry',
-  local_gourmet: 'imofry',
-  // Sweets, wagashi, bakery, cafe
-  sweets: 'sweets',
-  wagashi: 'sweets',
-  wagashi_shop: 'sweets',
-  wagashi_heritage: 'sweets',
-  bakery: 'sweets',
-  cafe: 'sweets',
-  cafe_food: 'sweets',
-  // Temples, shrines, heritage
-  temple: 'temple',
-  temple_heritage: 'temple',
-  temple_gate: 'temple',
-  temple_hall: 'temple',
-  temple_structure: 'temple',
-  temple_facility: 'temple',
-  shrine: 'temple',
-  shrine_temple: 'temple',
-  park_shrine: 'temple',
-  heritage_landmark: 'temple',
-  historic: 'temple',
-  historic_site: 'temple',
-  historic_structure: 'temple',
-  monument: 'temple',
-  // Parks & tourism
-  park: 'park',
-  park_sight: 'park',
-  park_plaza: 'park',
-  park_structure: 'park',
-  tourism_shop: 'park',
-  public_tourism: 'park',
-  tourist_hub: 'park',
-  museum: 'park',
-  culture_public: 'park',
-  // Retail, banks, hotels, dining, parking
-  retail: 'retail',
-  retail_bank: 'retail',
-  retail_books: 'retail',
-  retail_service: 'retail',
-  retail_shop: 'retail',
-  local_shop: 'retail',
-  bank: 'retail',
-  hotel: 'retail',
-  drugstore: 'retail',
-  convenience_store: 'retail',
-  restaurant: 'retail',
-  izakaya: 'retail',
-  service_office: 'retail',
-  telecom_landmark: 'retail',
-  clinic: 'retail',
-  medical: 'retail',
-  parking: 'retail',
-  // Station & civic
-  civic: 'civic',
-  civic_hotel: 'civic',
-  civic_infra: 'civic',
-  civic_pavilion: 'civic',
-  public_civic: 'civic',
-  public_safety: 'civic',
-  transport_landmark: 'civic',
-  transport_service: 'civic',
-  transit_structure: 'civic',
-  post_office: 'civic',
-  education: 'civic',
-  school: 'civic',
-};
-
-export function classifyPoiCategory(rawCategory = '') {
-  const key = String(rawCategory).trim().toLowerCase();
-  if (RAW_CATEGORY_MAP[key]) return RAW_CATEGORY_MAP[key];
-  if (key.includes('ramen') || key.includes('noodle')) return 'ramen';
-  if (key.includes('imo') || key.includes('fry') || key.includes('gourmet')) return 'imofry';
-  if (key.includes('wagashi') || key.includes('sweet') || key.includes('cafe') || key.includes('bak')) return 'sweets';
-  if (key.includes('temple') || key.includes('shrine') || key.includes('historic') || key.includes('heritage')) return 'temple';
-  if (key.includes('park') || key.includes('tour') || key.includes('museum')) return 'park';
-  if (key.includes('civic') || key.includes('transport') || key.includes('station') || key.includes('public') || key.includes('school')) return 'civic';
-  return 'retail';
-}
-
-export function getPoiCategoryMeta(poiOrCategory) {
-  const raw = typeof poiOrCategory === 'string' ? poiOrCategory : (poiOrCategory?.category || '');
-  const key = classifyPoiCategory(raw);
-  return { key, ...POI_CATEGORIES[key] };
-}
-
-export function formatShortAddress(addr = '') {
-  return String(addr || '')
-    .replace(/^栃木県\s*/, '')
-    .replace(/^佐野市\s*/, '')
-    .trim();
-}
-
-let cachedPoisPromise = null;
-
-export function loadSanoPois() {
-  if (cachedPoisPromise) return cachedPoisPromise;
-  cachedPoisPromise = fetch('./data/sano_pois.json')
-    .then((res) => {
-      if (!res.ok) return [];
-      return res.json();
-    })
-    .then((payload) => {
-      const list = Array.isArray(payload) ? payload : (payload?.pois || []);
-      const enriched = [];
-      for (const raw of list) {
-        if (!raw || raw.status === 'closed') continue;
-        const x = Number(raw.x);
-        const z = Number(raw.z);
-        if (!Number.isFinite(x) || !Number.isFinite(z)) continue;
-        const cat = getPoiCategoryMeta(raw.category);
-        enriched.push({
-          ...raw,
-          x,
-          z,
-          _catKey: cat.key,
-          _catLabel: cat.label,
-          _catShort: cat.short,
-          _catColor: cat.color,
-          _shortAddr: formatShortAddress(raw.address),
-          _isParking: String(raw.category || '').toLowerCase() === 'parking',
-        });
-      }
-      return enriched;
-    })
-    .catch(() => []);
-  return cachedPoisPromise;
-}
-
-function truncateLabel(text, maxLen = 9) {
-  const clean = String(text || '')
-    .replace(/（.*?）/g, '')
-    .replace(/\(.*?\)/g, '')
-    .trim();
-  if (clean.length <= maxLen) return clean;
-  return `${clean.slice(0, maxLen - 1)}…`;
-}
-
-function extractTownName(shortAddr = '') {
-  const s = String(shortAddr || '').trim();
-  if (!s) return '';
-  const m = s.match(/^([一-龥々ヶぁ-んァ-ヶ]+町)/);
-  return m ? m[1] : '';
-}
-
-function formatPoiNearbyName(rawName = '') {
-  let clean = String(rawName || '')
-    .replace(/（.*?）/g, '')
-    .replace(/\(.*?\)/g, '')
-    .replace(/^NTT東日本\s*/, 'NTT')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (!clean) return '';
-  const parts = clean.split(' ');
-  if (parts.length > 1 && parts[0].length >= 3 && clean.length > 10) {
-    clean = parts[0];
-  }
-  return truncateLabel(clean, 10);
-}
 
 export class MinimapRenderer {
   constructor(canvas, locationLabelEl, minimapData, destinations) {
@@ -190,7 +45,6 @@ export class MinimapRenderer {
     this.locationLabelEl = locationLabelEl;
     this.data = minimapData;
     this.destinations = destinations || [];
-    this.pois = [];
     this.visible = true;
     this.zoomMeters = 148; // Half-width radius shown in meters (toggleable <-> 290m wide)
     this._frameSkip = 0;
@@ -198,13 +52,6 @@ export class MinimapRenderer {
     // Pre-sort roads narrow -> wide so major arterials render cleanly on top
     this._sortedRoads = [...(this.data?.roads || [])].sort((a, b) => (a.w || 0) - (b.w || 0));
     this._roadLabelAnchors = this._buildRoadLabelAnchors(this._sortedRoads);
-
-    // Fetch real Sano POIs asynchronously with graceful fallback
-    loadSanoPois().then((list) => {
-      if (list.length > 0 && this.pois.length === 0) {
-        this.pois = list;
-      }
-    });
   }
 
   _buildRoadLabelAnchors(roads) {
@@ -219,15 +66,10 @@ export class MinimapRenderer {
     }
     const anchors = [];
     for (const [name, pts] of byName.entries()) {
-      // Pick median-ish point for each named arterial
       const chosen = pts[Math.floor(pts.length * 0.5)];
       anchors.push({ name, x: chosen[0], z: chosen[1] });
     }
     return anchors;
-  }
-
-  setPois(pois) {
-    this.pois = Array.isArray(pois) ? pois : [];
   }
 
   setVisible(vis) {
@@ -247,8 +89,8 @@ export class MinimapRenderer {
     if (this._frameSkip !== 0) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const cssW = this.canvas.clientWidth || 118;
-    const cssH = this.canvas.clientHeight || 118;
+    const cssW = this.canvas.clientWidth || 112;
+    const cssH = this.canvas.clientHeight || 98;
     const targetW = Math.round(cssW * dpr);
     const targetH = Math.round(cssH * dpr);
     if (this.canvas.width !== targetW || this.canvas.height !== targetH) {
@@ -271,17 +113,17 @@ export class MinimapRenderer {
     const toScreenX = (wx) => cx + (wx - px) * scale;
     const toScreenY = (wz) => cy + (wz - pz) * scale;
 
-    // Background urban slate
+    // 1. Dark architectural slate background
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(22, 27, 34, 0.94)';
+    ctx.fillStyle = 'rgba(18, 23, 30, 0.95)';
     ctx.fillRect(0, 0, w, h);
 
-    // 1. Water polygons (streams/moat)
+    // 2. Water polygons (streams / moat)
     for (const wt of this.data.water || []) {
       const pts = Array.isArray(wt) ? wt : wt.pts;
       if (!pts || pts.length < 3) continue;
       if (Math.abs(pts[0][0] - px) > cullR * 1.3 && Math.abs(pts[0][1] - pz) > cullR * 1.3) continue;
-      ctx.fillStyle = 'rgba(62, 108, 148, 0.52)';
+      ctx.fillStyle = 'rgba(54, 92, 126, 0.50)';
       ctx.beginPath();
       ctx.moveTo(toScreenX(pts[0][0]), toScreenY(pts[0][1]));
       for (let i = 1; i < pts.length; i++) {
@@ -291,13 +133,13 @@ export class MinimapRenderer {
       ctx.fill();
     }
 
-    // 2. Parks & Temple grounds (muted green / warm stone)
+    // 3. Parks & Temple grounds (subtle architectural green / warm stone)
     for (const pk of this.data.parks || []) {
       const pts = pk.pts;
       if (!pts || pts.length < 3) continue;
       ctx.fillStyle = pk.kind === 'park'
-        ? 'rgba(58, 112, 68, 0.58)'
-        : 'rgba(132, 96, 68, 0.46)';
+        ? 'rgba(52, 92, 62, 0.52)'
+        : 'rgba(116, 88, 66, 0.42)';
       ctx.beginPath();
       ctx.moveTo(toScreenX(pts[0][0]), toScreenY(pts[0][1]));
       for (let i = 1; i < pts.length; i++) {
@@ -307,14 +149,12 @@ export class MinimapRenderer {
       ctx.fill();
     }
 
-    // 3. Parking Lots (subtle slate polygons + POI parking fallback markers)
+    // 4. Parking lot footprints (subtle slate, no bright icons)
     for (const lot of this.data.parking || []) {
       const pts = lot.pts;
       if (!pts || pts.length < 3) continue;
       if (Math.abs(pts[0][0] - px) > cullR && Math.abs(pts[0][1] - pz) > cullR) continue;
-      ctx.fillStyle = 'rgba(67, 79, 96, 0.74)';
-      ctx.strokeStyle = 'rgba(155, 172, 196, 0.34)';
-      ctx.lineWidth = 0.8 * dpr;
+      ctx.fillStyle = 'rgba(46, 55, 68, 0.65)';
       ctx.beginPath();
       ctx.moveTo(toScreenX(pts[0][0]), toScreenY(pts[0][1]));
       for (let i = 1; i < pts.length; i++) {
@@ -322,15 +162,14 @@ export class MinimapRenderer {
       }
       ctx.closePath();
       ctx.fill();
-      ctx.stroke();
     }
 
-    // 4. Key Landmark & Commercial Buildings
+    // 5. Building footprints (subtle slate massing, restrained ochre for hero landmarks)
     for (const b of this.data.buildings || []) {
       const pts = b.pts;
       if (!pts || pts.length < 3) continue;
       if (Math.abs(pts[0][0] - px) > cullR || Math.abs(pts[0][1] - pz) > cullR) continue;
-      ctx.fillStyle = b.hero ? 'rgba(218, 172, 84, 0.86)' : 'rgba(78, 89, 104, 0.74)';
+      ctx.fillStyle = b.hero ? 'rgba(182, 148, 86, 0.72)' : 'rgba(72, 83, 98, 0.64)';
       ctx.beginPath();
       ctx.moveTo(toScreenX(pts[0][0]), toScreenY(pts[0][1]));
       for (let i = 1; i < pts.length; i++) {
@@ -340,7 +179,7 @@ export class MinimapRenderer {
       ctx.fill();
     }
 
-    // 5. Road Hierarchy (real surveyed GSI road geometry with subtle arterial casing)
+    // 6. Road hierarchy (surveyed GSI geometry with clean arterial casing)
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     for (const r of this._sortedRoads) {
@@ -358,21 +197,21 @@ export class MinimapRenderer {
       const rw = r.w || 5;
       const isMajor = rw >= 11.0;
       const isCollector = rw >= 7.5 && rw < 11.0;
-      const strokeW = Math.max(isMajor ? 2.4 * dpr : 1.15 * dpr, rw * scale * 0.74);
+      const strokeW = Math.max(isMajor ? 2.4 * dpr : 1.1 * dpr, rw * scale * 0.72);
 
       if (isMajor) {
-        ctx.strokeStyle = 'rgba(24, 30, 38, 0.85)';
-        ctx.lineWidth = strokeW + 1.4 * dpr;
+        ctx.strokeStyle = 'rgba(14, 18, 24, 0.88)';
+        ctx.lineWidth = strokeW + 1.5 * dpr;
         ctx.beginPath();
         ctx.moveTo(toScreenX(pts[0][0]), toScreenY(pts[0][1]));
         for (let i = 1; i < pts.length; i++) ctx.lineTo(toScreenX(pts[i][0]), toScreenY(pts[i][1]));
         ctx.stroke();
 
-        ctx.strokeStyle = 'rgba(222, 228, 236, 0.88)';
+        ctx.strokeStyle = 'rgba(216, 224, 234, 0.88)';
       } else if (isCollector) {
-        ctx.strokeStyle = 'rgba(176, 186, 200, 0.72)';
+        ctx.strokeStyle = 'rgba(164, 176, 192, 0.72)';
       } else {
-        ctx.strokeStyle = 'rgba(122, 132, 148, 0.48)';
+        ctx.strokeStyle = 'rgba(110, 122, 138, 0.45)';
       }
 
       ctx.lineWidth = strokeW;
@@ -384,10 +223,10 @@ export class MinimapRenderer {
       ctx.stroke();
     }
 
-    // 6. JR Ryomo / Tobu Sano Railway Tracks (hatched rail line)
+    // 7. JR Ryomo / Tobu Sano Railway Tracks (crisp hatched rail line)
     const railways = this.data.railways || [];
     if (railways.length > 0) {
-      ctx.strokeStyle = 'rgba(16, 24, 34, 0.85)';
+      ctx.strokeStyle = 'rgba(12, 18, 26, 0.90)';
       ctx.lineWidth = 3.2 * dpr;
       for (const rl of railways) {
         if (!rl || rl.length < 2) continue;
@@ -397,8 +236,8 @@ export class MinimapRenderer {
         ctx.stroke();
       }
 
-      ctx.strokeStyle = 'rgba(130, 206, 255, 0.86)';
-      ctx.lineWidth = 1.6 * dpr;
+      ctx.strokeStyle = 'rgba(148, 206, 246, 0.84)';
+      ctx.lineWidth = 1.5 * dpr;
       ctx.setLineDash([5 * dpr, 4 * dpr]);
       for (const rl of railways) {
         if (!rl || rl.length < 2) continue;
@@ -409,9 +248,9 @@ export class MinimapRenderer {
       }
       ctx.setLineDash([]);
 
-      // Draw perpendicular crosstie ticks
-      ctx.strokeStyle = 'rgba(218, 240, 255, 0.55)';
-      ctx.lineWidth = 1.0 * dpr;
+      // Perpendicular crosstie ticks
+      ctx.strokeStyle = 'rgba(218, 238, 252, 0.52)';
+      ctx.lineWidth = 0.95 * dpr;
       const tickStep = 9 * dpr;
       const tickHalf = 2.6 * dpr;
       for (const rl of railways) {
@@ -440,89 +279,35 @@ export class MinimapRenderer {
       }
     }
 
-    // 7. Subtle Major Road Labels (駅前通り, 例幣使街道, etc.)
-    ctx.font = `600 ${Math.round(7.4 * dpr)}px "Noto Sans JP", sans-serif`;
+    // 8. Subtle major arterial road labels
+    ctx.font = `600 ${Math.round(7.2 * dpr)}px "Noto Sans JP", sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     for (const ra of this._roadLabelAnchors) {
       const sx = toScreenX(ra.x);
       const sy = toScreenY(ra.z);
       if (sx < 14 || sx > w - 14 || sy < 14 || sy > h - 18) continue;
-      ctx.fillStyle = 'rgba(14, 18, 24, 0.72)';
+      ctx.fillStyle = 'rgba(12, 16, 22, 0.78)';
       ctx.fillText(ra.name, sx + 0.8, sy + 0.8);
-      ctx.fillStyle = 'rgba(198, 210, 224, 0.76)';
+      ctx.fillStyle = 'rgba(196, 208, 222, 0.74)';
       ctx.fillText(ra.name, sx, sy);
     }
 
-    // 8. Real Sano Shop POI Dots (and nearby labels when zoomed in)
-    const nearbyLabels = [];
-    for (const poi of this.pois) {
-      const sx = toScreenX(poi.x);
-      const sy = toScreenY(poi.z);
-      if (sx < -4 || sx > w + 4 || sy < -4 || sy > h + 4) continue;
-
-      if (poi._isParking) {
-        const s = 5.2 * dpr;
-        ctx.fillStyle = 'rgba(72, 90, 114, 0.9)';
-        ctx.fillRect(sx - s * 0.5, sy - s * 0.5, s, s);
-        ctx.fillStyle = 'rgba(235, 242, 250, 0.92)';
-        ctx.font = `700 ${Math.round(5.4 * dpr)}px sans-serif`;
-        ctx.fillText('P', sx, sy + 0.4);
-        continue;
-      }
-
-      const dotR = isDetailed ? 3.2 * dpr : 2.3 * dpr;
-      ctx.fillStyle = poi._catColor || '#e8a832';
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
-      ctx.lineWidth = 1.0 * dpr;
-      ctx.beginPath();
-      ctx.arc(sx, sy, dotR, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      if (isDetailed && sx > 18 && sx < w - 18 && sy > 16 && sy < h - 22) {
-        const dist = Math.hypot(poi.x - px, poi.z - pz);
-        if (dist < 105) {
-          nearbyLabels.push({ poi, sx, sy, dist });
-        }
-      }
-    }
-
-    if (isDetailed && nearbyLabels.length > 0) {
-      nearbyLabels.sort((a, b) => a.dist - b.dist);
-      ctx.font = `700 ${Math.round(7.4 * dpr)}px "Noto Sans JP", sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'bottom';
-      const placed = [];
-      for (const item of nearbyLabels) {
-        if (placed.length >= 4) break;
-        const lx = item.sx;
-        const ly = item.sy - 5.2 * dpr;
-        if (placed.some((p) => Math.abs(p.x - lx) < 38 * dpr && Math.abs(p.y - ly) < 12 * dpr)) continue;
-        const text = truncateLabel(item.poi.name, 8);
-        ctx.fillStyle = 'rgba(10, 14, 20, 0.85)';
-        ctx.fillText(text, lx + 0.8, ly + 0.8);
-        ctx.fillStyle = '#fff9ec';
-        ctx.fillText(text, lx, ly);
-        placed.push({ x: lx, y: ly });
-      }
-    }
-
-    // 9. Major Landmark Labels on Minimap
-    ctx.font = `700 ${Math.round(8.6 * dpr)}px "Noto Sans JP", sans-serif`;
+    // 9. Restraint architectural landmark labels (stations, parks, major roads)
+    ctx.font = `700 ${Math.round(8.2 * dpr)}px "Noto Sans JP", sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     for (const lb of this.data.labels || []) {
       const sx = toScreenX(lb.x);
       const sy = toScreenY(lb.z);
-      if (sx < 10 || sx > w - 10 || sy < 10 || sy > h - 10) continue;
-      ctx.fillStyle = 'rgba(12, 16, 22, 0.82)';
-      ctx.fillText(lb.text, sx + 1, sy + 1);
-      ctx.fillStyle = 'rgba(255, 244, 214, 0.96)';
+      if (sx < 12 || sx > w - 12 || sy < 12 || sy > h - 12) continue;
+      ctx.fillStyle = 'rgba(10, 14, 20, 0.84)';
+      ctx.fillText(lb.text, sx + 0.9, sy + 0.9);
+      ctx.fillStyle = 'rgba(244, 232, 204, 0.92)';
       ctx.fillText(lb.text, sx, sy);
     }
 
-    // 10. Camera View Frustum Cone
+    // 10. Camera view frustum cone
     const lookAngle = Math.atan2(-Math.cos(cameraYaw), -Math.sin(cameraYaw));
     const coneLen = 32 * dpr;
     const halfSpread = 0.44;
@@ -536,13 +321,13 @@ export class MinimapRenderer {
     ctx.closePath();
     ctx.fill();
 
-    // 11. Player Marker Dot & Heading Tick
+    // 11. Player marker dot & heading tick
     const charAngle = Math.atan2(Math.cos(characterYaw), Math.sin(characterYaw));
     ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 1.7 * dpr;
     ctx.fillStyle = '#f5c242';
     ctx.beginPath();
-    ctx.arc(cx, cy, 4.1 * dpr, 0, Math.PI * 2);
+    ctx.arc(cx, cy, 4.0 * dpr, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 
@@ -551,11 +336,11 @@ export class MinimapRenderer {
     ctx.lineTo(cx + Math.cos(charAngle) * 7.2 * dpr, cy + Math.sin(charAngle) * 7.2 * dpr);
     ctx.stroke();
 
-    // 12. North badge 'N' & zoom scale pill
-    ctx.fillStyle = 'rgba(12, 16, 22, 0.66)';
+    // 12. North badge 'N' & compact zoom scale pill
+    ctx.fillStyle = 'rgba(12, 16, 22, 0.68)';
     ctx.fillRect(w - 19 * dpr, 3 * dpr, 16 * dpr, 13 * dpr);
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.font = `700 ${Math.round(8.2 * dpr)}px sans-serif`;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.font = `700 ${Math.round(8.0 * dpr)}px sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('N', w - 11 * dpr, 9.6 * dpr);
@@ -564,11 +349,11 @@ export class MinimapRenderer {
     const badgeW = 28 * dpr;
     const badgeH = 12 * dpr;
     ctx.fillRect(w - badgeW - 3 * dpr, h - badgeH - 3 * dpr, badgeW, badgeH);
-    ctx.fillStyle = 'rgba(255, 232, 164, 0.92)';
-    ctx.font = `700 ${Math.round(6.8 * dpr)}px "Noto Sans JP", sans-serif`;
+    ctx.fillStyle = 'rgba(232, 222, 194, 0.88)';
+    ctx.font = `700 ${Math.round(6.7 * dpr)}px "Noto Sans JP", sans-serif`;
     ctx.fillText(isDetailed ? '詳細' : '広域', w - badgeW * 0.5 - 3 * dpr, h - badgeH * 0.5 - 2.6 * dpr);
 
-    // 13. Update live nearest location / street name badge
+    // 13. Accurate town & street readout badge
     if (this.locationLabelEl) {
       const nextLoc = this._resolveLocationName(px, pz);
       if (nextLoc !== this._lastLocationText) {
@@ -578,7 +363,7 @@ export class MinimapRenderer {
     }
   }
 
-  _findNearestRoadName(px, pz, maxDist = 32) {
+  _findNearestRoadName(px, pz, maxDist = 40) {
     let bestName = '';
     let bestDistSq = maxDist * maxDist;
     const roads = this.data?.roads || [];
@@ -608,10 +393,58 @@ export class MinimapRenderer {
     return bestName;
   }
 
+  _findNearestTownName(px, pz, maxDist = 320) {
+    let bestName = '';
+    let bestDistSq = maxDist * maxDist;
+    for (const t of SANO_TOWN_ANCHORS) {
+      const d2 = (px - t.x) * (px - t.x) + (pz - t.z) * (pz - t.z);
+      if (d2 < bestDistSq) {
+        bestDistSq = d2;
+        bestName = t.name;
+      }
+    }
+    return bestName;
+  }
+
   _resolveLocationName(px, pz) {
+    // 1. Exact surveyed Sano district & street zones (specific sub-streets checked before enclosing corridors)
+    if (px >= -120 && px <= 120 && pz < -85) {
+      return pz < -145 ? '若松町 · 城山公園（佐野城跡）' : '若松町 · 城山公園（城山公園口）';
+    }
+    if (px >= -70 && px <= 55 && pz >= -85 && pz <= 27) {
+      return '若松町 · 佐野駅南口広場';
+    }
+    if (px >= -95 && px <= -15 && pz >= 72 && pz <= 92) {
+      return '若松町 · 駅前一番街';
+    }
+    if (px >= -35 && px <= 25 && pz >= 27 && pz < 175) {
+      return '若松町 · 駅前通り';
+    }
+    if (px >= -110 && px <= 30 && pz >= 175 && pz <= 325) {
+      return '高砂町 · 佐野市役所前';
+    }
+    if (px > 30 && pz >= 280 && pz <= 360) {
+      return '高砂町 · 高砂町中央通り';
+    }
+    if (px >= -210 && px <= -145 && pz >= 285 && pz <= 395) {
+      return '伊賀町・万町 · ギオン小路';
+    }
+    if (px >= -300 && px <= -180 && pz >= 180 && pz <= 330) {
+      return pz < 275 ? '万町 · 殿町通り' : '万町 · 日光例幣使街道';
+    }
+    if (px >= -520 && px <= -300 && pz >= 240 && pz <= 340) {
+      return '本町 · 日光例幣使街道';
+    }
+    if (px < -520 && pz >= 220 && pz <= 350) {
+      return '大町 · 日光例幣使街道';
+    }
+    if (px >= -725 && px <= -575 && pz >= 455 && pz <= 650) {
+      return '金井上町 · 佐野厄除け大師';
+    }
+
+    // 2. Check proximity to core Sano landmarks/viewpoints
     let bestDest = null;
     let bestDestDist = Infinity;
-
     for (const d of this.destinations) {
       const dist = Math.hypot(px - d.x, pz - d.z);
       if (dist < bestDestDist) {
@@ -620,45 +453,23 @@ export class MinimapRenderer {
       }
     }
 
-    // 1. Within 75m of one of the signature destinations
-    if (bestDest && bestDestDist <= 75) return bestDest.name;
-
-    // 2. Nearest named road in minimapData.roads (within 32m)
-    const roadName = this._findNearestRoadName(px, pz, 32);
-
-    // 3. Nearest POI town name (from _shortAddr) and nearest non-parking landmark POI
-    let townName = '';
-    let bestTownDistSq = 280 * 280;
-    let nearPoi = null;
-    let bestPoiDistSq = 140 * 140;
-
-    for (const poi of this.pois) {
-      const ax = Number.isFinite(poi.wx) ? poi.wx : poi.x;
-      const az = Number.isFinite(poi.wz) ? poi.wz : poi.z;
-      const d2 = (px - ax) * (px - ax) + (pz - az) * (pz - az);
-
-      if (d2 < bestTownDistSq) {
-        const town = extractTownName(poi._shortAddr);
-        if (town) {
-          bestTownDistSq = d2;
-          townName = town;
-        }
-      }
-      if (!poi._isParking && d2 < bestPoiDistSq) {
-        bestPoiDistSq = d2;
-        nearPoi = poi;
+    if (bestDest) {
+      const cfg = DESTINATION_SHORT_LABELS[bestDest.id];
+      const maxR = cfg ? cfg.radius : 55;
+      if (bestDestDist <= maxR) {
+        return cfg ? cfg.label : bestDest.name;
       }
     }
 
+    // 3. Otherwise compose crisp "町名 · 通り名" readout from surveyed road & town data
+    const roadName = this._findNearestRoadName(px, pz, 40);
+    const townName = this._findNearestTownName(px, pz, 320);
+
     if (townName && roadName) return `${townName} · ${roadName}`;
     if (roadName) return roadName;
-
-    const nearLabel = nearPoi ? formatPoiNearbyName(nearPoi.name) : '';
-    if (townName && nearLabel) return `${townName} · ${nearLabel}周辺`;
     if (townName) return `${townName}周辺`;
-    if (nearLabel) return `${nearLabel}周辺`;
 
-    if (pz < -160) return '城山公園・若松町周辺';
+    if (pz < -160) return '若松町 · 城山公園';
     return '佐野市 中心市街地';
   }
 }

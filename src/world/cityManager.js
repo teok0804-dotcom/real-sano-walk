@@ -36,6 +36,27 @@ const ROOF_PALETTES = {
   shed: ['#78818a', '#636c74'],
 };
 
+const ARCH_WALL_PALETTES = {
+  0: ['#e8e3d9', '#ede8de', '#d6d0c6', '#6c7886', '#3e4248', '#9ea89b', '#dccfb9'], // siding_house_modern
+  1: ['#e4dac6', '#d9cfb8', '#cfc3ab', '#e2d7c2'],                                 // japanese_hipped_house
+  2: ['#b5b2a8', '#c9b389', '#dbd4c4', '#c4d0c7', '#cabca8'],                      // showa_mortar_shophouse
+  3: ['#b8b2a6', '#c5bfb3', '#9fa3a2', '#d2ccbe'],                                 // kanban_kenchiku (rear body)
+  4: ['#ede8dd', '#ede8dd', '#ede8dd', '#25272a', '#25272a'],                      // kura_machiya (white/black 漆喰)
+  5: ['#7c5a49', '#b8848c', '#8c4738', '#bda17a', '#ded8cc', '#8d9399'],           // tile_zakkyo_commercial
+  6: ['#c9b39d', '#e6e8ea', '#d8d3c8', '#b6bcc2'],                                 // rc_bank_civic
+  7: ['#e9ecee', '#e6e2d8', '#d4d8dc'],                                            // roadside_retail_box
+  8: ['#e5e1d8', '#cfc4b3', '#cfd4d9', '#8d5243', '#dbd0bf'],                      // apartment_manshon
+  9: ['#42484f', '#959b9e', '#5c4333', '#465869', '#6a4a3a'],                      // corrugated_shed_garage
+  10: ['#ede7da', '#e6dfd1'],                                                      // temple_shrine_hall
+  11: ['#e8eaec', '#e4e0d5', '#bcc6c4'],                                           // school_public_wing
+};
+
+const KANBAN_PARAPET_PALETTE = ['#5f7d72', '#8e9396', '#6c3b3d', '#3c3f44', '#ded7c7', '#8da39e'];
+const AWNING_PALETTE = ['#1f5a3e', '#7a2220', '#1e375a', '#a86e28', '#8c2d27'];
+const DOOR_PALETTE = ['#5a3926', '#3b271c', '#2b2e33', '#7a4c2e'];
+const SHUTTER_PALETTE = ['#90969c', '#a3a199', '#858a8e'];
+const RETAIL_FASCIA_PALETTE = ['#354352', '#7a2926', '#1c543c', '#2e4a66'];
+
 const ZONE_SIGN_CELLS = {
   ramen_street: [0, 1, 2, 4, 5, 11, 7, 0, 1],
   yakuyoke: [3, 6, 10, 7, 0, 1, 3],
@@ -197,6 +218,8 @@ export class CityChunkManager {
 
     this.collisionCells = new Map(); // "gx_gz" -> Set of building collision entries
     this.customColliders = []; // Landmark AABB/circle colliders
+    this.externalHeroIds = new Set();
+    this.externalHeroKeepColliderIds = new Set();
 
     // Real Sano City Promotion POIs & Dynamic 2048x2048 Storefront Sign Atlas
     this.activePois = [];
@@ -216,6 +239,42 @@ export class CityChunkManager {
     this._streamingQueuedSet = new Set();
     this.onChunkLoaded = null;
     this.onChunkUnloaded = null;
+  }
+
+  /**
+   * Registers building IDs that are replaced by custom corridor/hero modules.
+   * Skips generic chunk building geometry AND chunk storefront/POI signage for those IDs.
+   * When keepFootprintCollider=true (default), keeps the exact polygon collider in outColliders.
+   */
+  registerCustomHeroIds(ids, { keepFootprintCollider = true } = {}) {
+    if (!ids) return;
+    let changed = false;
+    for (const rawId of ids) {
+      if (rawId == null) continue;
+      if (!this.externalHeroIds.has(rawId)) {
+        this.externalHeroIds.add(rawId);
+        changed = true;
+      }
+      if (keepFootprintCollider) {
+        if (!this.externalHeroKeepColliderIds.has(rawId)) {
+          this.externalHeroKeepColliderIds.add(rawId);
+          changed = true;
+        }
+      } else if (this.externalHeroKeepColliderIds.delete(rawId)) {
+        changed = true;
+      }
+    }
+    if (changed && this.loadedChunks.size > 0) {
+      const keys = Array.from(this.loadedChunks.keys());
+      for (const key of keys) {
+        const data = this.chunkDataStore.get(key);
+        if (!data || !data.buildings) continue;
+        if (data.buildings.some((b) => this.externalHeroIds.has(b.id))) {
+          this._unloadChunk(key, this.loadedChunks.get(key));
+          this._instantiateChunk(key);
+        }
+      }
+    }
   }
 
   /**
@@ -679,7 +738,7 @@ export class CityChunkManager {
     }
 
     // 4. 100% Real Sano City Promotion 3D Storefronts (sano_pois.json) — NO fictional fallback signs
-    const heroIds = new Set();
+    const heroIds = new Set(this.externalHeroIds);
     for (const b of data.buildings || []) {
       if (b.hero) heroIds.add(b.id);
     }
@@ -725,6 +784,46 @@ export class CityChunkManager {
     return { group, colliders, bMesh, shadowMeshes };
   }
 
+  _fallbackArchId(styleName, rawRoof, levels, absArea, seed) {
+    if (styleName === 'temple') return 10;
+    if (styleName === 'canopy') return 9;
+    if (styleName === 'office' || styleName === 'civic_modern' || styleName === 'station') return 6;
+    if (styleName === 'hotel') return 8;
+    if (styleName === 'cultural_retail') return 4;
+    if (styleName === 'commercial') {
+      if (levels <= 1 && absArea >= 120 && rawRoof === 'flat') return 7;
+      return levels >= 2 ? 5 : 2;
+    }
+    if (styleName === 'shophouse') {
+      return levels >= 2 && absArea >= 42 && ((seed * 7.1) % 1) < 0.32 ? 3 : 2;
+    }
+    if (absArea < 34 && levels <= 1) return 9;
+    if (levels >= 3 && absArea >= 145) return 8;
+    if (rawRoof === 'hipped' && ((seed * 11.3) % 1) < 0.45) return 1;
+    if (rawRoof === 'gabled' && ((seed * 13.7) % 1) < 0.25) return 1;
+    return 0;
+  }
+
+  _pickFallbackFrontEdge(edgeNormals) {
+    let bestSouth = -1;
+    let bestSouthLen = -1;
+    let bestAny = 0;
+    let bestAnyLen = -1;
+    for (let i = 0; i < edgeNormals.length; i++) {
+      const [, nz, segLen] = edgeNormals[i];
+      if (segLen < 0.15) continue;
+      if (segLen > bestAnyLen) {
+        bestAnyLen = segLen;
+        bestAny = i;
+      }
+      if (nz > 0.25 && segLen > bestSouthLen) {
+        bestSouthLen = segLen;
+        bestSouth = i;
+      }
+    }
+    return bestSouth >= 0 ? bestSouth : bestAny;
+  }
+
   _buildMergedBuildingsGeometry(buildings, outColliders) {
     if (!buildings.length) return null;
 
@@ -734,17 +833,21 @@ export class CityChunkManager {
     const wallUvs = [];
     const metas = [];
     const surfTypes = [];
+    const archIds = [];
 
-    const pushVert = (x, y, z, nx, ny, nz, col, u, v, styleId, h, ao, seed, surfType = 0.0) => {
+    let curArchId = 0.0;
+
+    const pushVert = (x, y, z, nx, ny, nz, col, u, v, styleId, h, ao, seed, surfType = 0.0, archId = curArchId) => {
       positions.push(x, y, z);
       normals.push(nx, ny, nz);
       colors.push(col.r, col.g, col.b);
       wallUvs.push(u, v);
       metas.push(styleId, h, ao, seed);
       surfTypes.push(surfType);
+      archIds.push(archId);
     };
 
-    const pushTriAuto = (ax, ay, az, bx, by, bz, cx, cy, cz, dnx, dny, dnz, col, ua, va, ub, vb, uc, vc, styleId, h, aoA, aoB, aoC, seed, surfType) => {
+    const pushTriAuto = (ax, ay, az, bx, by, bz, cx, cy, cz, dnx, dny, dnz, col, ua, va, ub, vb, uc, vc, styleId, h, aoA, aoB, aoC, seed, surfType, archId = curArchId) => {
       const e1x = bx - ax;
       const e1y = by - ay;
       const e1z = bz - az;
@@ -756,22 +859,41 @@ export class CityChunkManager {
       const gz = e1x * e2y - e1y * e2x;
       const dot = gx * dnx + gy * dny + gz * dnz;
       if (dot >= 0) {
-        pushVert(ax, ay, az, dnx, dny, dnz, col, ua, va, styleId, h, aoA, seed, surfType);
-        pushVert(bx, by, bz, dnx, dny, dnz, col, ub, vb, styleId, h, aoB, seed, surfType);
-        pushVert(cx, cy, cz, dnx, dny, dnz, col, uc, vc, styleId, h, aoC, seed, surfType);
+        pushVert(ax, ay, az, dnx, dny, dnz, col, ua, va, styleId, h, aoA, seed, surfType, archId);
+        pushVert(bx, by, bz, dnx, dny, dnz, col, ub, vb, styleId, h, aoB, seed, surfType, archId);
+        pushVert(cx, cy, cz, dnx, dny, dnz, col, uc, vc, styleId, h, aoC, seed, surfType, archId);
       } else {
-        pushVert(ax, ay, az, dnx, dny, dnz, col, ua, va, styleId, h, aoA, seed, surfType);
-        pushVert(cx, cy, cz, dnx, dny, dnz, col, uc, vc, styleId, h, aoC, seed, surfType);
-        pushVert(bx, by, bz, dnx, dny, dnz, col, ub, vb, styleId, h, aoB, seed, surfType);
+        pushVert(ax, ay, az, dnx, dny, dnz, col, ua, va, styleId, h, aoA, seed, surfType, archId);
+        pushVert(cx, cy, cz, dnx, dny, dnz, col, uc, vc, styleId, h, aoC, seed, surfType, archId);
+        pushVert(bx, by, bz, dnx, dny, dnz, col, ub, vb, styleId, h, aoB, seed, surfType, archId);
       }
     };
 
-    const pushQuadAuto = (a, b, c, d, n, col, u0, v0, u1, v1, styleId, h, ao, seed, surfType) => {
-      pushTriAuto(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2], n[0], n[1], n[2], col, u0, v0, u1, v0, u1, v1, styleId, h, ao, ao, ao, seed, surfType);
-      pushTriAuto(a[0], a[1], a[2], c[0], c[1], c[2], d[0], d[1], d[2], n[0], n[1], n[2], col, u0, v0, u1, v1, u0, v1, styleId, h, ao, ao, ao, seed, surfType);
+    const pushQuadAuto = (a, b, c, d, n, col, u0, v0, u1, v1, styleId, h, ao, seed, surfType, archId = curArchId) => {
+      pushTriAuto(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2], n[0], n[1], n[2], col, u0, v0, u1, v0, u1, v1, styleId, h, ao, ao, ao, seed, surfType, archId);
+      pushTriAuto(a[0], a[1], a[2], c[0], c[1], c[2], d[0], d[1], d[2], n[0], n[1], n[2], col, u0, v0, u1, v1, u0, v1, styleId, h, ao, ao, ao, seed, surfType, archId);
     };
 
-    const pushOBBBox = (obb, u0, u1, v0, v1, y0, y1, colTop, colSide, styleId, h, ao, seed, surfType = 4.0, louverSides = false) => {
+    const pushQuadAutoGrad = (a, b, c, d, n, colBot, colTop, u0, v0, u1, v1, styleId, h, aoBot, aoTop, seed, surfType, archId = curArchId) => {
+      const pushTriGrad = (ax, ay, az, bx, by, bz, cx, cy, cz, colA, colB, colC, ua, va, ub, vb, uc, vc, aoA, aoB, aoC) => {
+        const e1x = bx - ax, e1y = by - ay, e1z = bz - az;
+        const e2x = cx - ax, e2y = cy - ay, e2z = cz - az;
+        const dot = (e1y * e2z - e1z * e2y) * n[0] + (e1z * e2x - e1x * e2z) * n[1] + (e1x * e2y - e1y * e2x) * n[2];
+        if (dot >= 0) {
+          pushVert(ax, ay, az, n[0], n[1], n[2], colA, ua, va, styleId, h, aoA, seed, surfType, archId);
+          pushVert(bx, by, bz, n[0], n[1], n[2], colB, ub, vb, styleId, h, aoB, seed, surfType, archId);
+          pushVert(cx, cy, cz, n[0], n[1], n[2], colC, uc, vc, styleId, h, aoC, seed, surfType, archId);
+        } else {
+          pushVert(ax, ay, az, n[0], n[1], n[2], colA, ua, va, styleId, h, aoA, seed, surfType, archId);
+          pushVert(cx, cy, cz, n[0], n[1], n[2], colC, uc, vc, styleId, h, aoC, seed, surfType, archId);
+          pushVert(bx, by, bz, n[0], n[1], n[2], colB, ub, vb, styleId, h, aoB, seed, surfType, archId);
+        }
+      };
+      pushTriGrad(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2], colBot, colBot, colTop, u0, v0, u1, v0, u1, v1, aoBot, aoBot, aoTop);
+      pushTriGrad(a[0], a[1], a[2], c[0], c[1], c[2], d[0], d[1], d[2], colBot, colTop, colTop, u0, v0, u1, v1, u0, v1, aoBot, aoTop, aoTop);
+    };
+
+    const pushOBBBox = (obb, u0, u1, v0, v1, y0, y1, colTop, colSide, styleId, h, ao, seed, surfType = 4.0, louverSides = false, includeBottom = false, uOffOverride = null, normV = false) => {
       const pt = (u, v, y) => [obb.cx + obb.ux * u + obb.vx * v, y, obb.cz + obb.uz * u + obb.vz * v];
       const p000 = pt(u0, v0, y0);
       const p100 = pt(u1, v0, y0);
@@ -782,17 +904,56 @@ export class CityChunkManager {
       const p111 = pt(u1, v1, y1);
       const p011 = pt(u0, v1, y1);
 
-      const uOff = louverSides ? 100.0 : 0.0;
+      const uOff = uOffOverride !== null ? uOffOverride : (louverSides ? 100.0 : 0.0);
       const lenU = Math.abs(u1 - u0);
       const lenV = Math.abs(v1 - v0);
       const ht = Math.abs(y1 - y0);
+      const vTop = normV ? 1.0 : ht;
 
       pushQuadAuto(p001, p101, p111, p011, [0, 1, 0], colTop, 0, 0, lenU, lenV, styleId, h, Math.min(1, ao + 0.08), seed, surfType);
-      pushQuadAuto(p000, p100, p101, p001, [-obb.vx, 0, -obb.vz], colSide, uOff, 0, uOff + lenU, ht, styleId, h, ao, seed, surfType);
-      pushQuadAuto(p110, p010, p011, p111, [obb.vx, 0, obb.vz], colSide, uOff, 0, uOff + lenU, ht, styleId, h, ao, seed, surfType);
-      pushQuadAuto(p100, p110, p111, p101, [obb.ux, 0, obb.uz], colSide, 0, 0, lenV, ht, styleId, h, ao * 0.96, seed, surfType);
-      pushQuadAuto(p010, p000, p001, p011, [-obb.ux, 0, -obb.uz], colSide, 0, 0, lenV, ht, styleId, h, ao * 0.96, seed, surfType);
+      if (includeBottom) {
+        pushQuadAuto(p000, p010, p110, p100, [0, -1, 0], colSide, 0, 0, lenU, lenV, styleId, h, Math.max(0.28, ao * 0.62), seed, 4.0);
+      }
+      pushQuadAuto(p000, p100, p101, p001, [-obb.vx, 0, -obb.vz], colSide, uOff, 0, uOff + lenU, vTop, styleId, h, ao, seed, surfType);
+      pushQuadAuto(p110, p010, p011, p111, [obb.vx, 0, obb.vz], colSide, uOff, 0, uOff + lenU, vTop, styleId, h, ao, seed, surfType);
+      pushQuadAuto(p100, p110, p111, p101, [obb.ux, 0, obb.uz], colSide, uOff, 0, uOff + lenV, vTop, styleId, h, ao * 0.96, seed, surfType);
+      pushQuadAuto(p010, p000, p001, p011, [-obb.ux, 0, -obb.uz], colSide, uOff, 0, uOff + lenV, vTop, styleId, h, ao * 0.96, seed, surfType);
     };
+
+    const emitSlopedSkirt = (eObb, u0, u1, proj, yTop, yFront, thick, colTop, colSide, styleId, h, ao, seed, topSurfType, sideSurfType = 4.0, valanceH = 0.0) => {
+      const pt = (u, v, y) => [eObb.cx + eObb.ux * u + eObb.vx * v, y, eObb.cz + eObb.uz * u + eObb.vz * v];
+      const lenU = Math.abs(u1 - u0);
+      const drop = yTop - yFront;
+      const sLen = Math.hypot(proj, drop);
+      const ny = proj / sLen;
+      const nv = drop / sLen;
+
+      const t0 = pt(u0, 0.02, yTop);
+      const t1 = pt(u1, 0.02, yTop);
+      const f1 = pt(u1, proj, yFront);
+      const f0 = pt(u0, proj, yFront);
+      const b0 = pt(u0, 0.02, yTop - thick);
+      const b1 = pt(u1, 0.02, yTop - thick);
+      const fb1 = pt(u1, proj, yFront - thick);
+      const fb0 = pt(u0, proj, yFront - thick);
+
+      pushQuadAuto(t0, t1, f1, f0, [eObb.vx * nv, ny, eObb.vz * nv], colTop, 0, 0, lenU, sLen, styleId, h, ao, seed, topSurfType);
+      pushQuadAuto(b0, fb0, fb1, b1, [0, -1, 0], colSide, 0, 0, lenU, sLen, styleId, h, Math.max(0.30, ao * 0.56), seed, 4.0);
+      pushTriAuto(t0[0], t0[1], t0[2], f0[0], f0[1], f0[2], fb0[0], fb0[1], fb0[2], -eObb.ux, 0, -eObb.uz, colSide, 0, 0, proj, 0, proj, thick, styleId, h, ao * 0.85, ao * 0.85, ao * 0.72, seed, sideSurfType);
+      pushTriAuto(t0[0], t0[1], t0[2], fb0[0], fb0[1], fb0[2], b0[0], b0[1], b0[2], -eObb.ux, 0, -eObb.uz, colSide, 0, 0, proj, thick, 0, thick, styleId, h, ao * 0.85, ao * 0.72, ao * 0.72, seed, sideSurfType);
+      pushTriAuto(t1[0], t1[1], t1[2], fb1[0], fb1[1], fb1[2], f1[0], f1[1], f1[2], eObb.ux, 0, eObb.uz, colSide, 0, 0, proj, thick, proj, 0, styleId, h, ao * 0.85, ao * 0.72, ao * 0.85, seed, sideSurfType);
+      pushTriAuto(t1[0], t1[1], t1[2], b1[0], b1[1], b1[2], fb1[0], fb1[1], fb1[2], eObb.ux, 0, eObb.uz, colSide, 0, 0, 0, thick, proj, thick, styleId, h, ao * 0.85, ao * 0.72, ao * 0.72, seed, sideSurfType);
+
+      if (valanceH > 0.01) {
+        const v0 = pt(u0, proj, yFront - valanceH);
+        const v1 = pt(u1, proj, yFront - valanceH);
+        pushQuadAuto(v0, v1, f1, f0, [eObb.vx, 0, eObb.vz], colTop, 0, 0, lenU, valanceH, styleId, h, ao * 0.96, seed, topSurfType);
+      } else {
+        pushQuadAuto(fb0, fb1, f1, f0, [eObb.vx, 0, eObb.vz], colSide, 0, 0, lenU, thick, styleId, h, ao * 0.80, seed, 4.0);
+      }
+    };
+
+    const frac = (v) => v - Math.floor(v);
 
     // Sun direction for subtle baked bounce tinting matching late afternoon WSW lighting
     const sunDirX = -0.748;
@@ -806,7 +967,18 @@ export class CityChunkManager {
     const copingCol = new THREE.Color();
     const mechCol = new THREE.Color();
     const mechTopCol = new THREE.Color();
+    const detailCol = new THREE.Color();
+    const trimDarkCol = new THREE.Color('#333840');
+    const railMetalCol = new THREE.Color('#424850');
+    const blockWallCol = new THREE.Color('#b3b0a8');
+    const plasterWallCol = new THREE.Color('#d8d2c5');
+    const dividerCol = new THREE.Color('#cfd5da');
+    const shutterBoxCol = new THREE.Color('#403025');
+    const latticeWoodCol = new THREE.Color('#38261b');
+    const steelStairCol = new THREE.Color('#3a4046');
+    const limestoneCol = new THREE.Color('#e6e2d9');
     const acCol = new THREE.Color('#c8cbc9');
+    const meterCol = new THREE.Color('#9fa4aa');
     const postCol = new THREE.Color('#343940');
 
     for (const b of buildings) {
@@ -824,7 +996,11 @@ export class CityChunkManager {
       }
       const absArea = Math.abs(signedArea) * 0.5;
 
-      if (!b.hero) {
+      const isExternalHero = this.externalHeroIds.has(b.id);
+      const isCustomHero = Boolean(b.hero) || isExternalHero;
+      const keepCollider = !b.hero && (!isExternalHero || this.externalHeroKeepColliderIds.has(b.id));
+
+      if (keepCollider) {
         outColliders.push({
           id: b.id,
           cx: b.cx,
@@ -833,23 +1009,29 @@ export class CityChunkManager {
           pts,
         });
       }
-      if (b.hero) continue;
+      if (isCustomHero) continue;
 
       const styleName = b.style || 'residential';
       const styleId = STYLE_ID[styleName] ?? 0;
       const seed = b.seed ?? 0.5;
       const rawRoof = b.roof || (styleName === 'canopy' ? 'canopy' : 'flat');
-      const levels = b.levels ?? Math.max(1, Math.round((b.h || 6.0) / 3.3));
-      const h = b.h || levels * 3.3;
+      const levels = b.levels ?? Math.max(1, Math.round((b.h || 6.0) / 3.2));
+      const h = b.h || levels * 3.2;
 
-      // Consume ortho-calibrated roofHex & wallHex directly with subtle weathering shift
-      const wallCol = parseColorSafe(b.wallHex, WALL_PALETTES[styleName] || WALL_PALETTES.residential, seed);
-      const weather = 0.96 + (seed % 1) * 0.08;
+      const archId = Number.isFinite(b.archId)
+        ? Math.max(0, Math.min(11, Math.round(b.archId)))
+        : this._fallbackArchId(styleName, rawRoof, levels, absArea, seed);
+      curArchId = archId;
+
+      // Consume ortho-calibrated roofHex & wallHex directly, falling back to archetype-specific Sano palettes
+      const wallPalette = ARCH_WALL_PALETTES[archId] || WALL_PALETTES[styleName] || WALL_PALETTES.residential;
+      const wallCol = parseColorSafe(b.wallHex, wallPalette, seed);
+      const weather = 0.96 + frac(seed) * 0.08;
       wallCol.multiplyScalar(weather);
 
       const roofFallbackKey = ROOF_PALETTES[rawRoof] ? rawRoof : 'flat';
       const roofCol = parseColorSafe(b.roofHex, ROOF_PALETTES[roofFallbackKey], seed + 0.37);
-      roofCol.multiplyScalar(0.95 + ((seed * 7.3) % 1) * 0.10);
+      roofCol.multiplyScalar(0.95 + frac(seed * 7.3) * 0.10);
 
       const baseY = b.y - 0.35; // Sink 35cm into terrain so buildings never float on slopes
       const topY = b.y + h;
@@ -857,11 +1039,13 @@ export class CityChunkManager {
       const sunVis = b.sun ?? 0.76;
       const orientSign = signedArea >= 0 ? 1 : -1;
 
-      const isCanopy = (rawRoof === 'canopy' || rawRoof === 'shed') && levels <= 1 && h <= 3.15;
+      const isCanopy = rawRoof === 'canopy' || (rawRoof === 'shed' && styleName === 'canopy' && levels <= 1 && h <= 3.15);
       const isPitchedFamily =
-        rawRoof === 'gabled' || rawRoof === 'hipped' || rawRoof === 'pitched' || rawRoof === 'temple';
+        rawRoof === 'gabled' || rawRoof === 'hipped' || rawRoof === 'pitched' || rawRoof === 'temple' ||
+        (archId === 4 && rawRoof === 'flat') ||
+        (archId === 3 && rawRoof !== 'flat');
 
-      // --- CASE A: Thin-profile Carport / Awning Canopy (levels===1, h<=3.15m) ---
+      // --- CASE A: Thin-profile Carport / Awning Canopy (vt_code=3111) ---
       if (isCanopy) {
         const obb = computeBuildingOBB(pts, b.roofYaw);
         const eave = Math.min(0.35, b.eave ?? 0.22);
@@ -892,7 +1076,6 @@ export class CityChunkManager {
         pushQuadAuto(b10, b11, p11, p10, [obb.ux, 0, obb.uz], fasciaCol, 0, 0, eW * 2, roofThick, styleId, h, 0.74, seed, 4.0);
         pushQuadAuto(b01, b00, p00, p01, [-obb.ux, 0, -obb.uz], fasciaCol, 0, 0, eW * 2, roofThick, styleId, h, 0.74, seed, 4.0);
 
-        // Slim dark steel corner support posts
         const pr = 0.085;
         const postInsetU = Math.max(0.25, obb.hL - 0.16);
         const postInsetV = Math.max(0.25, obb.hW - 0.16);
@@ -920,8 +1103,7 @@ export class CityChunkManager {
         continue;
       }
 
-      // Compute edge normals for wall extrusion & parapets
-      let uAccum = 0;
+      // Compute edge normals first so we know exact frontEdge (5.0) vs side/rear (0.0)
       const edgeNormals = [];
       for (let i = 0; i < pts.length; i++) {
         const p0 = pts[i];
@@ -936,90 +1118,394 @@ export class CityChunkManager {
         const nx = (dz / segLen) * orientSign;
         const nz = (-dx / segLen) * orientSign;
         edgeNormals.push([nx, nz, segLen]);
+      }
+
+      let frontEdge = Number.isInteger(b.frontEdge) ? b.frontEdge : -1;
+      if (frontEdge < 0 || frontEdge >= pts.length || edgeNormals[frontEdge][2] < 0.15) {
+        frontEdge = this._pickFallbackFrontEdge(edgeNormals);
+      }
+
+      // Find opposite long edge (for apartment 外廊下) & side edge (for zakkyo/school 外階段)
+      const [fnx, fnz] = edgeNormals[frontEdge];
+      let oppositeEdge = -1;
+      let bestOppLen = -1;
+      let sideEdge = -1;
+      let bestSideLen = -1;
+      for (let i = 0; i < pts.length; i++) {
+        if (i === frontEdge) continue;
+        const [nx, nz, sl] = edgeNormals[i];
+        if (sl < 3.0) continue;
+        const dot = nx * fnx + nz * fnz;
+        if (dot < -0.65 && sl > bestOppLen) {
+          bestOppLen = sl;
+          oppositeEdge = i;
+        } else if (Math.abs(dot) < 0.55 && sl > bestSideLen) {
+          bestSideLen = sl;
+          sideEdge = i;
+        }
+      }
+
+      // Wall extrusion loop — EVERY triangle goes through pushTriAuto!
+      const wallHeightU = h + 0.35;
+      for (let i = 0; i < pts.length; i++) {
+        const [nx, nz, segLen] = edgeNormals[i];
+        if (segLen < 0.15) continue;
+        const p0 = pts[i];
+        const p1 = pts[(i + 1) % pts.length];
+        const dx = p1[0] - p0[0];
+        const dz = p1[1] - p0[1];
+        const isFront = i === frontEdge;
+        const wallSurf = isFront ? 5.0 : 0.0;
 
         const sunFace = THREE.MathUtils.clamp((nx * sunDirX + nz * sunDirZ) * 0.5 + 0.5, 0.0, 1.0);
         const sunBoost = sunVis * (0.35 + 0.65 * sunFace);
         const aoBot = THREE.MathUtils.clamp(aoGround * (0.72 + 0.22 * sunVis), 0.24, 0.96);
-        // Stronger eave/parapet shadow right below roofs
-        const eaveWallAo = isPitchedFamily ? 0.72 : 0.92;
-        const aoTop = THREE.MathUtils.clamp((aoGround + 0.20 + 0.14 * sunBoost) * eaveWallAo, 0.36, 1.0);
+        const eaveWallAo = isPitchedFamily ? 0.78 : 0.94;
+        const aoTop = THREE.MathUtils.clamp((aoGround + 0.18 + 0.14 * sunBoost) * eaveWallAo, 0.38, 1.0);
 
-        const shadeCool = (1.0 - sunVis) * 0.09;
+        const shadeCool = (1.0 - sunVis) * 0.08;
         wallColBot.setRGB(
           THREE.MathUtils.clamp(wallCol.r * (1.0 - shadeCool), 0, 1),
-          THREE.MathUtils.clamp(wallCol.g * (1.0 - shadeCool * 0.45), 0, 1),
-          THREE.MathUtils.clamp(wallCol.b * (1.0 + shadeCool * 0.45), 0, 1)
+          THREE.MathUtils.clamp(wallCol.g * (1.0 - shadeCool * 0.4), 0, 1),
+          THREE.MathUtils.clamp(wallCol.b * (1.0 + shadeCool * 0.4), 0, 1)
         );
         wallColTop.setRGB(
-          THREE.MathUtils.clamp(wallCol.r * (1.0 + sunBoost * 0.095), 0, 1),
+          THREE.MathUtils.clamp(wallCol.r * (1.0 + sunBoost * 0.09), 0, 1),
           THREE.MathUtils.clamp(wallCol.g * (1.0 + sunBoost * 0.04), 0, 1),
-          THREE.MathUtils.clamp(wallCol.b * (1.0 - sunBoost * 0.045), 0, 1)
+          THREE.MathUtils.clamp(wallCol.b * (1.0 - sunBoost * 0.04), 0, 1)
         );
 
-        const u0 = uAccum;
-        const u1 = uAccum + segLen;
-        uAccum = u1;
+        pushQuadAutoGrad(
+          [p0[0], baseY, p0[1]],
+          [p1[0], baseY, p1[1]],
+          [p1[0], topY, p1[1]],
+          [p0[0], topY, p0[1]],
+          [nx, 0, nz],
+          wallColBot,
+          wallColTop,
+          0,
+          0,
+          segLen,
+          wallHeightU,
+          styleId,
+          wallHeightU,
+          aoBot,
+          aoTop,
+          seed,
+          wallSurf
+        );
 
-        if (orientSign > 0) {
-          pushVert(p1[0], baseY, p1[1], nx, 0, nz, wallColBot, u1, 0, styleId, h, aoBot, seed, 0.0);
-          pushVert(p0[0], baseY, p0[1], nx, 0, nz, wallColBot, u0, 0, styleId, h, aoBot, seed, 0.0);
-          pushVert(p0[0], topY, p0[1], nx, 0, nz, wallColTop, u0, h, styleId, h, aoTop, seed, 0.0);
+        const eObb = {
+          cx: (p0[0] + p1[0]) * 0.5,
+          cz: (p0[1] + p1[1]) * 0.5,
+          ux: dx / segLen,
+          uz: dz / segLen,
+          vx: nx,
+          vz: nz,
+        };
+        const halfLen = segLen * 0.5;
 
-          pushVert(p1[0], baseY, p1[1], nx, 0, nz, wallColBot, u1, 0, styleId, h, aoBot, seed, 0.0);
-          pushVert(p0[0], topY, p0[1], nx, 0, nz, wallColTop, u0, h, styleId, h, aoTop, seed, 0.0);
-          pushVert(p1[0], topY, p1[1], nx, 0, nz, wallColTop, u1, h, styleId, h, aoTop, seed, 0.0);
-        } else {
-          pushVert(p0[0], baseY, p0[1], nx, 0, nz, wallColBot, u0, 0, styleId, h, aoBot, seed, 0.0);
-          pushVert(p1[0], baseY, p1[1], nx, 0, nz, wallColBot, u1, 0, styleId, h, aoBot, seed, 0.0);
-          pushVert(p1[0], topY, p1[1], nx, 0, nz, wallColTop, u1, h, styleId, h, aoTop, seed, 0.0);
-
-          pushVert(p0[0], baseY, p0[1], nx, 0, nz, wallColBot, u0, 0, styleId, h, aoBot, seed, 0.0);
-          pushVert(p1[0], topY, p1[1], nx, 0, nz, wallColTop, u1, h, styleId, h, aoTop, seed, 0.0);
-          pushVert(p0[0], topY, p0[1], nx, 0, nz, wallColTop, u0, h, styleId, h, aoTop, seed, 0.0);
+        // Subtle side-wall AC condenser (室外機) on compact houses/shophouses
+        if (!isFront && segLen >= 4.4 && segLen <= 14.0 && (archId === 0 || archId === 1 || archId === 2) && frac(seed * 13 + i * 0.37) > 0.64) {
+          const acY = b.y + 0.28 + (frac(seed * 31 + i) > 0.55 && h > 5.4 ? 3.20 : 0.0);
+          pushOBBBox(eObb, -0.40, 0.40, 0.02, 0.32, acY, acY + 0.60, acCol, acCol, styleId, h, aoBot, seed, 4.0, true, true);
         }
 
-        // Authentic Japanese wall-mounted AC outdoor condenser box (室外機) on compact side walls
-        if (segLen >= 4.4 && segLen <= 14.0 && styleId <= 1 && ((seed * 13 + i * 0.37) % 1) > 0.62) {
-          const midX = (p0[0] + p1[0]) * 0.5 + nx * 0.16;
-          const midZ = (p0[1] + p1[1]) * 0.5 + nz * 0.16;
-          const acY = b.y + 0.28 + (((seed * 31 + i) % 1) > 0.55 && h > 5.4 ? 3.25 : 0.0);
-          const acObb = {
-            cx: midX,
-            cz: midZ,
-            ux: dx / segLen,
-            uz: dz / segLen,
-            vx: nx,
-            vz: nz,
-          };
-          pushOBBBox(acObb, -0.40, 0.40, -0.15, 0.15, acY, acY + 0.62, acCol, acCol, styleId, h, aoBot, seed, 4.0, true);
+        // Storm-shutter storage boxes (雨戸袋) on long side walls of Japanese hipped houses
+        if (!isFront && archId === 1 && segLen >= 6.0 && frac(seed * 21.3 + i * 0.41) > 0.45) {
+          pushOBBBox(eObb, -0.95, -0.53, 0.02, 0.16, b.y + 0.95, b.y + 2.17, shutterBoxCol, shutterBoxCol, styleId, h, aoBot, seed, 7.0, false, true, 100.0);
+          if (levels >= 2 && h >= 5.6) {
+            pushOBBBox(eObb, 0.53, 0.95, 0.02, 0.16, b.y + 4.10, b.y + 5.32, shutterBoxCol, shutterBoxCol, styleId, h, aoTop, seed, 7.0, false, true, 100.0);
+          }
+        }
+
+        // --- PRIMARY STREET-FACING APPENDAGES (strictly on frontEdge!) ---
+        if (isFront) {
+          const doorSide = frac(seed * 7.9) > 0.5 ? 1 : -1;
+
+          if (archId === 0) {
+            // Archetype 0: siding_house_modern
+            const doorU = doorSide * Math.min(segLen * 0.24, Math.max(0.6, halfLen - 1.15));
+            // 1. 2F cantilevered balcony (ベランダ)
+            if (levels >= 2 && h >= 5.2 && segLen >= 4.4) {
+              const balW = Math.min(segLen - 0.9, 2.8 + frac(seed * 9.3) * 1.4);
+              const balU = -doorSide * Math.min(0.4, (segLen - balW) * 0.15);
+              const useBaluster = frac(seed * 15.1) > 0.78;
+              const balWallCol = useBaluster ? railMetalCol : wallCol;
+              const balSurf = useBaluster ? 6.0 : 0.0;
+              const balUOff = useBaluster ? 100.0 : 0.0;
+              // Slab (bottom = baseY + 2.75m, top = baseY + 2.95m)
+              pushOBBBox(eObb, balU - balW * 0.5, balU + balW * 0.5, 0.02, 0.92, b.y + 2.75, b.y + 2.95, detailCol.set('#b8bcc0'), wallCol, styleId, h, aoTop, seed, 4.0, false, true);
+              // Front rail/parapet + side returns (2.95..3.76m)
+              pushOBBBox(eObb, balU - balW * 0.5, balU + balW * 0.5, 0.78, 0.92, b.y + 2.95, b.y + 3.76, trimDarkCol, balWallCol, styleId, h, aoTop, seed, balSurf, false, false, balUOff, useBaluster);
+              pushOBBBox(eObb, balU - balW * 0.5, balU - balW * 0.5 + 0.14, 0.02, 0.78, b.y + 2.95, b.y + 3.76, trimDarkCol, wallCol, styleId, h, aoTop * 0.96, seed, 0.0);
+              pushOBBBox(eObb, balU + balW * 0.5 - 0.14, balU + balW * 0.5, 0.02, 0.78, b.y + 2.95, b.y + 3.76, trimDarkCol, wallCol, styleId, h, aoTop * 0.96, seed, 0.0);
+              // Top coping cap (railing top = baseY + 3.82m, cleanly below 2F window glass!)
+              pushOBBBox(eObb, balU - balW * 0.5 - 0.02, balU + balW * 0.5 + 0.02, 0.76, 0.94, b.y + 3.76, b.y + 3.82, trimDarkCol, trimDarkCol, styleId, h, aoTop, seed, 4.0);
+              // Patio door accent behind balcony
+              pushOBBBox(eObb, balU - 0.80, balU + 0.80, 0.02, 0.07, b.y + 2.95, b.y + 4.88, trimDarkCol, trimDarkCol, styleId, h, aoTop, seed, 10.0, false, false, 100.0);
+            }
+            // 2. 1F Entrance Porch Canopy (玄関庇) + 3D Front Door (玄関ドア)
+            if (segLen >= 3.8) {
+              const doorCol = parseColorSafe(b.accentHex, DOOR_PALETTE, seed + 0.19);
+              pushOBBBox(eObb, doorU - 0.78, doorU + 0.78, 0.02, 0.90, b.y + 2.38, b.y + 2.48, trimDarkCol, trimDarkCol, styleId, h, aoBot, seed, 4.0, false, true);
+              pushOBBBox(eObb, doorU - 0.49, doorU + 0.49, 0.02, 0.10, b.y, b.y + 2.18, doorCol, doorCol, styleId, h, aoBot, seed, 10.0, false, false, 0.0);
+            }
+            // 3. Concrete block wall (ブロック塀) with 1.55m entrance gap
+            if (segLen >= 5.2 && frac(seed * 23.7) > 0.30 && (!Number.isFinite(b.minRoadD) || b.minRoadD >= 2.2)) {
+              const wallDist = 0.56;
+              const gapL = doorU - 0.78;
+              const gapR = doorU + 0.78;
+              if (gapL - (-halfLen + 0.15) >= 0.85) {
+                pushOBBBox(eObb, -halfLen + 0.15, gapL, wallDist, wallDist + 0.16, b.y - 0.12, b.y + 1.05, blockWallCol, blockWallCol, styleId, h, aoBot, seed, 6.0, false, false, 0.0);
+                pushOBBBox(eObb, -halfLen + 0.13, gapL + 0.02, wallDist - 0.02, wallDist + 0.18, b.y + 1.05, b.y + 1.11, trimDarkCol, trimDarkCol, styleId, h, aoBot, seed, 4.0);
+              }
+              if ((halfLen - 0.15) - gapR >= 0.85) {
+                pushOBBBox(eObb, gapR, halfLen - 0.15, wallDist, wallDist + 0.16, b.y - 0.12, b.y + 1.05, blockWallCol, blockWallCol, styleId, h, aoBot, seed, 6.0, false, false, 0.0);
+                pushOBBBox(eObb, gapR - 0.02, halfLen - 0.13, wallDist - 0.02, wallDist + 0.18, b.y + 1.05, b.y + 1.11, trimDarkCol, trimDarkCol, styleId, h, aoBot, seed, 4.0);
+              }
+            }
+          } else if (archId === 1) {
+            // Archetype 1: japanese_hipped_house
+            // 1. Sloped tiled 下屋庇 skirt canopy
+            if (segLen >= 4.5) {
+              const skHW = Math.min(halfLen - 0.2, segLen * 0.40);
+              emitSlopedSkirt(eObb, -skHW, skHW, 0.78, b.y + 2.75, b.y + 2.43, 0.10, roofCol, fasciaCol.copy(roofCol).multiplyScalar(0.65), styleId, h, aoBot, seed, 1.0, 4.0);
+            }
+            // 2. Storm-shutter boxes (雨戸袋)
+            if (segLen >= 4.6) {
+              const offU = Math.min(halfLen - 0.55, 1.65);
+              pushOBBBox(eObb, -offU - 0.21, -offU + 0.21, 0.02, 0.16, b.y + 0.90, b.y + 2.12, shutterBoxCol, shutterBoxCol, styleId, h, aoBot, seed, 7.0, false, true, 100.0);
+              if (levels >= 2 && h >= 5.5) {
+                pushOBBBox(eObb, offU - 0.21, offU + 0.21, 0.02, 0.16, b.y + 4.10, b.y + 5.32, shutterBoxCol, shutterBoxCol, styleId, h, aoTop, seed, 7.0, false, true, 100.0);
+                pushOBBBox(eObb, -offU - 0.21, -offU + 0.21, 0.02, 0.16, b.y + 4.10, b.y + 5.32, shutterBoxCol, shutterBoxCol, styleId, h, aoTop, seed, 7.0, false, true, 100.0);
+              }
+            }
+            // 3. Wooden sliding 玄関 door
+            const doorU = doorSide * Math.min(segLen * 0.20, Math.max(0.4, halfLen - 1.1));
+            if (segLen >= 3.8) {
+              pushOBBBox(eObb, doorU - 0.56, doorU + 0.56, 0.02, 0.10, b.y, b.y + 2.05, shutterBoxCol, shutterBoxCol, styleId, h, aoBot, seed, 10.0, false, false, 0.0);
+            }
+            // 4. Optional low plastered coping / block wall
+            if (segLen >= 5.4 && frac(seed * 19.7) > 0.38 && (!Number.isFinite(b.minRoadD) || b.minRoadD >= 2.2)) {
+              const wallC = frac(seed * 5.9) > 0.45 ? blockWallCol : plasterWallCol;
+              const gapL = doorU - 0.80;
+              const gapR = doorU + 0.80;
+              if (gapL - (-halfLen + 0.15) >= 0.85) {
+                pushOBBBox(eObb, -halfLen + 0.15, gapL, 0.55, 0.72, b.y - 0.12, b.y + 1.05, wallC, wallC, styleId, h, aoBot, seed, 6.0, false, false, 0.0);
+                pushOBBBox(eObb, -halfLen + 0.12, gapL + 0.03, 0.52, 0.75, b.y + 1.05, b.y + 1.13, roofCol, roofCol, styleId, h, aoBot, seed, 4.0);
+              }
+              if ((halfLen - 0.15) - gapR >= 0.85) {
+                pushOBBBox(eObb, gapR, halfLen - 0.15, 0.55, 0.72, b.y - 0.12, b.y + 1.05, wallC, wallC, styleId, h, aoBot, seed, 6.0, false, false, 0.0);
+                pushOBBBox(eObb, gapR - 0.03, halfLen - 0.12, 0.52, 0.75, b.y + 1.05, b.y + 1.13, roofCol, roofCol, styleId, h, aoBot, seed, 4.0);
+              }
+            }
+          } else if (archId === 2) {
+            // Archetype 2: showa_mortar_shophouse
+            if (segLen >= 3.6) {
+              const awCol = parseColorSafe(b.accentHex, AWNING_PALETTE, seed + 0.23);
+              const awHW = Math.max(1.4, halfLen - 0.18);
+              emitSlopedSkirt(eObb, -awHW, awHW, 1.05, b.y + 2.85, b.y + 2.38, 0.06, awCol, awCol, styleId, h, aoBot, seed, 9.0, 9.0, 0.18);
+              // Corner AC condenser + gas meter box
+              pushOBBBox(eObb, halfLen - 0.92, halfLen - 0.14, 0.02, 0.32, b.y + 0.32, b.y + 0.90, acCol, acCol, styleId, h, aoBot, seed, 4.0, true, true);
+              pushOBBBox(eObb, -halfLen + 0.12, -halfLen + 0.36, 0.02, 0.16, b.y + 0.95, b.y + 1.31, meterCol, meterCol, styleId, h, aoBot, seed, 4.0);
+            }
+            // Optional 2F shallow metal flowerbox guardrail
+            if (levels >= 2 && h >= 5.2 && segLen >= 4.2 && frac(seed * 15.7) > 0.42) {
+              const rHW = Math.min(halfLen - 0.45, 1.9);
+              pushOBBBox(eObb, -rHW, rHW, 0.02, 0.36, b.y + 3.55, b.y + 3.65, trimDarkCol, trimDarkCol, styleId, h, aoTop, seed, 4.0, false, true);
+              pushOBBBox(eObb, -rHW, rHW, 0.30, 0.36, b.y + 3.65, b.y + 4.48, trimDarkCol, railMetalCol, styleId, h, aoTop, seed, 6.0, false, false, 100.0, true);
+            }
+          } else if (archId === 3) {
+            // Archetype 3: kanban_kenchiku — Signature 3D raised flat front parapet facade wall (看板壁)!
+            const extraH = 0.95 + frac(seed * 11.9) * 0.50;
+            const paraCol = parseColorSafe(b.accentHex, KANBAN_PARAPET_PALETTE, seed + 0.31);
+            const useMosaic = frac(seed * 14.3) > 0.62;
+            const paraSurf = useMosaic ? 5.0 : 8.0;
+            const paraUOff = useMosaic ? 0.0 : 100.0;
+            const pHW = halfLen + 0.06;
+            // Raised parapet wall proud of frontEdge hiding pitched gable roof behind!
+            pushOBBBox(eObb, -pHW, pHW, -0.16, 0.09, topY - 0.12, topY + extraH, paraCol, paraCol, styleId, h + extraH, aoTop, seed, paraSurf, false, false, paraUOff);
+            // Crisp dark metal coping flashing cap
+            pushOBBBox(eObb, -pHW - 0.03, pHW + 0.03, -0.20, 0.13, topY + extraH, topY + extraH + 0.09, trimDarkCol, trimDarkCol, styleId, h, Math.min(1, aoTop + 0.08), seed, 4.0);
+            // 1F signboard fascia band or striped fabric tent awning
+            if (segLen >= 3.4) {
+              if (frac(seed * 27.1) > 0.55) {
+                const awCol = parseColorSafe(b.accentHex, AWNING_PALETTE, seed + 0.43);
+                emitSlopedSkirt(eObb, -halfLen + 0.16, halfLen - 0.16, 0.95, b.y + 2.82, b.y + 2.38, 0.06, awCol, awCol, styleId, h, aoBot, seed, 9.0, 9.0, 0.18);
+              } else {
+                pushOBBBox(eObb, -halfLen + 0.05, halfLen - 0.05, 0.02, 0.56, b.y + 2.65, b.y + 3.35, trimDarkCol, detailCol.copy(paraCol).multiplyScalar(0.86), styleId, h, aoBot, seed, 4.0, false, true);
+              }
+            }
+            // Optional 2F black vertical 格子 screen (亀田商店 style)
+            if (levels >= 2 && segLen >= 5.0 && frac(seed * 17.7) > 0.70) {
+              const gHW = Math.min(halfLen - 0.4, 2.4);
+              pushOBBBox(eObb, -gHW, gHW, 0.08, 0.15, b.y + 3.70, b.y + 5.25, latticeWoodCol, latticeWoodCol, styleId, h, aoTop, seed, 7.0, false, false, 0.0);
+            }
+          } else if (archId === 4) {
+            // Archetype 4: kura_machiya (見世蔵・土蔵)
+            // 1. 1F projecting tiled 下屋庇 eave spanning 100% of frontEdge
+            if (segLen >= 3.6) {
+              emitSlopedSkirt(eObb, -halfLen, halfLen, 0.95, b.y + 2.88, b.y + 2.50, 0.12, roofCol, fasciaCol.copy(roofCol).multiplyScalar(0.58), styleId, h, aoBot, seed, 1.0, 4.0);
+            }
+            // 2. うだつ firebreak side wing walls on both ends of frontEdge
+            if (segLen >= 4.8) {
+              for (const sgn of [-1, 1]) {
+                const uCenter = sgn * (halfLen - 0.16);
+                pushOBBBox(eObb, uCenter - 0.16, uCenter + 0.16, 0.0, 0.56, b.y + 2.85, topY + 0.65, roofCol, wallCol, styleId, h, aoTop, seed, 4.0);
+                pushOBBBox(eObb, uCenter - 0.21, uCenter + 0.21, -0.04, 0.62, topY + 0.65, topY + 0.78, roofCol, roofCol, styleId, h, aoTop, seed, 4.0);
+              }
+            }
+            // 3. 1F wooden 千本格子 lattice screen flanking entrance
+            if (segLen >= 4.2) {
+              const lW = Math.min(1.6, halfLen * 0.42);
+              pushOBBBox(eObb, -halfLen + 0.25, -halfLen + 0.25 + lW, 0.02, 0.10, b.y + 0.15, b.y + 2.05, latticeWoodCol, latticeWoodCol, styleId, h, aoBot, seed, 7.0, false, false, 0.0);
+            }
+          } else if (archId === 5) {
+            // Archetype 5: tile_zakkyo_commercial
+            if (levels >= 3 && segLen >= 6.0) {
+              const fH = 3.30;
+              const useBaluster = frac(seed * 13.9) > 0.50;
+              const balHW = halfLen - 0.35;
+              for (let f = 1; f < levels; f++) {
+                const by = b.y + f * fH;
+                if (by + 1.1 > topY) break;
+                pushOBBBox(eObb, -balHW, balHW, 0.02, 0.70, by, by + 0.18, detailCol.set('#aeb2b6'), wallCol, styleId, h, aoTop, seed, 4.0, false, true);
+                pushOBBBox(eObb, -balHW, balHW, 0.58, 0.70, by + 0.18, by + 1.12, trimDarkCol, useBaluster ? railMetalCol : wallCol, styleId, h, aoTop, seed, useBaluster ? 6.0 : 0.0, false, false, useBaluster ? 100.0 : 0.0, useBaluster);
+              }
+            }
+          } else if (archId === 6) {
+            // Archetype 6: rc_bank_civic
+            // Tall vertical precast stone piers (付け柱)
+            if (segLen >= 7.0) {
+              const bayCount = Math.max(2, Math.round(segLen / 3.8));
+              const stepU = segLen / bayCount;
+              for (let k = 0; k <= bayCount; k++) {
+                const pu = -halfLen + k * stepU;
+                pushOBBBox(eObb, pu - 0.17, pu + 0.17, 0.02, 0.28, b.y, topY + 0.55, limestoneCol, wallCol, styleId, h, aoTop, seed, 4.0);
+              }
+            }
+            // Entrance canopy (車寄せ庇)
+            if (segLen >= 5.0) {
+              const canHW = Math.min(halfLen - 0.4, 1.65);
+              pushOBBBox(eObb, -canHW, canHW, 0.02, 1.38, b.y + 3.25, b.y + 3.47, trimDarkCol, limestoneCol, styleId, h, aoBot, seed, 4.0, false, true);
+            }
+          } else if (archId === 7) {
+            // Archetype 7: roadside_retail_box
+            const fasciaColR = parseColorSafe(b.accentHex, RETAIL_FASCIA_PALETTE, seed + 0.53);
+            if (segLen >= 4.0) {
+              const canHW = halfLen - 0.15;
+              pushOBBBox(eObb, -canHW, canHW, 0.02, 1.22, Math.min(topY - 0.9, b.y + 3.05), Math.min(topY - 0.72, b.y + 3.23), trimDarkCol, trimDarkCol, styleId, h, aoBot, seed, 4.0, false, true);
+              pushOBBBox(eObb, -halfLen, halfLen, 0.02, 0.12, Math.max(b.y + 3.3, topY - 0.85), topY + 0.15, fasciaColR, fasciaColR, styleId, h, aoTop, seed, 4.0);
+            }
+          } else if (archId === 8) {
+            // Archetype 8: apartment_manshon — Continuous full-width 3D balconies + 隔て板!
+            const fH = Math.min(3.05, h / Math.max(2, levels));
+            const balHW = halfLen * 0.92;
+            const useBaluster = frac(seed * 18.1) > 0.50;
+            for (let f = 1; f < levels; f++) {
+              const by = b.y + f * fH;
+              if (by + 1.05 > topY + 0.2) break;
+              pushOBBBox(eObb, -balHW, balHW, 0.02, 0.96, by, by + 0.18, detailCol.set('#bcc0c4'), wallCol, styleId, h, aoTop, seed, 4.0, false, true);
+              pushOBBBox(eObb, -balHW, balHW, 0.84, 0.96, by + 0.18, by + 1.22, trimDarkCol, useBaluster ? railMetalCol : wallCol, styleId, h, aoTop, seed, useBaluster ? 6.0 : 0.0, false, false, useBaluster ? 100.0 : 0.0, useBaluster);
+              pushOBBBox(eObb, -balHW - 0.02, balHW + 0.02, 0.82, 0.98, by + 1.22, by + 1.28, trimDarkCol, trimDarkCol, styleId, h, aoTop, seed, 4.0);
+              // Frosted neighbor partition boards (隔て板) every 6.2m
+              for (let pu = -balHW + 6.2; pu < balHW - 1.5; pu += 6.2) {
+                pushOBBBox(eObb, pu - 0.03, pu + 0.03, 0.04, 0.90, by + 0.18, by + 2.02, dividerCol, dividerCol, styleId, h, aoTop, seed, 6.0, false, false, 200.0);
+              }
+            }
+          } else if (archId === 9) {
+            // Archetype 9: corrugated_shed_garage — wide 3D framed steel roller shutter door
+            if (segLen >= 3.6) {
+              const shHW = Math.min(halfLen - 0.4, 1.4 + frac(seed * 7.7) * 1.0);
+              const shH = Math.min(h - 0.45, 2.55 + frac(seed * 5.3) * 0.55);
+              const shCol = pickFromPalette(SHUTTER_PALETTE, seed + 0.29);
+              pushOBBBox(eObb, -shHW, shHW, 0.02, 0.09, b.y, b.y + shH, shCol, shCol, styleId, h, aoBot, seed, 8.0, false, false, 0.0);
+              pushOBBBox(eObb, -shHW - 0.08, shHW + 0.08, 0.02, 0.12, b.y + shH, b.y + shH + 0.12, trimDarkCol, trimDarkCol, styleId, h, aoBot, seed, 4.0);
+            }
+          } else if (archId === 10) {
+            // Archetype 10: temple_shrine_hall — dark wood verandah skirt (縁側)
+            if (segLen >= 4.5) {
+              pushOBBBox(eObb, -halfLen * 0.85, halfLen * 0.85, 0.02, 0.68, b.y + 0.35, b.y + 0.58, latticeWoodCol, latticeWoodCol, styleId, h, aoBot, seed, 4.0, false, true);
+            }
+          } else if (archId === 11) {
+            // Archetype 11: school_public_wing — continuous horizontal concrete sun-hood fins (庇)
+            const fH = 3.60;
+            const finHW = halfLen - 0.15;
+            for (let f = 1; f < levels; f++) {
+              const fy = b.y + f * fH - 0.12;
+              if (fy > topY + 0.1) break;
+              pushOBBBox(eObb, -finHW, finHW, 0.02, 0.62, fy, fy + 0.14, limestoneCol, limestoneCol, styleId, h, aoTop, seed, 4.0, false, true);
+            }
+          }
+        }
+
+        // Opposite-side exterior corridor (外廊下) & 霧除け庇 on apartment_manshon
+        if (i === oppositeEdge && archId === 8 && segLen >= 10.0 && levels >= 2) {
+          const fH = Math.min(3.05, h / Math.max(2, levels));
+          const cHW = halfLen * 0.90;
+          for (let f = 1; f < levels; f++) {
+            const by = b.y + f * fH;
+            if (by + 1.0 > topY + 0.2) break;
+            pushOBBBox(eObb, -cHW, cHW, 0.02, 0.86, by, by + 0.18, detailCol.set('#b4b8bc'), wallCol, styleId, h, aoTop, seed, 4.0, false, true);
+            pushOBBBox(eObb, -cHW, cHW, 0.74, 0.86, by + 0.18, by + 1.18, trimDarkCol, wallCol, styleId, h, aoTop, seed, 0.0);
+          }
+          // Window rain hoods (霧除け庇) on 1F rear windows
+          for (let u = -cHW + 2.0; u <= cHW - 2.0; u += 4.2) {
+            pushOBBBox(eObb, u - 0.75, u + 0.75, 0.02, 0.40, b.y + 2.20, b.y + 2.28, trimDarkCol, trimDarkCol, styleId, h, aoBot, seed, 4.0, false, true);
+          }
+        }
+
+        // External side steel staircase (外階段) on zakkyo commercial (5) or school wing (11)
+        if (i === sideEdge && ((archId === 5 && levels >= 3 && segLen >= 6.5 && frac(seed * 19.1) > 0.50) || (archId === 11 && levels >= 2 && segLen >= 6.0))) {
+          const fH = archId === 11 ? 3.60 : 3.30;
+          for (let f = 1; f < levels; f++) {
+            const ly = b.y + f * fH;
+            if (ly > topY - 0.3) break;
+            pushOBBBox(eObb, -0.95, 0.95, 0.04, 1.06, ly, ly + 0.14, steelStairCol, steelStairCol, styleId, h, aoTop, seed, 4.0, false, true);
+            pushOBBBox(eObb, -0.95, 0.95, 1.00, 1.06, ly + 0.14, ly + 1.04, steelStairCol, steelStairCol, styleId, h, aoTop, seed, 6.0, false, false, 100.0, true);
+            // Diagonal stringer connecting floor below to this landing
+            const yPrev = b.y + (f - 1) * fH;
+            const sA = [eObb.cx - eObb.ux * 2.2 + eObb.vx * 0.15, yPrev, eObb.cz - eObb.uz * 2.2 + eObb.vz * 0.15];
+            const sB = [eObb.cx - eObb.ux * 2.2 + eObb.vx * 0.98, yPrev, eObb.cz - eObb.uz * 2.2 + eObb.vz * 0.98];
+            const sC = [eObb.cx - eObb.ux * 0.95 + eObb.vx * 0.98, ly, eObb.cz - eObb.uz * 0.95 + eObb.vz * 0.98];
+            const sD = [eObb.cx - eObb.ux * 0.95 + eObb.vx * 0.15, ly, eObb.cz - eObb.uz * 0.95 + eObb.vz * 0.15];
+            pushQuadAuto(sA, sB, sC, sD, [0, 1, 0], steelStairCol, 0, 0, 0.8, 3.0, styleId, h, aoBot, seed, 4.0);
+          }
         }
       }
 
-      // --- CASE B: True Japanese Pitched Kawara Roofs (Gabled 切妻, Hipped 寄棟, Temple 入母屋) ---
+      // --- CASE B: True Japanese Pitched Kawara/Metal Roofs (Gabled 切妻, Hipped 寄棟, Temple 入母屋) ---
       if (isPitchedFamily) {
         const obb = computeBuildingOBB(pts, b.roofYaw);
         const fillRatio = absArea / obb.obbArea;
         const canUseOBBRoof = pts.length <= 14 && fillRatio >= 0.54;
 
         let roofKind = rawRoof;
-        if (roofKind === 'pitched') {
-          roofKind = (seed * 17.3) % 1 < 0.58 ? 'gabled' : 'hipped';
+        if (roofKind === 'pitched' || (archId === 3 && roofKind === 'flat')) {
+          roofKind = frac(seed * 17.3) < 0.62 ? 'gabled' : 'hipped';
         }
-        const isTemple = roofKind === 'temple';
-        const eave = b.eave ?? (isTemple ? 0.90 : 0.42 + ((seed * 11.7) % 1) * 0.22);
-        const roofH = b.roofH ?? (isTemple ? Math.min(4.2, obb.hW * 0.72) : Math.min(3.15, Math.max(1.35, obb.hW * 0.52)));
+        if (archId === 4 && roofKind === 'flat') roofKind = 'gabled';
+        const isTemple = roofKind === 'temple' || archId === 10;
 
-        // Darkened soffit underside (0.42x AO) + fascia rim + ridge beam cap (棟瓦)
-        soffitCol.copy(wallCol).multiplyScalar(0.42);
+        let eave = b.eave ?? (isTemple ? 0.92 : 0.42 + frac(seed * 11.7) * 0.22);
+        if (archId === 1) eave = Math.max(0.62, eave);
+        if (archId === 4) eave = Math.max(0.70, eave);
+        if (archId === 9) eave = Math.min(0.32, Math.max(0.24, eave));
+        if (archId === 10) eave = Math.max(0.90, eave);
+
+        const roofH = b.roofH || (isTemple ? Math.min(4.2, obb.hW * 0.72) : Math.min(3.15, Math.max(1.25, obb.hW * (archId === 9 ? 0.28 : 0.52))));
+
+        soffitCol.copy(wallCol).multiplyScalar(0.40);
         fasciaCol.copy(roofCol).multiplyScalar(0.68);
-        ridgeCol.copy(roofCol).multiplyScalar(0.56);
+        ridgeCol.copy(roofCol).multiplyScalar(0.54);
 
-        const roofSurfType = styleId === 2 && !isTemple && (seed * 9.1) % 1 > 0.65 ? 2.0 : 1.0;
+        const roofSurfType = (archId === 9 || (styleId === 2 && !isTemple && frac(seed * 9.1) > 0.65)) ? 2.0 : 1.0;
 
         if (canUseOBBRoof) {
           const eL = obb.hL + eave;
           const eW = obb.hW + eave;
-          const fasciaThick = isTemple ? 0.24 : 0.16;
+          const fasciaThick = isTemple ? 0.24 : (archId === 1 || archId === 4 ? 0.19 : 0.16);
           const eaveBotY = topY - 0.10;
           const eaveTopY = eaveBotY + fasciaThick;
           const ridgeY = topY + roofH;
@@ -1028,7 +1514,6 @@ export class CityChunkManager {
           const roofBaseAo = THREE.MathUtils.clamp(0.84 + 0.14 * sunVis, 0.72, 0.98);
           const roofPeakAo = THREE.MathUtils.clamp(0.95 + 0.05 * sunVis, 0.88, 1.0);
 
-          // 1. Overhanging darkened eave soffit underside ring (facing DOWN -Y, 0.42x AO!)
           const o00 = pt(-eL, -eW, eaveBotY);
           const o10 = pt(eL, -eW, eaveBotY);
           const o11 = pt(eL, eW, eaveBotY);
@@ -1038,12 +1523,11 @@ export class CityChunkManager {
           const i11 = pt(obb.hL, obb.hW, eaveBotY);
           const i01 = pt(-obb.hL, obb.hW, eaveBotY);
 
-          pushQuadAuto(o00, o10, i10, i00, [0, -1, 0], soffitCol, 0, 0, eL * 2, eave, styleId, h, 0.50, seed, 4.0);
-          pushQuadAuto(o11, o01, i01, i11, [0, -1, 0], soffitCol, 0, 0, eL * 2, eave, styleId, h, 0.50, seed, 4.0);
-          pushQuadAuto(o10, o11, i11, i10, [0, -1, 0], soffitCol, 0, 0, eW * 2, eave, styleId, h, 0.50, seed, 4.0);
-          pushQuadAuto(o01, o00, i00, i01, [0, -1, 0], soffitCol, 0, 0, eW * 2, eave, styleId, h, 0.50, seed, 4.0);
+          pushQuadAuto(o00, o10, i10, i00, [0, -1, 0], soffitCol, 0, 0, eL * 2, eave, styleId, h, 0.48, seed, 4.0);
+          pushQuadAuto(o11, o01, i01, i11, [0, -1, 0], soffitCol, 0, 0, eL * 2, eave, styleId, h, 0.48, seed, 4.0);
+          pushQuadAuto(o10, o11, i11, i10, [0, -1, 0], soffitCol, 0, 0, eW * 2, eave, styleId, h, 0.48, seed, 4.0);
+          pushQuadAuto(o01, o00, i00, i01, [0, -1, 0], soffitCol, 0, 0, eW * 2, eave, styleId, h, 0.48, seed, 4.0);
 
-          // 2. Outer vertical eave fascia rim (破風 / 鼻隠し)
           const t00 = pt(-eL, -eW, eaveTopY);
           const t10 = pt(eL, -eW, eaveTopY);
           const t11 = pt(eL, eW, eaveTopY);
@@ -1055,22 +1539,18 @@ export class CityChunkManager {
 
           let ridgeHL = eL;
 
-          if (roofKind === 'gabled') {
-            // Two pitched slopes descending cleanly from ridge (+/-eL) to eaves
+          if (roofKind === 'gabled' || roofKind === 'shed') {
             const rNeg = pt(-eL, 0, ridgeY);
             const rPos = pt(eL, 0, ridgeY);
             const sLen = Math.hypot(eW, ridgeY - eaveTopY);
             const ny = eW / sLen;
             const nv = (ridgeY - eaveTopY) / sLen;
 
-            // +V slope
             pushTriAuto(t01[0], t01[1], t01[2], t11[0], t11[1], t11[2], rPos[0], rPos[1], rPos[2], obb.vx * nv, ny, obb.vz * nv, roofCol, 0, 0, eL * 2, 0, eL * 2, sLen, styleId, h, roofBaseAo, roofBaseAo, roofPeakAo, seed, roofSurfType);
             pushTriAuto(t01[0], t01[1], t01[2], rPos[0], rPos[1], rPos[2], rNeg[0], rNeg[1], rNeg[2], obb.vx * nv, ny, obb.vz * nv, roofCol, 0, 0, eL * 2, sLen, 0, sLen, styleId, h, roofBaseAo, roofPeakAo, roofPeakAo, seed, roofSurfType);
-            // -V slope
             pushTriAuto(t10[0], t10[1], t10[2], t00[0], t00[1], t00[2], rNeg[0], rNeg[1], rNeg[2], -obb.vx * nv, ny, -obb.vz * nv, roofCol, 0, 0, eL * 2, 0, eL * 2, sLen, styleId, h, roofBaseAo, roofBaseAo, roofPeakAo, seed, roofSurfType);
             pushTriAuto(t10[0], t10[1], t10[2], rNeg[0], rNeg[1], rNeg[2], rPos[0], rPos[1], rPos[2], -obb.vx * nv, ny, -obb.vz * nv, roofCol, 0, 0, eL * 2, sLen, 0, sLen, styleId, h, roofBaseAo, roofPeakAo, roofPeakAo, seed, roofSurfType);
 
-            // Solid gable wall triangles (妻壁) closing both ends at +/-hL
             const gwP0 = pt(obb.hL, -obb.hW, eaveTopY);
             const gwP1 = pt(obb.hL, obb.hW, eaveTopY);
             const gwPR = pt(obb.hL, 0, ridgeY - 0.08);
@@ -1081,7 +1561,6 @@ export class CityChunkManager {
             const gwNR = pt(-obb.hL, 0, ridgeY - 0.08);
             pushTriAuto(gwN0[0], gwN0[1], gwN0[2], gwN1[0], gwN1[1], gwN1[2], gwNR[0], gwNR[1], gwNR[2], -obb.ux, 0, -obb.uz, wallCol, 0, 0, obb.hW * 2, 0, obb.hW, roofH, styleId, h, 0.72, 0.72, 0.85, seed, 4.0);
 
-            // Gable overhang undersides (closing gap from hL to eL)
             const gU0 = pt(eL, -eW, eaveTopY);
             const gU1 = pt(eL, eW, eaveTopY);
             pushTriAuto(gU0[0], gU0[1], gU0[2], gU1[0], gU1[1], gU1[2], rPos[0], rPos[1], rPos[2], obb.ux, 0, obb.uz, soffitCol, 0, 0, eW * 2, 0, eW, roofH, styleId, h, 0.56, 0.56, 0.64, seed, 4.0);
@@ -1089,7 +1568,6 @@ export class CityChunkManager {
             const gD1 = pt(-eL, -eW, eaveTopY);
             pushTriAuto(gD0[0], gD0[1], gD0[2], gD1[0], gD1[1], gD1[2], rNeg[0], rNeg[1], rNeg[2], -obb.ux, 0, -obb.uz, soffitCol, 0, 0, eW * 2, 0, eW, roofH, styleId, h, 0.56, 0.56, 0.64, seed, 4.0);
           } else {
-            // Hipped (寄棟) or Temple (swept concave hipped 入母屋 feel)
             ridgeHL = Math.max(0.28, isTemple ? Math.max(0.55, eL - eW * 0.65) : Math.max(0.30, eL - eW * 0.86));
             const rNeg = pt(-ridgeHL, 0, ridgeY);
             const rPos = pt(ridgeHL, 0, ridgeY);
@@ -1099,7 +1577,6 @@ export class CityChunkManager {
             const hnu = (ridgeY - eaveTopY) / hipSLen;
 
             if (isTemple) {
-              // 2-tier concave swept Japanese temple slope!
               const midY = eaveTopY + (ridgeY - eaveTopY) * 0.34;
               const mL = ridgeHL + (eL - ridgeHL) * 0.52;
               const mW = eW * 0.52;
@@ -1108,13 +1585,11 @@ export class CityChunkManager {
               const m11 = pt(mL, mW, midY);
               const m01 = pt(-mL, mW, midY);
 
-              // Lower flared skirt
               pushQuadAuto(t01, t11, m11, m01, [obb.vx * 0.36, 0.93, obb.vz * 0.36], roofCol, 0, 0, eL * 2, eW * 0.55, styleId, h, roofBaseAo, seed, roofSurfType);
               pushQuadAuto(t10, t00, m00, m10, [-obb.vx * 0.36, 0.93, -obb.vz * 0.36], roofCol, 0, 0, eL * 2, eW * 0.55, styleId, h, roofBaseAo, seed, roofSurfType);
               pushQuadAuto(t11, t10, m10, m11, [obb.ux * 0.36, 0.93, obb.uz * 0.36], roofCol, 0, 0, eW * 2, eW * 0.55, styleId, h, roofBaseAo, seed, roofSurfType);
               pushQuadAuto(t00, t01, m01, m00, [-obb.ux * 0.36, 0.93, -obb.uz * 0.36], roofCol, 0, 0, eW * 2, eW * 0.55, styleId, h, roofBaseAo, seed, roofSurfType);
 
-              // Upper steeper crown
               pushQuadAuto(m01, m11, rPos, rNeg, [obb.vx * 0.65, 0.76, obb.vz * 0.65], roofCol, 0, 0.55, eL * 2, eW * 1.4, styleId, h, roofPeakAo, seed, roofSurfType);
               pushQuadAuto(m10, m00, rNeg, rPos, [-obb.vx * 0.65, 0.76, -obb.vz * 0.65], roofCol, 0, 0.55, eL * 2, eW * 1.4, styleId, h, roofPeakAo, seed, roofSurfType);
               pushTriAuto(m11[0], m11[1], m11[2], m10[0], m10[1], m10[2], rPos[0], rPos[1], rPos[2], obb.ux * 0.65, 0.76, obb.uz * 0.65, roofCol, 0, 0.55, mW * 2, 0.55, mW, eW * 1.4, styleId, h, roofBaseAo, roofBaseAo, roofPeakAo, seed, roofSurfType);
@@ -1131,33 +1606,19 @@ export class CityChunkManager {
             }
           }
 
-          // 3. 3D Ridge Beam Cap (棟瓦: 0.24m wide x 0.22m tall)
+          // Heavy 棟瓦 ridge beam cap (oversized on kura_machiya & temple)
+          const isHeavyRidge = isTemple || archId === 4;
+          const capHW = isHeavyRidge ? 0.18 : 0.12;
+          const capH = isHeavyRidge ? 0.34 : 0.22;
           const capOver = roofKind === 'gabled' ? 0.08 : 0.14;
-          pushOBBBox(
-            obb,
-            -ridgeHL - capOver,
-            ridgeHL + capOver,
-            -0.12,
-            0.12,
-            ridgeY - 0.06,
-            ridgeY + 0.16,
-            ridgeCol,
-            ridgeCol,
-            styleId,
-            h,
-            0.92,
-            seed,
-            4.0
-          );
+          pushOBBBox(obb, -ridgeHL - capOver, ridgeHL + capOver, -capHW, capHW, ridgeY - 0.06, ridgeY - 0.06 + capH, ridgeCol, ridgeCol, styleId, h, 0.92, seed, 4.0);
 
-          // Decorative gilded/dark onigawara finials on temple roof ridge ends
-          if (isTemple) {
-            const oniCol = new THREE.Color('#4d4638');
-            pushOBBBox(obb, ridgeHL + 0.06, ridgeHL + 0.30, -0.18, 0.18, ridgeY - 0.04, ridgeY + 0.34, oniCol, oniCol, styleId, h, 0.96, seed, 4.0);
-            pushOBBBox(obb, -ridgeHL - 0.30, -ridgeHL - 0.06, -0.18, 0.18, ridgeY - 0.04, ridgeY + 0.34, oniCol, oniCol, styleId, h, 0.96, seed, 4.0);
+          if (isHeavyRidge) {
+            const oniCol = detailCol.set('#4d4638');
+            pushOBBBox(obb, ridgeHL + 0.06, ridgeHL + 0.34, -0.20, 0.20, ridgeY - 0.04, ridgeY + 0.40, oniCol, oniCol, styleId, h, 0.96, seed, 4.0);
+            pushOBBBox(obb, -ridgeHL - 0.34, -ridgeHL - 0.06, -0.20, 0.20, ridgeY - 0.04, ridgeY + 0.40, oniCol, oniCol, styleId, h, 0.96, seed, 4.0);
           }
         } else {
-          // Complex polygon (>14 verts or L/U courtyard): stepped hipped cap w/ overhanging eaves + soffits
           const eaveOut = Math.min(0.48, eave);
           const eaveBotY = topY - 0.08;
           const eaveTopY = topY + 0.12;
@@ -1184,7 +1645,6 @@ export class CityChunkManager {
             } else {
               outerPts.push([p[0] + bx * eaveOut, p[1] + bz * eaveOut]);
             }
-            // Pull cap contour 32% toward centroid for stepped hipped silhouette
             const dx = b.cx - p[0];
             const dz = b.cz - p[1];
             const dist = Math.hypot(dx, dz) || 1;
@@ -1203,16 +1663,12 @@ export class CityChunkManager {
             const c0 = innerCapPts[i];
             const c1 = innerCapPts[iN];
 
-            // Underside soffit
             pushQuadAuto([o0[0], eaveBotY, o0[1]], [o1[0], eaveBotY, o1[1]], [p1[0], eaveBotY, p1[1]], [p0[0], eaveBotY, p0[1]], [0, -1, 0], soffitCol, 0, 0, segLen, eaveOut, styleId, h, 0.50, seed, 4.0);
-            // Outer fascia rim
             pushQuadAuto([o0[0], eaveBotY, o0[1]], [o1[0], eaveBotY, o1[1]], [o1[0], eaveTopY, o1[1]], [o0[0], eaveTopY, o0[1]], [nx, 0, nz], fasciaCol, 0, 0, segLen, 0.20, styleId, h, 0.72, seed, 4.0);
-            // Sloped hipped mansard skirt
             const sN = [nx * 0.52, 0.85, nz * 0.52];
             pushQuadAuto([o0[0], eaveTopY, o0[1]], [o1[0], eaveTopY, o1[1]], [c1[0], capY, c1[1]], [c0[0], capY, c0[1]], sN, roofCol, 0, 0, segLen, 2.2, styleId, h, 0.88, seed, roofSurfType);
           }
 
-          // Top flat crown cap inside stepped hipped skirt
           const contour = innerCapPts.map((p) => new THREE.Vector2(p[0], p[1]));
           const tris = THREE.ShapeUtils.triangulateShape(contour, []);
           for (const [ia, ib, ic] of tris) {
@@ -1225,7 +1681,7 @@ export class CityChunkManager {
         continue;
       }
 
-      // --- CASE C: Flat Commercial/Civic Roof + Concrete Parapets + 3D Rooftop Mechanicals ---
+      // --- CASE C: Flat Commercial/Civic/Apartment/School Roof + Parapet/Cornice + 3D Mechanicals ---
       const flatAo = THREE.MathUtils.clamp(0.86 + 0.14 * sunVis, 0.78, 1.0);
       const contour = pts.map((p) => new THREE.Vector2(p[0], p[1]));
       const tris = THREE.ShapeUtils.triangulateShape(contour, []);
@@ -1234,41 +1690,27 @@ export class CityChunkManager {
         const pb = pts[ib];
         const pc = pts[ic];
         pushTriAuto(
-          pa[0],
-          topY,
-          pa[1],
-          pb[0],
-          topY,
-          pb[1],
-          pc[0],
-          topY,
-          pc[1],
-          0,
-          1,
-          0,
+          pa[0], topY, pa[1],
+          pb[0], topY, pb[1],
+          pc[0], topY, pc[1],
+          0, 1, 0,
           roofCol,
-          pa[0] * 0.25,
-          pa[1] * 0.25,
-          pb[0] * 0.25,
-          pb[1] * 0.25,
-          pc[0] * 0.25,
-          pc[1] * 0.25,
-          styleId,
-          h,
-          flatAo,
-          flatAo,
-          flatAo,
-          seed,
-          3.0
+          pa[0] * 0.25, pa[1] * 0.25,
+          pb[0] * 0.25, pb[1] * 0.25,
+          pc[0] * 0.25, pc[1] * 0.25,
+          styleId, h,
+          flatAo, flatAo, flatAo,
+          seed, 3.0
         );
       }
 
-      // Concrete perimeter parapet (0.45m tall, 0.24m thick coping)
-      if ((absArea >= 45 || styleId >= 2) && h >= 4.0 && pts.length <= 24) {
-        const parapetH = Math.min(0.68, Math.max(0.45, h * 0.042));
+      // Perimeter parapet (proud cornice 軒蛇腹 on rc_bank_civic arch 6, crisp parapet + safety fence on school arch 11)
+      if ((absArea >= 45 || styleId >= 2 || archId === 6 || archId === 11) && h >= 3.5 && pts.length <= 24) {
+        const isCornice = archId === 6;
+        const parapetH = isCornice ? 0.65 : (archId === 11 ? 0.65 : Math.min(0.68, Math.max(0.45, h * 0.042)));
         const parapetY = topY + parapetH;
         const lipW = 0.24;
-        parapetCol.copy(wallCol).multiplyScalar(0.84);
+        parapetCol.copy(isCornice ? limestoneCol : wallCol).multiplyScalar(isCornice ? 0.98 : 0.86);
         copingCol.copy(roofCol).multiplyScalar(0.76);
         const pAoTop = THREE.MathUtils.clamp(aoGround + 0.22 + 0.12 * sunVis, 0.58, 1.0);
 
@@ -1302,19 +1744,36 @@ export class CityChunkManager {
           const p1 = pts[iNext];
           const ip0 = innerPts[i];
           const ip1 = innerPts[iNext];
+          const outPush = isCornice ? 0.22 : 0.0;
+          const ox0 = p0[0] + nx * outPush;
+          const oz0 = p0[1] + nz * outPush;
+          const ox1 = p1[0] + nx * outPush;
+          const oz1 = p1[1] + nz * outPush;
 
-          pushQuadAuto([p0[0], topY, p0[1]], [p1[0], topY, p1[1]], [p1[0], parapetY, p1[1]], [p0[0], parapetY, p0[1]], [nx, 0, nz], parapetCol, 0, 0, segLen, parapetH, styleId, h, pAoTop, seed, 4.0);
-          pushQuadAuto([p0[0], parapetY, p0[1]], [p1[0], parapetY, p1[1]], [ip1[0], parapetY, ip1[1]], [ip0[0], parapetY, ip0[1]], [0, 1, 0], copingCol, 0, 0, segLen, lipW, styleId, h, 0.94, seed, 4.0);
+          pushQuadAuto([ox0, topY, oz0], [ox1, topY, oz1], [ox1, parapetY, oz1], [ox0, parapetY, oz0], [nx, 0, nz], parapetCol, 0, 0, segLen, parapetH, styleId, h, pAoTop, seed, 4.0);
+          pushQuadAuto([ox0, parapetY, oz0], [ox1, parapetY, oz1], [ip1[0], parapetY, ip1[1]], [ip0[0], parapetY, ip0[1]], [0, 1, 0], copingCol, 0, 0, segLen, lipW + outPush, styleId, h, 0.94, seed, 4.0);
           pushQuadAuto([ip1[0], topY, ip1[1]], [ip0[0], topY, ip0[1]], [ip0[0], parapetY, ip0[1]], [ip1[0], parapetY, ip1[1]], [-nx, 0, -nz], parapetCol, 0, 0, segLen, parapetH, styleId, h, 0.72, seed, 4.0);
+
+          if (archId === 11 || (archId === 8 && levels >= 4)) {
+            // Rooftop tubular safety fence
+            pushQuadAuto([p0[0], parapetY, p0[1]], [p1[0], parapetY, p1[1]], [p1[0], parapetY + 0.95, p1[1]], [p0[0], parapetY + 0.95, p0[1]], [nx, 0, nz], railMetalCol, 100.0, 0.0, 100.0 + segLen, 1.0, styleId, h, 0.90, seed, 6.0);
+          }
         }
       }
 
-      // 3D Merged Rooftop Mechanicals (elevator penthouses 塔屋, grey louvered HVAC chillers, FRP water tanks)
+      // 3D Merged Rooftop Mechanicals (elevator penthouses 塔屋, HVAC chillers, FRP water tanks)
       if (absArea >= 45 && h >= 5.2) {
         const obb = computeBuildingOBB(pts, b.roofYaw);
         const rtProps = Array.isArray(b.rtProps) && b.rtProps.length
           ? b.rtProps
           : this._synthesizeRooftopProps(obb, absArea, h, seed);
+
+        // Always ensure 塔屋 penthouse on bank/civic >= 90m² and tall apartments >= 4F
+        if ((archId === 6 && absArea >= 90) || (archId === 8 && levels >= 4)) {
+          if (!rtProps.some((p) => p.t === 'penthouse')) {
+            rtProps.push({ t: 'penthouse', ox: 0, oz: 0, w: Math.min(3.4, obb.hL * 0.55), d: Math.min(2.8, obb.hW * 0.55), h: 2.55 });
+          }
+        }
 
         for (const prop of rtProps) {
           const px = b.cx + (prop.ox || 0);
@@ -1349,11 +1808,9 @@ export class CityChunkManager {
             const r = prop.r || 0.78;
             const th = prop.h || 1.65;
             const baseTankY = topY + 0.45;
-            mechCol.set('#d8d4c8'); // Classic pale ivory-beige Japanese FRP rooftop tank
+            mechCol.set('#d8d4c8');
             mechTopCol.set('#c4c0b4');
-            // Support legs frame
             pushOBBBox(pObb, -r * 0.75, r * 0.75, -r * 0.75, r * 0.75, topY, baseTankY, postCol, postCol, styleId, h, 0.70, seed, 4.0);
-            // 8-sided cylindrical water tank
             const segs = 8;
             for (let k = 0; k < segs; k++) {
               const a0 = (k / segs) * Math.PI * 2;
@@ -1379,6 +1836,7 @@ export class CityChunkManager {
     geom.setAttribute('aWallUv', new THREE.Float32BufferAttribute(wallUvs, 2));
     geom.setAttribute('aBldgMeta', new THREE.Float32BufferAttribute(metas, 4));
     geom.setAttribute('aSurfType', new THREE.Float32BufferAttribute(surfTypes, 1));
+    geom.setAttribute('aArchId', new THREE.Float32BufferAttribute(archIds, 1));
     return geom;
   }
 
@@ -1560,11 +2018,14 @@ export class CityChunkManager {
     const rNorm = [];
     const rUv = [];
     const rMeta = [];
+    const rStyle = [];
+    const rCol = [];
 
     const swPos = [];
     const swNorm = [];
     const swUv = [];
     const swCol = [];
+    const swKind = [];
 
     const cPos = [];
     const cNorm = [];
@@ -1575,7 +2036,7 @@ export class CityChunkManager {
     const tNorm = [];
     const tUv = [];
 
-    const pushRoadTri = (p0, p1, p2, uv0, uv1, uv2, lanes, centerType, roadW, metaW0, metaW1, metaW2) => {
+    const pushRoadTri = (p0, p1, p2, uv0, uv1, uv2, lanes, centerType, roadW, metaW0, metaW1, metaW2, surfType, xwalkStyle, sideBandMode, overlayKind, bandCol) => {
       const crossY = (p1[2] - p0[2]) * (p2[0] - p0[0]) - (p1[0] - p0[0]) * (p2[2] - p0[2]);
       if (crossY >= 0) {
         rPos.push(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], p2[0], p2[1], p2[2]);
@@ -1588,21 +2049,22 @@ export class CityChunkManager {
       }
       for (let k = 0; k < 3; k++) {
         rNorm.push(0, 1, 0);
+        rStyle.push(surfType, xwalkStyle, sideBandMode, overlayKind);
+        rCol.push(bandCol.r, bandCol.g, bandCol.b);
       }
     };
 
-    const pushRoadQuad = (rx0, y0, rz0, lx0, lx1, y1, lz0, lz1, rx1, rz1, v0, v1, lanes, centerType, roadW, metaW0, metaW1) => {
+    const pushRoadQuad = (rx0, y0, rz0, lx0, lx1, y1, lz0, lz1, rx1, rz1, v0, v1, lanes, centerType, roadW, metaW0, metaW1, surfType, xwalkStyle, sideBandMode, overlayKind, bandCol, u0 = 0, u1 = 1) => {
       const pR0 = [rx0, y0, rz0];
       const pR1 = [rx1, y1, rz1];
       const pL0 = [lx0, y0, lz0];
       const pL1 = [lx1, y1, lz1];
-      const uvR0 = [0, v0];
-      const uvR1 = [0, v1];
-      const uvL0 = [1, v0];
-      const uvL1 = [1, v1];
-      // Guarantee CCW +Y winding per triangle while preserving u: 0 (r) -> 1 (l), v: v0 -> v1, and per-end lineMask
-      pushRoadTri(pR0, pR1, pL0, uvR0, uvR1, uvL0, lanes, centerType, roadW, metaW0, metaW1, metaW0);
-      pushRoadTri(pL0, pR1, pL1, uvL0, uvR1, uvL1, lanes, centerType, roadW, metaW0, metaW1, metaW1);
+      const uvR0 = [u0, v0];
+      const uvR1 = [u0, v1];
+      const uvL0 = [u1, v0];
+      const uvL1 = [u1, v1];
+      pushRoadTri(pR0, pR1, pL0, uvR0, uvR1, uvL0, lanes, centerType, roadW, metaW0, metaW1, metaW0, surfType, xwalkStyle, sideBandMode, overlayKind, bandCol);
+      pushRoadTri(pL0, pR1, pL1, uvL0, uvR1, uvL1, lanes, centerType, roadW, metaW0, metaW1, metaW1, surfType, xwalkStyle, sideBandMode, overlayKind, bandCol);
     };
 
     const pushUpTri = (pos, norm, uv, colArr, p0, p1, p2, uv0, uv1, uv2, c0, c1, c2) => {
@@ -1660,14 +2122,18 @@ export class CityChunkManager {
     };
 
     const ekimaePaverCol = new THREE.Color('#d2c9bc'); // Warm beige-grey Ekimae granite pavers
-    const stdPaverCol = new THREE.Color('#bcbec4');    // Standard Japanese urban concrete/granite sidewalk
+    const stdPaverCol = new THREE.Color('#bcbec4');    // Modern civic boulevard granite pavers
+    const concreteSwCol = new THREE.Color('#a8adb3');  // Clean weathered light-grey concrete slab sidewalk (t051101, t051001)
     const ekimaeWallAoCol = new THREE.Color('#978f84');
     const stdWallAoCol = new THREE.Color('#868990');
+    const concreteWallAoCol = new THREE.Color('#868b92');
     const gutterCol = new THREE.Color('#74787f');      // Concrete L-gutter apron (L型側溝)
     const gutterEdgeCol = new THREE.Color('#35383e');  // Crisp dark crease where L-gutter meets curb face
     const curbBotCol = new THREE.Color('#2c2f35');     // Deep gutter contact AO at base of 14cm curb
     const curbTopCol = new THREE.Color('#aeb2b8');     // Crisp beveled granite curbstone top
     const curbFaceTopCol = new THREE.Color('#a0a4ab');
+    const defaultBandCol = new THREE.Color('#8c4a46');
+    const bandColTmp = new THREE.Color();
 
     for (const r of roads) {
       const pts = r.pts;
@@ -1679,16 +2145,56 @@ export class CityChunkManager {
       const halfRoad = Math.max(1.5, (fullW - swW * 2) * 0.5);
       const roadW = halfRoad * 2;
 
+      const midPt = pts[Math.floor(pts.length * 0.5)];
+      const midX = midPt[0];
+      const midZ = midPt[1];
+      const spanDX = Math.abs(pts[pts.length - 1][0] - pts[0][0]);
+      const spanDZ = Math.abs(pts[pts.length - 1][1] - pts[0][1]);
+      const isEW = spanDX >= spanDZ;
+
+      const isBrickPaver = r.surface === 'brick_paver';
+      const surfType = isBrickPaver ? 1.0 : 0.0;
+
+      // Defensive fallback: any E-W 日光例幣使街道 segment west of Sanoeki Iriguchi gets double_orange_solid + #8c4a46 maroon shoulder
+      const isReiheishiFallback =
+        !isBrickPaver && isEW && midX < -42 && Math.abs(midZ - 298) < 28 && fullW >= 8.0;
+
       let centerType = 1; // white dashed default for 2-lane
       const cLine = r.centerLine;
-      if (lanes >= 4 || fullW >= 11.5) centerType = 3;
-      else if (cLine === 'none' || lanes === 1 || fullW < 5.8) centerType = 0;
-      else if (cLine === 'yellow_solid' || (!cLine && r.cat === '都道府県道' && fullW >= 9.0)) centerType = 2;
+      if (isBrickPaver || cLine === 'none' || lanes === 1 || fullW < 5.8) centerType = 0;
+      else if (cLine === 'double_orange_solid' || isReiheishiFallback) centerType = 5;
+      else if (cLine === 'orange_dashed') centerType = 4;
+      else if (lanes >= 4 || fullW >= 11.5) centerType = 3;
+      else if (cLine === 'yellow_solid' || cLine === 'orange_solid' || (!cLine && r.cat === '都道府県道' && fullW >= 9.0)) centerType = 2;
+
+      let sideBandMode = 0.0;
+      if (isReiheishiFallback) {
+        sideBandMode = 1.0;
+        bandColTmp.set(
+          typeof r.shoulderHex === 'string' && /^#[0-9a-fA-F]{6}$/.test(r.shoulderHex.trim())
+            ? r.shoulderHex.trim()
+            : '#8c4a46'
+        );
+      } else if (typeof r.shoulderHex === 'string' && /^#[0-9a-fA-F]{6}$/.test(r.shoulderHex.trim())) {
+        sideBandMode = 1.0;
+        bandColTmp.set(r.shoulderHex.trim());
+      } else if (typeof r.bikeLaneHex === 'string' && /^#[0-9a-fA-F]{6}$/.test(r.bikeLaneHex.trim())) {
+        sideBandMode = 2.0;
+        bandColTmp.set(r.bikeLaneHex.trim());
+      } else {
+        bandColTmp.copy(defaultBandCol);
+      }
 
       const yBias = 0.025 + Math.min(0.038, fullW * 0.002);
       const isEkimae = isWarmEkimaeRoad(r.name);
-      const swTint = isEkimae ? ekimaePaverCol : stdPaverCol;
-      const swWallAo = isEkimae ? ekimaeWallAoCol : stdWallAoCol;
+      const xwalkStyle = isEkimae ? 1.0 : 0.0;
+
+      // Sidewalk 点字ブロック & cobble paver realism: ONLY on major modern civic boulevards!
+      const inCivicCore = midX >= -115 && midX <= 35 && midZ >= -110 && midZ <= 325;
+      const isCivicBoulevard = !isBrickPaver && (r.hasBraille === true || (r.hasBraille !== false && (isEkimae || inCivicCore)));
+      const swKindVal = isCivicBoulevard ? 1.0 : 0.0;
+      const swTint = isCivicBoulevard ? (isEkimae ? ekimaePaverCol : stdPaverCol) : concreteSwCol;
+      const swWallAo = isCivicBoulevard ? (isEkimae ? ekimaeWallAoCol : stdWallAoCol) : concreteWallAoCol;
 
       // Subdivide segments into ~2.5m sub-steps for crisp intersection curb clipping & slope hugging
       const subPts = [pts[0]];
@@ -1718,6 +2224,7 @@ export class CityChunkManager {
       // Track per-side curb emission state to seal clipped curb ends at intersections & road terminals
       const prevEmitted = [false, false];
       const prevEndCap = [null, null];
+      let prevLineMask = 1.0;
 
       let vDist = 0;
       for (let i = 0; i < subPts.length - 1; i++) {
@@ -1748,16 +2255,52 @@ export class CityChunkManager {
         const lineMask1 = computeLineMask(p1[0], p1[1], rtx, rtz, r);
         const metaW0 = hasSwNum * 2.0 + lineMask0;
         const metaW1 = hasSwNum * 2.0 + lineMask1;
-        pushRoadQuad(r0[0], y0, r0[1], l0[0], l1[0], y1, l0[1], l1[1], r1[0], r1[1], v0, v1, lanes, centerType, roadW, metaW0, metaW1);
+        pushRoadQuad(r0[0], y0, r0[1], l0[0], l1[0], y1, l0[1], l1[1], r1[0], r1[1], v0, v1, lanes, centerType, roadW, metaW0, metaW1, surfType, xwalkStyle, sideBandMode, 0.0, bandColTmp);
+
+        // Emit crosswalk & stop-bar decals right where a >=2-lane road enters/exits an intersection mask transition
+        if (!isBrickPaver && (lanes >= 2 || fullW >= 5.8)) {
+          const emitXwalkAndStop = (atPt, atM, atY, dirSign) => {
+            const xwCenter = [atPt[0] + rtx * (dirSign * 2.2), atPt[1] + rtz * (dirSign * 2.2)];
+            // Avoid overlapping the dedicated z=33.5 E-W block crosswalk across 駅前通り
+            if (isEkimae && !isEW && xwCenter[1] >= 28.0 && xwCenter[1] <= 42.5) return;
+            if (isCurbInsideOtherRoad(xwCenter[0], xwCenter[1], rtx, rtz, r)) return;
+            const cA = [atPt[0] + rtx * (dirSign * 0.7), atPt[1] + rtz * (dirSign * 0.7)];
+            const cB = [atPt[0] + rtx * (dirSign * 3.7), atPt[1] + rtz * (dirSign * 3.7)];
+            const cAL = off(cA, atM, halfRoad);
+            const cAR = off(cA, atM, -halfRoad);
+            const cBL = off(cB, atM, halfRoad);
+            const cBR = off(cB, atM, -halfRoad);
+            const yD = atY + 0.009;
+            pushRoadQuad(cAR[0], yD, cAR[1], cAL[0], cBL[0], yD, cAL[1], cBL[1], cBR[0], cBR[1], 0, 3.0, lanes, centerType, roadW, metaW0, metaW1, surfType, xwalkStyle, 0.0, 1.0, bandColTmp);
+            // Crisp white 止まれ stop bar (0.45m wide, 1.0m back on left-hand approach side)
+            const sA = [atPt[0] + rtx * (-dirSign * 0.45), atPt[1] + rtz * (-dirSign * 0.45)];
+            const sB = [atPt[0] + rtx * (-dirSign * 0.0), atPt[1] + rtz * (-dirSign * 0.0)];
+            const laneSide = dirSign > 0 ? 1 : -1;
+            const sL = laneSide > 0 ? halfRoad - 0.35 : 0.12;
+            const sR = laneSide > 0 ? 0.12 : -(halfRoad - 0.35);
+            const sAL = off(sA, atM, sL);
+            const sAR = off(sA, atM, sR);
+            const sBL = off(sB, atM, sL);
+            const sBR = off(sB, atM, sR);
+            pushRoadQuad(sAR[0], yD + 0.002, sAR[1], sAL[0], sBL[0], yD + 0.002, sAL[1], sBL[1], sBR[0], sBR[1], 0, 0.45, lanes, centerType, roadW, metaW0, metaW1, surfType, xwalkStyle, 0.0, 2.0, bandColTmp);
+          };
+          if (lineMask0 >= 0.5 && lineMask1 < 0.5) {
+            emitXwalkAndStop(p1, m1, y1, 1);
+          } else if (prevLineMask < 0.5 && lineMask0 >= 0.5) {
+            emitXwalkAndStop(p0, m0, y0, -1);
+          }
+        }
+        prevLineMask = lineMask1;
 
         if (hasSidewalk) {
           const curbH = 0.14;
           const curbTopW = 0.18;
-          const gutterW = 0.42;
+          // Narrow concrete drain lip alongside colored pedestrian shoulder aprons so the full 0.95m maroon band shows cleanly
+          const gutterW = sideBandMode > 0.5 && sideBandMode < 1.5 ? 0.14 : 0.42;
           const swY0 = y0 + curbH;
           const swY1 = y1 + curbH;
 
-          // Build symmetric left (+1) and right (-1) 3D curb + L-gutter + granite paver deck + tactile strip
+          // Build symmetric left (+1) and right (-1) 3D curb + L-gutter + paver/concrete deck + optional tactile strip
           for (let sIdx = 0; sIdx < 2; sIdx++) {
             const side = sIdx === 0 ? 1 : -1;
             const cEdge0 = off(p0, m0, side * halfRoad);
@@ -1768,7 +2311,6 @@ export class CityChunkManager {
             // Clip curbs, L-gutters, sidewalks & yellow braille strips cleanly at intersecting carriageways!
             const isClipped = isCurbInsideOtherRoad(cmx, cmz, rtx, rtz, r);
             if (isClipped) {
-              // Seal the terminating curb end of the previously emitted sub-step
               if (prevEmitted[sIdx] && prevEndCap[sIdx]) {
                 const cap = prevEndCap[sIdx];
                 pushCurbFace(
@@ -1845,15 +2387,16 @@ export class CityChunkManager {
               pushUpQuad(cPos, cNorm, cUv, cCol, [cIn0[0], swY0 + 0.003, cIn0[1]], [cEdge0[0], swY0 + 0.003, cEdge0[1]], [cEdge1[0], swY1 + 0.003, cEdge1[1]], [cIn1[0], swY1 + 0.003, cIn1[1]], 0, v0, 1, v1, curbTopCol);
             }
 
-            // 4. Main granite interlocking paver sidewalk deck (subtle building-edge AO at sOut)
+            // 4. Sidewalk deck: modern civic granite pavers OR clean weathered light-grey concrete slabs (#a8adb3)
             if (side > 0) {
               pushUpQuadGrad(swPos, swNorm, swUv, swCol, [cIn0[0], swY0, cIn0[1]], [sOut0[0], swY0, sOut0[1]], [sOut1[0], swY1, sOut1[1]], [cIn1[0], swY1, cIn1[1]], 0, v0 * 0.2, 1, v1 * 0.2, swTint, swWallAo);
             } else {
               pushUpQuadGrad(swPos, swNorm, swUv, swCol, [sOut0[0], swY0, sOut0[1]], [cIn0[0], swY0, cIn0[1]], [cIn1[0], swY1, cIn1[1]], [sOut1[0], swY1, sOut1[1]], 0, v0 * 0.2, 1, v1 * 0.2, swWallAo, swTint);
             }
+            for (let k = 0; k < 6; k++) swKind.push(swKindVal);
 
-            // 5. Vivid tactile yellow braille block guidance strip (点字ブロック, 0.38m wide at swY + 0.014m)
-            if (swW >= 1.15) {
+            // 5. Vivid tactile yellow braille guidance strip ONLY on major modern civic boulevards!
+            if (isCivicBoulevard && swW >= 1.15) {
               const tacW = 0.38;
               const tacInset = Math.max(0.42, Math.min(0.68, swW - 0.58));
               const tA0 = off(p0, m0, side * (halfRoad + tacInset));
@@ -1895,6 +2438,28 @@ export class CityChunkManager {
       }
     }
 
+    // Dedicated photo-accurate E-W two-tone grey/white interlocking block-paved crosswalk across 駅前通り at z≈33.5 (t05701.jpg)
+    if (chunkKey === '-1_0') {
+      const xwL = -13.6;
+      const xwR = -2.2;
+      const xwZ0 = 31.4;
+      const xwZ1 = 35.6;
+      const xwY0 = this.terrain.getHeightAt(xwL, 33.5) + 0.080;
+      const xwY1 = this.terrain.getHeightAt(xwR, 33.5) + 0.080;
+      const xwRoadW = xwR - xwL;
+      pushRoadQuad(
+        xwR, xwY1, xwZ0,
+        xwL, xwL, xwY0,
+        xwZ0, xwZ1,
+        xwR, xwZ1,
+        0.0, 4.2,
+        2, 0, xwRoadW,
+        2.0, 2.0,
+        0.0, 1.0, 0.0, 1.0,
+        defaultBandCol
+      );
+    }
+
     let roadGeom = null;
     if (rPos.length) {
       roadGeom = new THREE.BufferGeometry();
@@ -1902,6 +2467,8 @@ export class CityChunkManager {
       roadGeom.setAttribute('normal', new THREE.Float32BufferAttribute(rNorm, 3));
       roadGeom.setAttribute('uv', new THREE.Float32BufferAttribute(rUv, 2));
       roadGeom.setAttribute('aRoadMeta', new THREE.Float32BufferAttribute(rMeta, 4));
+      roadGeom.setAttribute('aRoadStyle', new THREE.Float32BufferAttribute(rStyle, 4));
+      roadGeom.setAttribute('color', new THREE.Float32BufferAttribute(rCol, 3));
     }
 
     let sidewalkGeom = null;
@@ -1911,6 +2478,7 @@ export class CityChunkManager {
       sidewalkGeom.setAttribute('normal', new THREE.Float32BufferAttribute(swNorm, 3));
       sidewalkGeom.setAttribute('uv', new THREE.Float32BufferAttribute(swUv, 2));
       sidewalkGeom.setAttribute('color', new THREE.Float32BufferAttribute(swCol, 3));
+      sidewalkGeom.setAttribute('aSwKind', new THREE.Float32BufferAttribute(swKind, 1));
     }
 
     let curbGeom = null;
