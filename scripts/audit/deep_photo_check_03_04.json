@@ -1,0 +1,99 @@
+{
+  "audit_id": "deep_photo_check_03_04",
+  "auditor": "w03-audit-c03-04",
+  "date": "2026-12-31",
+  "areas": [
+    "c03: 駅前通り西 / 一番街 / ギオン通り",
+    "c04: 市役所前 / 高砂町 / 岬広場正面"
+  ],
+  "photos_checked": [
+    "scripts/.cache/townphoto/t05711.jpg",
+    "scripts/.cache/townphoto/t05715.jpg",
+    "scripts/.cache/townphoto/t05719.jpg",
+    "scripts/.cache/townphoto/t05801.jpg",
+    "scripts/.cache/townphoto/t05803.jpg",
+    "scripts/.cache/townphoto/t05811.jpg"
+  ],
+  "patrol_comparisons_found": false,
+  "buildings": [
+    {
+      "id": 1400,
+      "name": "旧さのまるの家・白サイディング2階建",
+      "source": "src/world/corridorEkimae.js (_buildOldSanomaruShop)",
+      "coords": { "cx": -29.95, "cz": 113.15 },
+      "status": "pass",
+      "orientation": "東向き (Ekimae-dori西側)",
+      "notes": "L字白サイディング2階建。南側セットバック東面に黄色の「さのまるの家」横断幕と自販機を配置。chunks_core.json と整合。"
+    },
+    {
+      "id": 1314,
+      "name": "TOKYODO（東京堂 宝石・メガネ・時計）",
+      "source": "src/world/corridorEkimae.js (_buildTokyodo)",
+      "coords": { "cx": -31.25, "cz": 123.77 },
+      "status": "pass",
+      "orientation": "東向き (Ekimae-dori西側)",
+      "notes": "白タイル3F切妻、3連アーチ窓（中央3段）、1F曲面ペディメント「TOKYODO OO 東京堂 / 宝石・メガネ・時計」、北側SEIKO青縦看板。t05719遠景の切妻シルエットと整合。"
+    },
+    {
+      "id": 356,
+      "name": "AIセミナー（エイジェックグループ / Total Treat Realize）",
+      "source": "src/world/corridorEkimae.js (_buildAiSeminar)",
+      "coords": { "cx": -34.57, "cz": 152.06 },
+      "status": "pass",
+      "orientation": "南向き（ギオン通り沿い傾斜エッジ sRot=-0.0332 rad）",
+      "notes": "t05711.jpg・t05719.jpgと完全一致。3Fアールバルコニー・ガラスブロック腰壁・緑黄「AIセミナー」横断幕を南面のみに配置（東面の偽看板なし）。1F左=エイジェックグループ、右=Total Treat Realizeも実写通り。"
+    },
+    {
+      "id": 2097,
+      "name": "養老乃瀧 佐野市役所前店",
+      "source": "src/world/corridorEkimae.js (_buildYoroNoTaki)",
+      "coords": { "cx": 40.31, "cz": 180.83 },
+      "status": "pass",
+      "orientation": "北向き（ギオン通り南側）",
+      "notes": "t05715.jpgと一致。白3F、3F連続アーチ開口+手すり、1F濃木トリム+小庇+クリーム色横看板（赤ひょうたん紋章が東/左端）。西端(x=35.85)の白縦突出し看板（赤ひょうたん+養老乃瀧）の左右位置も実写通り。"
+    },
+    {
+      "id": 166,
+      "name": "まちなか活性化ビル 佐野未来館",
+      "source": "src/world/corridorEkimae.js (_buildSanoMiraikan)",
+      "coords": { "cx": -29.01, "cz": 335.25 },
+      "status": "pass",
+      "orientation": "北・東角地（岬広場西側）",
+      "notes": "t05801.jpg・t05803.jpg・t05811.jpgと一致。4F(h=14.8m)暖色ベージュ外壁、1F上濃グレー帯、「佐野未来館 / まちなか活性化ビル・田村耕一陶芸館」白看板、北面上部の焦茶縦赤文字看板を再現。"
+    },
+    {
+      "id": 336,
+      "name": "鈴木寝具店（chunks_core.json表記: 鈴木〇〇店）",
+      "source": "src/world/corridorEkimae.js (_buildSuzukiShop)",
+      "coords": { "cx": -17.79, "cz": 331.89 },
+      "status": "pass_with_minor_note",
+      "orientation": "北向き（佐野未来館の東隣）",
+      "notes": "t05801.jpg・t05811.jpgと配置・看板ともに一致。白2F看板建築・1Fグレーシャッター・裏手瓦切妻屋根・白幕板に濃茶文字「鈴木寝具店」。軽微メモ: chunks_core.jsonのnameは「鈴木〇〇店」のまま（3D側はヒーロー実装で「鈴木寝具店」と正しく表示）。"
+    },
+    {
+      "id": 1605,
+      "name": "くすり 小菅薬局",
+      "source": "src/world/corridorEkimae.js (_buildKosugeYakkyoku)",
+      "coords": { "cx": -7.9, "cz": 326.57 },
+      "status": "pass",
+      "orientation": "北向き（岬広場正面）",
+      "notes": "t05801.jpg・t05811.jpgと完全一致。336(鈴木寝具店)の東隣で岬広場南側の視線正面。2F全面白看板「くすり / 小菅薬局」、濃茶下庇、暗木1Fファサード。"
+    },
+    {
+      "id": 9002,
+      "name": "足利銀行 佐野支店（高砂町2808）",
+      "source": "public/data/chunks_core.json (0_1.buildings[144])",
+      "coords": { "cx": 150.0, "cz": 360.5 },
+      "status": "info",
+      "orientation": "北向き（frontEdge=0, roofYaw=0.0）",
+      "notes": "chunks_core.jsonにid=9002として4Fオフィス(h=16.0m, wallHex=#dfd8cb, poiId=ekimae_ashikaga_bank)が存在。西隣id=97(5F商業ビル)・東隣id=1088(3F商業店舗)と整合。corridorEkimae.jsの管轄外（別モジュール管理）。"
+    }
+  ],
+  "summary": {
+    "total_checked": 8,
+    "pass": 6,
+    "pass_with_minor_note": 1,
+    "info": 1,
+    "critical_issues": 0
+  }
+}

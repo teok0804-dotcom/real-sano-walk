@@ -4,6 +4,8 @@ dist/
 
 # Offline GIS / asset generation caches (pre-baked assets under public/ MUST be committed)
 scripts/.cache/
+scripts/playtest/patrol_videos/*.webm
+scripts/playtest/patrol_comparisons/*.jpg
 __pycache__/
 *.pyc
 

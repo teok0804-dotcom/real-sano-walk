@@ -1,0 +1,97 @@
+{
+  "generatedAt": "2026-12-31T06:38:05.658Z",
+  "requestedMode": "stops",
+  "modesUsed": [
+    "stops"
+  ],
+  "baseUrl": "http://127.0.0.1:43833/",
+  "viewport": {
+    "width": 800,
+    "height": 450
+  },
+  "fps": 4,
+  "crf": 32,
+  "maxVideoBytes": 20971520,
+  "corridorsRequested": [
+    "12_taisho_shiroyama"
+  ],
+  "toolchain": {
+    "node": "v22.23.5",
+    "chrome": "/opt/ms-playwright/chromium-1255/chrome-linux64/chrome",
+    "chromeVersion": "Google Chrome for Testing 159.0.8154.6",
+    "ffmpeg": "/opt/ms-playwright/ffmpeg-1013/ffmpeg-linux",
+    "ffmpegVersion": "ffmpeg version n7.0.1-playwright-build-1013 Copyright (c) 2000-2024 the FFmpeg developers",
+    "jimpVersion": "2.4.0"
+  },
+  "videos": [
+    {
+      "corridor": "12_taisho_shiroyama",
+      "routeAlias": "taisho",
+      "path": "scripts/playtest/patrol_videos/corridor_12_taisho_shiroyama.webm",
+      "bytes": 90502,
+      "mb": 0.086,
+      "overSizeLimit": false,
+      "frameCount": 4,
+      "stopsCaptured": 4,
+      "durationSec": 1,
+      "url": "http://127.0.0.1:43833/"
+    }
+  ],
+  "comparisons": [
+    {
+      "stopId": "c12_01_taisho_dori_east",
+      "corridor": "12_taisho_shiroyama",
+      "path": "scripts/playtest/patrol_comparisons/c12_01_taisho_dori_east.jpg",
+      "photoRef": "scripts/.cache/townphoto/t05603.jpg",
+      "bytes": 158533,
+      "x": 82,
+      "z": 24.4,
+      "yaw": 1.6089,
+      "pitch": 0.05,
+      "targetBIds": [
+        532
+      ]
+    },
+    {
+      "stopId": "c12_02_taisho_kogure_kairin_west",
+      "corridor": "12_taisho_shiroyama",
+      "path": "scripts/playtest/patrol_comparisons/c12_02_taisho_kogure_kairin_west.jpg",
+      "photoRef": "scripts/.cache/townphoto/t05602.jpg",
+      "bytes": 149882,
+      "x": 78,
+      "z": 24.5,
+      "yaw": -1.15,
+      "pitch": 0.06,
+      "targetBIds": [
+        1009
+      ]
+    },
+    {
+      "stopId": "c12_03_nijo_dori_east",
+      "corridor": "12_taisho_shiroyama",
+      "path": "scripts/playtest/patrol_comparisons/c12_03_nijo_dori_east.jpg",
+      "photoRef": "scripts/.cache/townphoto/t05613.jpg",
+      "bytes": 166454,
+      "x": 78,
+      "z": 57.1,
+      "yaw": 1.5287,
+      "pitch": 0.05,
+      "targetBIds": []
+    },
+    {
+      "stopId": "c12_04_shiroyama_park_entrance",
+      "corridor": "12_taisho_shiroyama",
+      "path": "scripts/playtest/patrol_comparisons/c12_04_shiroyama_park_entrance.jpg",
+      "photoRef": "scripts/.cache/wikimedia/Sano_Shiroyama_Park.JPG",
+      "bytes": 238990,
+      "x": -1.5,
+      "z": -270,
+      "yaw": -2.8208,
+      "pitch": 0.06,
+      "targetBIds": []
+    }
+  ],
+  "consoleErrors": [],
+  "warnings": [],
+  "elapsedSec": 66.94
+}

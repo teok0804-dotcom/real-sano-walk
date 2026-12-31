@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { FastChunkLoader, cityEvents, cityTelemetry } from '../engine/fastChunkLoader.js';
 
 const STYLE_ID = {
   residential: 0,
@@ -220,6 +221,18 @@ export class CityChunkManager {
     this.customColliders = []; // Landmark AABB/circle colliders
     this.externalHeroIds = new Set();
     this.externalHeroKeepColliderIds = new Set();
+    this.externalHeroSuppressedIds = new Set();
+
+    // FastChunkLoader (fflate + mitt + nanostores + shared-atlas-safe disposal)
+    this.events = cityEvents;
+    this.telemetry = cityTelemetry;
+    this.chunkLoader = new FastChunkLoader({
+      events: this.events,
+      telemetry: this.telemetry,
+    });
+    if (this.materials) {
+      this.chunkLoader.registerSharedResources(this.materials);
+    }
 
     // Real Sano City Promotion POIs & Dynamic 2048x2048 Storefront Sign Atlas
     this.activePois = [];
@@ -244,7 +257,10 @@ export class CityChunkManager {
   /**
    * Registers building IDs that are replaced by custom corridor/hero modules.
    * Skips generic chunk building geometry AND chunk storefront/POI signage for those IDs.
-   * When keepFootprintCollider=true (default), keeps the exact polygon collider in outColliders.
+   * Accumulates across multiple calls (never overwrites previous registrations).
+   * When keepFootprintCollider=true (default), keeps the exact polygon collider in outColliders
+   * unless the ID was suppressed with keepFootprintCollider=false (sticky suppression removes
+   * both mesh AND footprint collider).
    */
   registerCustomHeroIds(ids, { keepFootprintCollider = true } = {}) {
     if (!ids) return;
@@ -256,12 +272,18 @@ export class CityChunkManager {
         changed = true;
       }
       if (keepFootprintCollider) {
-        if (!this.externalHeroKeepColliderIds.has(rawId)) {
+        if (!this.externalHeroSuppressedIds.has(rawId) && !this.externalHeroKeepColliderIds.has(rawId)) {
           this.externalHeroKeepColliderIds.add(rawId);
           changed = true;
         }
-      } else if (this.externalHeroKeepColliderIds.delete(rawId)) {
-        changed = true;
+      } else {
+        if (!this.externalHeroSuppressedIds.has(rawId)) {
+          this.externalHeroSuppressedIds.add(rawId);
+          changed = true;
+        }
+        if (this.externalHeroKeepColliderIds.delete(rawId)) {
+          changed = true;
+        }
       }
     }
     if (changed && this.loadedChunks.size > 0) {
@@ -310,6 +332,7 @@ export class CityChunkManager {
           if (this.poiAtlas) this.poiAtlas.dispose();
           if (this.materials && typeof this.materials.createPoiSignAtlas === 'function') {
             this.poiAtlas = this.materials.createPoiSignAtlas(this.activePois);
+            if (this.poiAtlas) this.chunkLoader?.registerSharedResources?.(this.poiAtlas);
           }
 
           // Rebuild any chunks that were already instantiated before POI atlas arrived
@@ -495,9 +518,12 @@ export class CityChunkManager {
 
   async _ensureCoreBundle() {
     if (!this._coreLoadedPromise) {
-      this._coreLoadedPromise = fetch('data/chunks_core.json')
-        .then((r) => r.json())
+      this._coreLoadedPromise = this.chunkLoader
+        .loadBundle('core', 'data/chunks_core.json')
+        .then((res) => res?.data)
+        .catch(() => fetch('data/chunks_core.json').then((r) => r.json()))
         .then((obj) => {
+          if (!obj || typeof obj !== 'object') return;
           for (const [k, v] of Object.entries(obj)) {
             this.chunkDataStore.set(k, v);
           }
@@ -508,9 +534,12 @@ export class CityChunkManager {
 
   async _ensureRestBundle() {
     if (!this._restLoadedPromise) {
-      this._restLoadedPromise = fetch('data/chunks_rest.json')
-        .then((r) => r.json())
+      this._restLoadedPromise = this.chunkLoader
+        .loadBundle('rest', 'data/chunks_rest.json', { priority: 'low' })
+        .then((res) => res?.data)
+        .catch(() => fetch('data/chunks_rest.json').then((r) => r.json()))
         .then((obj) => {
+          if (!obj || typeof obj !== 'object') return;
           for (const [k, v] of Object.entries(obj)) {
             this.chunkDataStore.set(k, v);
           }
@@ -658,6 +687,8 @@ export class CityChunkManager {
     }
     this.rootGroup.add(built.group);
     this.loadedChunks.set(key, built);
+    this.telemetry?.registerLoadedChunk?.(key);
+    this.telemetry?.setQueuedChunkCount?.(this._streamingQueue.length);
     if (this.onChunkLoaded) this.onChunkLoaded(key, data);
   }
 
@@ -666,11 +697,42 @@ export class CityChunkManager {
     for (const col of entry.colliders) {
       this._unregisterCollider(col);
     }
-    entry.group.traverse((obj) => {
-      if (obj.geometry) obj.geometry.dispose();
-    });
-    this.rootGroup.remove(entry.group);
+    try {
+      if (this.chunkLoader) {
+        this.chunkLoader.unloadChunk(key, entry.group, {
+          disposeGeometries: true,
+          disposeMaterials: false,
+          disposeTextures: false,
+          disposeBvh: true,
+          detachFromParent: true,
+        });
+      } else {
+        entry.group.traverse((obj) => {
+          if (obj.geometry) obj.geometry.dispose();
+        });
+        this.rootGroup.remove(entry.group);
+      }
+    } catch {
+      entry.group.traverse((obj) => {
+        if (obj.geometry) obj.geometry.dispose();
+      });
+      this.rootGroup.remove(entry.group);
+    }
     this.loadedChunks.delete(key);
+  }
+
+  dispose() {
+    for (const [key, entry] of Array.from(this.loadedChunks.entries())) {
+      this._unloadChunk(key, entry);
+    }
+    if (this.poiAtlas) {
+      this.poiAtlas.dispose();
+      this.poiAtlas = null;
+    }
+    this.chunkLoader?.dispose?.();
+    if (this.rootGroup?.parent) {
+      this.rootGroup.parent.remove(this.rootGroup);
+    }
   }
 
   _buildChunkMeshes(key, data) {
@@ -997,8 +1059,10 @@ export class CityChunkManager {
       const absArea = Math.abs(signedArea) * 0.5;
 
       const isExternalHero = this.externalHeroIds.has(b.id);
+      const isSuppressedHero = this.externalHeroSuppressedIds.has(b.id);
       const isCustomHero = Boolean(b.hero) || isExternalHero;
-      const keepCollider = !b.hero && (!isExternalHero || this.externalHeroKeepColliderIds.has(b.id));
+      const keepCollider =
+        !b.hero && !isSuppressedHero && (!isExternalHero || this.externalHeroKeepColliderIds.has(b.id));
 
       if (keepCollider) {
         outColliders.push({

@@ -1,0 +1,297 @@
+{
+  "auditor": "w04-audit-c05-06",
+  "areas": [
+    "05_aisatsu_mikazuki",
+    "06_yorozucho_tono"
+  ],
+  "photos_reviewed": {
+    "corridor_05": "t05901.jpg - t05916.jpg (16 photos)",
+    "corridor_06": "t051001.jpg - t051015.jpg (15 photos)"
+  },
+  "data_sources": [
+    "src/world/corridorYorozuTono.js",
+    "public/data/chunks_core.json",
+    "public/data/sano_pois.json"
+  ],
+  "summary": {
+    "total_hero_buildings_audited": 30,
+    "match_ok": 29,
+    "suppressed_ok": 1,
+    "critical_issues": 0,
+    "minor_notes": 4
+  },
+  "key_verifications": {
+    "gion_gateway_pillars": {
+      "status": "OK",
+      "code": {
+        "px": [-173.6, -166.2],
+        "pz": 294.5,
+        "centerX": -169.9,
+        "clearOpeningM": 7.4,
+        "northCurbZ": 296.7
+      },
+      "photos": ["t051001.jpg", "t051002.jpg"],
+      "finding": "濃グレー石柱＋上部メッシュ照明笠の位置・開口幅(7.4m)がリオネットセンター佐野(2469)東側〜群馬銀行(67)西側のギオン小路入口と一致。"
+    },
+    "mikazuki_opening_491_843": {
+      "status": "OK",
+      "code": {
+        "491_maxX": -188.6,
+        "843_minX": -183.8,
+        "clear_gap_m": 4.8,
+        "602_maxX": -188.0,
+        "5054_minX": -183.8,
+        "south_gap_m": 4.2
+      },
+      "photos": ["t05906.jpg", "t05907.jpg", "t05908.jpg"],
+      "finding": "三日月通り北口は車1台強(約4.5〜5m)の開口で、491×843間4.8m・602×5054間4.2mは実写パースと高精度に一致。"
+    },
+    "chunks_core_coverage_note": {
+      "status": "MINOR_NOTE",
+      "missing_from_chunks_core": [3350, 438, 198, 707],
+      "note": "chunks_core.json(1254棟)に3350・438・198・707の4棟は含まれない（南側チャンク範囲と推定）。corridorYorozuTono.js側のHERO座標定義自体は仲町通り実写(t05910-t05914)と整合。"
+    }
+  },
+  "buildings": [
+    {
+      "id": 2469,
+      "name": "リオネットセンター佐野 補聴器",
+      "subgroup": "yorozucho_tono",
+      "photos": ["t051001.jpg", "t051002.jpg"],
+      "status": "OK",
+      "detail": "南面の青地『リオネットセンター佐野』・赤地『補聴器』袖看板、東面2Fバルコニー＋BSアンテナ、南西建植看板(RIONET_BLADE_SIGN: -182.2, 291.5, h=5.8)が実写と一致。"
+    },
+    {
+      "id": 409,
+      "name": "佐野東石美術館（東京石灰工業株式会社）",
+      "subgroup": "yorozucho_tono",
+      "photos": ["t051006.jpg", "t051007.jpg"],
+      "status": "OK",
+      "detail": "正面時計・丸に東石ロゴ・東京石灰工業株式会社表記、東壁クランプ(x=-244.5)による殿町通り歩道クリアランス良好。"
+    },
+    {
+      "id": 462,
+      "name": "4Fオレンジ帯ビル（東石美術館東向かい）",
+      "subgroup": "yorozucho_tono",
+      "photos": ["t051001.jpg", "t051006.jpg", "t051012.jpg"],
+      "status": "OK",
+      "detail": "南西角の曲面R、サーモン色柱、リボン窓、4層オレンジ帯スパンドレル、東/南東面の空調ルーバーが実写と一致。"
+    },
+    {
+      "id": 1949,
+      "name": "至誠堂書店",
+      "subgroup": "yorozucho_tono",
+      "photos": ["t051008.jpg", "t051009.jpg"],
+      "status": "OK",
+      "detail": "殿町通り東側(西向き)、sano_pois.json座標(-223.7, 270.86)とも整合。"
+    },
+    {
+      "id": 3446,
+      "name": "殿町通り東側 クリーム・水色看板建築（フジヤ付近）",
+      "subgroup": "yorozucho_tono",
+      "photos": ["t051008.jpg", "t051010.jpg"],
+      "status": "OK",
+      "detail": "クリーム×水色の2F/3F看板建築ディテールが実写と一致。"
+    },
+    {
+      "id": 671,
+      "name": "殿町通り東側 金子（3Fレンガタイル看板建築）",
+      "subgroup": "yorozucho_tono",
+      "photos": ["t051008.jpg", "t051010.jpg"],
+      "status": "OK",
+      "detail": "3F茶レンガタイル、1Fシャッター上『金子』文字、2F窓下手すり・BSアンテナが一致。"
+    },
+    {
+      "id": 799,
+      "name": "山口果実店",
+      "subgroup": "yorozucho_tono",
+      "photos": ["t051006.jpg", "t051012.jpg", "t051013.jpg"],
+      "status": "OK",
+      "detail": "水色×クリームのストライプ切妻、光沢赤の立体リンゴ、北西角針葉樹プランターが一致。"
+    },
+    {
+      "id": 494,
+      "name": "BEAUTY SALON / COSMETICS",
+      "subgroup": "yorozucho_tono",
+      "photos": ["t051013.jpg"],
+      "status": "OK",
+      "detail": "山口果実店東隣の白壁看板建築、2F赤文字帯が一致。"
+    },
+    {
+      "id": 511,
+      "name": "例幣使街道南側 古町家（ブルーシート補修）",
+      "subgroup": "yorozucho_tono",
+      "photos": ["t051006.jpg", "t051013.jpg"],
+      "status": "OK",
+      "detail": "ブルーシート補修付きの古町家。494と1691の双方とクリアランス確保(0.20m/0.23m)。"
+    },
+    {
+      "id": 1691,
+      "name": "サントリーレッド 看板建築町家",
+      "subgroup": "yorozucho_tono",
+      "photos": ["t051001.jpg"],
+      "status": "OK",
+      "detail": "縦リブファサード＋『サントリーレッド』看板。511(0.23m)および598(0.235m)と干渉なし。"
+    },
+    {
+      "id": 598,
+      "name": "不二せんべい（東側）＋ 魚良（西側）",
+      "subgroup": "yorozucho_tono",
+      "photos": ["t051001.jpg"],
+      "status": "OK",
+      "detail": "東側・不二せんべい(白モルタル)＋西側・魚良(黒地白文字看板)の2連構成が実写と一致。東端x=-196.705で491(-196.6)との隙間0.105m。"
+    },
+    {
+      "id": 4338,
+      "name": "正一位 地久稲荷神社",
+      "subgroup": "yorozucho_tono",
+      "photos": ["t051003.jpg", "t051005.jpg"],
+      "status": "OK",
+      "detail": "石鳥居の神額『正一位 地久稲荷神社』、左右の境内樹、砂利境内が一致。"
+    },
+    {
+      "id": 4102,
+      "name": "味菜亭（JISATEI）",
+      "subgroup": "yorozucho_tono",
+      "photos": ["t051003.jpg", "t051004.jpg"],
+      "status": "OK",
+      "detail": "緑2F・クリーム1F、東面の切妻フレーム『JISATEI 味菜亭』看板、南西角『止まれ』標識が一致。"
+    },
+    {
+      "id": 67,
+      "name": "群馬銀行 佐野支店（田沼支店同居）",
+      "subgroup": "aisatsu_east",
+      "photos": ["t05901.jpg", "t05902.jpg", "t051002.jpg"],
+      "status": "OK",
+      "detail": "ロージートープ柱、クリーム色パラペット、東壁ミディアムグレー、緑縦型GB看板、西側階段・ボラード・駐輪ラックが一致。"
+    },
+    {
+      "id": 2030,
+      "name": "印鑑・ハンコ店舗（群馬銀行東隣）",
+      "subgroup": "aisatsu_east",
+      "photos": ["t05902.jpg", "t05903.jpg", "t05905.jpg"],
+      "status": "OK",
+      "detail": "『ハンコ』袖看板・のぼりが一致。"
+    },
+    {
+      "id": 3635,
+      "name": "クリーニング & 洋服のリフォーム",
+      "subgroup": "aisatsu_east",
+      "photos": ["t05901.jpg", "t05903.jpg"],
+      "status": "OK",
+      "detail": "ピンク帯のクリーニング看板・2Fバルコニー角が一致。"
+    },
+    {
+      "id": 1645,
+      "name": "進学塾QUALIER 佐野校",
+      "subgroup": "aisatsu_east",
+      "photos": ["t05903.jpg", "t05905.jpg"],
+      "status": "OK",
+      "detail": "茶系外壁・青い縦型『QUALIER』袖看板、sano_pois.json(-113.47, 292.28)と整合。"
+    },
+    {
+      "id": 514,
+      "name": "石井眼科医院",
+      "subgroup": "aisatsu_east",
+      "photos": ["t05905.jpg"],
+      "status": "OK",
+      "detail": "2Fクリーム白壁・寄棟瓦屋根・緑建植看板(ISHII_CURB_PYLON: -103.5, 295.0, h=5.4)が一致。"
+    },
+    {
+      "id": 106,
+      "name": "スーパーオバナ",
+      "subgroup": "aisatsu_east",
+      "photos": ["t05905.jpg"],
+      "status": "MINOR_NOTE",
+      "detail": "t05905.jpgでは石井眼科(514)の奥(東側)に遠景で視認可能。近接写真がないため、東側駐車場端の建植看板・赤自販機の細部ディテールは実写未撮影(設計コード上は整合)。"
+    },
+    {
+      "id": 899,
+      "name": "小島プロパンガス(株)",
+      "subgroup": "aisatsu_east",
+      "photos": ["t05903.jpg", "t05905.jpg"],
+      "status": "OK",
+      "detail": "白い看板建築ファサードと『小島プロパンガス(株)』表記が一致。"
+    },
+    {
+      "id": 491,
+      "name": "ナカダのパン 本店",
+      "subgroup": "mikazuki_nakacho",
+      "photos": ["t05901.jpg", "t05906.jpg", "t05907.jpg", "t05908.jpg"],
+      "status": "OK",
+      "detail": "1Fクリーム角・K文字ショーケース大窓・2F茶レンガ壁＋窓・『桜あんぱん』のぼり・赤自販機が一致。sano_pois.json(-191.68, 334.33)と整合。"
+    },
+    {
+      "id": 843,
+      "name": "山田屋酒店",
+      "subgroup": "mikazuki_nakacho",
+      "photos": ["t05906.jpg", "t05907.jpg", "t05908.jpg"],
+      "status": "OK",
+      "detail": "グレー壁2F＋手すり、北角の黒地『塩』看板、清酒松竹梅/山田屋酒店の縦看板、北東切妻ウイングが一致。"
+    },
+    {
+      "id": 5054,
+      "name": "大橋商事（贈答品・物産・一般食品）",
+      "subgroup": "mikazuki_nakacho",
+      "photos": ["t05906.jpg", "t05907.jpg", "t05908.jpg"],
+      "status": "OK",
+      "detail": "山田屋酒店(843)南隣の縦看板『大橋商事』が三日月通り沿いで明瞭に視認可能。"
+    },
+    {
+      "id": 602,
+      "name": "ヤシカア（男子服・婦人服）",
+      "subgroup": "mikazuki_nakacho",
+      "photos": ["t05908.jpg"],
+      "status": "OK",
+      "detail": "濃茶レンガのフラットパラペット、独立した白看板『男子服』『婦人服』2枚、シャッター構成が一致。"
+    },
+    {
+      "id": 5104,
+      "name": "ヤシカア裏 小屋（抑止）",
+      "subgroup": "mikazuki_nakacho",
+      "photos": ["t05908.jpg"],
+      "status": "SUPPRESSED_OK",
+      "detail": "ヤシカア(602)移設に伴い適切に抑止済み。"
+    },
+    {
+      "id": 1839,
+      "name": "中田のパン工場",
+      "subgroup": "mikazuki_nakacho",
+      "photos": ["t05909.jpg", "t05910.jpg"],
+      "status": "OK",
+      "detail": "青トタン壁＋白地『中田のパン 工場』看板が一致。"
+    },
+    {
+      "id": 3350,
+      "name": "らんか寿司（藍花）",
+      "subgroup": "mikazuki_nakacho",
+      "photos": ["t05910.jpg", "t05911.jpg"],
+      "status": "OK",
+      "detail": "白壁2F・1F木格子・『藍花』文字・『KIRIN らんか寿司』置き看板。旧角地はカトウ薬局専用カーポート＋古町家としてt05911.jpgと一致。"
+    },
+    {
+      "id": 438,
+      "name": "カトウ薬局",
+      "subgroup": "mikazuki_nakacho",
+      "photos": ["t05911.jpg", "t05912.jpg", "t05913.jpg"],
+      "status": "OK",
+      "detail": "3F白壁角ビル、ティール色オーニング2連、壁面文字『カトウ薬局』、黄『健康の森』吊り看板、AEDステッカー、DyDo自販機、南側緑縦型袖看板が一致。"
+    },
+    {
+      "id": 198,
+      "name": "医療法人 ヤマト医院",
+      "subgroup": "mikazuki_nakacho",
+      "photos": ["t05913.jpg", "t05914.jpg"],
+      "status": "OK",
+      "detail": "3FグレーRC造、1F前P案内板、壁面青地縦看板『内科・外科 ヤマト医院』が一致。"
+    },
+    {
+      "id": 707,
+      "name": "東和銀行 佐野支店",
+      "subgroup": "mikazuki_nakacho",
+      "photos": ["t05914.jpg"],
+      "status": "MINOR_NOTE",
+      "detail": "仲町通り沿いのロイヤルブルー縦型建植看板(TOWA_CURB_PYLON: -238.0, 428.5, h=9.8)がt05914.jpgで明瞭に一致。建物本体(707)はsano_pois.json(-244.87, 449.96)と整合するが、写真では建植看板のみの遠景確認。"
+    }
+  ]
+}

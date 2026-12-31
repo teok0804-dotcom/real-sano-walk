@@ -1,0 +1,138 @@
+{
+  "auditor": "w07-audit-c11-12",
+  "areas": [
+    "11_tenmyo (天明町・中橋・天明大橋)",
+    "12_taisho_shiroyama (大正通り・二条通り・相生町・城山公園)"
+  ],
+  "sources_checked": [
+    "src/world/corridorSouthAndTaisho.js",
+    "src/world/landmarks.js (_buildShiroyamaPark)"
+  ],
+  "photos_sampled": [
+    "scripts/.cache/townphoto/t05401.jpg",
+    "scripts/.cache/townphoto/t05403.jpg",
+    "scripts/.cache/townphoto/t05406.jpg",
+    "scripts/.cache/townphoto/t05410.jpg",
+    "scripts/.cache/townphoto/t05414.jpg",
+    "scripts/.cache/townphoto/t05418.jpg",
+    "scripts/.cache/townphoto/t05601.jpg",
+    "scripts/.cache/townphoto/t05604.jpg",
+    "scripts/.cache/townphoto/t05607.jpg",
+    "scripts/.cache/townphoto/t05611.jpg",
+    "scripts/.cache/townphoto/t05614.jpg",
+    "scripts/.cache/townphoto/t05101.jpg",
+    "scripts/.cache/townphoto/t05105.jpg",
+    "scripts/.cache/townphoto/t05110.jpg",
+    "scripts/.cache/townphoto/t05116.jpg"
+  ],
+  "findings": [
+    {
+      "id": "higiri_jizoson",
+      "area": "11_tenmyo",
+      "name": "日限地蔵尊（涅槃寺東側・西側歩道沿い）",
+      "photo_ref": "t05410.jpg",
+      "status": "PASS",
+      "detail": "西側歩道沿い・東向き(+X, yaw=PI/2, cx=-746.0, cz=482.5, side='WEST')で実写(t05410.jpg)と完全一致。切妻正面に木製扁額「日限地蔵尊」、瓦葺き下屋庇、白漆喰塀沿いの赤のぼり列、右側シャッター配置も整合。旧誤割当の東側住宅(id=3348)は一般2F住宅へ解除済み。"
+    },
+    {
+      "id": 244,
+      "area": "11_tenmyo",
+      "name": "天明山 根本院 涅槃寺",
+      "photo_ref": "t05403.jpg",
+      "status": "PASS",
+      "detail": "南向き(yaw=0, cx=-754.85, cz=484.87)。黒瓦大屋根、白壁＋瓦笠木塀、石門柱、角の白ガレージ(id=4325)がt05401.jpg / t05403.jpgと一致。"
+    },
+    {
+      "id": 1172,
+      "area": "11_tenmyo",
+      "name": "青竹手打ち佐野ラーメンの店 ラー (Ra) + 3Dさのまる像",
+      "photo_ref": "t05410.jpg",
+      "status": "PASS",
+      "detail": "西側・東向き(yaw=PI/2, cx=-756.5, cz=454.2, levels=1, hasSanomaru=true)。ポリカーボネート庇(id=4704)は1172に吸収済み。"
+    },
+    {
+      "id": 1835,
+      "area": "11_tenmyo",
+      "name": "十三屋（菓道一筋百余年）",
+      "photo_ref": "t05414.jpg",
+      "status": "PASS",
+      "detail": "cx=-745.11, cz=385.05, levels=2, facing='SOUTH_AND_EAST'。天明町通り沿いの配置・階数が整合。"
+    },
+    {
+      "id": "nakahashi / tenmei_ohashi",
+      "area": "11_tenmyo",
+      "name": "中橋・天明大橋",
+      "photo_ref": "t05406.jpg, t05418.jpg",
+      "status": "PASS",
+      "detail": "天明大橋(x1=-796.65, z1=512.7 -> x2=-847.53, z2=524.45, width=11.4, hasKoiMural=true)の黒欄干・中央鯉レリーフと、中橋(x1=-786.55, z1=394.83 -> x2=-838.03, z2=392.79, hasBlueTrussSouth=true)の南側青トラス・桁橋構造が実写と一致。"
+    },
+    {
+      "id": 722,
+      "area": "11_tenmyo",
+      "name": "株式会社第二須藤",
+      "photo_ref": "t05414.jpg",
+      "status": "PASS",
+      "detail": "北側・南向き(cx=-712.72, cz=380.82, levels=3)。実写t05414.jpg左手の淡青色3F鉄骨倉庫＋車庫開口と一致。"
+    },
+    {
+      "id": 1456,
+      "area": "11_tenmyo",
+      "name": "おみやげとお食事処 手打ち さのラーメン",
+      "photo_ref": "t05401.jpg",
+      "status": "PASS",
+      "detail": "天明町交差点南東角(cx=-727.48, cz=523.7, facing='NORTH_AND_WEST')。実写t05401.jpg左手の赤茶色看板と一致。"
+    },
+    {
+      "id": 422,
+      "area": "12_taisho_shiroyama",
+      "name": "さしみ定食 小暮食堂（＋こぐれ鮮魚店）",
+      "photo_ref": "t05601.jpg, t05611.jpg",
+      "status": "PASS",
+      "detail": "1738から移設済み(cx=82.74, cz=34.02, yaw=-PI/2, facing='WEST_AND_NORTH')。駅前交差点から見える白グレー2F壁面＋青文字看板「さしみ定食 小暮食堂」＋自販機、路地側紺暖簾「お食事」が実写と一致。"
+    },
+    {
+      "id": 1738,
+      "area": "12_taisho_shiroyama",
+      "name": "ゆう美容室",
+      "photo_ref": "t05604.jpg",
+      "status": "PASS",
+      "detail": "cx=94.05, cz=33.38, yaw=PI, facing='NORTH'。実写t05604.jpgの青スペイン瓦二段庇・1Fアーチ窓・白漆喰壁と一致。"
+    },
+    {
+      "id": 532,
+      "area": "12_taisho_shiroyama",
+      "name": "安西食料品店 ＋ 珈琲専門店 ラ・ネージュ",
+      "photo_ref": "t05604.jpg",
+      "status": "PASS",
+      "detail": "南側・北向き(-Z, yaw=PI, cx=112.0, cz=33.43, levels=2)。t05604.jpg奥の「食料品店」看板位置と一致。"
+    },
+    {
+      "id": 2965,
+      "area": "12_taisho_shiroyama",
+      "name": "CREPE・DRINK ブローニュの森",
+      "photo_ref": "t05607.jpg",
+      "status": "PASS",
+      "detail": "cx=170.5, cz=29.51, yaw=PI, facing='NORTH', levels=1。矢沢本店(863)と中塚仏具店(620)の間の配置・白い傾斜キャノピー平屋がt05607.jpgと一致。"
+    },
+    {
+      "id": 9001,
+      "area": "12_taisho_shiroyama",
+      "name": "天然温泉 秀郷の湯 スーパーホテル佐野藤岡",
+      "photo_ref": "N/A (synthetic tower)",
+      "status": "PASS",
+      "detail": "旧誤割当のid=2900は相生町2F町家として復元済み。id=9001は新規7F合成タワー(cx=347.0, cz=354.5, w=13.0, d=43.0, h=23.0, levels=7, yaw=PI, facing='NORTH')として独立配置されていることを確認。"
+    },
+    {
+      "id": "ShiroyamaParkLandmarks",
+      "area": "12_taisho_shiroyama",
+      "name": "城山公園（万葉の里・城山記念館 / 堀切・木橋 / 佐野城跡碑）",
+      "photo_ref": "landmarks.js (_buildShiroyamaPark)",
+      "status": "PASS",
+      "detail": "src/world/landmarks.js L6477以降のShiroyamaParkLandmarksにて、万葉の里・城山記念館(b.id=53, 西向き-X車寄せ)、本丸・二の丸間の堀切・木橋(9.78, -269.86)、史跡 佐野城跡 城山公園碑(4.5, -281)を確認。t05101〜t05116は佐野市駅・川村園(757)周辺の実写であることを確認（川村園はCorridor 10に配置済み）。"
+    }
+  ],
+  "notes": [
+    "重大な誤配置・向き違反・ID重複は検出されず。",
+    "t05101.jpg〜t05116.jpgは主に佐野市駅〜大祝町(川村園・奥澤)エリアの実写で、城山公園本丸・記念館の直接写真は別フォルダのShiroyama参考画像に依存。"
+  ]
+}

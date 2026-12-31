@@ -1,0 +1,95 @@
+{
+  "director": "dir-qa-audit",
+  "role": "独立品質監査・実写271枚比較部長",
+  "status": "ALL_GREEN",
+  "signed_off_at": "2026-12-31T06:40:00Z",
+  "summary_ja": "全12エリア・全7ワールドモジュール・全20テストスイート（180/180 PASS）・GIS空間監査（エラー0件）・全271枚実写照合マトリクス（FAIL 0件）・自動周回ボット動画12本＆1:1実写比較画像49枚の全監査ゲートを通過しました。",
+  "automated_checks": {
+    "vitest": {
+      "status": "PASS",
+      "files_passed": 20,
+      "files_total": 20,
+      "tests_passed": 180,
+      "tests_total": 180,
+      "full_city_cross_audit": "25/25 PASS"
+    },
+    "geospatial_audit": {
+      "command": "node scripts/geo/sano_spatial_engine.mjs --audit",
+      "status": "PASS",
+      "total_error_count": 0,
+      "invalid_pts": 0,
+      "invalid_front_edge": 0,
+      "hero_or_poi_overlapping_pairs": 0,
+      "total_buildings": 6483,
+      "total_roads": 1142,
+      "total_pois": 123
+    },
+    "vite_build": {
+      "status": "PASS",
+      "modules_transformed": 138,
+      "dist_files": 32,
+      "dist_gzip_mb": 2.16,
+      "broken_links": 0
+    },
+    "gh_pages_and_oss_license": {
+      "status": "PASS",
+      "audit_file": "scripts/audit/release_readiness_audit.json",
+      "direct_dependencies_verified": 36,
+      "non_permissive_or_paid_apis": 0
+    }
+  },
+  "module_budgets": {
+    "stationPlaza.js": { "drawCalls": 21, "limit": 25, "flipped": 0, "castShadowCullM": 42, "heroIds": 8 },
+    "corridorEkimae.js": { "drawCalls": 11, "limit": 25, "flipped": 0, "castShadowCullM": 55, "heroIds": 47 },
+    "corridorHoncho.js": { "drawCalls": 12, "limit": 25, "flipped": 0, "castShadowCullM": 55, "heroIds": 23 },
+    "corridorYorozuTono.js": { "drawCalls": 15, "limit": 25, "flipped": 0, "castShadowCullM": 55, "heroIds": 30 },
+    "corridorReiheishi.js": { "drawCalls": 10, "limit": 25, "flipped": 0, "castShadowCullM": 55, "heroIds": 27 },
+    "corridorSouthAndTaisho.js": { "drawCalls": 20, "limit": 25, "flipped": 0, "castShadowCullM": 55, "heroIds": 45 },
+    "landmarks.js": { "drawCalls": 68, "limit": 75, "daishiDrawCalls": 26, "flipped": 0, "daishiCastShadowMaxRadM": 32.8 },
+    "cross_module_duplicate_hero_ids": 0,
+    "ghost_buildings_suppressed": [3305, 3929, 4074, 6131, 6234, 4704, 4213, 4628]
+  },
+  "photo_and_patrol_audit": {
+    "photo_matrix_file": "scripts/playtest/photo_vs_3d_audit_matrix.json",
+    "total_photos_indexed": 271,
+    "photo_fail_count": 0,
+    "deep_photo_checks": [
+      "scripts/audit/deep_photo_check_01_02.json",
+      "scripts/audit/deep_photo_check_03_04.json",
+      "scripts/audit/deep_photo_check_05_06.json",
+      "scripts/audit/deep_photo_check_07_08.json",
+      "scripts/audit/deep_photo_check_09_10.json",
+      "scripts/audit/deep_photo_check_11_12.json"
+    ],
+    "deep_photo_critical_defects": 0,
+    "patrol_videos_dir": "scripts/playtest/patrol_videos/",
+    "patrol_videos_count": 12,
+    "patrol_videos_max_kb": 141,
+    "patrol_comparisons_dir": "scripts/playtest/patrol_comparisons/",
+    "patrol_comparisons_count": 49,
+    "console_errors": 0,
+    "visual_spot_checks_verified": [
+      "scripts/playtest/patrol_comparisons/c01_02_stop_a_rotary_signal_wires.jpg",
+      "scripts/playtest/patrol_comparisons/c07_02_honcho_shinkin_pylon_optimal_west.jpg",
+      "scripts/playtest/patrol_comparisons/c09_01_stop_b_daishi_sanmon_south.jpg",
+      "scripts/playtest/patrol_comparisons/c09_02_stop_b_daishi_hondo_front.jpg"
+    ]
+  },
+  "department_signoffs_verified": [
+    "scripts/audit/dir_north_signoff.json",
+    "scripts/audit/dir_central_signoff.json",
+    "scripts/audit/dir_south_eng_signoff.json"
+  ],
+  "curated_webview_urls": [
+    { "name": "佐野駅南口広場（おしどり噴水・ぱるぽーと）", "url": "http://localhost:5173/?x=-9.2&z=17.5&yaw=2.94&pitch=0.11&mode=first" },
+    { "name": "Stop A（駅ロータリー・信号・上部ワイヤー）", "url": "http://localhost:5173/?x=-8.4&z=34&yaw=3.1416&pitch=0.08&mode=first" },
+    { "name": "本町西向き最適視点（佐野信用金庫青パイロン・細川金物店・渡邊硝子店）", "url": "http://localhost:5173/?x=-385&z=295&yaw=-1.89&pitch=0.07&mode=first" },
+    { "name": "三日月通り開口（ナカダのパン×山田屋酒店）", "url": "http://localhost:5173/?x=-186.4&z=305.5&yaw=0.015&pitch=0.04&mode=first" },
+    { "name": "Stop B（佐野厄除け大師 山門）", "url": "http://localhost:5173/?x=-630.5&z=516.5&yaw=0&pitch=0.09&mode=first" },
+    { "name": "Stop B（佐野厄除け大師 本堂正面）", "url": "http://localhost:5173/?x=-656&z=589.7&yaw=-1.5708&pitch=0.08&mode=first" }
+  ],
+  "minor_non_blocking_notes": [
+    "c11_01_tenmyo_higiri_jizoson_west_side.jpg のカメラ座標 (-739.0, 482.5) は至近距離寄り（建物本体・配置自体は deep_photo_check_11_12.json で PASS 確認済）",
+    "stationPlaza.js・landmarks.js への明示的 dispose() 追加と index チャンク分割は今後の保守改善候補（bundle_and_memory_audit.json）"
+  ]
+}

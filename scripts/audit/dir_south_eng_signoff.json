@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0.0",
+  "director": "dir-south-eng",
+  "department": "南部開発・GISデータ・OSSエンジン統合部（大師通り・大祝町・天明町・大正通り・ランドマーク・GIS再構築・HUD/PWA・自動周回ボット・最終統合）",
+  "status": "SIGNED_OFF_READY_FOR_QA_PATROL",
+  "generated_by": "s-integration-wire",
+  "generated_at": "2026-12-31T05:50:00Z",
+  "source_board_refs": {
+    "corridor_south_taisho": "#210",
+    "hud_pwa_check": "#213",
+    "landmarks_perf_fix": "#230",
+    "oss_world_polish": "#234 / #248",
+    "patrol_tour_bot": "#237",
+    "patrol_bot_recorder": "#250",
+    "gis_rebuild": "#264",
+    "landmarks_batch": "#265",
+    "ekimae_comment_fix": "#272 / #273",
+    "integration_wire_brief": "#266 / #275"
+  },
+  "phase_a_and_b_deliverables": {
+    "corridorSouthAndTaisho": {
+      "path": "src/world/corridorSouthAndTaisho.js",
+      "export": "buildCorridorSouthAndTaisho({ scene, cityManager, terrain })",
+      "heroIdCount": 45,
+      "drawCalls": 20,
+      "drawCallBudget": "< 25",
+      "flipped": 0,
+      "castShadowCullM": "<= 55",
+      "tests": "tests/corridor_south_taisho.test.js (5/5 PASS)"
+    },
+    "landmarks": {
+      "path": "src/world/landmarks.js",
+      "drawCalls": {
+        "before": 89,
+        "after": 68,
+        "budget": "< 75"
+      },
+      "daishiSubgroup": {
+        "drawCallsBefore": 35,
+        "drawCallsAfter": 26,
+        "maxRadM": 32.8,
+        "shadowDistLimitM": "<= 38",
+        "shadowVerts": 13896
+      },
+      "flipped": 0,
+      "tests": "tests/landmarks_perf_fix.test.js (7/7 PASS)"
+    },
+    "gisAndData": {
+      "script": "scripts/build_sano_data.py",
+      "outputs": [
+        "public/data/chunks_core.json",
+        "public/data/chunks_rest.json",
+        "public/data/meta.json",
+        "public/data/minimap.json",
+        "public/data/sano_pois.json",
+        "public/data/terrain.json"
+      ],
+      "sano_spatial_engine_audit": {
+        "totalErrorCountBefore": 21,
+        "totalErrorCountAfter": 0,
+        "poiErrors": 0,
+        "heroOrPoiOverlappingPairsBefore": 7,
+        "heroOrPoiOverlappingPairsAfter": 0,
+        "note": "corridorEkimae.js:26 suppress コメント追記（#272/#273）により totalErrorCount=0 を達成。"
+      }
+    },
+    "patrolTourBot": {
+      "path": "src/engine/patrolTourBot.js",
+      "activation": "?bot=1 存在時のみ有効（通常起動時は patrolBot = null、ゼロ影響）",
+      "routeAliases": [
+        "station",
+        "ekimae_east",
+        "ekimae_west",
+        "ekimae",
+        "cityhall",
+        "aisatsu",
+        "yorozu",
+        "honcho",
+        "oomachi",
+        "daishi",
+        "oiwai",
+        "tenmyo",
+        "taisho",
+        "all"
+      ],
+      "corridors": 12,
+      "stops": 49,
+      "stateGlobal": "window.__sanoPatrolState",
+      "stateSchema": [
+        "route",
+        "stopIndex",
+        "totalStops",
+        "stopId",
+        "corridor",
+        "x",
+        "z",
+        "yaw",
+        "pitch",
+        "nearestPhoto",
+        "targetBIds",
+        "ready",
+        "done",
+        "dwelling",
+        "progress"
+      ],
+      "tests": "tests/patrol_tour_bot.test.js (10/10 PASS)"
+    },
+    "integration": {
+      "filesModified": [
+        "src/main.js",
+        "src/world/cityManager.js",
+        "src/engine/perfAndBvh.js"
+      ],
+      "wiredModules": [
+        "src/world/stationPlaza.js (SanoStationPlaza)",
+        "src/world/landmarks.js (SanoLandmarks)",
+        "src/world/corridorEkimae.js (EkimaeCorridorHeroes)",
+        "src/world/corridorHoncho.js (HonchoCorridorHeroes)",
+        "src/world/corridorYorozuTono.js (YorozuTonoCorridorHeroes)",
+        "src/world/corridorReiheishi.js (ReiheishiCorridorHeroes)",
+        "src/world/corridorSouthAndTaisho.js (buildCorridorSouthAndTaisho)"
+      ],
+      "suppressedGhostIds": [
+        3305, 3929, 4074, 6131, 6234, 752, 1913, 3865, 5191, 6426, 4213, 4628,
+        4704, 4504, 4892, 5558
+      ],
+      "ossIntegrations": [
+        "src/engine/perfAndBvh.js (patchThreeMeshBVH, buildStaticGroupBVH, classifyGPU, createDevTelemetryPanel; detect-gpu named export fix)",
+        "src/engine/fastChunkLoader.js (FastChunkLoader, cityEvents, cityTelemetry, shared resource protection)",
+        "src/world/csmFacadeEnhancer.js (applyMicroWeatheringUniforms with fallback)",
+        "src/audio/audio.js (ProceduralAudioSystem(meta) + audio.updateAmbient)",
+        "src/ui/hud.js (devTelemetry / onTelemetryChange opt-in default OFF)"
+      ],
+      "swiftShaderBreather": "isSoftwareRenderer === true かつ入力アイドル（>=650ms）時、10フレームごとに 160ms setTimeout → requestAnimationFrame を挿入し CDP Page.captureScreenshot タイムアウトを防止。"
+    }
+  },
+  "verification": {
+    "syntaxCheck": {
+      "command": "node --check src/world/cityManager.js && node --check src/main.js",
+      "status": "PASS"
+    },
+    "viteBuild": {
+      "command": "npx vite build",
+      "status": "PASS",
+      "modulesTransformed": 138,
+      "durationSec": 8.52,
+      "assets": {
+        "dist/index.html": "8.38 kB (gzip 2.84 kB)",
+        "dist/assets/index-Cpgy-d9V.css": "11.13 kB (gzip 2.86 kB)",
+        "dist/assets/three-addons-Dy7s8PE0.js": "48.96 kB (gzip 16.16 kB)",
+        "dist/assets/geo-ai-audio-DHsiew-t.js": "183.96 kB (gzip 61.59 kB)",
+        "dist/assets/three-Bn-i4kHr.js": "740.13 kB (gzip 211.24 kB)",
+        "dist/assets/index-CMdX0J1f.js": "959.16 kB (gzip 312.29 kB)"
+      },
+      "warnings": "chunk > 900 kB notice (index-CMdX0J1f.js: 959.16 kB)"
+    },
+    "fullCityCrossAudit": {
+      "command": "npx vitest run tests/full_city_cross_audit.test.js",
+      "status": "PASS",
+      "passed": 25,
+      "total": 25,
+      "durationSec": 5.31
+    },
+    "engineTests": {
+      "command": "npx vitest run tests/patrol_tour_bot.test.js tests/fast_chunk_loader.test.js tests/csm_shader.test.js",
+      "status": "PASS",
+      "passed": 28,
+      "total": 28,
+      "breakdown": {
+        "tests/patrol_tour_bot.test.js": "10/10",
+        "tests/csm_shader.test.js": "7/7",
+        "tests/fast_chunk_loader.test.js": "11/11"
+      }
+    },
+    "biomeCheck": {
+      "src/main.js": "0 errors, 0 warnings",
+      "src/world/cityManager.js": "0 lint errors (17 pre-existing useOptionalChain warnings)"
+    }
+  }
+}

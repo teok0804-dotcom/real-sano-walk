@@ -13,8 +13,10 @@ function makeFallbackCanvas(hexColor) {
   c.width = 4;
   c.height = 4;
   const ctx = c.getContext('2d');
-  ctx.fillStyle = hexColor;
-  ctx.fillRect(0, 0, 4, 4);
+  if (ctx) {
+    ctx.fillStyle = hexColor;
+    ctx.fillRect(0, 0, 4, 4);
+  }
   return c;
 }
 
@@ -28,29 +30,186 @@ const FALLBACK_ROUGH_CANVAS = () => makeFallbackCanvas('#cfcfcf');
 const sharedImageLoader = new THREE.ImageLoader();
 
 /**
- * Creates a repeat-wrapped Texture initialized with a safe neutral fallback
- * so Frame 0 never renders black or invalid normals while the .webp loads.
+ * Shared MapSynth WebP texture pool ensuring each .webp image is fetched and
+ * uploaded as a single THREE.Source across materials, landmarks, corridors,
+ * and props. Variants with distinct UV repeats reuse the exact same Source.
+ * All pooled textures carry `userData.sharedPool = true`, `userData.shared = true`,
+ * and `userData.preserveOnDispose = true` so `disposeObject3DDeep` never destroys them.
  */
-function loadMapSynthTexture(relativeUrl, { srgb = false, fallbackFactory = FALLBACK_DIFF_CANVAS, anisotropy = 4 } = {}) {
-  const tex = new THREE.Texture(fallbackFactory());
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-  tex.anisotropy = anisotropy;
-  tex.needsUpdate = true;
+const _mapSynthBaseCache = new Map();
+const _mapSynthVariantCache = new Map();
+let _mapSynthLoadCallCount = 0;
 
+function normalizeMapSynthFilename(filename) {
+  const raw = String(filename || '')
+    .trim()
+    .replace(/\\/g, '/');
+  const stripped = raw
+    .replace(/^\.\//, '')
+    .replace(/^\/+/, '')
+    .replace(/^textures\/mapsynth\//i, '');
+  return stripped || 'facade_diff.webp';
+}
+
+function selectMapSynthFallback(canonicalName) {
+  const lower = canonicalName.toLowerCase();
+  if (lower.includes('_nor')) return FALLBACK_NORMAL_CANVAS;
+  if (lower.includes('_rough')) return FALLBACK_ROUGH_CANVAS;
+  if (lower.includes('paver')) return FALLBACK_PAVER_CANVAS;
+  if (lower.includes('grass')) return FALLBACK_GRASS_CANVAS;
+  if (lower.includes('bark')) return FALLBACK_BARK_CANVAS;
+  return FALLBACK_DIFF_CANVAS;
+}
+
+function tagSharedPoolTexture(tex, meta = {}) {
+  tex.userData = {
+    ...(tex.userData || {}),
+    sharedPool: true,
+    shared: true,
+    preserveOnDispose: true,
+    ...meta,
+  };
+  return tex;
+}
+
+function sanitizeRepeat(val) {
+  const n = Number(val);
+  return Number.isFinite(n) && n > 0 ? n : 1;
+}
+
+function formatRepeatKey(val) {
+  return String(Number(val.toFixed(4)));
+}
+
+function ensureMapSynthBaseEntry(canonicalName, srgb, fallbackFactory, anisotropy = 4) {
+  const existing = _mapSynthBaseCache.get(canonicalName);
+  if (existing) return existing;
+
+  const safeAniso = Math.min(Math.max(1, Number(anisotropy) || 4), 8);
+  const url = `textures/mapsynth/${canonicalName}`;
+  const chosenFallback = fallbackFactory || selectMapSynthFallback(canonicalName);
+  const baseTex = new THREE.Texture(chosenFallback());
+  baseTex.wrapS = THREE.RepeatWrapping;
+  baseTex.wrapT = THREE.RepeatWrapping;
+  baseTex.repeat.set(1, 1);
+  baseTex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  baseTex.anisotropy = safeAniso;
+  baseTex.name = `mapsynth:${canonicalName}`;
+  tagSharedPoolTexture(baseTex, {
+    mapsynthFile: canonicalName,
+    mapsynthUrl: url,
+    repeatX: 1,
+    repeatY: 1,
+    isColor: Boolean(srgb),
+  });
+  baseTex.needsUpdate = true;
+
+  const entry = {
+    canonicalName,
+    url,
+    texture: baseTex,
+    source: baseTex.source,
+    baseSrgb: Boolean(srgb),
+    anisotropy: safeAniso,
+    loaded: false,
+    failed: false,
+    variants: new Set([baseTex]),
+  };
+  _mapSynthBaseCache.set(canonicalName, entry);
+
+  _mapSynthLoadCallCount += 1;
   sharedImageLoader.load(
-    relativeUrl,
+    url,
     (img) => {
-      tex.image = img;
-      tex.needsUpdate = true;
+      entry.loaded = true;
+      entry.texture.image = img;
+      if (entry.source) {
+        entry.source.data = img;
+        entry.source.needsUpdate = true;
+      }
+      for (const variant of entry.variants) {
+        variant.needsUpdate = true;
+      }
     },
     undefined,
     () => {
+      entry.failed = true;
       // Retain neutral fallback silently if asset fails to load
-    }
+    },
   );
-  return tex;
+
+  return entry;
+}
+
+/**
+ * Returns a pooled MapSynth WebP texture sharing a single underlying image fetch
+ * and `THREE.Source` per canonical filename. Identical `(filename, repeatX, repeatY, isColor)`
+ * calls return the exact same `THREE.Texture` instance.
+ */
+export function getSharedMapSynthTexture(filename, repeatX = 1, repeatY = 1, isColor = true) {
+  const canonicalName = normalizeMapSynthFilename(filename);
+  const rx = sanitizeRepeat(repeatX);
+  const ry = sanitizeRepeat(repeatY);
+  const srgb = Boolean(isColor);
+
+  const entry = ensureMapSynthBaseEntry(canonicalName, srgb, undefined, 4);
+  if (rx === 1 && ry === 1 && srgb === entry.baseSrgb) {
+    return entry.texture;
+  }
+
+  const variantKey = `${canonicalName}|${formatRepeatKey(rx)}|${formatRepeatKey(ry)}|${srgb ? 1 : 0}`;
+  const cached = _mapSynthVariantCache.get(variantKey);
+  if (cached) return cached;
+
+  const variant = entry.texture.clone();
+  variant.source = entry.source;
+  variant.wrapS = THREE.RepeatWrapping;
+  variant.wrapT = THREE.RepeatWrapping;
+  variant.repeat.set(rx, ry);
+  variant.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  variant.anisotropy = entry.anisotropy;
+  variant.name = `mapsynth:${canonicalName}:${formatRepeatKey(rx)}x${formatRepeatKey(ry)}`;
+  tagSharedPoolTexture(variant, {
+    mapsynthFile: canonicalName,
+    mapsynthUrl: entry.url,
+    repeatX: rx,
+    repeatY: ry,
+    isColor: srgb,
+  });
+  variant.needsUpdate = true;
+
+  _mapSynthVariantCache.set(variantKey, variant);
+  entry.variants.add(variant);
+  return variant;
+}
+
+/**
+ * Returns diagnostic counters for the shared MapSynth WebP texture pool.
+ */
+export function getMapSynthPoolStats() {
+  return {
+    baseCount: _mapSynthBaseCache.size,
+    variantCount: _mapSynthVariantCache.size,
+    loadCalls: _mapSynthLoadCallCount,
+    keys: Array.from(_mapSynthBaseCache.keys()),
+    variantKeys: Array.from(_mapSynthVariantCache.keys()),
+  };
+}
+
+/**
+ * Creates a repeat-wrapped Texture backed by the shared MapSynth pool so Frame 0
+ * never renders black or invalid normals while the .webp loads, with zero duplicate loads.
+ */
+function loadMapSynthTexture(
+  relativeUrl,
+  { srgb = false, fallbackFactory = FALLBACK_DIFF_CANVAS, anisotropy = 4 } = {},
+) {
+  const canonicalName = normalizeMapSynthFilename(relativeUrl);
+  const entry = ensureMapSynthBaseEntry(canonicalName, srgb, fallbackFactory, anisotropy);
+  if (Boolean(srgb) === entry.baseSrgb) {
+    return entry.texture;
+  }
+  return getSharedMapSynthTexture(canonicalName, 1, 1, srgb);
 }
 
 function createCrosswalkTexture() {
@@ -60,6 +219,12 @@ function createCrosswalkTexture() {
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    return tex;
+  }
   ctx.clearRect(0, 0, w, h);
 
   // Crisp Japanese crosswalk stripes (横断歩道) with subtle rounded edges & tire wear
@@ -126,6 +291,19 @@ function createTactileTextures() {
   nCanvas.width = size;
   nCanvas.height = size;
   const nCtx = nCanvas.getContext('2d');
+  if (!dCtx || !nCtx) {
+    const diff = new THREE.CanvasTexture(dCanvas);
+    diff.wrapS = THREE.ClampToEdgeWrapping;
+    diff.wrapT = THREE.RepeatWrapping;
+    diff.colorSpace = THREE.SRGBColorSpace;
+    diff.anisotropy = 4;
+    const nor = new THREE.CanvasTexture(nCanvas);
+    nor.wrapS = THREE.ClampToEdgeWrapping;
+    nor.wrapT = THREE.RepeatWrapping;
+    nor.colorSpace = THREE.NoColorSpace;
+    nor.anisotropy = 4;
+    return { diff, nor };
+  }
 
   // Authentic vivid ochre-yellow JIS tactile paving (#ebb814)
   dCtx.fillStyle = '#ebb814';
@@ -210,6 +388,12 @@ function createParkingSignTexture() {
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    return tex;
+  }
 
   // Outer anodized dark metal frame
   ctx.fillStyle = '#1e242b';
@@ -284,6 +468,12 @@ function createShopfrontTexture() {
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    return tex;
+  }
 
   // Warm illuminated Japanese shop interior gradient
   const bg = ctx.createLinearGradient(0, 0, 0, h);
@@ -364,14 +554,14 @@ function createShopfrontTexture() {
 
   // Dark anodized aluminum storefront mullions, transom & double sliding entrance doors
   ctx.fillStyle = '#1b1f25';
-  ctx.fillRect(0, 0, w, 12);         // Top header
-  ctx.fillRect(0, h - 18, w, 18);    // Kickplate
-  ctx.fillRect(0, 0, 12, h);         // Left jamb
-  ctx.fillRect(w - 12, 0, 12, h);    // Right jamb
-  ctx.fillRect(178, 0, 10, h);       // Door left stile
-  ctx.fillRect(324, 0, 10, h);       // Door right stile
-  ctx.fillRect(253, 52, 6, h - 52);  // Center double-door seam
-  ctx.fillRect(0, 50, w, 8);         // Horizontal transom bar
+  ctx.fillRect(0, 0, w, 12); // Top header
+  ctx.fillRect(0, h - 18, w, 18); // Kickplate
+  ctx.fillRect(0, 0, 12, h); // Left jamb
+  ctx.fillRect(w - 12, 0, 12, h); // Right jamb
+  ctx.fillRect(178, 0, 10, h); // Door left stile
+  ctx.fillRect(324, 0, 10, h); // Door right stile
+  ctx.fillRect(253, 52, 6, h - 52); // Center double-door seam
+  ctx.fillRect(0, 50, w, 8); // Horizontal transom bar
 
   // Subtle stainless steel vertical door push handles
   ctx.fillStyle = '#cfd6df';
@@ -398,29 +588,179 @@ function createSanoSignageAtlas() {
   canvas.width = 1024;
   canvas.height = 1024;
   const ctx = canvas.getContext('2d');
+  if (!ctx) {
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    return tex;
+  }
   const cellW = 256;
   const cellH = 256;
 
   const signs = [
-    { bg: '#9e1f1c', fg: '#fff8e8', accent: '#f0b942', sub: '青竹手打ち', main: '佐野らーめん', shop: '城 山 亭', badge: '名物', style: 'ramen' },
-    { bg: '#c95b16', fg: '#fffdf7', accent: '#ffe066', sub: '揚げたて秘伝ソース', main: '名物いもフライ', shop: '蔵 町 屋', badge: '佐野', style: 'snack' },
-    { bg: '#1d3257', fg: '#f7f4ec', accent: '#e5b84b', sub: '創業昭和三十二年', main: '手打ち中華そば', shop: '大町万里軒', badge: '自家製麺', style: 'ramen' },
-    { bg: '#7b2323', fg: '#fcf5e3', accent: '#f4c762', sub: '参拝みやげ・甘味', main: '厄除けだんご', shop: '惣宗茶屋', badge: '名代', style: 'trad' },
+    {
+      bg: '#9e1f1c',
+      fg: '#fff8e8',
+      accent: '#f0b942',
+      sub: '青竹手打ち',
+      main: '佐野らーめん',
+      shop: '城 山 亭',
+      badge: '名物',
+      style: 'ramen',
+    },
+    {
+      bg: '#c95b16',
+      fg: '#fffdf7',
+      accent: '#ffe066',
+      sub: '揚げたて秘伝ソース',
+      main: '名物いもフライ',
+      shop: '蔵 町 屋',
+      badge: '佐野',
+      style: 'snack',
+    },
+    {
+      bg: '#1d3257',
+      fg: '#f7f4ec',
+      accent: '#e5b84b',
+      sub: '創業昭和三十二年',
+      main: '手打ち中華そば',
+      shop: '大町万里軒',
+      badge: '自家製麺',
+      style: 'ramen',
+    },
+    {
+      bg: '#7b2323',
+      fg: '#fcf5e3',
+      accent: '#f4c762',
+      sub: '参拝みやげ・甘味',
+      main: '厄除けだんご',
+      shop: '惣宗茶屋',
+      badge: '名代',
+      style: 'trad',
+    },
 
-    { bg: '#f5efe2', fg: '#231c18', accent: '#b82925', sub: '青竹麺・手作り餃子', main: '佐野名物食堂', shop: '駅前本店', badge: '営業中', style: 'light' },
-    { bg: '#262423', fg: '#fef9ee', accent: '#e88b25', sub: '佐野黒からあげ', main: 'いもフライ本舗', shop: '殿町商店', badge: 'お持帰り', style: 'snack' },
-    { bg: '#8a2c17', fg: '#fff8ec', accent: '#f3cf7a', sub: '春日岡銘菓', main: '厄除けまんじゅう', shop: '大 師 庵', badge: '謹製', style: 'trad' },
-    { bg: '#234a3c', fg: '#f6f8f4', accent: '#d8b45c', sub: '自家焙煎珈琲・甘味', main: '例幣使茶房', shop: 'SANO CAFE', badge: 'OPEN', style: 'cafe' },
+    {
+      bg: '#f5efe2',
+      fg: '#231c18',
+      accent: '#b82925',
+      sub: '青竹麺・手作り餃子',
+      main: '佐野名物食堂',
+      shop: '駅前本店',
+      badge: '営業中',
+      style: 'light',
+    },
+    {
+      bg: '#262423',
+      fg: '#fef9ee',
+      accent: '#e88b25',
+      sub: '佐野黒からあげ',
+      main: 'いもフライ本舗',
+      shop: '殿町商店',
+      badge: 'お持帰り',
+      style: 'snack',
+    },
+    {
+      bg: '#8a2c17',
+      fg: '#fff8ec',
+      accent: '#f3cf7a',
+      sub: '春日岡銘菓',
+      main: '厄除けまんじゅう',
+      shop: '大 師 庵',
+      badge: '謹製',
+      style: 'trad',
+    },
+    {
+      bg: '#234a3c',
+      fg: '#f6f8f4',
+      accent: '#d8b45c',
+      sub: '自家焙煎珈琲・甘味',
+      main: '例幣使茶房',
+      shop: 'SANO CAFE',
+      badge: 'OPEN',
+      style: 'cafe',
+    },
 
-    { bg: '#163d73', fg: '#ffffff', accent: '#4cc3ff', sub: 'STATION HOTEL', main: 'ホテル佐野プラザ', shop: 'SANO PLAZA', badge: 'P有', style: 'corp' },
-    { bg: '#0f6a4b', fg: '#ffffff', accent: '#ffde59', sub: '処方せん・くすり', main: '佐野駅前薬局', shop: 'DRUG & CARE', badge: '調剤', style: 'corp' },
-    { bg: '#4e2e1e', fg: '#fbf3e4', accent: '#d99b38', sub: '栃木地酒・特産品', main: '蔵の街物産館', shop: 'おみやげ処', badge: '名産', style: 'trad' },
-    { bg: '#b3241e', fg: '#ffffff', accent: '#ffd859', sub: 'あっさり黄金スープ', main: '佐野らーめん', shop: '絹 川 屋', badge: '手打ち', style: 'ramen' },
+    {
+      bg: '#163d73',
+      fg: '#ffffff',
+      accent: '#4cc3ff',
+      sub: 'STATION HOTEL',
+      main: 'ホテル佐野プラザ',
+      shop: 'SANO PLAZA',
+      badge: 'P有',
+      style: 'corp',
+    },
+    {
+      bg: '#0f6a4b',
+      fg: '#ffffff',
+      accent: '#ffde59',
+      sub: '処方せん・くすり',
+      main: '佐野駅前薬局',
+      shop: 'DRUG & CARE',
+      badge: '調剤',
+      style: 'corp',
+    },
+    {
+      bg: '#4e2e1e',
+      fg: '#fbf3e4',
+      accent: '#d99b38',
+      sub: '栃木地酒・特産品',
+      main: '蔵の街物産館',
+      shop: 'おみやげ処',
+      badge: '名産',
+      style: 'trad',
+    },
+    {
+      bg: '#b3241e',
+      fg: '#ffffff',
+      accent: '#ffd859',
+      sub: 'あっさり黄金スープ',
+      main: '佐野らーめん',
+      shop: '絹 川 屋',
+      badge: '手打ち',
+      style: 'ramen',
+    },
 
-    { bg: '#1b4a82', fg: '#ffffff', accent: '#ffd23f', sub: '小・中・高 個別指導', main: '佐野駅前ゼミ', shop: '進学教室', badge: '受付中', style: 'corp' },
-    { bg: '#2b1d19', fg: '#f8eedb', accent: '#e0533c', sub: '炭火焼鳥・地酒', main: '居酒屋 城山', shop: 'SHIROYAMA', badge: '個室', style: 'trad' },
-    { bg: '#1f5e5b', fg: '#ffffff', accent: '#97e5d7', sub: '賃貸・売買・管理', main: '佐野ハウジング', shop: '駅前不動産', badge: '相談無料', style: 'corp' },
-    { bg: '#b81d24', fg: '#ffffff', accent: '#ffe169', sub: '佐野駅前通り', main: '歳末大売出し', shop: 'WINTER SALE', badge: '開催中', style: 'sale' },
+    {
+      bg: '#1b4a82',
+      fg: '#ffffff',
+      accent: '#ffd23f',
+      sub: '小・中・高 個別指導',
+      main: '佐野駅前ゼミ',
+      shop: '進学教室',
+      badge: '受付中',
+      style: 'corp',
+    },
+    {
+      bg: '#2b1d19',
+      fg: '#f8eedb',
+      accent: '#e0533c',
+      sub: '炭火焼鳥・地酒',
+      main: '居酒屋 城山',
+      shop: 'SHIROYAMA',
+      badge: '個室',
+      style: 'trad',
+    },
+    {
+      bg: '#1f5e5b',
+      fg: '#ffffff',
+      accent: '#97e5d7',
+      sub: '賃貸・売買・管理',
+      main: '佐野ハウジング',
+      shop: '駅前不動産',
+      badge: '相談無料',
+      style: 'corp',
+    },
+    {
+      bg: '#b81d24',
+      fg: '#ffffff',
+      accent: '#ffe169',
+      sub: '佐野駅前通り',
+      main: '歳末大売出し',
+      shop: 'WINTER SALE',
+      badge: '開催中',
+      style: 'sale',
+    },
   ];
 
   signs.forEach((s, idx) => {
@@ -466,9 +806,9 @@ function createSanoSignageAtlas() {
     ctx.fillText(s.badge, x0 + 67, y0 + 41, 78);
 
     ctx.fillStyle = s.fg;
-    ctx.globalAlpha = 0.90;
+    ctx.globalAlpha = 0.9;
     ctx.font = '600 16px "Noto Sans JP", sans-serif';
-    ctx.fillText(s.sub, x0 + cellW * 0.50, y0 + 82, 200);
+    ctx.fillText(s.sub, x0 + cellW * 0.5, y0 + 82, 200);
     ctx.globalAlpha = 1.0;
 
     ctx.save();
@@ -503,19 +843,25 @@ function isLightColor(hex) {
   const r = parseInt(c.slice(0, 2), 16);
   const g = parseInt(c.slice(2, 4), 16);
   const b = parseInt(c.slice(4, 6), 16);
-  return (r * 0.299 + g * 0.587 + b * 0.114) > 165;
+  return r * 0.299 + g * 0.587 + b * 0.114 > 165;
 }
 
 function cleanSignText(str, fallback = '') {
   if (!str) return fallback;
-  return String(str).replace(/（[^）]*ストライプ[^）]*）/g, '').replace(/\s+/g, ' ').trim() || fallback;
+  return (
+    String(str)
+      .replace(/（[^）]*ストライプ[^）]*）/g, '')
+      .replace(/\s+/g, ' ')
+      .trim() || fallback
+  );
 }
 
 function inferPoiSub(poi) {
   if (poi.sign_sub) return String(poi.sign_sub).trim();
   const cat = String(poi.category || '').toLowerCase();
   if (cat.includes('ramen')) return '青竹手打ち 佐野らーめん';
-  if (cat.includes('imofry') || cat.includes('imofurai') || cat.includes('street_food')) return '佐野名物 いもフライ';
+  if (cat.includes('imofry') || cat.includes('imofurai') || cat.includes('street_food'))
+    return '佐野名物 いもフライ';
   if (cat.includes('wagashi') || cat.includes('sweets')) return '佐野銘菓・おみやげ';
   if (cat.includes('bakery')) return '焼きたてパン・老舗';
   if (cat.includes('izakaya')) return '地酒・お食事処';
@@ -575,7 +921,7 @@ function drawSevenElevenBrand(ctx, x0, y0, w, h, title) {
   ctx.textBaseline = 'middle';
   ctx.lineJoin = 'round';
   ctx.strokeStyle = 'rgba(255,255,255,0.85)';
-  ctx.lineWidth = Math.max(2, Math.round(fSize * 0.10));
+  ctx.lineWidth = Math.max(2, Math.round(fSize * 0.1));
   ctx.fillStyle = '#005e2e';
   const cleanTitle = title.includes('7') || title.includes('セブン') ? title : 'セブン-イレブン';
   const display = cleanTitle.replace(/7-ELEVEN/i, 'セブン-イレブン');
@@ -618,8 +964,13 @@ function drawFasciaCell(ctx, x0, y0, cw, ch, poi) {
 
   const cat = String(poi.category || '').toLowerCase();
   const isBank = cat.includes('bank') || /銀行|信用金庫/.test(name);
-  const isHeritage = cat.includes('heritage') || cat.includes('temple') || cat.includes('shrine') || poi.sign_style === 'wood_carved';
-  const isRamen = cat.includes('ramen') || /ラーメン|らーめん|中華そば|精養軒|かまだや|藤谷|優華|大師庵|満州園/.test(name);
+  const isHeritage =
+    cat.includes('heritage') ||
+    cat.includes('temple') ||
+    cat.includes('shrine') ||
+    poi.sign_style === 'wood_carved';
+  const isRamen =
+    cat.includes('ramen') || /ラーメン|らーめん|中華そば|精養軒|かまだや|藤谷|優華|大師庵|満州園/.test(name);
 
   if (isBank) {
     // Clean corporate bank sign with thick white/accent bar on left
@@ -720,7 +1071,7 @@ function drawVerticalSignCell(ctx, x0, y0, cw, ch, text, bg, fg, accent, isNobor
   const chars = Array.from(clean.length ? clean : '佐野名物');
   const usableH = ih - 22;
   const stepY = usableH / Math.max(chars.length, 1);
-  const fSize = Math.min(Math.round(iw * 0.72), Math.round(stepY * 0.90));
+  const fSize = Math.min(Math.round(iw * 0.72), Math.round(stepY * 0.9));
   const darkBg = !isLightColor(bg);
 
   ctx.save();
@@ -812,7 +1163,18 @@ export function createPoiSignAtlas(pois, sharedUniforms) {
   presetNobori.forEach((n, idx) => {
     const col = idx % sleeveCols;
     const row = Math.floor(idx / sleeveCols);
-    drawVerticalSignCell(ctx, col * sleeveCW, sleeveZoneY + row * sleeveCH, sleeveCW, sleeveCH, n.text, n.bg, n.fg, n.accent, true);
+    drawVerticalSignCell(
+      ctx,
+      col * sleeveCW,
+      sleeveZoneY + row * sleeveCH,
+      sleeveCW,
+      sleeveCH,
+      n.text,
+      n.bg,
+      n.fg,
+      n.accent,
+      true,
+    );
     noboriMap.set(n.key, idx);
   });
 
@@ -828,7 +1190,9 @@ export function createPoiSignAtlas(pois, sharedUniforms) {
     const wantsSleeve = !!(
       (poi.attach && poi.attach.sleeve) ||
       (poi.levels || 1) >= 2 ||
-      /ramen|imofry|bank|hotel|izakaya|convenience|drug|retail|clinic|telecom|cafe|wagashi|sweets|bakery|post|civic/.test(cat)
+      /ramen|imofry|bank|hotel|izakaya|convenience|drug|retail|clinic|telecom|cafe|wagashi|sweets|bakery|post|civic/.test(
+        cat,
+      )
     );
     if (!wantsSleeve) continue;
     const bg = poi.sign_bg_hex || '#1d3257';
@@ -836,7 +1200,18 @@ export function createPoiSignAtlas(pois, sharedUniforms) {
     const accent = poi.accent_hex || (isLightColor(bg) ? '#b82925' : '#e6be58');
     const col = nextSlot % sleeveCols;
     const row = Math.floor(nextSlot / sleeveCols);
-    drawVerticalSignCell(ctx, col * sleeveCW, sleeveZoneY + row * sleeveCH, sleeveCW, sleeveCH, name, bg, fg, accent, false);
+    drawVerticalSignCell(
+      ctx,
+      col * sleeveCW,
+      sleeveZoneY + row * sleeveCH,
+      sleeveCW,
+      sleeveCH,
+      name,
+      bg,
+      fg,
+      accent,
+      false,
+    );
     sleeveMap.set(poi.id, nextSlot);
     nextSlot++;
   }
@@ -863,13 +1238,13 @@ export function createPoiSignAtlas(pois, sharedUniforms) {
       .replace(
         '#include <common>',
         `#include <common>
-        uniform float uNightMix;`
+        uniform float uNightMix;`,
       )
       .replace(
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>
         // Crisp sunlit vibrancy by day, glowing backlit storefront signs at dusk/night
-        totalEmissiveRadiance *= mix(0.26, 0.92, uNightMix);`
+        totalEmissiveRadiance *= mix(0.26, 0.92, uNightMix);`,
       );
   };
 
@@ -889,6 +1264,29 @@ export function createPoiSignAtlas(pois, sharedUniforms) {
   };
 }
 
+let _sharedProceduralTexCache = null;
+
+function getSharedProceduralTextures() {
+  if (_sharedProceduralTexCache) return _sharedProceduralTexCache;
+
+  const crosswalkTex = tagSharedPoolTexture(createCrosswalkTexture(), { procedural: 'crosswalk' });
+  const tactileTex = createTactileTextures();
+  tagSharedPoolTexture(tactileTex.diff, { procedural: 'tactile_diff', isColor: true });
+  tagSharedPoolTexture(tactileTex.nor, { procedural: 'tactile_nor', isColor: false });
+  const parkingSignTex = tagSharedPoolTexture(createParkingSignTexture(), { procedural: 'parking_sign' });
+  const shopfrontTex = tagSharedPoolTexture(createShopfrontTexture(), { procedural: 'shopfront' });
+  const signageAtlas = tagSharedPoolTexture(createSanoSignageAtlas(), { procedural: 'signage_atlas' });
+
+  _sharedProceduralTexCache = {
+    crosswalkTex,
+    tactileTex,
+    parkingSignTex,
+    shopfrontTex,
+    signageAtlas,
+  };
+  return _sharedProceduralTexCache;
+}
+
 export function createWorldMaterials() {
   const sharedUniforms = {
     uNightMix: { value: 0.0 },
@@ -897,27 +1295,66 @@ export function createWorldMaterials() {
 
   // Load real Rust MapSynth PBR maps via relative URLs (works on GitHub Pages subpaths with base: './')
   const mapsynthTextures = {
-    asphaltDiff: loadMapSynthTexture('textures/mapsynth/asphalt_diff.webp', { srgb: true, fallbackFactory: FALLBACK_DIFF_CANVAS }),
-    asphaltNor: loadMapSynthTexture('textures/mapsynth/asphalt_nor.webp', { srgb: false, fallbackFactory: FALLBACK_NORMAL_CANVAS }),
-    asphaltRough: loadMapSynthTexture('textures/mapsynth/asphalt_rough.webp', { srgb: false, fallbackFactory: FALLBACK_ROUGH_CANVAS }),
-    paverDiff: loadMapSynthTexture('textures/mapsynth/paver_diff.webp', { srgb: true, fallbackFactory: FALLBACK_PAVER_CANVAS }),
-    paverNor: loadMapSynthTexture('textures/mapsynth/paver_nor.webp', { srgb: false, fallbackFactory: FALLBACK_NORMAL_CANVAS }),
-    paverRough: loadMapSynthTexture('textures/mapsynth/paver_rough.webp', { srgb: false, fallbackFactory: FALLBACK_ROUGH_CANVAS }),
-    facadeDiff: loadMapSynthTexture('textures/mapsynth/facade_diff.webp', { srgb: true, fallbackFactory: FALLBACK_DIFF_CANVAS }),
-    facadeNor: loadMapSynthTexture('textures/mapsynth/facade_nor.webp', { srgb: false, fallbackFactory: FALLBACK_NORMAL_CANVAS }),
-    facadeRough: loadMapSynthTexture('textures/mapsynth/facade_rough.webp', { srgb: false, fallbackFactory: FALLBACK_ROUGH_CANVAS }),
-    grassDiff: loadMapSynthTexture('textures/mapsynth/grass_diff.webp', { srgb: true, fallbackFactory: FALLBACK_GRASS_CANVAS }),
-    grassNor: loadMapSynthTexture('textures/mapsynth/grass_nor.webp', { srgb: false, fallbackFactory: FALLBACK_NORMAL_CANVAS }),
-    barkDiff: loadMapSynthTexture('textures/mapsynth/bark_diff.webp', { srgb: true, fallbackFactory: FALLBACK_BARK_CANVAS }),
-    barkNor: loadMapSynthTexture('textures/mapsynth/bark_nor.webp', { srgb: false, fallbackFactory: FALLBACK_NORMAL_CANVAS }),
-    twillNor: loadMapSynthTexture('textures/mapsynth/twill_nor.webp', { srgb: false, fallbackFactory: FALLBACK_NORMAL_CANVAS }),
+    asphaltDiff: loadMapSynthTexture('textures/mapsynth/asphalt_diff.webp', {
+      srgb: true,
+      fallbackFactory: FALLBACK_DIFF_CANVAS,
+    }),
+    asphaltNor: loadMapSynthTexture('textures/mapsynth/asphalt_nor.webp', {
+      srgb: false,
+      fallbackFactory: FALLBACK_NORMAL_CANVAS,
+    }),
+    asphaltRough: loadMapSynthTexture('textures/mapsynth/asphalt_rough.webp', {
+      srgb: false,
+      fallbackFactory: FALLBACK_ROUGH_CANVAS,
+    }),
+    paverDiff: loadMapSynthTexture('textures/mapsynth/paver_diff.webp', {
+      srgb: true,
+      fallbackFactory: FALLBACK_PAVER_CANVAS,
+    }),
+    paverNor: loadMapSynthTexture('textures/mapsynth/paver_nor.webp', {
+      srgb: false,
+      fallbackFactory: FALLBACK_NORMAL_CANVAS,
+    }),
+    paverRough: loadMapSynthTexture('textures/mapsynth/paver_rough.webp', {
+      srgb: false,
+      fallbackFactory: FALLBACK_ROUGH_CANVAS,
+    }),
+    facadeDiff: loadMapSynthTexture('textures/mapsynth/facade_diff.webp', {
+      srgb: true,
+      fallbackFactory: FALLBACK_DIFF_CANVAS,
+    }),
+    facadeNor: loadMapSynthTexture('textures/mapsynth/facade_nor.webp', {
+      srgb: false,
+      fallbackFactory: FALLBACK_NORMAL_CANVAS,
+    }),
+    facadeRough: loadMapSynthTexture('textures/mapsynth/facade_rough.webp', {
+      srgb: false,
+      fallbackFactory: FALLBACK_ROUGH_CANVAS,
+    }),
+    grassDiff: loadMapSynthTexture('textures/mapsynth/grass_diff.webp', {
+      srgb: true,
+      fallbackFactory: FALLBACK_GRASS_CANVAS,
+    }),
+    grassNor: loadMapSynthTexture('textures/mapsynth/grass_nor.webp', {
+      srgb: false,
+      fallbackFactory: FALLBACK_NORMAL_CANVAS,
+    }),
+    barkDiff: loadMapSynthTexture('textures/mapsynth/bark_diff.webp', {
+      srgb: true,
+      fallbackFactory: FALLBACK_BARK_CANVAS,
+    }),
+    barkNor: loadMapSynthTexture('textures/mapsynth/bark_nor.webp', {
+      srgb: false,
+      fallbackFactory: FALLBACK_NORMAL_CANVAS,
+    }),
+    twillNor: loadMapSynthTexture('textures/mapsynth/twill_nor.webp', {
+      srgb: false,
+      fallbackFactory: FALLBACK_NORMAL_CANVAS,
+    }),
   };
 
-  const crosswalkTex = createCrosswalkTexture();
-  const tactileTex = createTactileTextures();
-  const parkingSignTex = createParkingSignTexture();
-  const shopfrontTex = createShopfrontTexture();
-  const signageAtlas = createSanoSignageAtlas();
+  const { crosswalkTex, tactileTex, parkingSignTex, shopfrontTex, signageAtlas } =
+    getSharedProceduralTextures();
 
   // 1. Ground DEM Material
   const groundMaterial = new THREE.MeshStandardMaterial({
@@ -937,7 +1374,7 @@ export function createWorldMaterials() {
         '#include <common>',
         `#include <common>
         varying vec3 vGroundWorldPos;
-        varying float vGroundGrassWeight;`
+        varying float vGroundGrassWeight;`,
       )
       .replace(
         '#include <begin_vertex>',
@@ -947,7 +1384,7 @@ export function createWorldMaterials() {
           vGroundGrassWeight = smoothstep(0.015, 0.075, color.g - color.r);
         #else
           vGroundGrassWeight = 0.0;
-        #endif`
+        #endif`,
       );
 
     shader.fragmentShader = shader.fragmentShader
@@ -959,7 +1396,7 @@ export function createWorldMaterials() {
         uniform sampler2D uAsphaltDiff;
         uniform sampler2D uAsphaltNor;
         varying vec3 vGroundWorldPos;
-        varying float vGroundGrassWeight;`
+        varying float vGroundGrassWeight;`,
       )
       .replace(
         '#include <color_fragment>',
@@ -971,7 +1408,7 @@ export function createWorldMaterials() {
         float cityGrain = clamp(0.76 + dot(cityTex, vec3(0.333)) * 4.2, 0.78, 1.22);
         vec3 cityCol = diffuseColor.rgb * cityGrain;
         vec3 grassCol = mix(diffuseColor.rgb, grassTex * 0.90, 0.48);
-        diffuseColor.rgb = mix(cityCol, grassCol, vGroundGrassWeight);`
+        diffuseColor.rgb = mix(cityCol, grassCol, vGroundGrassWeight);`,
       )
       .replace(
         '#include <normal_fragment_maps>',
@@ -981,7 +1418,7 @@ export function createWorldMaterials() {
         vec3 gN = texture2D(uGrassNor, gNorUv).rgb * 2.0 - 1.0;
         vec3 aN = texture2D(uAsphaltNor, aNorUv).rgb * 2.0 - 1.0;
         vec2 gDelta = mix(aN.xy * 0.22, gN.xy * 0.34, vGroundGrassWeight);
-        normal = normalize(normal + mat3(viewMatrix) * vec3(gDelta.x, 0.0, -gDelta.y));`
+        normal = normalize(normal + mat3(viewMatrix) * vec3(gDelta.x, 0.0, -gDelta.y));`,
       );
   };
 
@@ -1001,7 +1438,7 @@ export function createWorldMaterials() {
   const roadMaterial = new THREE.MeshStandardMaterial({
     color: new THREE.Color('#4d5159'),
     vertexColors: true,
-    roughness: 0.90,
+    roughness: 0.9,
     metalness: 0.03,
     envMapIntensity: 0.18,
     polygonOffset: true,
@@ -1027,7 +1464,7 @@ export function createWorldMaterials() {
         varying vec2 vRoadStripUv;
         varying vec4 vRoadMeta;
         varying vec4 vRoadStyle;
-        varying vec3 vRoadBandColor;`
+        varying vec3 vRoadBandColor;`,
       )
       .replace(
         '#include <begin_vertex>',
@@ -1040,7 +1477,7 @@ export function createWorldMaterials() {
           vRoadBandColor = color.rgb;
         #else
           vRoadBandColor = vec3(0.533, 0.290, 0.275);
-        #endif`
+        #endif`,
       );
 
     shader.fragmentShader = shader.fragmentShader
@@ -1057,7 +1494,7 @@ export function createWorldMaterials() {
         varying vec2 vRoadStripUv;
         varying vec4 vRoadMeta;
         varying vec4 vRoadStyle;
-        varying vec3 vRoadBandColor;`
+        varying vec3 vRoadBandColor;`,
       )
       .replace(
         '#include <color_fragment>',
@@ -1233,7 +1670,7 @@ export function createWorldMaterials() {
           vec3 painted = mix(asphaltCol, whiteCol, whitePaint * 0.96);
           painted = mix(painted, orangeCol, orangePaint * 0.98);
           diffuseColor.rgb = painted;
-        }`
+        }`,
       )
       .replace(
         '#include <roughnessmap_fragment>',
@@ -1253,7 +1690,7 @@ export function createWorldMaterials() {
           float bareRough = mix(rGrainRough, 0.72, clamp(rTire, 0.0, 1.0));
           bareRough = mix(bareRough, bareRough * 0.68, uNightMix * 0.65);
           roughnessFactor = clamp(bareRough, 0.50, 0.95);
-        }`
+        }`,
       )
       .replace(
         '#include <normal_fragment_maps>',
@@ -1268,7 +1705,7 @@ export function createWorldMaterials() {
           vec3 rnTex = texture2D(uAsphaltNor, rnUv).rgb * 2.0 - 1.0;
           vec3 worldRoadN = normalize(vec3(rnTex.x * 0.55, 1.0, -rnTex.y * 0.55));
           normal = normalize(mat3(viewMatrix) * worldRoadN);
-        }`
+        }`,
       );
   };
 
@@ -1294,14 +1731,14 @@ export function createWorldMaterials() {
         attribute float aSwKind;
         varying vec3 vSwWorldPos;
         varying vec2 vSwRibbonUv;
-        varying float vSwKind;`
+        varying float vSwKind;`,
       )
       .replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
         vSwWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
         vSwRibbonUv = uv;
-        vSwKind = aSwKind;`
+        vSwKind = aSwKind;`,
       );
 
     shader.fragmentShader = shader.fragmentShader
@@ -1314,7 +1751,7 @@ export function createWorldMaterials() {
         uniform sampler2D uAsphaltDiff;
         varying vec3 vSwWorldPos;
         varying vec2 vSwRibbonUv;
-        varying float vSwKind;`
+        varying float vSwKind;`,
       )
       .replace(
         '#include <color_fragment>',
@@ -1341,7 +1778,7 @@ export function createWorldMaterials() {
           float jointAcross = smoothstep(0.012, 0.012 + fwAcross, abs(vSwRibbonUv.x - 0.5));
           float slabShade = mix(0.76, 1.0, min(jointAlong, mix(0.88, 1.0, jointAcross)));
           diffuseColor.rgb *= gMod * slabShade * mix(0.90, 1.0, edgeSeam);
-        }`
+        }`,
       )
       .replace(
         '#include <roughnessmap_fragment>',
@@ -1352,7 +1789,7 @@ export function createWorldMaterials() {
           roughnessFactor = clamp(mix(0.64, 0.94, pRough), 0.62, 0.94);
         } else {
           roughnessFactor = clamp(mix(0.82, 0.95, pRough), 0.80, 0.96);
-        }`
+        }`,
       )
       .replace(
         '#include <normal_fragment_maps>',
@@ -1364,7 +1801,7 @@ export function createWorldMaterials() {
           normal = normalize(mat3(viewMatrix) * worldSwN);
         } else {
           normal = normalize(mat3(viewMatrix) * vec3(0.0, 1.0, 0.0));
-        }`
+        }`,
       );
   };
   sidewalkMaterial.customProgramCacheKey = () => 'sidewalk-dual-concrete-paver-v1';
@@ -1391,14 +1828,14 @@ export function createWorldMaterials() {
         `#include <common>
         varying vec3 vCurbWorldPos;
         varying vec2 vCurbUv;
-        varying float vCurbNormalY;`
+        varying float vCurbNormalY;`,
       )
       .replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
         vCurbWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
         vCurbUv = uv;
-        vCurbNormalY = abs(objectNormal.y);`
+        vCurbNormalY = abs(objectNormal.y);`,
       );
 
     shader.fragmentShader = shader.fragmentShader
@@ -1409,7 +1846,7 @@ export function createWorldMaterials() {
         uniform sampler2D uAsphaltNor;
         varying vec3 vCurbWorldPos;
         varying vec2 vCurbUv;
-        varying float vCurbNormalY;`
+        varying float vCurbNormalY;`,
       )
       .replace(
         '#include <color_fragment>',
@@ -1421,7 +1858,7 @@ export function createWorldMaterials() {
         float jZ = smoothstep(0.0, 0.022, abs(fract(vCurbWorldPos.z * 0.5) - 0.0));
         // Sharp gutter-curb contact AO crease at bottom of vertical 14cm granite curb face
         float faceCrease = vCurbNormalY < 0.5 ? mix(0.46, 1.0, smoothstep(0.0, 0.085, vCurbUv.y)) : 1.0;
-        diffuseColor.rgb *= clamp(0.84 + cGrain * 2.4, 0.80, 1.14) * mix(0.76, 1.0, min(jX, jZ)) * faceCrease;`
+        diffuseColor.rgb *= clamp(0.84 + cGrain * 2.4, 0.80, 1.14) * mix(0.76, 1.0, min(jX, jZ)) * faceCrease;`,
       );
   };
 
@@ -1443,7 +1880,7 @@ export function createWorldMaterials() {
   const parkingMaterial = new THREE.MeshStandardMaterial({
     color: new THREE.Color('#ffffff'),
     vertexColors: true,
-    roughness: 0.90,
+    roughness: 0.9,
     metalness: 0.03,
     envMapIntensity: 0.18,
     polygonOffset: true,
@@ -1459,12 +1896,12 @@ export function createWorldMaterials() {
       .replace(
         '#include <common>',
         `#include <common>
-        varying vec3 vParkWorldPos;`
+        varying vec3 vParkWorldPos;`,
       )
       .replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
-        vParkWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;`
+        vParkWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;`,
       );
 
     shader.fragmentShader = shader.fragmentShader
@@ -1473,7 +1910,7 @@ export function createWorldMaterials() {
         `#include <common>
         uniform sampler2D uAsphaltDiff;
         uniform sampler2D uAsphaltNor;
-        varying vec3 vParkWorldPos;`
+        varying vec3 vParkWorldPos;`,
       )
       .replace(
         '#include <color_fragment>',
@@ -1484,7 +1921,7 @@ export function createWorldMaterials() {
         float lum = dot(diffuseColor.rgb, vec3(0.333));
         float isLine = smoothstep(0.35, 0.65, lum);
         float gf = clamp(0.74 + (pkG - 0.26) * 2.0, 0.52, 0.90);
-        diffuseColor.rgb *= mix(gf, 0.96 + 0.04 * gf, isLine);`
+        diffuseColor.rgb *= mix(gf, 0.96 + 0.04 * gf, isLine);`,
       )
       .replace(
         '#include <normal_fragment_maps>',
@@ -1492,7 +1929,7 @@ export function createWorldMaterials() {
         vec2 pknUv = vParkWorldPos.xz * 0.30;
         vec3 pkn = texture2D(uAsphaltNor, pknUv).rgb * 2.0 - 1.0;
         vec3 worldPkN = normalize(vec3(pkn.x * 0.42, 1.0, -pkn.y * 0.42));
-        normal = normalize(mat3(viewMatrix) * worldPkN);`
+        normal = normalize(mat3(viewMatrix) * worldPkN);`,
       );
   };
 
@@ -1511,7 +1948,10 @@ export function createWorldMaterials() {
     shader.uniforms.uNightMix = sharedUniforms.uNightMix;
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>\nuniform float uNightMix;`)
-      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\ntotalEmissiveRadiance *= mix(0.10, 0.75, uNightMix);`);
+      .replace(
+        '#include <emissivemap_fragment>',
+        `#include <emissivemap_fragment>\ntotalEmissiveRadiance *= mix(0.10, 0.75, uNightMix);`,
+      );
   };
 
   // 8. Crosswalk Overlay Material
@@ -1561,7 +2001,7 @@ export function createWorldMaterials() {
         varying float vSurfType;
         varying float vArchId;
         varying vec3 vWorldPos;
-        varying vec3 vWorldNorm;`
+        varying vec3 vWorldNorm;`,
       )
       .replace(
         '#include <begin_vertex>',
@@ -1571,7 +2011,7 @@ export function createWorldMaterials() {
         vSurfType = aSurfType;
         vArchId = aArchId;
         vWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
-        vWorldNorm = normalize(mat3(modelMatrix) * objectNormal);`
+        vWorldNorm = normalize(mat3(modelMatrix) * objectNormal);`,
       );
 
     shader.fragmentShader = shader.fragmentShader
@@ -1592,7 +2032,7 @@ export function createWorldMaterials() {
         float hashCell(vec2 c) {
           vec2 m = mod(floor(c + 0.5), 53.0);
           return fract(sin(dot(m, vec2(12.9898, 78.233))) * 437.5453);
-        }`
+        }`,
       )
       .replace(
         '#include <color_fragment>',
@@ -2148,11 +2588,63 @@ export function createWorldMaterials() {
               }
             }
           }
+
+          // --- REAR & SIDE JAPANESE FACADE DETAILING (never flat blank slabs!) ---
+          if (!isFront && arch != 10) {
+            // Subtle vertical rain streaking descending from eaves/parapet & rising base splash grime
+            float sideStreakHash = hashCell(vec2(floor(uM * 1.45), seedIdx + 17.0));
+            float topDripSpan = max(0.9, min(2.6, bHeight * 0.28));
+            float topDrip = (1.0 - smoothstep(0.0, topDripSpan, max(0.0, bHeight - vGround))) * (0.35 + 0.65 * sideStreakHash);
+            float baseSplash = (1.0 - smoothstep(0.0, 0.95, vGround)) * (0.35 + 0.65 * hashCell(vec2(floor(uM * 2.2), seedIdx + 31.0)));
+            diffuseColor.rgb *= (1.0 - clamp(topDrip * 0.16 + baseSplash * 0.14, 0.0, 0.28));
+
+            // Vertical PVC rainwater downspout (雨樋) w/ subtle clamp straps & wall contact shadow
+            float pipePitch = 6.8 + fract(bSeed * 7.3) * 2.0;
+            float pipeOffset = fract(bSeed * 11.7) * 0.45 + 0.35;
+            float uPipe = fract((uM + pipeOffset) / pipePitch) * pipePitch;
+            float inPipeZone = 1.0 - max(glassMask, shopGroundMask);
+            float pipeCore = (1.0 - smoothstep(0.042, 0.058, abs(uPipe - 0.55))) * step(0.05, vGround) * step(vGround, bHeight - 0.12) * inPipeZone;
+            float pipeShadow = (1.0 - smoothstep(0.04, 0.13, abs(uPipe - 0.62))) * (1.0 - pipeCore) * step(0.05, vGround) * inPipeZone;
+            float pipeClamp = step(0.92, fract(vGround / 1.45)) * pipeCore;
+            vec3 downspoutCol = mix(vec3(0.27, 0.28, 0.30), vec3(0.46, 0.45, 0.42), step(0.52, fract(bSeed * 5.9)));
+            diffuseColor.rgb *= mix(1.0, 0.72, pipeShadow * 0.55);
+            diffuseColor.rgb = mix(diffuseColor.rgb, mix(downspoutCol, vec3(0.16, 0.17, 0.19), pipeClamp * 0.6), pipeCore * 0.90);
+            metalFrameMask = max(metalFrameMask, pipeClamp * 0.55);
+
+            // Secondary AC slim-duct / gas riser conduit on select bays
+            float ductBay = hashCell(vec2(floor(uM / 4.4), seedIdx + 43.0));
+            float uDuct = abs(fract((uM + 1.15) / 4.4) * 4.4 - 2.2);
+            float hasDuct = step(0.58, ductBay) * step(0.15, vGround) * step(vGround, min(bHeight - 0.6, 7.6)) * inPipeZone;
+            float ductBody = (1.0 - smoothstep(0.036, 0.048, uDuct)) * hasDuct;
+            float ductSh = (1.0 - smoothstep(0.03, 0.10, abs(uDuct - 0.05))) * (1.0 - ductBody) * hasDuct;
+            vec3 ductCol = mix(vec3(0.58, 0.57, 0.53), vec3(0.35, 0.34, 0.33), step(0.5, fract(bSeed * 13.7)));
+            diffuseColor.rgb *= mix(1.0, 0.78, ductSh * 0.45);
+            diffuseColor.rgb = mix(diffuseColor.rgb, ductCol, ductBody * 0.85);
+
+            // Weathered utility exhaust vent hood (換気フード / ガラリ) in blank bays per floor
+            float vCellU = (fract(uM / 3.2) - 0.5) * 3.2;
+            float vCellV = (fY - 0.66) * floorH;
+            float ventSlotHash = hashCell(vec2(floor(uM / 3.2) + seedIdx, floorIdx * 5.0 + 19.0));
+            float ventAllowed = step(0.42, ventSlotHash) * step(0.45, vGround) * step(vGround, bHeight - 0.45) * inPipeZone;
+            float ventRad = length(vec2(vCellU, vCellV));
+            float ventOuter = (1.0 - smoothstep(0.10, 0.125, ventRad)) * ventAllowed;
+            float ventLouver = (1.0 - smoothstep(0.065, 0.085, ventRad)) * step(0.38, fract(vCellV * 24.0)) * ventAllowed;
+            float ventUnderSh = (1.0 - smoothstep(0.09, 0.16, length(vec2(vCellU, vCellV + 0.05)))) * (1.0 - ventOuter) * ventAllowed;
+            vec3 ventCol = mix(vec3(0.54, 0.56, 0.58), vec3(0.36, 0.38, 0.40), step(0.5, ventSlotHash));
+            diffuseColor.rgb *= mix(1.0, 0.70, ventUnderSh * 0.50);
+            diffuseColor.rgb = mix(diffuseColor.rgb, mix(ventCol, vec3(0.10, 0.11, 0.13), ventLouver), ventOuter * 0.92);
+            metalFrameMask = max(metalFrameMask, ventOuter * 0.65);
+
+            // Subtle horizontal panel / mortar relief on side/rear blank expanses (prevents flat beige slabs on arch 7/8/2)
+            float sideSeamY = smoothstep(0.0, 0.022, abs(fract(vGround / 1.8) - 0.5) * 2.0);
+            float sideSeamX = smoothstep(0.0, 0.018, abs(fract(uM / 2.4) - 0.5) * 2.0);
+            diffuseColor.rgb *= mix(0.92, 1.0, min(sideSeamX, sideSeamY));
+          }
         }
 
         // Apply pre-baked ambient occlusion with subtle warm-sunlit / cool-slate split-tone contrast
         vec3 aoSplitTint = mix(vec3(0.89, 0.94, 1.02), vec3(1.02, 1.0, 0.96), smoothstep(0.48, 0.92, bakedAo));
-        diffuseColor.rgb *= pow(bakedAo, 1.15) * aoSplitTint;`
+        diffuseColor.rgb *= pow(bakedAo, 1.15) * aoSplitTint;`,
       )
       .replace(
         '#include <roughnessmap_fragment>',
@@ -2166,7 +2658,7 @@ export function createWorldMaterials() {
           : (isMetalSeam > 0.5 ? 0.40
           : (isDoorPanel > 0.5 ? 0.48 : wallRough)))));
         roughnessFactor = mix(roughnessFactor, 0.40, max(metalFrameMask, shutterMask * 0.8));
-        roughnessFactor = mix(roughnessFactor, 0.09, isGlassPane);`
+        roughnessFactor = mix(roughnessFactor, 0.09, isGlassPane);`,
       )
       .replace(
         '#include <metalnessmap_fragment>',
@@ -2177,7 +2669,7 @@ export function createWorldMaterials() {
           : (isFabric > 0.5 || isWoodTrim > 0.5 ? 0.0
           : (isKawara > 0.5 ? (isGlazedBlue > 0.5 ? 0.14 : 0.05) : metalnessFactor)));
         metalnessFactor = mix(metalnessFactor, 0.52, max(metalFrameMask, shutterMask * 0.85));
-        metalnessFactor = mix(metalnessFactor, 0.56, isGlassMetal);`
+        metalnessFactor = mix(metalnessFactor, 0.56, isGlassMetal);`,
       )
       .replace(
         '#include <normal_fragment_maps>',
@@ -2217,14 +2709,15 @@ export function createWorldMaterials() {
             : vec3(1.0, 0.0, 0.0);
           vec3 wPerturbed = normalize(wN + tRight * (fN.x * fStr) + vec3(0.0, fN.y * fStr, 0.0));
           normal = normalize(mat3(viewMatrix) * wPerturbed);
-        }`
+        }`,
       )
       .replace(
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>
-        totalEmissiveRadiance += procGlow;`
+        totalEmissiveRadiance += procGlow;`,
       );
   };
+  buildingMaterial.customProgramCacheKey = () => 'sano-building-12arch-side-detail-v2';
 
   // 10. Storefront Fallback Signage Material (Day + Glowing Night Backlight)
   const signageMaterial = new THREE.MeshStandardMaterial({
@@ -2261,7 +2754,7 @@ export function createWorldMaterials() {
         '#include <common>',
         `#include <common>
         attribute float aSwayWeight;
-        uniform float uTime;`
+        uniform float uTime;`,
       )
       .replace(
         '#include <begin_vertex>',
@@ -2271,7 +2764,7 @@ export function createWorldMaterials() {
           float gust = sin(uTime * 2.2 + phase) * 0.055 + sin(uTime * 3.9 + phase * 1.7) * 0.018;
           transformed.x += gust * aSwayWeight;
           transformed.z += cos(uTime * 1.8 + phase) * 0.042 * aSwayWeight;
-        }`
+        }`,
       );
   };
 
@@ -2298,7 +2791,7 @@ export function createWorldMaterials() {
       .replace(
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>
-        totalEmissiveRadiance *= mix(0.06, 0.92, uNightMix);`
+        totalEmissiveRadiance *= mix(0.06, 0.92, uNightMix);`,
       );
   };
 

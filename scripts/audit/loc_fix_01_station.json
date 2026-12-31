@@ -1,0 +1,627 @@
+{
+  "meta": {
+    "corridor": "01_station_plaza_wakamatsu_rotary",
+    "title": "JR・東武 佐野駅（南口・城山公園口）、ぱるぽーと、南口駅前広場、および若松町ロータリー周辺",
+    "source_page": "sano5.html (+ cross-angles sano6.html & sano7.html + Wikimedia Commons)",
+    "bounds_audited": {
+      "x_min": -90,
+      "x_max": 95,
+      "z_min": -130,
+      "z_max": 58,
+      "note": "Extended z_max to 58 and checked id=42 at (-255.7, -60.8) because the south rotary apron, KAIRIN/Kurita/7-Eleven/Rentacycle corners, and West Exchange Plaza western skyline directly govern sano5.html sightlines."
+    },
+    "origin_lat_lon": [36.31620, 139.57895],
+    "meters_per_lat": 110963.6,
+    "meters_per_lon": 89711.2,
+    "global_alignment_finding": "chunks_core.json building footprints align ~3–4m south of raw OSM ways and match scripts/.cache/ortho18 aerial rooftops closely. Do NOT shift individual chunk polygons back to raw OSM without globally re-registering ortho18.",
+    "audited_by": "h07-loc-audit-station",
+    "date": "2026-12-30"
+  },
+  "photos_audited": {
+    "sano5_html_all_23_excluding_horigome": [
+      "t05501.jpg", "t05502.jpg", "t05503.jpg", "t05504.jpg", "t05505.jpg",
+      "t05506.jpg", "t05507.jpg", "t05508.jpg", "t05509.jpg", "t05510.jpg",
+      "t05511.jpg", "t05512.jpg", "t05513.jpg", "t05514.jpg", "t05515.jpg",
+      "t05516.jpg", "t05517.jpg", "t05518.jpg", "t05519.jpg", "t05520.jpg",
+      "t05521.jpg", "t05522.jpg", "t05524.jpg"
+    ],
+    "excluded": [
+      { "file": "t05523.jpg", "reason": "Horigome Station (1 stop north on Tobu Sano Line), out of bounds" }
+    ],
+    "wikimedia_station_photos": [
+      "JREast-Ryomo-line-Sano-station-entrance-shiroyamakoenguchi-20210921-104839.jpg",
+      "JR_East_Tobu_Railway_Sano_Station_Shiroyama_Park_Exit.jpg",
+      "Sano-eki-1.jpg",
+      "Sano_Shiroyama_Park.JPG",
+      "_JR_20260314-P1080989.jpg"
+    ],
+    "cross_angle_photos_from_adjacent_pages": [
+      "t05601.jpg", "t05602.jpg", "t05616.jpg", "t05701.jpg", "t05702.jpg"
+    ]
+  },
+  "misplaced_or_wrong_buildings": [
+    {
+      "id": 555,
+      "name": "セブン-イレブン 佐野駅前店",
+      "address": "栃木県佐野市若松町47",
+      "chunk": "-1_0",
+      "cx": -30.62,
+      "cz": 40.77,
+      "severity": "CRITICAL",
+      "issue_type": "wrong_facing_direction_and_missing_corner_storefront",
+      "evidence_photos": ["t05508.jpg", "t05701.jpg", "t05702.jpg"],
+      "current_state": "corridorEkimae.js (_buildSevenEleven, line 1668–1699) draws a plain rectangular tan-brown brick box (-32.6, 41.2, 11.2x10.4) with the orange-green-red 7-ELEVEN fascia and glass storefront ONLY on the WEST (-X) alley wall (x=-38.26), and comments 'NO stripe on east/north/south'. chunks_core.json has archId=7, frontEdge=12 (north edge), roof='hipped'.",
+      "real_world_truth": "Per t05508.jpg (looking South from station stairs) and t05702.jpg (looking West down Shoei-dori), the 7-Eleven storefront, glass entrance doors, and iconic orange-green-red striped canopy face NORTH (-Z, onto 昇栄通り / rotary at z≈34.6) and wrap around the chamfered NE corner facing the station crosswalk. Immediately west/behind it on the south side is the tan-brick 2F pitched-roof house wing. The white 7&i pole sign with '銀行 | 酒 | たばこ' stands visible from both the station stairs and Shoei-dori.",
+      "recommended_fix": "Rebuild _buildSevenEleven using the actual NE-chamfered footprint (matching chunks_core pts), place the cream/brick 1F storefront + glass entrance + orange-green-red striped canopy along the NORTH (-Z) frontage (z≈34.6..35.0) wrapping cleanly across the chamfered NE corner, and confirm the 7&i pole sign sightline clears both Rentacycle's blue wall text and 昇栄通り."
+    },
+    {
+      "id": 3929,
+      "name": "(ghost/demolished building on KAIRIN forecourt)",
+      "chunk": "0_0",
+      "cx": 30.79,
+      "cz": 39.26,
+      "severity": "CRITICAL",
+      "issue_type": "ghost_building_blocks_landmark_sightline",
+      "evidence_photos": ["t05502.jpg", "t05602.jpg", "t05616.jpg", "ortho18"],
+      "current_state": "Rendered as a generic 3F flat-roof beige building (h=10.35m, levels=3, x=[28.32, 33.25], z=[33.29, 45.17], wallHex=#d8d1c5).",
+      "real_world_truth": "Does NOT exist in ortho18 aerial imagery or in ANY photograph (t05502.jpg, t05602.jpg, t05616.jpg). That exact footprint is the open paved corner sidewalk, planted shrub bed, bicycle rack, and low white mesh fence immediately north of KAIRIN予備校 (id=1009). Leaving a 3F generic box here completely blocks the iconic rotary view of KAIRIN予備校 and Taisho-dori entrance.",
+      "recommended_fix": "REMOVE/SUPPRESS id=3929 completely from chunks_core.json (or suppress in cityManager) and replace with paved corner apron + low white fence + shrubs."
+    },
+    {
+      "id": 1009,
+      "name": "KAIRIN予備校 佐野校（旧・（有）飯野商店 併記）",
+      "address": "栃木県佐野市若松町151（OSM: 若松町162 飯野商店）",
+      "chunk": "0_0",
+      "cx": 26.27,
+      "cz": 51.34,
+      "severity": "CRITICAL",
+      "issue_type": "wrong_height_missing_hero_and_wrong_poi_label",
+      "evidence_photos": ["t05502.jpg", "t05508.jpg", "t05602.jpg", "t05616.jpg", "ortho18"],
+      "current_state": "Generic 3F flat-roof box (h=11.4m, levels=3, wallHex=#b992a0, roofHex=#7d797e) with NO rooftop billboard and NO vertical sign. sano_pois.json stamps '（有）飯野商店' (ekimae_iino_shoten) on id=1009 instead of KAIRIN予備校.",
+      "real_world_truth": "Iconic 4-STORY dusty-mauve / lavender-pink grid-tiled landmark building (#b88fa0, h≈14.2m + 3.0m rooftop billboard → total ≈17.2m) clearly dominating the SE rotary skyline in t05502.jpg, t05602.jpg, t05616.jpg, and casting the long NNW shadow across the east rotary lane in ortho18. Features a wraparound bright forest-green rooftop billboard 'KAIRIN予備校' with stylized white bird crest (north + west + east faces visible from rotary), dark-framed square recessed windows across 4 floors (2×1 west, 1×1 north corner stair/room), and a vertical green wall sign '開倫塾' on its NE corner facing Taisho-dori.",
+      "recommended_fix": "Patch id=1009 to levels=4, h=14.2, wallHex='#b88fa0', roofHex='#7c747a', style='commercial', roof='flat'. Add custom 3D hero builder (rooftop green 'KAIRIN予備校' wraparound billboard, 4F tile grid seams, recessed square windows, NE vertical green '開倫塾' sign, 1F shutter/entrance). Update sano_pois.json label/POI to include KAIRIN予備校 佐野校."
+    },
+    {
+      "id": 3171,
+      "name": "てら岡不動産（有）駅前物件情報センター",
+      "address": "栃木県佐野市若松町147（注: 本社登記は万町75だが駅前窓口は若松町147）",
+      "chunk": "0_0",
+      "cx": 58.29,
+      "cz": 13.75,
+      "severity": "CRITICAL",
+      "issue_type": "wrong_roof_shape_and_missing_bicolor_hero_facade",
+      "evidence_photos": ["t05502.jpg", "t05601.jpg", "t05602.jpg", "t05616.jpg", "ortho18"],
+      "current_state": "Generic 2F flat-roof box (h=6.9m, roof='flat', roofH=0.0, wallHex=#c26a6d on ALL four sides, roofHex=#8a8d8e). No custom hero builder exists in stationPlaza.js or corridorEkimae.js.",
+      "real_world_truth": "Prominent 2F GABLED building (ridge E–W, gable end facing WEST onto the rotary fountain!). Per t05502.jpg + t05602.jpg + t05616.jpg: its WEST gable wall (facing the fountain, x≈52.4) is WHITE/LIGHT-GREY with a large horizontal blue-on-white sign 'てら岡不動産' across the upper wall and a smaller red sign 'てら岡不動産へ' near street level. Its SOUTH facade (facing Taisho-dori, z≈17.0) is DUSTY-ROSE/TERRACOTTA-PINK paneled (#c26a6d) with a navy-blue horizontal fascia sign '駅前物件情報センター', a projecting blue/white sleeve sign 'てら岡', a small red entrance awning, and illuminated property board on the sidewalk.",
+      "recommended_fix": "Patch id=3171 to roof='gabled', roofYaw=0.0, roofH=2.15, roofHex='#4e5256'. Add custom 3D hero builder rendering the white/light-grey west gable wall ('てら岡不動産' + red ground sign) and dusty-rose south facade ('駅前物件情報センター' + 'てら岡' sleeve sign + red awning + property display case + ground floor glazing)."
+    },
+    {
+      "id": 4074,
+      "name": "(ghost building in KAIRIN east parking lot)",
+      "chunk": "0_0",
+      "cx": 44.74,
+      "cz": 52.90,
+      "severity": "HIGH",
+      "issue_type": "ghost_building",
+      "evidence_photos": ["t05602.jpg", "t05616.jpg", "ortho18"],
+      "current_state": "Generic 3F flat-roof beige building (h=10.35m, levels=3) at (44.74, 52.90).",
+      "real_world_truth": "ortho18 clearly shows open white-striped asphalt parking lot here; t05602.jpg shows parked white vans and open sky between KAIRIN予備校 (id=1009) and the dark blue-grey machiya (id=2657).",
+      "recommended_fix": "REMOVE/SUPPRESS id=4074 from chunks_core.json."
+    },
+    {
+      "id": 6131,
+      "name": "(ghost building in KAIRIN east parking lot)",
+      "chunk": "0_0",
+      "cx": 45.88,
+      "cz": 46.36,
+      "severity": "HIGH",
+      "issue_type": "ghost_building",
+      "evidence_photos": ["t05602.jpg", "t05616.jpg", "ortho18"],
+      "current_state": "Generic 2F hipped-roof building (h=7.05m, levels=2) at (45.88, 46.36).",
+      "real_world_truth": "No building exists in ortho18, raw OSM, t05602.jpg, or t05616.jpg — this is open paved parking / driveway next to id=2657.",
+      "recommended_fix": "REMOVE/SUPPRESS id=6131 from chunks_core.json."
+    },
+    {
+      "id": 6234,
+      "name": "(tiny ghost canopy on east rotary sidewalk)",
+      "chunk": "0_-1",
+      "cx": 39.05,
+      "cz": -0.26,
+      "severity": "MEDIUM",
+      "issue_type": "ghost_building_on_sidewalk",
+      "evidence_photos": ["t05502.jpg", "ortho18"],
+      "current_state": "1F canopy (h=2.79m, x=[38.18, 39.87], z=[-3.16, 2.72]) sitting directly on the east rotary outer sidewalk edge.",
+      "real_world_truth": "No structure exists at (39.05, -0.26) in t05502.jpg or ortho18; that edge is the open pedestrian curb.",
+      "recommended_fix": "REMOVE/SUPPRESS id=6234."
+    },
+    {
+      "id": 1492,
+      "name": "佐野警察署 佐野駅前交番",
+      "address": "栃木県佐野市若松町155",
+      "chunk": "0_0",
+      "cx": 65.91,
+      "cz": 39.53,
+      "severity": "MEDIUM",
+      "issue_type": "location_verified_minor_facade_inaccuracies",
+      "evidence_photos": ["t05601.jpg", "t05602.jpg", "t05616.jpg", "ortho18"],
+      "gps_verified": { "lat": 36.315860, "lon": 139.579682, "expected_xz": [65.69, 37.74], "source": "MapFan/Mapion + OSM way 532863356" },
+      "current_state": "Location is CORRECT (65.91, 39.53, matching ortho18). corridorEkimae.js (_buildEkimaeKoban, lines 2013–2032) correctly faces NORTH onto Taisho-dori with a gabled roof and 2F open loggia, BUT centers a thick-bordered sign '佐野駅前交番' at (65.91, y0+2.86, 32.84) and misses the west corner lattice fence, police scooter, and secondary '佐野警察署' text.",
+      "real_world_truth": "Per t05601.jpg: '佐野駅前交番' is dark unframed lettering painted directly on the left (east) side of the beige 1F/2F fascia spandrel band, paired with smaller '佐野警察署' text on the right (west). The 2F balcony railing sits slightly recessed between 3 square columns with open upper airspace, a small white metal lattice fence encloses the west corner ground apron, and a white police scooter is parked in front of the sliding glass entrance.",
+      "recommended_fix": "Refine _buildEkimaeKoban fascia typography ('佐野駅前交番' east/left, '佐野警察署' west/right, no black box border), shift north face alignment slightly to match ortho18 (z=32.9..46.0), and add the west white fence + parked police scooter + roadside red beacon."
+    },
+    {
+      "id": 2657,
+      "name": "大正通り入口角 伝統町家商店（マルヤ）",
+      "chunk": "0_0",
+      "cx": 57.22,
+      "cz": 39.49,
+      "severity": "MEDIUM",
+      "issue_type": "wrong_roof_axis_and_missing_signage",
+      "evidence_photos": ["t05601.jpg", "t05602.jpg", "t05616.jpg"],
+      "current_state": "Generic 2F gabled building (wallHex=#5e6875, roofHex=#42484d) immediately west of 佐野駅前交番 (id=1492).",
+      "real_world_truth": "Clearly visible in t05601.jpg (far right) and t05602.jpg (far left): dark slate-blue-grey traditional tiled gabled house (ridge N–S, gable end facing NORTH onto Taisho-dori) with dark wooden ground-floor storefront glass and a vertical white sleeve sign 'マルヤ' mounted on its east/north corner next to the koban.",
+      "recommended_fix": "Ensure roof ridge runs N–S (roofYaw≈1.57) with gable end facing Taisho-dori, dark wood 1F storefront glazing, and 'マルヤ' vertical sleeve sign."
+    },
+    {
+      "id": 266,
+      "name": "佐野合同自動車（タクシー営業所）",
+      "address": "栃木県佐野市若松町145",
+      "chunk": "0_-1",
+      "cx": 52.65,
+      "cz": -11.15,
+      "severity": "MEDIUM",
+      "issue_type": "needs_photo_matched_gable_and_roof_color",
+      "evidence_photos": ["t05501.jpg", "t05502.jpg", "ortho18"],
+      "gps_verified": { "source": "OSM way 448899094 (51.7, -14.4) + address 若松町145" },
+      "current_state": "Location verified (52.65, -11.15 matches ortho18). Generic 2F building with roof=null, wall=null in chunks_core metadata.",
+      "real_world_truth": "Per t05502.jpg (left behind fountain/bus shelter): prominent large 2F light-grey/white gabled building facing WEST onto the east rotary taxi bay, with dark charcoal gable trim/roof edge, wide ground-floor awning/glazing, and dark upper-floor glazing band. Note: sano_pois.json erroneously says '若松町143付近' instead of '若松町145'.",
+      "recommended_fix": "Patch wallHex='#e2ded5', roofHex='#4d5155', roof='gabled', roofYaw=1.57 (gable facing west? verify slope: in t05502 the triangular gable end faces WEST toward the fountain, ridge E–W -> roofYaw=0.0!). Also fix address in sano_pois.json to 若松町145."
+    },
+    {
+      "id": 348,
+      "name": "豊丸水産 佐野駅南口店",
+      "address": "栃木県佐野市若松町143",
+      "chunk": "0_-1",
+      "cx": 51.50,
+      "cz": -23.98,
+      "severity": "MEDIUM",
+      "issue_type": "generic_box_missing_dark_wood_izakaya_facade",
+      "evidence_photos": ["t05501.jpg", "t05511.jpg", "ortho18"],
+      "gps_verified": { "source": "OSM way 448899087 (52.1, -27.5) + address 若松町143" },
+      "current_state": "Location verified (51.50, -23.98 matches ortho18). Rendered as plain light-beige box (wallHex=#d9d2c4).",
+      "real_world_truth": "Per t05501.jpg (far right behind seseragi trees) and t05511.jpg (far right behind black stone wall): dark timber-brown izakaya facade with warm crimson/red illuminated entrance signboard & awning and yellow 'P' parking signage visible from the fountain island. Roof in ortho18 is dark charcoal-grey low flat/gabled.",
+      "recommended_fix": "Update wallHex='#5a3b2e' (or dark wood 1F + warm muted plaster 2F), roofHex='#45484c', add red/crimson '豊丸水産' fascia/noren signboard on west frontage facing taxi bay."
+    },
+    {
+      "id": 42,
+      "name": "マンションスカイレジデンス（西側8階建白マンション）",
+      "chunk": "-2_-1",
+      "cx": -255.67,
+      "cz": -60.78,
+      "severity": "HIGH",
+      "issue_type": "wrong_height_destroys_west_skyline_landmark",
+      "evidence_photos": ["t05509.jpg", "t05510.jpg", "t05519.jpg"],
+      "current_state": "Rendered at levels=5, h=17.75m (too short by 3 full stories!).",
+      "real_world_truth": "Dominant slender 8-STORY white apartment tower (h≈25.5m) framing the exact western horizon of West Exchange Plaza (交流広場, bearing 8.3° N of W) and the JR bridge overpass (bearing 1.4° N of W). Clearly shows crisp off-white precast walls, dark vertical recessed exterior stairwell balconies on its east face, small square hallway windows on the south/east flanks, and a rooftop elevator penthouse/antenna mast.",
+      "recommended_fix": "Patch id=42 to levels=8, h=25.5, wallHex='#ebeae6', roofHex='#8c9094', roof='flat', style='apartment'. Add rooftop elevator penthouse + vertical recessed dark balcony stack on east face."
+    },
+    {
+      "id": 1134,
+      "name": "永楽屋書店（重複ラベル）",
+      "chunk": "-1_0",
+      "cx": -77.89,
+      "cz": 49.51,
+      "severity": "LOW",
+      "issue_type": "duplicate_building_name_label",
+      "evidence_photos": ["ortho18"],
+      "current_state": "Both id=2687 (-86.14, 46.84) and id=1134 (-77.89, 49.51) carry the name '永楽屋書店' in chunks_core.json.",
+      "real_world_truth": "NAVITIME Zenrin places 永楽屋書店 (若松町76) at (36.315776, 139.578048) → x=-81.0, z=47.0, right on the shared lot. sano_pois.json binds ekimae_eirakuya_books to id=2687.",
+      "recommended_fix": "Clear duplicate '永楽屋書店' label on id=1134 (or mark as '永楽屋書店 東棟') so maps/search don't list it twice."
+    }
+  ],
+  "missing_buildings_from_chunks": [
+    {
+      "osm_way_id": 737395259,
+      "expected_cx": 51.8,
+      "expected_cz": 4.2,
+      "raw_osm_xz": { "x_range": [46.8, 55.4], "z_range": [-3.0, 8.2], "note": "Apply +3.0..+3.5m south shift to match ortho18/chunks_core alignment → z≈[0.2, 11.2]" },
+      "levels": 2,
+      "estimated_h": 7.0,
+      "roof_shape": "hipped",
+      "wall_hex": "#d8d1c2",
+      "roof_hex": "#585552",
+      "evidence_photos": ["t05502.jpg", "ortho18"],
+      "description": "Missing 2F residential/commercial building visible directly between 佐野合同自動車 (id=266) and てら岡不動産 (id=3171) in BOTH ortho18 AND t05502.jpg! Currently leaves an unnatural empty gap on the east side of the rotary."
+    }
+  ],
+  "exact_b_id_patches": [
+    {
+      "id": 3929,
+      "action": "REMOVE",
+      "reason": "Ghost 3F building standing on KAIRIN予備校 open NW corner sidewalk/forecourt (confirmed absent in t05502, t05602, t05616, ortho18)."
+    },
+    {
+      "id": 4074,
+      "action": "REMOVE",
+      "reason": "Ghost 3F building standing inside open parking lot east of KAIRIN予備校 (confirmed absent in t05602, t05616, ortho18)."
+    },
+    {
+      "id": 6131,
+      "action": "REMOVE",
+      "reason": "Ghost 2F building standing inside open parking lot east of KAIRIN予備校 (confirmed absent in t05602, t05616, ortho18, raw OSM)."
+    },
+    {
+      "id": 6234,
+      "action": "REMOVE",
+      "reason": "Ghost 1F canopy overlapping east rotary pedestrian curb (confirmed absent in t05502, ortho18)."
+    },
+    {
+      "id": 1009,
+      "action": "PATCH",
+      "fields": {
+        "name": "KAIRIN予備校 佐野校（1F 飯野商店）",
+        "levels": 4,
+        "h": 14.2,
+        "roof": "flat",
+        "roofH": 0.0,
+        "wallHex": "#b88fa0",
+        "roofHex": "#7c747a",
+        "style": "commercial"
+      },
+      "custom_hero": true,
+      "reason": "4F dusty-mauve tiled landmark with green rooftop 'KAIRIN予備校' wraparound billboard & NE vertical green '開倫塾' sign (t05502, t05602, t05616)."
+    },
+    {
+      "id": 3171,
+      "action": "PATCH",
+      "fields": {
+        "name": "てら岡不動産（有）駅前物件情報センター",
+        "levels": 2,
+        "h": 6.9,
+        "roof": "gabled",
+        "roofYaw": 0.0,
+        "roofH": 2.15,
+        "eave": 0.42,
+        "wallHex": "#c26a6d",
+        "roofHex": "#4e5256"
+      },
+      "custom_hero": true,
+      "reason": "2F E–W gabled building: white west gable wall ('てら岡不動産') facing fountain + dusty-rose south facade ('駅前物件情報センター') facing Taisho-dori (t05502, t05601, t05602, t05616)."
+    },
+    {
+      "id": 555,
+      "action": "PATCH",
+      "fields": {
+        "frontEdge": 12,
+        "roof": "flat",
+        "roofH": 0.0,
+        "wallHex": "#ebe4d8",
+        "roofHex": "#b4ada6",
+        "h": 4.3
+      },
+      "custom_hero_update": "corridorEkimae.js::_buildSevenEleven",
+      "reason": "Storefront & orange-green-red stripe face NORTH (-Z, 昇栄通り/rotary) and wrap NE chamfered corner (t05508, t05702), NOT west alley."
+    },
+    {
+      "id": 266,
+      "action": "PATCH",
+      "fields": {
+        "name": "佐野合同自動車（タクシー営業所）",
+        "roof": "gabled",
+        "roofYaw": 0.0,
+        "roofH": 2.1,
+        "eave": 0.45,
+        "wallHex": "#e2ded5",
+        "roofHex": "#4d5155"
+      },
+      "reason": "West-facing gabled 2F white/light-grey building seen in t05502.jpg."
+    },
+    {
+      "id": 348,
+      "action": "PATCH",
+      "fields": {
+        "name": "豊丸水産 佐野駅南口店",
+        "roof": "gabled",
+        "roofYaw": 0.0,
+        "roofH": 1.6,
+        "wallHex": "#5a3b2e",
+        "roofHex": "#45484c"
+      },
+      "reason": "Dark timber izakaya with crimson signage seen behind seseragi trees in t05501.jpg & t05511.jpg."
+    },
+    {
+      "id": 2657,
+      "action": "PATCH",
+      "fields": {
+        "name": "大正通り入口角 伝統町家商店（マルヤ）",
+        "roof": "gabled",
+        "roofYaw": 1.57,
+        "roofH": 2.2,
+        "wallHex": "#5e6875",
+        "roofHex": "#42484d"
+      },
+      "reason": "N–S gabled traditional dark blue-grey machiya west of koban with 'マルヤ' sleeve sign (t05601, t05602)."
+    },
+    {
+      "id": 42,
+      "action": "PATCH",
+      "fields": {
+        "name": "マンションスカイレジデンス（西側8F白マンション）",
+        "levels": 8,
+        "h": 25.5,
+        "roof": "flat",
+        "roofH": 0.0,
+        "wallHex": "#ebeae6",
+        "roofHex": "#8c9094",
+        "style": "apartment"
+      },
+      "reason": "Iconic 8F white apartment tower on West Exchange Plaza & JR bridge western skyline (t05509, t05510, t05519)."
+    },
+    {
+      "id": 441,
+      "action": "PATCH",
+      "fields": {
+        "name": "南口西 2F住宅店舗",
+        "roof": "hipped",
+        "roofH": 2.3,
+        "wallHex": "#dbd0a6",
+        "roofHex": "#4a4845"
+      },
+      "reason": "Verified pale-yellow/cream 2F hipped house visible across west drop-off lane & North Exit glass corridor (t05509, t05512, t05516)."
+    },
+    {
+      "id": 1134,
+      "action": "PATCH",
+      "fields": {
+        "name": "永楽屋書店（東棟）"
+      },
+      "reason": "Avoid duplicate identical '永楽屋書店' label shared with id=2687."
+    }
+  ],
+  "station_plaza_geometry_fixes": [
+    {
+      "file": "src/world/stationPlaza.js",
+      "lines": "2099-2110",
+      "severity": "MEDIUM",
+      "component": "Palport Wing B (id=135) 3F round wall clock",
+      "evidence_photos": ["t05501.jpg", "t05504.jpg", "t05505.jpg", "t05507.jpg"],
+      "issue": "stationPlaza.js places a round wall clock at (pcX=9.85, pcY=ay+9.45, pcZ=-23.76) on Palport's upper-left pilaster. That clock does NOT exist in any real photograph — it appears to be a perspective misread of the freestanding Katakuri floral clock tower at (0.80, -1.80).",
+      "fix": "Remove the phantom wall clock mesh & hands on Palport Wing B (lines 2099–2110)."
+    },
+    {
+      "file": "src/world/stationPlaza.js",
+      "lines": "1925-2150",
+      "severity": "LOW",
+      "component": "Palport Wing B forecourt / ORIX banner context",
+      "evidence_photos": ["t05505.jpg"],
+      "issue": "ORIXレンタカー yellow/blue banner on Wing C east-wing window is faithfully placed (t05505.jpg confirms 'ORIXレンタカー こちらでご利用できます' counter is INSIDE Palport). Optionally add the retro cream/brown 'Amy's cafe' food truck parked in front of Wing B (x≈11.0, z≈-22.4) seen in t05504, t05505, t05507 (note: must leave pedestrian doorway clear).",
+      "fix": "Keep ORIX banner on Wing C; confirm ORIX full rental lot is NOT placed in the rotary (actual full branch is 1.3km away at 浅沼町467-2)."
+    },
+    {
+      "file": "src/world/stationPlaza.js",
+      "lines": "2632-2668",
+      "severity": "LOW",
+      "component": "East seseragi stream deciduous trees",
+      "evidence_photos": ["t05501.jpg", "t05502.jpg"],
+      "issue": "Existing bare winter trees use simple cylinders with straight secondary twigs. Replacing with natural multi-branch zelkova geometry (sanoBotanicals.js) improves Shot 1 & Shot 2 silhouettes while preserving open sightline to id=266 / id=3171.",
+      "fix": "Optional upgrade after sanoBotanicals.js lands; do NOT add low dense foliage that blocks てら岡不動産 or 豊丸水産."
+    },
+    {
+      "file": "src/world/stationPlaza.js",
+      "lines": "1261-1354",
+      "severity": "LOW",
+      "component": "West drop-off lane & vending machines near Shiba stele",
+      "evidence_photos": ["t05512.jpg", "t05509.jpg"],
+      "issue": "Verified Shiba stele (-19.50, 12.80), double-ring monument (-8.40, 19.80), Oshidori fountain (-8.40, 9.00), Katakuri clock (0.80, -1.80), 3-slit monument (4.20, 4.60), seseragi pyramid+pink sphere (8.4, 6.2..11.4), and West Exchange Plaza medallion (-24.50, -28.00) ALL match t05501..t05512 accurately. Minor detail: '駐車時間30分以内' yellow sign + red/white vending machines stand along the west edge behind the Shiba stele facing the drop-off bay (t05512.jpg).",
+      "fix": "Preserve all plaza monument positions as-is; optionally add the yellow '駐車時間30分以内' drop-off sign at (-21.0, 10.5)."
+    }
+  ],
+  "corridor_ekimae_js_fixes": [
+    {
+      "id": 555,
+      "method": "_buildSevenEleven",
+      "lines": "1668-1699",
+      "fix": "Move/wrap 7-ELEVEN orange-green-red fascia & glass entrance doors onto the NORTH (-Z) frontage (z≈34.6) and NE chamfered corner (matching t05508.jpg & t05702.jpg). Keep rear south/west wing brick-clad. Verify 7&i pole sign placement so it appears right beside Rentacycle from t05701 angle AND cleanly along 昇栄通り from t05702 angle."
+    },
+    {
+      "id": 1492,
+      "method": "_buildEkimaeKoban",
+      "lines": "2013-2032",
+      "fix": "Align north fascia sign to match t05601.jpg: dark unframed '佐野駅前交番' lettering on east/left half + smaller '佐野警察署' on west/right half of the cream spandrel band, refine 2F open loggia rail recess, add west-corner white metal lattice fence + parked white police scooter."
+    },
+    {
+      "id": 1009,
+      "method": "NEW _buildKairinYobiko",
+      "lines": "add to EKIMAE_CORRIDOR_HERO_IDS",
+      "fix": "Add custom 4F dusty-mauve (#b88fa0) grid-tiled building (h=14.2m) with wraparound forest-green rooftop billboard 'KAIRIN予備校' (+3.0m), white stylized bird crest, recessed square windows across 4 floors, and vertical green '開倫塾' sign on NE corner (t05502, t05602, t05616)."
+    },
+    {
+      "id": 3171,
+      "method": "NEW _buildTeraokaRealEstate",
+      "lines": "add to EKIMAE_CORRIDOR_HERO_IDS",
+      "fix": "Add custom 2F E–W gabled building: WHITE/LIGHT-GREY west gable wall with horizontal blue 'てら岡不動産' sign + red 'てら岡不動産へ' sign facing fountain (t05502, t05616); DUSTY-ROSE (#c26a6d) south facade facing Taisho-dori with navy '駅前物件情報センター' sign, blue/white 'てら岡' sleeve sign, red awning, and illuminated property board (t05601, t05602)."
+    }
+  ],
+  "sano_pois_fixes": [
+    {
+      "poi_id": "ekimae_sano_godo_taxi",
+      "bldgId": 266,
+      "field": "address",
+      "current": "栃木県佐野市若松町143付近",
+      "fixed": "栃木県佐野市若松町145"
+    },
+    {
+      "poi_id": "ekimae_iino_shoten",
+      "bldgId": 1009,
+      "field": "name / levels / wall_hex / add_companion_poi",
+      "current": "（有）飯野商店, levels=3, wall_hex=#b992a0",
+      "fixed": "Update id=1009 levels to 4, wall_hex=#b88fa0, and add/rename prominent POI 'KAIRIN予備校 佐野校' (栃木県佐野市若松町151) alongside 飯野商店 note."
+    },
+    {
+      "poi_id": "ekimae_teraoka_realestate",
+      "bldgId": 3171,
+      "field": "roof_shape",
+      "current": "flat",
+      "fixed": "gabled"
+    },
+    {
+      "poi_id": "ekimae_7eleven_station",
+      "bldgId": 555,
+      "field": "roof_shape",
+      "current": "hipped",
+      "fixed": "flat"
+    }
+  ],
+  "verified_camera_checkpoints": [
+    {
+      "id": "st_01_fountain_to_station",
+      "photo": "t05501.jpg",
+      "x": -9.5,
+      "z": 18.8,
+      "yaw": 2.95,
+      "pitch": 0.14,
+      "mode": "first",
+      "description": "South edge of fountain island looking NNW across Oshidori fountain toward South Exit stairs, Palport, pine, Katakuri clock, and seseragi trees."
+    },
+    {
+      "id": "st_02_fountain_to_east_rotary",
+      "photo": "t05502.jpg",
+      "x": -16.8,
+      "z": 9.8,
+      "yaw": 1.62,
+      "pitch": 0.08,
+      "mode": "first",
+      "description": "West side of Oshidori fountain looking straight EAST toward 佐野合同自動車 (266), missing way 737395259, てら岡不動産 (3171), and KAIRIN予備校 (1009)."
+    },
+    {
+      "id": "st_03_fountain_closeup_oshidori",
+      "photo": "t05503.jpg",
+      "x": -8.4,
+      "z": 17.5,
+      "yaw": 3.1416,
+      "pitch": 0.10,
+      "mode": "first",
+      "description": "Directly south of Oshidori fountain looking due NORTH framing bronze Mandarin ducks against South Exit stairs."
+    },
+    {
+      "id": "st_04_crosswalk_to_palport",
+      "photo": "t05504.jpg",
+      "x": -4.5,
+      "z": -1.5,
+      "yaw": 2.82,
+      "pitch": 0.12,
+      "mode": "first",
+      "description": "North edge of fountain island looking NNW across striped crosswalk at South Exit stairs, Palport Wing A/B/C, and Katakuri clock tower."
+    },
+    {
+      "id": "st_05_palport_front",
+      "photo": "t05505.jpg",
+      "x": 12.7,
+      "z": -13.5,
+      "yaw": 3.1416,
+      "pitch": 0.16,
+      "mode": "first",
+      "description": "South apron directly in front of Palport Wing B looking due NORTH at glass stair grid, Koshien banner, ゆめぽけっと, and ORIX banner."
+    },
+    {
+      "id": "st_06_east_taxi_shelter_to_palport",
+      "photo": "t05507.jpg",
+      "x": 31.0,
+      "z": -8.0,
+      "yaw": -2.35,
+      "pitch": 0.10,
+      "mode": "first",
+      "description": "East rotary taxi apron looking NW past curved taxi shelter and area map board toward Palport & South Exit."
+    },
+    {
+      "id": "st_07_south_exit_looking_south",
+      "photo": "t05508.jpg",
+      "x": -8.4,
+      "z": -16.5,
+      "yaw": 0.0,
+      "pitch": 0.02,
+      "mode": "first",
+      "description": "Base of South Exit stairs looking due SOUTH across crosswalk, fountain, Ekimae-dori axis, Kurita (1862), KAIRIN (1009), and 7-Eleven (555)."
+    },
+    {
+      "id": "st_08_west_exchange_plaza",
+      "photo": "t05510.jpg",
+      "x": -18.5,
+      "z": -22.5,
+      "yaw": -1.85,
+      "pitch": 0.06,
+      "mode": "first",
+      "description": "West of South Exit looking WNW across terracotta medallion and mint-green 交流広場 toward JR platform canopy and 8F white apartment tower (id=42)."
+    },
+    {
+      "id": "st_09_seseragi_pond_to_palport",
+      "photo": "t05511.jpg",
+      "x": 8.6,
+      "z": 14.5,
+      "yaw": 3.05,
+      "pitch": 0.08,
+      "mode": "first",
+      "description": "South edge of seseragi stream looking due NORTH past pink granite sphere and stepped pyramid toward Palport."
+    },
+    {
+      "id": "st_10_shiba_stele_looking_west",
+      "photo": "t05512.jpg",
+      "x": -17.0,
+      "z": 13.8,
+      "yaw": -1.35,
+      "pitch": 0.0,
+      "mode": "first",
+      "description": "Standing east of Shiba Ryotaro stele looking WNW across west drop-off bay toward pale-yellow 2F house (id=441)."
+    },
+    {
+      "id": "st_11_south_exit_stairs_front",
+      "photo": "t05524.jpg",
+      "x": -8.85,
+      "z": -12.5,
+      "yaw": 3.1416,
+      "pitch": 0.14,
+      "mode": "first",
+      "description": "Centered on crosswalk south of South Exit canopy looking due NORTH straight up the freedom passage stairs."
+    },
+    {
+      "id": "st_12_north_exit_shiroyama",
+      "photo": "_JR_20260314-P1080989.jpg",
+      "x": -12.7,
+      "z": -120.5,
+      "yaw": 0.0,
+      "pitch": 0.06,
+      "mode": "first",
+      "description": "Shiroyama Park Sannomaru lawn looking due SOUTH at the North Exit (城山公園口) curved silver canopy & signboard."
+    },
+    {
+      "id": "st_13_taisho_dori_koban_west",
+      "photo": "t05602.jpg",
+      "x": 65.5,
+      "z": 24.5,
+      "yaw": -1.5708,
+      "pitch": 0.06,
+      "mode": "first",
+      "description": "Outside 佐野駅前交番 (1492) on Taisho-dori looking due WEST at KAIRIN予備校 (1009), てら岡不動産 south face (3171), and the fountain rotary."
+    },
+    {
+      "id": "st_14_taisho_dori_koban_east",
+      "photo": "t05601.jpg",
+      "x": 45.0,
+      "z": 22.0,
+      "yaw": 1.38,
+      "pitch": 0.06,
+      "mode": "first",
+      "description": "Taisho-dori west corner looking ESE past てら岡不動産 (3171) on the left toward マルヤ (2657), 佐野駅前交番 (1492), and 小暮食堂 ahead."
+    },
+    {
+      "id": "st_15_double_ring_south_axis",
+      "photo": "t05701.jpg",
+      "x": -8.4,
+      "z": 24.0,
+      "yaw": 0.0,
+      "pitch": 0.04,
+      "mode": "first",
+      "description": "South of the double-ring monument looking straight SOUTH down Ekimae-dori framing Kurita (1862), Liondo (2676), Rentacycle (1804), and 7-Eleven (555)."
+    }
+  ]
+}

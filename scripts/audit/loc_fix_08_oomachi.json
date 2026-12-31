@@ -1,0 +1,862 @@
+{
+  "corridor": "08_oomachi_reiheishi",
+  "title": "大町・日光例幣使街道（県道67号 本町境界〜佐野市立図書館〜妙音寺〜大橋・秋山川）店舗位置・向き・写真照合監査レポート",
+  "source_page": "sano12.html",
+  "auditor": "c-audit-oomachi",
+  "date": "2026-12-31",
+  "evidence_sources": {
+    "townphoto_files": [
+      "t051201.jpg", "t051202.jpg", "t051203.jpg", "t051204.jpg", "t051205.jpg",
+      "t051206.jpg", "t051207.jpg", "t051208.jpg", "t051209.jpg", "t051210.jpg",
+      "t051211.jpg", "t051212.jpg", "t051213.jpg", "t051214.jpg", "t051215.jpg",
+      "t051216.jpg", "t051217.jpg", "t051218.jpg", "t051219.jpg", "t051220.jpg",
+      "t051221.jpg"
+    ],
+    "border_cross_ref_photos": [
+      "t051117.jpg", "t051118.jpg"
+    ],
+    "lite_sano_cross_ref": [
+      "t051210.jpg", "t051204.jpg", "t051217.jpg"
+    ],
+    "note_on_photo_index": "All 21 local JPEGs (t051201..t051221, 1536x1152) plus border refs t051117.jpg/t051118.jpg were visually inspected via view_file. Captions in photo_index.json for sano12.html match t051201..t051221 cleanly without an off-by-one shift; detailed zoomed crops verified どんぐり/社会福祉法人とちのみ会 signage and carport orientation.",
+    "ortho18_overlays_inspected": [
+      "/home/antigravity/.gemini/jetski/brain/c9d245880dc06f81283d9ad1e83dd052/scratch/oomachi_ortho_east.png",
+      "/home/antigravity/.gemini/jetski/brain/c9d245880dc06f81283d9ad1e83dd052/scratch/oomachi_ortho_west.png",
+      "/home/antigravity/.gemini/jetski/brain/c9d245880dc06f81283d9ad1e83dd052/scratch/oomachi_ortho_zoom_ohashi.png",
+      "/home/antigravity/.gemini/jetski/brain/c9d245880dc06f81283d9ad1e83dd052/scratch/oomachi_ortho_zoom_myoonji.png",
+      "/home/antigravity/.gemini/jetski/brain/c9d245880dc06f81283d9ad1e83dd052/scratch/oomachi_ortho_donguri_zoom.png"
+    ],
+    "gis_data_inspected": [
+      "public/data/meta.json (origin: lat 36.3162, lon 139.57895)",
+      "public/data/chunks_core.json",
+      "public/data/chunks_rest.json (-3_0, -3_1, -4_0, -4_1)",
+      "public/data/sano_pois.json",
+      "scripts/.cache/osm_sano_central.json (ways 451564605, 451564607 例幣使街道)",
+      "src/world/corridorReiheishi.js"
+    ],
+    "coordinate_convention": "Local world space (x, z) matching public/data/meta.json origin (36.3162, 139.57895); +X = East, -X = West, +Z = South, -Z = North. Three.js rotation.y = -angle_rad for north-side facades facing South (+Z), and Math.PI - angle_rad for south-side facades facing North (-Z)."
+  },
+  "boundary_and_disjointness": {
+    "east_boundary": "本町／大町境界 (x ≈ -500..-535). Note: 2562 (ますや化粧品店), 497 (理容タマカワ), and 2492 (パッケージ初谷) are OWNED BY src/world/corridorHoncho.js (loc_fix_07_honcho.json) and EXCLUDED from oomachi_owned_hero_ids.",
+    "west_boundary": "大橋・秋山川東岸 (x ≈ -795, Ohashi span -795..-843.8).",
+    "north_extent": "天満山 妙音寺 本堂 (id=145, z=158.96..180.78) & 佐野市立図書館 (id=5, z=179.58..219.99).",
+    "south_extent": "例幣使街道南側沿道 (z ≈ 290..350), including Café どんぐり/とちのみ会 (id=58), 萩野石材店 (id=1409), 矢島薬品 (id=824), 栃木情報センター (id=674), やきとり鶏屋 (id=549).",
+    "disjoint_check": {
+      "overlap_with_loc_fix_05": [],
+      "overlap_with_loc_fix_06": [],
+      "overlap_with_loc_fix_07_honcho_js": [],
+      "overlap_with_daishi_south": []
+    }
+  },
+  "oomachi_owned_hero_ids": [
+    5, 58, 89, 145, 177, 219, 232, 311, 549, 582, 674, 824, 923,
+    1391, 1409, 1497, 1742, 2273, 2324, 2909, 3028, 3035
+  ],
+  "oomachi_suppress_ids": [
+    752, 1913, 3865, 5191, 6426
+  ],
+  "ghost_ids_to_remove_from_corridorReiheishi_js": [
+    {
+      "id": 334,
+      "current_comment": "アカサカ釣具（重複ポリゴン抑止）",
+      "finding": "NOT FOUND anywhere in public/data/chunks_core.json, chunks_rest.json, or sano_pois.json. Remove ghost ID 334 from REIHEISHI_CORRIDOR_HERO_IDS."
+    }
+  ],
+  "road_geometry": {
+    "reiheishi_kaido_cherry_to_library": {
+      "segment": "(-498.8, 290.9) -> (-566.4, 288.5)",
+      "width_m": 12.77,
+      "sidewalk_width_m": 2.81,
+      "center_line": "double_orange_solid",
+      "eastbound_angle_rad": 0.0355,
+      "threejs_yaw_north_side_facing_south": -0.0355,
+      "threejs_yaw_south_side_facing_north": 3.1061
+    },
+    "reiheishi_kaido_library_to_myoonji": {
+      "segment": "(-566.4, 288.5) -> (-657.8, 283.4)",
+      "width_m": 12.77,
+      "sidewalk_width_m": 2.81,
+      "center_line": "double_orange_solid",
+      "eastbound_angle_rad": 0.0557,
+      "threejs_yaw_north_side_facing_south": -0.0557,
+      "threejs_yaw_south_side_facing_north": 3.0859
+    },
+    "reiheishi_kaido_myoonji_to_msyou": {
+      "segment": "(-657.8, 283.4) -> (-696.5, 280.7)",
+      "width_m": 12.77,
+      "sidewalk_width_m": 2.81,
+      "center_line": "double_orange_solid",
+      "eastbound_angle_rad": 0.0696,
+      "threejs_yaw_north_side_facing_south": -0.0696,
+      "threejs_yaw_south_side_facing_north": 3.0720
+    },
+    "reiheishi_kaido_msyou_to_ohashi_jct": {
+      "segment": "(-696.5, 280.7) -> (-733.4, 278.1)",
+      "width_m": 12.77,
+      "sidewalk_width_m": 2.81,
+      "center_line": "double_orange_solid",
+      "eastbound_angle_rad": 0.0703,
+      "threejs_yaw_north_side_facing_south": -0.0703,
+      "threejs_yaw_south_side_facing_north": 3.0713
+    },
+    "reiheishi_kaido_ohashi_jct_to_river": {
+      "segment": "(-733.4, 278.1) -> (-774.8, 273.4) -> (-795.0, 271.0)",
+      "width_m": 12.77,
+      "sidewalk_width_m": 2.81,
+      "center_line": "double_orange_solid",
+      "eastbound_angle_rad": 0.1148,
+      "matches_meta_intersection_angle": 0.115,
+      "intersection_center": [-735.12, 277.38],
+      "threejs_yaw_north_side_facing_south": -0.1148,
+      "threejs_yaw_south_side_facing_north": 3.0268,
+      "duplicate_road_segment_bug": "chunks_rest.json (-4_1) contains two overlapping 12.77m 都道府県道 segments between x=-784.4 and x=-765.1 (19.3m overlap): [[-795,271],[-774.8,273.2],[-765.1,274.4]] and [[-784.4,272.2],[-774.8,273.4],[-733.4,278.1]]. Trim first segment at (-784.4, 272.2) or merge into a single continuous polyline."
+    },
+    "ohashi_bridge_akiyama_river": {
+      "segment": "(-795.0, 271.0) -> (-838.6, 265.0) -> (-843.8, 264.1)",
+      "width_m": 12.77,
+      "eastbound_angle_rad": 0.1368,
+      "river_name": "秋山川 (Akiyama River)",
+      "photos": ["t051216.jpg", "t051217.jpg", "t051218.jpg", "t051219.jpg"],
+      "architectural_notes": "Concrete art-deco fluted bridge piers with recessed dark plaque '秋山川' and slate-blue cylindrical lantern tops; teal-blue steel railings; separate red-brown pedestrian side-deck on south side (t051216/t051217). Downstream south shows 中橋 in distance (t051218); upstream north shows JR 両毛線 steel truss bridge (t051219)."
+    },
+    "side_roads_north_south": [
+      { "name": "図書館入口通り (北)", "segment": "(-566.4, 288.5) -> (-565.5, 258.4) -> (-561.0, 231.5) -> (-554.6, 186.9)", "width_m": 6.52 },
+      { "name": "妙音寺参道脇小路 (北)", "segment": "(-657.8, 283.4) -> (-655.1, 190.1)", "width_m": 3.94 },
+      { "name": "大町北小路 (北)", "segment": "(-696.5, 280.7) -> (-695.5, 226.5)", "width_m": 6.52 },
+      { "name": "大町通り交差点 (北)", "segment": "(-733.4, 278.1) -> (-732.3, 187.4)", "width_m": 12.77 },
+      { "name": "大町通り交差点 (南)", "segment": "(-733.4, 278.1) -> (-736.4, 335.8)", "width_m": 6.52 },
+      { "name": "秋山川東岸堤防道路 (南北)", "segment": "(-798.6, 334.4) -> (-795.0, 271.0) -> (-797.9, 203.7)", "width_m": 3.94 }
+    ]
+  },
+  "critical_findings_summary": [
+    "CRITICAL-1 (日野政酒店・松乃梅 id=2909 -> REAL id=923 — 49m MISLABEL + WRONG HEIGHT!): chunks_rest.json labels id=2909 (cx=-616.27, cz=272.11, immediately east of 育成館幼稚園) as '日野政酒店（松乃梅）'. t051207.jpg & t051210.jpg PROVE 日野政酒店（松乃梅） is actually id=923 (cx=-664.99, cz=266.15), immediately WEST of the 妙音寺 stone pillar entrance & crosswalk! Moreover id=923 is given h=10.2 L3 in chunks_rest.json, but t051207.jpg shows a 2-story concrete & vertical-slat building (h≈7.2m, L2). Meanwhile id=2909 is the dark-timber/white-plaster west wing adjacent to 若菜美容室 (id=1391) behind '若菜 P'.",
+    "CRITICAL-2 (Café どんぐり id=219 vs id=58 — 16m WESTWARD MISASSIGNMENT + CARPORT ORIENTATION!): Both t051201.jpg & t051202.jpg (plus yellow bottom text '社会福祉法人 とちのみ会' on the どんぐり sign in crop_t051202_donguri.jpg!) show the carport wing (id=3028, x=[-536.10,-530.08]) opens EAST toward the striped front parking lot, with its solid white wall & どんぐり sign on its WEST edge, and the pink 2F Café どんぐり main building set back behind the parking lot immediately EAST of the carport — matching id=58's north wing ([-536.1,309.81]->[-520.58,310.89]) with exact 0.00m seam to id=3028! Current corridorReiheishi.js puts the pink Café どんぐり at id=219 (x=-546.09, WEST of id=3028), colliding 1.57m with id=2470 and leaving id=58 unmodeled; id=219 is actually the 2F dark timber/tiled building with concrete columns seen immediately west of the どんぐり sign in t051202.jpg.",
+    "CRITICAL-3 (天満山 妙音寺 id=145 — 参道 & TWIN GRANITE STELE PILLARS 80m TOO FAR NORTH!): corridorReiheishi.js lines 1694-1698 place the twin granite pillars ('南無妙法蓮華経' / '天満山') at z_local=d*0.5+22.0 (world z≈200.6). Real photos t051207.jpg & t051209.jpg prove those pillars and the accordion steel gate stand RIGHT AT THE 例幣使街道 SIDEWALK (z≈278.5..281.0, right beside the push-button crosswalk!), ~80m south of the current code placement! Also sano_pois.json warpX/warpZ (-671.38, 166.36) drops the player behind the temple wall instead of the south streetfront entrance.",
+    "CRITICAL-4 (妙音寺学園 育成館幼稚園 id=89 — 4.3m TOO FAR NORTH, WRONG RECT SHAPE & UNSUPPRESSED CANOPY id=3865): corridorReiheishi.js builds a plain rectangle at cz=257.17, d=24.0 (south edge z=269.17 — 4.3m north of BldA z=273.48 and 7.4m north of canopy id=3865 south edge z=276.59!). It also misses the L-shaped NE rear wing (x=[-636.5,-629.3], z=[240.86,256]), uses yaw=0 instead of -0.0557 rad, and does NOT suppress canopy id=3865 (causes z-fighting under the white cantilevered south canopy).",
+    "CRITICAL-5 (栃木情報センター id=674 — BLUE VERTICAL SIGN ON WRONG SIDE, 15m EAST!): corridorReiheishi.js pushes rotation.y=Math.PI and places tochigiSign at x_local=-w*0.5+0.9, which rotates to world +X (EAST corner, x≈-713.6)! Real photo t051214.jpg clearly shows the blue '栃木情報センター' and grey 'みちのく研修センター' vertical signs on the NW/WEST corner (world -X, x≈-729.0) facing west toward 大橋手前交差点! Also fix yaw Math.PI -> 3.0713 rad.",
+    "CRITICAL-6 (アカサカ釣具 id=177 — 6.6° YAW TWIST, SHIMANO SIGN 20m WRONG, GHOST id=334!): BldA roofYaw is +0.1119 rad (road angle +0.1148 rad), yet corridorReiheishi.js uses yaw=0 (2.7m twist across 23.6m!). Also t051215.jpg proves BOTH Daiwa (yellow) and Shimano (blue) vertical pole signs stand side-by-side at the SW/WEST corner near 大橋 — corridorReiheishi.js puts Shimano 20m east at +w*0.5-1.2! East gable carries dark-blue square 'FISHING TACKLE AKASAKA' sign (t051213.jpg). Ghost ID 334 in REIHEISHI_CORRIDOR_HERO_IDS does not exist anywhere in public/data/ and must be deleted.",
+    "CRITICAL-7 (6 ICONIC SHOPS IN t0512*.jpg MISSING CUSTOM MODELS): 若菜美容室 (id=1391, t051205/06/10) + west wing (id=2909), 萩野石材店 (id=1409, t051205), 日野政酒店（松乃梅） (id=923, t051207/09), ms.you cafe / 紬 tsumugi (id=1497, t051211), シルバー理容室・理容かつら (id=2324, t051211/12), 金子折箱店・結納 (id=3035, t051212/14), 矢島薬品 (id=824, t051207/11/12), 大橋東詰南側 やきとり鶏屋 (id=549, t051213) — plus 大町南側 古民家 (id=311, t051203) & 大橋東詰北側 2F和風店舗 (id=582, t051213).",
+    "CRITICAL-8 (DUPLICATE / OVERLAPPING BldA POLYGONS + OVERLAPPING ROAD): Suppress duplicate polygon id=752 (175.1m² inside id=414), id=1913 (118.8m² inside id=675), id=5191 (15.9m² canopy inside id=3035), id=3865 (canopy absorbed into id=89), and id=6426 (3.85x2.28 rooftop sliver touching id=177). Also trim duplicate 19.3m overlap on 例幣使街道 road segment between x=-784.4 and x=-765.1.",
+    "HIGH (sano_pois.json fixes): myoonji_temple warp drops player behind temple wall (-671.38, 166.36) instead of south street entrance (-655.5, 289.5); sano_library sign_bg_hex '#30544b' wrong & warp drops on east blank wall; cherry_cake_omachi sign_bg_hex '#b83b4a' wrong (real cream/brown + green stripe awning); donguri_omachi should pin id=58 north front / parking lot; izakaya_tsumugi (id=1497) needs era-shift note vs 2013 ms.you cafe; 10 iconic POIs missing entirely."
+  ],
+  "corridor_fixes": [
+    {
+      "id": 58,
+      "absorbs": [],
+      "companion_id": 3028,
+      "name": "Café どんぐり（社会福祉法人 とちのみ会）",
+      "address": "栃木県佐野市大町2751-1",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1779-1801 (reassign main hero from id=219 to id=58 north wing!)",
+      "blda_bbox": { "cx": -529.72, "cz": 327.99, "x": [-540.43, -520.58], "z": [309.81, 349.02], "w": 19.85, "d": 39.21, "h": 7.02 },
+      "north_front_edge": [[-536.10, 309.81], [-520.58, 310.89]],
+      "severity": "CRITICAL",
+      "issues": [
+        "corridorReiheishi.js places the pink 2F Café どんぐり main building at id=219 (x=-546.09, WEST of carport id=3028), conflicting with t051201.jpg & t051202.jpg where the carport opens EAST toward the striped front parking lot and the pink Café どんぐり building + stair tower stand set back behind the parking lot immediately EAST of id=3028!",
+        "BldA id=58's north wall runs [-536.10, 309.81] -> [-520.58, 310.89] (15.56m wide), meeting id=3028's SW corner (-536.10, 310.17) with 0.00m seam, leaving the exact 15m-deep parking lot x=[-530, -512], z=[293, 310] seen in t051201.jpg!",
+        "Bottom yellow band on the red-blue どんぐり sign (crop_t051202_donguri.jpg) reads '社会福祉法人 とちのみ会', confirming the larger id=58 institutional complex behind it."
+      ],
+      "fix": {
+        "action": "MOVE_HERO_TO_58_NORTH_WING",
+        "cx": -528.34,
+        "cz": 318.20,
+        "w": 15.6,
+        "d": 15.8,
+        "h": 8.0,
+        "yaw": 3.0721,
+        "facing": "NORTH (-Z) onto 例幣使街道 across striped front parking lot (z=293..310)",
+        "style_notes": "Pale dusty-pink 2F flat-roofed building with dark charcoal-textured fascia reading 'Café どんぐり' above 1F glazed entry, continuous 2F ribbon windows, and taller pink vertical stair tower on the RIGHT/WEST corner abutting carport id=3028 (t051201.jpg). Keep rear south half of id=58 (z=326..349) as clean cream/grey institutional wing (h=7.0)."
+      },
+      "photos": ["t051201.jpg", "t051202.jpg", "t051118.jpg"]
+    },
+    {
+      "id": 3028,
+      "name": "Café どんぐり 車庫棟（どんぐり看板）",
+      "address": "栃木県佐野市大町2751-1",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1793-1800",
+      "blda_bbox": { "cx": -533.09, "cz": 302.85, "x": [-536.10, -530.08], "z": [295.54, 310.17], "w": 6.02, "d": 14.63, "h": 3.8 },
+      "severity": "MEDIUM",
+      "issues": [
+        "Current yaw=Math.PI should match road angle 3.1061 rad; carport opens EAST (+X in world) toward parking lot and has a SOLID white wall on WEST (-X in world), matching crop_t051201_right.jpg & crop_t051202_south.jpg.",
+        "Red-blue-white 'どんぐり / 社会福祉法人 とちのみ会' pole sign stands at NW corner (-536.1, 295.6) with white 'OPEN' easel at base."
+      ],
+      "fix": {
+        "cx": -533.09,
+        "cz": 302.85,
+        "w": 6.0,
+        "d": 14.6,
+        "h": 3.8,
+        "yaw": 3.1061,
+        "facing": "NORTH (-Z) fascia onto 例幣使街道; open parking bay facing EAST (+X)",
+        "style_notes": "Pinkish-taupe aluminum parapet fascia, white solid west wall, open east garage bay for 3 cars, dark-grey kawara hip roof peeking directly behind it (t051201.jpg, t051202.jpg), red-blue coffee-cup + 3-acorn pole sign reading 'どんぐり / 社会福祉法人 とちのみ会' at NW corner."
+      },
+      "photos": ["t051201.jpg", "t051202.jpg", "t051118.jpg"]
+    },
+    {
+      "id": 219,
+      "name": "大町南側 2F木造バルコニー店舗（どんぐり西隣）",
+      "address": "栃木県佐野市大町（どんぐり西隣）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1779-1791 (repurpose from misassigned Café どんぐり)",
+      "blda_bbox": { "cx": -546.09, "cz": 306.01, "x": [-553.54, -538.62], "z": [295.18, 316.64], "w": 14.92, "d": 21.46, "h": 8.0 },
+      "severity": "HIGH",
+      "issues": [
+        "MISLABELED in chunks_rest.json & sano_pois.json as 'Café どんぐり' — see CRITICAL-2.",
+        "Bbox x_min=-553.54 overlaps west neighbor id=2470 (x_max=-551.97) by 1.57m (24.9m²); clamp west edge to -551.9.",
+        "In crop_t051202_south.jpg, immediately west of the どんぐり sign stands a weathered 2F dark-wood shop with white 1F concrete piers and an upper dark slatted balcony, backed by a dark kawara hip roof."
+      ],
+      "fix": {
+        "action": "REPURPOSE_AND_CLAMP",
+        "cx": -545.25,
+        "cz": 305.90,
+        "w": 13.2,
+        "d": 21.2,
+        "h": 7.6,
+        "yaw": 3.1061,
+        "facing": "NORTH (-Z) onto 例幣使街道",
+        "style_notes": "2F weathered dark-timber shophouse with pale-grey/white 1F concrete piers, horizontal blue-grey fascia band, dark timber 2F slatted balcony rail, dark kawara hip roof (crop_t051202_south.jpg)."
+      },
+      "photos": ["t051202.jpg"]
+    },
+    {
+      "id": 2273,
+      "name": "ケーキの店 チェリー",
+      "address": "栃木県佐野市大町2954",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1756-1777",
+      "blda_bbox": { "cx": -539.91, "cz": 275.61, "x": [-543.91, -536.10], "z": [268.20, 281.75], "w": 7.81, "d": 13.55, "h": 7.4 },
+      "severity": "MINOR",
+      "issues": [
+        "Position (-540.00, 274.98) is within 0.6m of BldA (-539.91, 275.61); snap cz to 274.98->275.61 and match road yaw -0.0355 rad.",
+        "Update blade sign text to include 'Cherry / ケーキの店 チェリー / TEL 24-1804' and refine striped dark-green & emerald-green curved awning + red-brown brick piers framing cream stucco 2F panel with 3 tall pointed-arch brown louvered windows (t051202.jpg)."
+      ],
+      "fix": {
+        "cx": -539.91,
+        "cz": 275.61,
+        "w": 7.8,
+        "d": 13.55,
+        "h": 7.4,
+        "yaw": -0.0355,
+        "facing": "SOUTH (+Z) onto 例幣使街道",
+        "blade_sign_side": "WEST edge (-w*0.5 - 0.62, verified t051202.jpg)"
+      },
+      "photos": ["t051202.jpg", "t051117.jpg"]
+    },
+    {
+      "id": 232,
+      "name": "日本興亜佐野ビル（損保ジャパン佐野ビル）",
+      "address": "栃木県佐野市大町2966付近",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1623-1647",
+      "blda_bbox": { "cx": -576.68, "cz": 265.96, "x": [-584.21, -569.18], "z": [256.09, 275.99], "w": 15.03, "d": 19.90, "h": 19.5 },
+      "severity": "MEDIUM",
+      "issues": [
+        "yaw=0 should match road angle -0.0557 rad (BldA roofYaw -1.5074 -> +0.0634 rad tilt).",
+        "East & west side walls in t051203.jpg & t051117.jpg have deeply recessed dark horizontal window bands ONLY in the center bay (with wide solid brick-red piers & tiny square stairwell windows on north/south edges), NOT continuous edge-to-edge bands.",
+        "Missing iconic SE/SW corner street signs seen in t051203.jpg & t051206.jpg: tall blank-white vertical backlit blade sign on south facade, overhead blue-white '図書館入口 →' L-arch pole sign on SE sidewalk corner, and vertical brown-orange 'シティホテルオークラ →' pylon sign."
+      ],
+      "fix": {
+        "cx": -576.68,
+        "cz": 265.96,
+        "w": 15.0,
+        "d": 19.9,
+        "h": 19.5,
+        "yaw": -0.0557,
+        "facing": "SOUTH (+Z) onto 例幣使街道 (east wall fronts 図書館入口通り)",
+        "corner_signs": [
+          { "type": "vertical_blade_white", "local_pos": [5.2, 13.8, 10.6], "note": "Tall white blank backlit box sign on SE corner (t051203.jpg)" },
+          { "type": "overhead_arch", "world_xz": [-567.8, 281.5], "text": "図書館入口 →", "color": "#e8eff6 / #1f5c9e" },
+          { "type": "vertical_pylon", "world_xz": [-569.2, 279.8], "text": "シティホテルオークラ →", "color": "#dfd8cc / #b35a2b" }
+        ]
+      },
+      "photos": ["t051203.jpg", "t051206.jpg", "t051210.jpg", "t051117.jpg"]
+    },
+    {
+      "id": 5,
+      "name": "佐野市立図書館（佐野館）",
+      "address": "栃木県佐野市大蔵町2977",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1649-1676",
+      "blda_bbox": { "cx": -592.29, "cz": 198.44, "x": [-617.53, -565.69], "z": [179.58, 219.99], "w": 51.84, "d": 40.41, "h": 9.8 },
+      "severity": "MINOR",
+      "issues": [
+        "corridorReiheishi.js places cz=199.79 (+1.35m south), d=38.0 (2.4m shallow), yaw=0 (BldA roofYaw=+0.0979 rad -> Three.js rotation.y=-0.0979 rad).",
+        "In t051204.jpg the perimeter concrete-block wall has recessed vertical panel ribs + a spherical silver metal globe lamp near the SE corner gate, and a tall dense evergreen tree stands directly in front of the SE facade.",
+        "Note id=337 (16.48x15.83x2.84 canopy) sits SE of id=5 at (-583.91, 230.79) — keep teal-green bicycle shelter flush within x=[-610,-588], z=[222,226] so it does not collide with id=337."
+      ],
+      "fix": {
+        "cx": -592.29,
+        "cz": 198.44,
+        "w": 51.8,
+        "d": 40.4,
+        "h": 9.8,
+        "yaw": -0.0979,
+        "facing": "SOUTH (+Z) entry portico & EAST (+X) slanted slit-window wall facing 図書館入口通り",
+        "style_notes": "Warm salmon-tan/peach horizontal brick-tile 2F civic library, dark recessed square 2F windows, row of slanted triangular slit windows along east wall, teal-green steel bicycle shelter, recessed-panel grey concrete block perimeter wall with globe post lamp, large evergreen tree at SE corner (t051204.jpg)."
+      },
+      "photos": ["t051204.jpg"]
+    },
+    {
+      "id": 311,
+      "name": "大町南側 古民家・白漆喰倉庫",
+      "address": "栃木県佐野市大町",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "MISSING — opposite 日本興亜佐野ビル (t051203.jpg)",
+      "blda_bbox": { "cx": -586.64, "cz": 300.49, "x": [-594.80, -578.80], "z": [291.94, 312.09], "w": 16.00, "d": 20.15, "h": 6.8 },
+      "severity": "MEDIUM",
+      "issues": [
+        "Featured prominently on the left (south) side of t051203.jpg directly across from 日本興亜佐野ビル, currently generic mesh."
+      ],
+      "fix": {
+        "action": "ADD_CUSTOM_HERO",
+        "cx": -586.80,
+        "cz": 302.00,
+        "w": 16.0,
+        "d": 20.0,
+        "h": 6.8,
+        "yaw": 3.0859,
+        "facing": "NORTH (-Z) onto 例幣使街道",
+        "style_notes": "Weathered white-plaster 2F kura-machiya with dark kawara gable roof, corrugated galvanized-iron east gable side wall with rust streaks, dark wood lattice sliding storefront under lower tiled 下屋 eave, small trimmed hedge & low block wall at east driveway (t051203.jpg)."
+      },
+      "photos": ["t051203.jpg"]
+    },
+    {
+      "id": 1742,
+      "name": "大町北側 2F石貼住宅（日本興亜西隣）",
+      "address": "栃木県佐野市大町",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "MISSING — visible between 日本興亜ビル and 若菜美容室 (t051206.jpg, t051210.jpg)",
+      "blda_bbox": { "cx": -601.41, "cz": 269.88, "x": [-605.50, -597.32], "z": [262.80, 276.95], "w": 8.18, "d": 14.15, "h": 7.0 },
+      "severity": "LOW",
+      "issues": [
+        "Visible immediately west of 日本興亜佐野ビル in t051206.jpg & t051210.jpg; currently generic."
+      ],
+      "fix": {
+        "action": "ADD_CUSTOM_HERO",
+        "cx": -601.41,
+        "cz": 269.88,
+        "w": 8.1,
+        "d": 14.1,
+        "h": 7.0,
+        "yaw": -0.0557,
+        "facing": "SOUTH (+Z) onto 例幣使街道",
+        "style_notes": "2F cream/beige rough-cut ashlar stone-tile boxy house with recessed 2F balcony opening & white metal rail (t051206.jpg, t051210.jpg)."
+      },
+      "photos": ["t051206.jpg", "t051210.jpg"]
+    },
+    {
+      "id": 1391,
+      "name": "若菜美容室",
+      "address": "栃木県佐野市大町",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "MISSING — iconic shop in t051205/t051206/t051210",
+      "blda_bbox": { "cx": -609.07, "cz": 269.60, "x": [-612.96, -605.63], "z": [258.25, 278.87], "w": 7.33, "d": 20.62, "h": 7.0 },
+      "severity": "HIGH",
+      "issues": [
+        "Featured prominently in 3 photos (t051205, t051206, t051210) with distinctive purple hanging clock sign & colorful checkered barber/salon pole, NOT custom-modeled."
+      ],
+      "fix": {
+        "action": "ADD_CUSTOM_HERO",
+        "cx": -609.25,
+        "cz": 268.60,
+        "w": 7.3,
+        "d": 20.5,
+        "h": 7.0,
+        "yaw": -0.0557,
+        "facing": "SOUTH (+Z) onto 例幣使街道",
+        "style_notes": "Dark-timber 2F traditional kawara-tiled machiya with deep lower 下屋 eave, aluminum sliding glass storefront, colorful mosaic-checkered vertical salon sign box on sidewalk edge, and purple-pink backlit hanging square clock sign reading '若菜美容室' (t051205.jpg, t051206.jpg)."
+      },
+      "photos": ["t051205.jpg", "t051206.jpg", "t051210.jpg"]
+    },
+    {
+      "id": 2909,
+      "name": "若菜美容室 西隣・白漆喰2F店舗（誤ラベル修正：旧「日野政酒店」）",
+      "address": "栃木県佐野市大町",
+      "file": "src/world/corridorReiheishi.js & public/data/chunks_rest.json",
+      "lines": "MISSING — chunks_rest.json mislabels as 日野政酒店（松乃梅）!",
+      "blda_bbox": { "cx": -616.27, "cz": 272.11, "x": [-620.18, -612.96], "z": [263.64, 278.51], "w": 7.22, "d": 14.87, "h": 7.6 },
+      "severity": "CRITICAL",
+      "issues": [
+        "CRITICAL MISLABEL: chunks_rest.json labels id=2909 (east of 育成館幼稚園) as '日野政酒店（松乃梅）'! t051207.jpg & t051210.jpg PROVE 日野政酒店 is id=923 (cx=-664.99, west of 妙音寺 entrance — 49m west!).",
+        "In t051210.jpg this building sits immediately east of the '若菜 P' parking sign (x=-622) as a 2F dark-wood lower / white-plaster upper traditional machiya."
+      ],
+      "fix": {
+        "action": "RENAME_AND_ADD_CUSTOM_HERO",
+        "rename_in_chunks_rest": "若菜美容室 西隣・白漆喰2F町家",
+        "cx": -616.57,
+        "cz": 271.08,
+        "w": 7.2,
+        "d": 14.8,
+        "h": 7.4,
+        "yaw": -0.0557,
+        "facing": "SOUTH (+Z) onto 例幣使街道",
+        "style_notes": "2F machiya with dark horizontal wood clapboard lower half, white plaster upper gable band, dark kawara tiled roof, plus white-green '若菜 P' parking sign at SW corner overlooking open gravel parking lot x=[-628,-620] (t051205.jpg, t051210.jpg)."
+      },
+      "photos": ["t051205.jpg", "t051210.jpg"]
+    },
+    {
+      "id": 1409,
+      "name": "萩野石材店",
+      "address": "栃木県佐野市大町",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "MISSING — subject of t051205.jpg south side",
+      "blda_bbox": { "cx": -614.59, "cz": 298.79, "x": [-618.74, -609.96], "z": [290.74, 307.53], "w": 8.78, "d": 16.79, "h": 7.2 },
+      "severity": "HIGH",
+      "issues": [
+        "Named in chunks_rest.json and featured directly in t051205.jpg across from 若菜美容室, NOT custom-modeled."
+      ],
+      "fix": {
+        "action": "ADD_CUSTOM_HERO",
+        "cx": -614.35,
+        "cz": 299.13,
+        "w": 8.7,
+        "d": 16.7,
+        "h": 7.2,
+        "yaw": 3.0859,
+        "facing": "NORTH (-Z) onto 例幣使街道",
+        "style_notes": "Weathered dark-brown timber 2F tiled-roof machiya with vertical white/grey signboard reading '萩野石材店' on upper corner, corrugated silver 1F side fence, metal roller shutter & stone lantern/statue display out front (t051205.jpg)."
+      },
+      "photos": ["t051205.jpg"]
+    },
+    {
+      "id": 89,
+      "absorbs": [3865],
+      "name": "妙音寺学園 育成館幼稚園（認定こども園）",
+      "address": "栃木県佐野市大町2989",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1702-1727",
+      "blda_bbox": { "cx": -637.89, "cz": 259.99, "x": [-649.41, -629.32], "z": [240.86, 273.48], "w": 20.09, "d": 32.62, "h": 8.6 },
+      "canopy_3865_bbox": { "cx": -639.57, "cz": 274.76, "x": [-648.33, -630.77], "z": [272.88, 276.59], "w": 17.56, "d": 3.71 },
+      "severity": "CRITICAL",
+      "issues": [
+        "corridorReiheishi.js places cz=257.17, d=24.0, putting south facade at z=269.17 — 4.3m TOO FAR NORTH of BldA south edge (z=273.48) and 7.4m north of the real cantilevered canopy (id=3865 south edge z=276.59)!",
+        "Built as a plain rectangle instead of the real L-shaped footprint (south main block w=19.0, d=18.5 + NE rear wing w=7.2, d=14.1 touching id=163 clean).",
+        "yaw=0 should be -0.0557 rad; canopy id=3865 is NOT suppressed in REIHEISHI_CORRIDOR_HERO_IDS.",
+        "In t051210.jpg, the west corner has an open exterior white staircase with a tall cylindrical silver column under a crisp white cantilevered canopy, and the wavy reddish-brown vertical louver screen has TWO circular porthole windows plus a wide right-side drive-through opening!"
+      ],
+      "fix": {
+        "suppress_also": [3865],
+        "cx": -639.25,
+        "cz": 264.23,
+        "w": 18.8,
+        "d": 18.5,
+        "h": 8.6,
+        "yaw": -0.0557,
+        "facing": "SOUTH (+Z) onto 例幣使街道 (west side faces 妙音寺参道)",
+        "rear_ne_wing": { "local_x": 6.2, "local_z": -16.0, "w": 7.0, "d": 14.0, "h": 8.2, "comment": "Extends north to z=241 matching BldA L-shape with zero collision against id=685 or id=163." },
+        "south_canopy": { "local_z": 11.2, "w": 17.6, "d": 3.7, "y": 3.35, "comment": "Absorbs id=3865 flush to z=276.6 sidewalk line (t051210.jpg)." },
+        "west_glass_tower": { "local_x": -8.2, "local_z": 7.6, "r": 2.6, "comment": "White cylindrical glass-block stairwell tower visible in t051209.jpg." }
+      },
+      "photos": ["t051209.jpg", "t051210.jpg"]
+    },
+    {
+      "id": 145,
+      "name": "天満山 妙音寺 本堂（参道・石柱含む）",
+      "address": "栃木県佐野市大町2989",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1678-1700",
+      "blda_bbox": { "cx": -655.19, "cz": 169.76, "x": [-664.69, -645.80], "z": [158.96, 180.78], "w": 18.89, "d": 21.82, "h": 11.2 },
+      "severity": "CRITICAL",
+      "issues": [
+        "CRITICAL: Twin carved granite gate pillars ('南無妙法蓮華経' west / '天満山' east) and paved 参道 are placed at z_local = d*0.5 + 22.0 -> world z≈200.6, which is ~80 METERS TOO FAR NORTH!",
+        "Photos t051207.jpg & t051209.jpg prove the twin granite pillars, collapsible steel accordion gate, and straight stone-paved 参道 begin RIGHT AT THE 例幣使街道 SIDEWALK (z≈278.5..280.5) beside the push-button crosswalk!",
+        "sano_pois.json warpX/warpZ (-671.38, 166.36) drops players behind the temple wall instead of at the south street entrance."
+      ],
+      "fix": {
+        "cx": -655.19,
+        "cz": 169.76,
+        "w": 18.9,
+        "d": 21.8,
+        "h": 6.2,
+        "ridge_h": 5.4,
+        "yaw": -0.015,
+        "facing": "SOUTH (+Z) down 95m straight stone 参道 to 例幣使街道",
+        "sando_and_pillars_world": {
+          "paved_sando_start_z": 181.0,
+          "paved_sando_end_z": 280.0,
+          "sando_x": -655.5,
+          "sando_width": 3.4,
+          "west_pillar_namumyoho": { "x": -659.2, "z": 278.2, "h": 3.4, "text": "南無妙法蓮華経" },
+          "east_pillar_tenmansan": { "x": -651.4, "z": 278.2, "h": 2.9, "text": "天満山" },
+          "accordion_gate_z": 274.5
+        }
+      },
+      "photos": ["t051207.jpg", "t051209.jpg"]
+    },
+    {
+      "id": 923,
+      "name": "日野政酒店（松乃梅） — 真位置（旧誤ラベル id=2909 から修正）",
+      "address": "栃木県佐野市大町",
+      "file": "src/world/corridorReiheishi.js & public/data/chunks_rest.json",
+      "lines": "MISSING — west corner of 妙音寺 entrance crosswalk (t051207.jpg)",
+      "blda_bbox": { "cx": -664.99, "cz": 266.15, "x": [-668.90, -661.08], "z": [256.09, 276.11], "w": 7.82, "d": 20.02, "h": 10.2 },
+      "severity": "CRITICAL",
+      "issues": [
+        "Unnamed in chunks_rest.json while its name was erroneously attached to id=2909 (49m east!).",
+        "Height in chunks_rest.json is h=10.2 L3, which is 1 story too tall: t051207.jpg & t051209.jpg show a 2-story concrete & vertical-brown-slat shop (h≈7.2m, L2) with cantilevered flat dark-brown canopy and tall vertical pylon sign '松乃梅 日野政酒店'!"
+      ],
+      "fix": {
+        "action": "ADD_CUSTOM_HERO_AND_FIX_CHUNK_META",
+        "cx": -664.99,
+        "cz": 266.15,
+        "w": 7.8,
+        "d": 20.0,
+        "h": 7.2,
+        "levels": 2,
+        "yaw": -0.0696,
+        "facing": "SOUTH (+Z) onto 例幣使街道 (east wall borders 妙音寺参道)",
+        "style_notes": "2F pale-concrete box with full-width dark-brown vertical timber-slat screen on 2F south facade, dark-brown flat cantilevered 1F canopy over roller shutter, white plaster low perimeter wall east side flanking 南無妙法蓮華経 stele, tall white vertical pylon sign '松乃梅 日野政酒店' at SW sidewalk corner (t051207.jpg)."
+      },
+      "photos": ["t051207.jpg", "t051209.jpg"]
+    },
+    {
+      "id": 1497,
+      "name": "ms.you cafe（現テナント：紬 tsumugi 同画地）",
+      "address": "栃木県佐野市大町2993-9",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "MISSING — subject of t051211.jpg at 大町バス停",
+      "blda_bbox": { "cx": -687.01, "cz": 264.26, "x": [-692.84, -681.65], "z": [258.37, 270.24], "w": 11.19, "d": 11.87, "h": 7.0 },
+      "severity": "HIGH",
+      "issues": [
+        "Featured prominently in t051211.jpg right behind the '大町' bus stop, NOT custom-modeled.",
+        "ERA SHIFT NOTE: In 2013 townphoto t051211.jpg this building is 'ms.you cafe' (with cyan square logo and tall purple pylon sign '手打蕎麦 あらや P→' at SE streetfront corner). sano_pois.json pins '紬 tsumugi' (current izakaya tenant, 大町2993-9) at the exact same bldgId 1497."
+      ],
+      "fix": {
+        "action": "ADD_CUSTOM_HERO",
+        "cx": -687.24,
+        "cz": 264.30,
+        "w": 11.2,
+        "d": 11.8,
+        "h": 7.0,
+        "yaw": -0.0696,
+        "facing": "SOUTH (+Z) onto 例幣使街道 across front parking apron (z=270..278)",
+        "style_notes": "2F cream-beige gabled building with tan brick-tile upper gable triangle, wide cream 1F fascia reading 'ms.you cafe' with bright cyan-teal square logo, purple vertical pylon '手打蕎麦 あらや P→ / 11時〜9時 火曜定休' at SE sidewalk edge, '大町' bus stop pole in front (t051211.jpg). Add small discrete plaque/lantern note if referencing current tenant 紬 tsumugi."
+      },
+      "photos": ["t051207.jpg", "t051211.jpg"]
+    },
+    {
+      "id": 824,
+      "name": "矢島薬品（くすり）",
+      "address": "栃木県佐野市大町",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "MISSING — south side in t051207/t051211/t051212",
+      "blda_bbox": { "cx": -698.03, "cz": 298.49, "x": [-702.94, -692.84], "z": [289.90, 307.05], "w": 10.10, "d": 17.15, "h": 7.4 },
+      "severity": "HIGH",
+      "issues": [
+        "Prominently visible across 3 photos (t051207, t051211, t051212), NOT custom-modeled."
+      ],
+      "fix": {
+        "action": "ADD_CUSTOM_HERO",
+        "cx": -697.89,
+        "cz": 298.48,
+        "w": 10.0,
+        "d": 17.1,
+        "h": 6.8,
+        "yaw": 3.0720,
+        "facing": "NORTH (-Z) onto 例幣使街道 (west side open parking)",
+        "style_notes": "1F dark-kawara gable-fronted traditional shop wing on east side with dark wood plaque '矢島薬品', silver corrugated vertical-ribbed warehouse wall on west side carrying large tall dark-green vertical signboard 'くすり 矢島薬品' + 'P 矢島薬品 ←駐車場' sign at NW curb corner (t051211.jpg, t051212.jpg)."
+      },
+      "photos": ["t051207.jpg", "t051211.jpg", "t051212.jpg"]
+    },
+    {
+      "id": 2324,
+      "name": "シルバー理容室（理容かつら）",
+      "address": "栃木県佐野市大町",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "MISSING — iconic 3F arched-red facade in t051207/t051211/t051212",
+      "blda_bbox": { "cx": -707.67, "cz": 264.78, "x": [-711.72, -702.82], "z": [258.73, 270.36], "w": 8.90, "d": 11.63, "h": 10.6 },
+      "severity": "HIGH",
+      "issues": [
+        "Instantly recognizable 3F landmark in 4 photos (t051207, t051211, t051212, t051214), NOT custom-modeled."
+      ],
+      "fix": {
+        "action": "ADD_CUSTOM_HERO",
+        "cx": -707.27,
+        "cz": 264.55,
+        "w": 8.9,
+        "d": 11.6,
+        "h": 10.6,
+        "yaw": -0.0703,
+        "facing": "SOUTH (+Z) onto 例幣使街道",
+        "style_notes": "3F bright-white corrugated/painted RC building with distinctive terracotta/rust-red arched-top 5-bay facade panel on south face, white-and-brown 1F fascia reading 'かつら / FASHION HAIR SALON シルバー', red-white-blue spinning barber pole, glowing-bulb yellow-framed marquee 'シルバー理容室 TEL0283-22-3875', blue vertical curb sign '男性かつら スキンブリー' (t051211.jpg, t051212.jpg)."
+      },
+      "photos": ["t051207.jpg", "t051211.jpg", "t051212.jpg", "t051214.jpg"]
+    },
+    {
+      "id": 3035,
+      "absorbs": [5191],
+      "name": "金子折箱店（金子結納店・喜久屋）",
+      "address": "栃木県佐野市大町",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "MISSING — NE corner of 大橋手前交差点 (t051212/t051214)",
+      "blda_bbox": { "cx": -725.77, "cz": 265.99, "x": [-729.41, -721.47], "z": [259.21, 271.08], "w": 7.94, "d": 11.87, "h": 7.4 },
+      "severity": "HIGH",
+      "issues": [
+        "Featured full-frame on left (north) of t051214.jpg & background of t051212.jpg; NOT custom-modeled.",
+        "Canopy id=5191 (4.57x4.67x2.86) overlaps 15.9m² inside north edge of id=3035 — suppress 5191.",
+        "chunks_rest.json names it '金子結納店', whereas t051214.jpg shows primary vertical blade sign '金子折箱店' + secondary '結納' + east-side sign '喜久屋 上棟品' (t051212.jpg)."
+      ],
+      "fix": {
+        "action": "ADD_CUSTOM_HERO",
+        "suppress_also": [5191],
+        "cx": -725.44,
+        "cz": 265.15,
+        "w": 7.9,
+        "d": 11.8,
+        "h": 7.4,
+        "yaw": -0.0703,
+        "facing": "SOUTH (+Z) onto 例幣使街道 (west edge faces 大橋手前交差点)",
+        "style_notes": "2F cream boxy shop with vertical dark-brown rough mosaic-tile pilaster on SW corner, yellow curved 1F canvas awning, gold/blue vertical blade sign '金子折箱店', secondary brown sign '結納', east-side hanging sign '喜久屋 上棟品' (t051212.jpg, t051214.jpg)."
+      },
+      "photos": ["t051212.jpg", "t051214.jpg"]
+    },
+    {
+      "id": 674,
+      "name": "協同組合 栃木情報センター（有限会社 みちのく研修センター）",
+      "address": "栃木県佐野市大町",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1803-1820",
+      "blda_bbox": { "cx": -721.30, "cz": 295.51, "x": [-729.89, -712.69], "z": [290.38, 300.58], "w": 17.20, "d": 10.20, "h": 15.2 },
+      "severity": "CRITICAL",
+      "issues": [
+        "WRONG SIGN CORNER (15.4m ERROR!): corridorReiheishi.js rotates by Math.PI and puts vertical blue '栃木情報センター' sign at x_local = -w*0.5 + 0.9 = -7.7, which rotates to world +X (EAST corner, x≈-713.6)! Photo t051214.jpg clearly shows the vertical blue '栃木情報センター' sign AND grey '有限会社 みちのく研修センター' sign on the NW/WEST corner (world -X, x≈-729.0) facing 大橋手前交差点!",
+        "Missing second vertical sign '有限会社 みちのく研修センター' stacked below '栃木情報センター' (t051214.jpg).",
+        "yaw=Math.PI should match road angle 3.0713 rad."
+      ],
+      "fix": {
+        "cx": -721.29,
+        "cz": 295.48,
+        "w": 17.2,
+        "d": 10.2,
+        "h": 15.2,
+        "yaw": 3.0713,
+        "facing": "NORTH (-Z) onto 例幣使街道 (west wall fronts 大橋手前交差点)",
+        "tochigi_sign_local": { "x": 7.7, "y": 11.4, "z": 5.85, "comment": "local +X rotates to world -X (NW corner!), matching t051214.jpg!" },
+        "michinoku_sign_local": { "x": 7.7, "y": 7.2, "z": 5.85, "text": "有限会社 みちのく研修センター", "comment": "Stacked immediately below 栃木情報センター sign." },
+        "araiya_billboard_local": { "x": 8.74, "y": 6.4, "z": 2.0, "text": "↑直進300M左 味噌まんじゅう 新井屋", "comment": "Black-and-white vertical billboard facing WEST toward approaching Ohashi traffic (t051214.jpg)." }
+      },
+      "photos": ["t051214.jpg"]
+    },
+    {
+      "id": 582,
+      "name": "大橋東詰北側 2F和風店舗（角屋）",
+      "address": "栃木県佐野市大町",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "MISSING — NW corner of 大橋手前交差点 (t051213.jpg)",
+      "blda_bbox": { "cx": -744.90, "cz": 265.12, "x": [-752.38, -737.59], "z": [258.61, 271.68], "w": 14.79, "d": 13.07, "h": 7.0 },
+      "severity": "MEDIUM",
+      "issues": [
+        "Visible on far right (NW corner) of t051213.jpg immediately east of アカサカ釣具 parking lot; currently generic."
+      ],
+      "fix": {
+        "action": "ADD_CUSTOM_HERO",
+        "cx": -744.98,
+        "cz": 265.15,
+        "w": 14.7,
+        "d": 13.0,
+        "h": 7.0,
+        "yaw": -0.1148,
+        "facing": "SOUTH (+Z) onto 例幣使街道 (east edge fronts 大橋手前交差点)",
+        "style_notes": "2F cream-stucco & dark-wood traditional residence/shop with dark kawara gable roof and lower 下屋 tiled eave, low stone/block privacy wall on west side next to アカサカ釣具 parking lot (t051213.jpg)."
+      },
+      "photos": ["t051213.jpg"]
+    },
+    {
+      "id": 549,
+      "name": "大橋東詰南側 備長炭焼 鶏屋（やきとり 80円）",
+      "address": "栃木県佐野市大町",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "MISSING — prominent south-side izakaya in t051213.jpg",
+      "blda_bbox": { "cx": -751.96, "cz": 300.88, "x": [-759.48, -744.44], "z": [294.22, 307.53], "w": 15.04, "d": 13.31, "h": 6.8 },
+      "severity": "HIGH",
+      "issues": [
+        "Featured prominently on the left (south) side of t051213.jpg with huge red-orange wooden fascia & bright yellow 'やきとり 80円 ←P' pylon sign, NOT custom-modeled."
+      ],
+      "fix": {
+        "action": "ADD_CUSTOM_HERO",
+        "cx": -751.96,
+        "cz": 300.88,
+        "w": 15.0,
+        "d": 13.3,
+        "h": 6.8,
+        "yaw": 3.0268,
+        "facing": "NORTH (-Z) onto 例幣使街道 across front parking apron (z=286..294)",
+        "style_notes": "Traditional dark-kawara hip-roof izakaya with wide lower eave, long rustic orange-red illustrated signboard reading '備長炭焼 鶏屋 やきとり', hanging red paper chochin lantern, white vending machines on east corner, and bright yellow roadside pylon sign 'やきとり 80円 ←P' placed at NW corner of parking lot (world x≈-762.5, z≈285.5, visible in t051213.jpg!)."
+      },
+      "photos": ["t051213.jpg"]
+    },
+    {
+      "id": 177,
+      "absorbs": [6426],
+      "name": "アカサカ釣具（FISHING TACKLE AKASAKA）",
+      "address": "栃木県佐野市大町3026-5",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1822-1842",
+      "blda_bbox": { "cx": -770.48, "cz": 258.69, "x": [-782.34, -758.76], "z": [250.81, 267.84], "w": 23.58, "d": 17.03, "h": 7.8 },
+      "severity": "CRITICAL",
+      "issues": [
+        "WRONG YAW (6.6° TWIST!): corridorReiheishi.js uses yaw=0 instead of road/BldA angle -0.1148 rad (roofYaw=+0.1119 rad) — ~2.7m swing across 23.6m width!",
+        "WRONG SHIMANO POLE SIGN (20m TOO FAR EAST!): t051215.jpg proves BOTH yellow 'Daiwa ダイワのつり用品' AND blue 'SHIMANO' vertical pole signs stand side-by-side at the SW/WEST corner right next to 大橋 (x_local ≈ -w*0.5+1.2 & -w*0.5+3.2). corridorReiheishi.js line 1840 puts Shimano way over at +w*0.5-1.2!",
+        "MISSING iconic dark-blue square hanging sign 'FISHING TACKLE AKASAKA' on the EAST corner facing 大橋手前交差点 (t051213.jpg)!",
+        "Size w=22.0, d=16.0 slightly undersized vs BldA 23.58x17.03; rooftop sliver id=6426 (3.85x2.28) touches north wall and should be suppressed.",
+        "Ghost ID 334 in REIHEISHI_CORRIDOR_HERO_IDS does not exist in public/data/ and must be removed."
+      ],
+      "fix": {
+        "remove_ghost_id": 334,
+        "suppress_also": [6426],
+        "cx": -770.48,
+        "cz": 258.69,
+        "w": 23.2,
+        "d": 16.5,
+        "h": 7.8,
+        "yaw": -0.1148,
+        "facing": "SOUTH (+Z) onto 例幣使街道 (east gable visible from 大橋手前交差点)",
+        "daiwa_pole_local": { "x": -10.8, "y": 5.6, "z": 10.6, "comment": "Yellow vertical 'Daiwa ダイワのつり用品 アカサカ' at SW corner near 大橋 (t051215.jpg)." },
+        "shimano_pole_local": { "x": -8.6, "y": 5.6, "z": 10.6, "comment": "White/blue vertical 'SHIMANO' immediately east of Daiwa at SW corner (t051215.jpg)!" },
+        "east_akasaka_sign_local": { "x": 11.4, "y": 6.4, "z": 7.6, "text": "FISHING TACKLE AKASAKA", "comment": "Dark-blue square blade sign on SE corner facing east (t051213.jpg)." },
+        "storefront_notes": "Cream off-white 2F building with forest-green gable roof trim (#21614c), curved emerald-green 1F awning, cobalt-blue 'Fishing Tackle' window graphics, white 2F balcony rail (t051215.jpg)."
+      },
+      "photos": ["t051213.jpg", "t051215.jpg", "t051218.jpg"]
+    }
+  ],
+  "custom_hero_specs": [
+    { "id": 58, "name": "Café どんぐり（とちのみ会）", "cx": -528.34, "cz": 318.20, "w": 15.6, "d": 15.8, "h": 8.0, "yaw": 3.0721, "facing": "NORTH" },
+    { "id": 3028, "name": "Café どんぐり 車庫棟", "cx": -533.09, "cz": 302.85, "w": 6.0, "d": 14.6, "h": 3.8, "yaw": 3.1061, "facing": "NORTH/EAST" },
+    { "id": 219, "name": "大町南側 2F木造バルコニー店舗", "cx": -545.25, "cz": 305.90, "w": 13.2, "d": 21.2, "h": 7.6, "yaw": 3.1061, "facing": "NORTH" },
+    { "id": 2273, "name": "ケーキの店 チェリー", "cx": -539.91, "cz": 275.61, "w": 7.8, "d": 13.55, "h": 7.4, "yaw": -0.0355, "facing": "SOUTH" },
+    { "id": 232, "name": "日本興亜佐野ビル", "cx": -576.68, "cz": 265.96, "w": 15.0, "d": 19.9, "h": 19.5, "yaw": -0.0557, "facing": "SOUTH" },
+    { "id": 5, "name": "佐野市立図書館", "cx": -592.29, "cz": 198.44, "w": 51.8, "d": 40.4, "h": 9.8, "yaw": -0.0979, "facing": "SOUTH/EAST" },
+    { "id": 311, "name": "大町南側 古民家・白漆喰倉庫", "cx": -586.80, "cz": 302.00, "w": 16.0, "d": 20.0, "h": 6.8, "yaw": 3.0859, "facing": "NORTH" },
+    { "id": 1742, "name": "大町北側 2F石貼住宅", "cx": -601.41, "cz": 269.88, "w": 8.1, "d": 14.1, "h": 7.0, "yaw": -0.0557, "facing": "SOUTH" },
+    { "id": 1391, "name": "若菜美容室", "cx": -609.25, "cz": 268.60, "w": 7.3, "d": 20.5, "h": 7.0, "yaw": -0.0557, "facing": "SOUTH" },
+    { "id": 2909, "name": "若菜美容室 西隣・白漆喰2F町家", "cx": -616.57, "cz": 271.08, "w": 7.2, "d": 14.8, "h": 7.4, "yaw": -0.0557, "facing": "SOUTH" },
+    { "id": 1409, "name": "萩野石材店", "cx": -614.35, "cz": 299.13, "w": 8.7, "d": 16.7, "h": 7.2, "yaw": 3.0859, "facing": "NORTH" },
+    { "id": 89, "name": "妙音寺学園 育成館幼稚園", "cx": -639.25, "cz": 264.23, "w": 18.8, "d": 18.5, "h": 8.6, "yaw": -0.0557, "facing": "SOUTH", "absorbs": [3865] },
+    { "id": 145, "name": "天満山 妙音寺 本堂", "cx": -655.19, "cz": 169.76, "w": 18.9, "d": 21.8, "h": 11.2, "yaw": -0.015, "facing": "SOUTH" },
+    { "id": 923, "name": "日野政酒店（松乃梅）", "cx": -664.99, "cz": 266.15, "w": 7.8, "d": 20.0, "h": 7.2, "yaw": -0.0696, "facing": "SOUTH" },
+    { "id": 1497, "name": "ms.you cafe（紬 tsumugi 同画地）", "cx": -687.24, "cz": 264.30, "w": 11.2, "d": 11.8, "h": 7.0, "yaw": -0.0696, "facing": "SOUTH" },
+    { "id": 824, "name": "矢島薬品（くすり）", "cx": -697.89, "cz": 298.48, "w": 10.0, "d": 17.1, "h": 6.8, "yaw": 3.0720, "facing": "NORTH" },
+    { "id": 2324, "name": "シルバー理容室（理容かつら）", "cx": -707.27, "cz": 264.55, "w": 8.9, "d": 11.6, "h": 10.6, "yaw": -0.0703, "facing": "SOUTH" },
+    { "id": 3035, "name": "金子折箱店（金子結納店・喜久屋）", "cx": -725.44, "cz": 265.15, "w": 7.9, "d": 11.8, "h": 7.4, "yaw": -0.0703, "facing": "SOUTH", "absorbs": [5191] },
+    { "id": 674, "name": "栃木情報センター・みちのく研修センター", "cx": -721.29, "cz": 295.48, "w": 17.2, "d": 10.2, "h": 15.2, "yaw": 3.0713, "facing": "NORTH" },
+    { "id": 582, "name": "大橋東詰北側 2F和風店舗", "cx": -744.98, "cz": 265.15, "w": 14.7, "d": 13.0, "h": 7.0, "yaw": -0.1148, "facing": "SOUTH" },
+    { "id": 549, "name": "大橋東詰南側 備長炭焼 鶏屋", "cx": -751.96, "cz": 300.88, "w": 15.0, "d": 13.3, "h": 6.8, "yaw": 3.0268, "facing": "NORTH" },
+    { "id": 177, "name": "アカサカ釣具", "cx": -770.48, "cz": 258.69, "w": 23.2, "d": 16.5, "h": 7.8, "yaw": -0.1148, "facing": "SOUTH", "absorbs": [6426] }
+  ],
+  "chunk_data_fixes": [
+    { "file": "public/data/chunks_rest.json", "chunk": "-3_1", "b_id": 58, "action": "SET_NAME", "new_name": "Café どんぐり（社会福祉法人 とちのみ会）" },
+    { "file": "public/data/chunks_rest.json", "chunk": "-3_1", "b_id": 219, "action": "RENAME", "old_name": "Café どんぐり（喫茶 どんぐり）", "new_name": "大町南側 2F木造バルコニー店舗（どんぐり西隣）" },
+    { "file": "public/data/chunks_rest.json", "chunk": "-4_1", "b_id": 2909, "action": "RENAME", "old_name": "日野政酒店（松乃梅）", "new_name": "若菜美容室 西隣・白漆喰2F町家" },
+    { "file": "public/data/chunks_rest.json", "chunk": "-4_1", "b_id": 923, "action": "RENAME_AND_HEIGHT_FIX", "new_name": "日野政酒店（松乃梅）", "old_h": 10.2, "old_levels": 3, "new_h": 7.2, "new_levels": 2, "reason": "Confirmed 2F in t051207.jpg & t051209.jpg directly west of 妙音寺 entrance." },
+    { "file": "public/data/chunks_rest.json", "chunk": "-4_1", "b_id": 3035, "action": "RENAME", "old_name": "金子結納店", "new_name": "金子折箱店（金子結納店・喜久屋）" },
+    { "file": "public/data/chunks_rest.json", "chunk": "-4_1", "b_id": 549, "action": "RENAME", "old_name": "大橋東詰南側 焼き鳥屋（やきとり 80円）", "new_name": "備長炭焼 鶏屋（やきとり 80円）" },
+    { "file": "public/data/chunks_rest.json", "chunk": "-4_1", "b_id": 752, "action": "SUPPRESS_DUPLICATE", "overlaps_id": 414, "overlap_area_m2": 175.1, "note": "Duplicate footprint inside id=414 (note: in 2013 t051213.jpg this zone west of id=549 is an open paved parking lot; ortho18 shows green-roofed building)." },
+    { "file": "public/data/chunks_rest.json", "chunk": "-4_1", "b_id": 1913, "action": "SUPPRESS_DUPLICATE", "overlaps_id": 675, "overlap_area_m2": 118.8, "note": "Duplicate footprint inside id=675 north of アカサカ釣具." },
+    { "file": "public/data/chunks_rest.json", "chunk": "-4_1", "b_id": 3865, "action": "SUPPRESS_ABSORBED", "parent_id": 89, "note": "South canopy of 妙音寺学園 育成館幼稚園 absorbed into custom hero id=89." },
+    { "file": "public/data/chunks_rest.json", "chunk": "-4_1", "b_id": 5191, "action": "SUPPRESS_ABSORBED", "parent_id": 3035, "overlap_area_m2": 15.9, "note": "North canopy overlapping id=3035 金子折箱店." },
+    { "file": "public/data/chunks_rest.json", "chunk": "-4_1", "b_id": 6426, "action": "SUPPRESS_SLIVER", "parent_id": 177, "note": "3.85x2.28 rooftop sliver polygon touching north wall of id=177 アカサカ釣具." },
+    { "file": "public/data/chunks_rest.json", "chunk": "-4_1", "b_id": null, "action": "DEDUP_ROAD_SEGMENT", "target": "例幣使街道 (w=12.77)", "note": "Trim 19.3m overlapping segment between x=-784.4 and x=-765.1: keep [[-795,271],[-784.4,272.2]] and [[-784.4,272.2],[-774.8,273.4],[-733.4,278.1]]." }
+  ],
+  "sano_pois_fixes": [
+    {
+      "poi_id": "sano_library",
+      "action": "FIX_SIGN_AND_WARP",
+      "current_warp": { "x": -557.67, "z": 200.28, "yaw": -1.667 },
+      "new_warp": { "x": -592.29, "z": 231.0, "yaw": 3.1416 },
+      "new_sign_bg_hex": "#c9a28d",
+      "new_sign_fg_hex": "#35281f",
+      "reason": "Current warp places player facing the blank east wall; move to south main entrance courtyard matching t051204.jpg, and remove incorrect dark-green sign bg '#30544b'."
+    },
+    {
+      "poi_id": "myoonji_temple",
+      "action": "MOVE_WARP_TO_STREET_ENTRANCE",
+      "current_warp": { "x": -671.38, "z": 166.36, "yaw": 1.1369 },
+      "new_warp": { "x": -655.5, "z": 288.5, "yaw": 0.0 },
+      "reason": "Current warp drops player behind the temple wall facing east! Place at 例幣使街道 south entrance looking north down the stone 参道 flanked by 南無妙法蓮華経 / 天満山 granite pillars (t051209.jpg)."
+    },
+    {
+      "poi_id": "cherry_cake_omachi",
+      "action": "FIX_COLORS_AND_SNAP",
+      "new_xz": [-539.91, 275.61],
+      "new_sign_bg_hex": "#f3efe4",
+      "new_sign_fg_hex": "#8e3824",
+      "new_awning_color": "#1a6e4c",
+      "reason": "Photo t051202.jpg shows cream blade sign with red-brown lettering and emerald/dark-green striped awning (NOT magenta '#b83b4a' / brown awning)."
+    },
+    {
+      "poi_id": "donguri_omachi",
+      "action": "REPOINT_TO_BUILDING_58",
+      "current_bldgId": 219,
+      "current_xz": [-546.09, 306.01],
+      "new_bldgId": 58,
+      "new_xz": [-528.34, 318.20],
+      "new_warp": { "x": -526.0, "z": 292.0, "yaw": 3.07 },
+      "reason": "Repoint from misassigned id=219 to actual Café どんぐり / とちのみ会 building north wing (id=58) behind front parking lot & carport id=3028 (t051201.jpg)."
+    },
+    {
+      "poi_id": "izakaya_tsumugi",
+      "action": "ADD_ERA_SHIFT_NOTE",
+      "bldgId": 1497,
+      "current_xz": [-686.72, 264.32],
+      "new_xz": [-687.24, 264.30],
+      "new_note": "2013年townphoto撮影時は『ms.you cafe』（t051211.jpg、大町バス停前・紫色の『手打蕎麦 あらや P→』看板併設）。現行テナントは『紬 tsumugi』。"
+    },
+    {
+      "poi_id": "akasaka_fishing",
+      "action": "SNAP_AND_FIX_SIGN_COLORS",
+      "current_xz": [-767.54, 255.22],
+      "new_xz": [-770.48, 258.69],
+      "new_awning_color": "#1f6c53",
+      "new_warp": { "x": -770.5, "z": 274.2, "yaw": 3.03 },
+      "reason": "Snap to BldA id=177 center & match emerald-green awning / blue Fishing Tackle glass (t051215.jpg)."
+    },
+    {
+      "poi_id": "missing_pois_to_add",
+      "action": "ADD",
+      "items": [
+        { "id": "ikuseikan_kindergarten", "name": "妙音寺学園 育成館幼稚園（認定こども園）", "x": -639.25, "z": 264.23, "cat": "civic_hotel", "address": "栃木県佐野市大町2989", "bldgId": 89 },
+        { "id": "wakana_beauty", "name": "若菜美容室", "x": -609.25, "z": 268.60, "cat": "retail_bank", "address": "栃木県佐野市大町", "bldgId": 1391 },
+        { "id": "hagino_sekizai", "name": "萩野石材店", "x": -614.35, "z": 299.13, "cat": "retail_bank", "address": "栃木県佐野市大町", "bldgId": 1409 },
+        { "id": "hinomasa_saketen", "name": "日野政酒店（松乃梅）", "x": -664.99, "z": 266.15, "cat": "retail_bank", "address": "栃木県佐野市大町", "bldgId": 923 },
+        { "id": "yajima_yakuhin", "name": "矢島薬品（くすり）", "x": -697.89, "z": 298.48, "cat": "retail_bank", "address": "栃木県佐野市大町", "bldgId": 824 },
+        { "id": "silver_barber_katsura", "name": "シルバー理容室（理容かつら）", "x": -707.27, "z": 264.55, "cat": "retail_bank", "address": "栃木県佐野市大町", "bldgId": 2324 },
+        { "id": "kaneko_oribako", "name": "金子折箱店（金子結納店・喜久屋）", "x": -725.44, "z": 265.15, "cat": "retail_bank", "address": "栃木県佐野市大町", "bldgId": 3035 },
+        { "id": "tochigi_info_center", "name": "栃木情報センター・みちのく研修センター", "x": -721.29, "z": 295.48, "cat": "civic_hotel", "address": "栃木県佐野市大町", "bldgId": 674 },
+        { "id": "toriyasan_ohashi", "name": "備長炭焼 鶏屋（やきとり 80円）", "x": -751.96, "z": 300.88, "cat": "cafe_food", "address": "栃木県佐野市大町", "bldgId": 549 },
+        { "id": "ohashi_bridge", "name": "大橋（秋山川）", "x": -817.0, "z": 268.0, "cat": "temple_heritage", "address": "栃木県佐野市大町／大橋町", "bldgId": null }
+      ]
+    }
+  ],
+  "camera_verification_stops": [
+    { "id": "om_01_donguri", "photo": "t051201.jpg", "url": "?x=-532.0&z=290.0&yaw=3.10&pitch=0.05", "check": "Café どんぐり (id=58) set back behind parking lot on left/center + carport id=3028 open east on right + どんぐり sign on NW corner." },
+    { "id": "om_02_cherry_west", "photo": "t051202.jpg", "url": "?x=-529.0&z=287.5&yaw=1.57&pitch=0.04", "check": "チェリー (id=2273) brick/green-awning right, どんぐり carport/sign left, 日本興亜 (id=232) straight ahead west." },
+    { "id": "om_03_nihonkoa_lib_jct", "photo": "t051203.jpg", "url": "?x=-560.0&z=289.0&yaw=1.62&pitch=0.08", "check": "日本興亜佐野ビル (id=232) center-bay windows + '図書館入口 →' & 'シティホテルオークラ →' corner signs right; 古民家 (id=311) left." },
+    { "id": "om_04_library", "photo": "t051204.jpg", "url": "?x=-560.0&z=226.0&yaw=0.58&pitch=0.05", "check": "佐野市立図書館 (id=5) salmon-tan brick tile, east slanted slit windows, green bike shelter, concrete fence & globe lamp." },
+    { "id": "om_05_wakana_hagino", "photo": "t051205.jpg", "url": "?x=-602.0&z=286.0&yaw=1.62&pitch=0.03", "check": "若菜美容室 (id=1391) purple clock sign & checkered pole right; 萩野石材店 (id=1409) left; 2909 west wing & 若菜 P behind." },
+    { "id": "om_06_myoonji_crosswalk_w", "photo": "t051207.jpg", "url": "?x=-650.0&z=284.5&yaw=1.64&pitch=0.04", "check": "日野政酒店（松乃梅 id=923, h=7.2m L2!) immediately west of 妙音寺 entrance right; 矢島薬品 (id=824) left; シルバー理容室 (id=2324) distance right." },
+    { "id": "om_07_myoonji_gate", "photo": "t051209.jpg", "url": "?x=-655.5&z=286.5&yaw=0.00&pitch=0.05", "check": "Twin granite pillars (南無妙法蓮華経 / 天満山) at street edge z≈278.2 framing straight stone 参道 to 本堂 (id=145); 育成館 glass stairwell tower right." },
+    { "id": "om_08_ikuseikan_east", "photo": "t051210.jpg", "url": "?x=-652.0&z=285.5&yaw=-1.45&pitch=0.04", "check": "育成館幼稚園 (id=89) wavy brown louver facade flush at z≈276.6 (no z-fighting canopy 3865); 若菜 P + 2909 + 1391 + 日本興亜 distance." },
+    { "id": "om_09_msyou_yajima", "photo": "t051211.jpg", "url": "?x=-678.0&z=282.5&yaw=1.64&pitch=0.04", "check": "ms.you cafe (id=1497) + purple あらや P→ pylon + 大町 bus stop right; 矢島薬品 (id=824) green vertical sign left; シルバー理容室 (id=2324) ahead right." },
+    { "id": "om_10_ohashi_jct_w", "photo": "t051213.jpg", "url": "?x=-734.0&z=278.0&yaw=1.69&pitch=0.03", "check": "やきとり鶏屋 (id=549) + yellow やきとり 80円 ←P sign left; 角屋 (id=582) & アカサカ釣具 'AKASAKA' blue east sign right." },
+    { "id": "om_11_ohashi_jct_e", "photo": "t051214.jpg", "url": "?x=-742.0&z=277.0&yaw=-1.50&pitch=0.05", "check": "栃木情報センター (id=674) NW corner blue vertical sign + みちのく研修センター + 新井屋 west billboard right; 金子折箱店 (id=3035) & シルバー理容室 (id=2324) left." },
+    { "id": "om_12_akasaka_ohashi", "photo": "t051215.jpg", "url": "?x=-762.0&z=274.5&yaw=1.80&pitch=0.04", "check": "アカサカ釣具 (id=177) aligned yaw=-0.1148 with BOTH Daiwa & Shimano vertical pole signs side-by-side at SW corner near 大橋!" },
+    { "id": "om_13_ohashi_portal", "photo": "t051216.jpg", "url": "?x=-788.0&z=271.5&yaw=1.71&pitch=0.02", "check": "大橋 east fluted concrete piers, '秋山川' plaque, teal railings, red pedestrian walkway on south side." }
+  ],
+  "verified_adjacent_no_change_needed": [
+    { "id": 2562, "name": "ますや化粧品店（本町境界）", "cx": -491.89, "cz": 275.84, "owned_by": "src/world/corridorHoncho.js (loc_fix_07_honcho.json)" },
+    { "id": 497, "name": "理容タマカワ（本町／大町境界）", "cx": -515.15, "cz": 270.64, "owned_by": "src/world/corridorHoncho.js (loc_fix_07_honcho.json)" },
+    { "id": 2492, "name": "パッケージ初谷（本町／大町境界）", "cx": -486.88, "cz": 305.77, "owned_by": "src/world/corridorHoncho.js (loc_fix_07_honcho.json)" },
+    { "id": 2597, "name": "本町南西 3FグレーRCビル（どんぐり駐車場東端）", "cx": -506.77, "cz": 303.79 },
+    { "id": 2470, "name": "大町南側 3F店舗（id=219西隣、id=219側クランプで重複解消）", "cx": -555.59, "cz": 301.53 },
+    { "id": 2952, "name": "大町南側 2F切妻店舗", "cx": -561.63, "cz": 301.67 },
+    { "id": 531, "name": "大町南側 2F店舗（妙音寺向かい）", "cx": -648.92, "cz": 295.49, "note": "t051206.jpg confirms orange vertical sign on NW corner near east alley." },
+    { "id": 163, "name": "育成館幼稚園東隣 2F住宅（L字型隣接・別棟）", "cx": -626.32, "cz": 244.00 },
+    { "id": 685, "name": "育成館幼稚園北西 2F住宅（別棟）", "cx": -645.76, "cz": 242.88 },
+    { "id": 4380, "name": "育成館西脇キャノピー（妙音寺参道沿い）", "cx": -650.07, "cz": 267.96 },
+    { "id": 5297, "name": "育成館西脇キャノピー北（妙音寺参道沿い）", "cx": -649.23, "cz": 259.69 },
+    { "id": 337, "name": "佐野市立図書館南東キャノピー", "cx": -583.91, "cz": 230.79 },
+    { "id": 414, "name": "大橋東詰南西（重複id=752抑止後の主ポリゴン; 2013年写真t051213では駐車場）", "cx": -769.16, "cz": 299.32 },
+    { "id": 675, "name": "アカサカ釣具北側2F建物（重複id=1913抑止後の主ポリゴン）", "cx": -782.32, "cz": 243.16 }
+  ]
+}

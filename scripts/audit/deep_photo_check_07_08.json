@@ -1,0 +1,130 @@
+{
+  "auditor": "w05-audit-c07-08",
+  "areas": ["07_honcho", "08_omachi_reiheishi"],
+  "source_files": [
+    "src/world/corridorHoncho.js",
+    "src/world/corridorReiheishi.js",
+    "src/world/landmarks.js"
+  ],
+  "photos_reviewed": [
+    "t051107.jpg",
+    "t051108.jpg",
+    "t051112.jpg",
+    "t051113.jpg",
+    "t051114.jpg",
+    "t051115.jpg",
+    "t051116.jpg",
+    "t051117.jpg",
+    "t051201.jpg",
+    "t051205.jpg",
+    "t051208.jpg",
+    "t051209.jpg",
+    "t051210.jpg",
+    "t051211.jpg",
+    "t051212.jpg",
+    "t051213.jpg",
+    "t051214.jpg",
+    "t051215.jpg",
+    "t051218.jpg",
+    "t051221.jpg"
+  ],
+  "items": [
+    {
+      "id": "60",
+      "name": "佐野信用金庫 本店（＋街路沿い青パイロン）",
+      "file": "src/world/corridorHoncho.js",
+      "lines": "1670-1766",
+      "photos": ["t051114.jpg", "t051113.jpg", "t051116.jpg"],
+      "status": "match",
+      "notes": "5F淡ピンクグレー系タイル外壁(#c8bbc0)・4段青ガラスリボン窓・白スパンドレル・南東円筒ロタンダ(2F)・1F濃チャコール庇・南側駐車場と白線・低木植栽が実写t051114.jpgと一致。街路沿い青縦型パイロン(佐野信用金庫・ATM 365日・P→)も東西向き両面表示で配置済み。金利看板もSE角に再現。"
+    },
+    {
+      "id": "227",
+      "name": "細川金物店（細川建築板金）",
+      "file": "src/world/corridorHoncho.js",
+      "lines": "1768-1806",
+      "photos": ["t051113.jpg"],
+      "status": "match",
+      "notes": "全面濃チャコールブロンズの縦アルミルーバーと金色「細川金物店」切文字、1Fガラス店舗とコンクリート前庭、南西角の3段木製看板（細川建築板金）＋緑のTOEX袖看板が実写t051113.jpgと一致。背後倉庫(銀波板)もt051114.jpg右端の見え方と整合。"
+    },
+    {
+      "id": "3080",
+      "name": "味噌まんじゅう 新井屋 佐野本町店",
+      "file": "src/world/landmarks.js",
+      "lines": "4082-4225",
+      "photos": ["t051115.jpg", "t051116.jpg"],
+      "status": "match",
+      "notes": "11.7m×7.1m平入蔵町家・いぶし瓦切妻屋根＋鬼瓦・1F下屋庇と西端鎖樋・濃茶傾斜屋根看板「心楽し 新井屋の 味噌まんじゅう」・白のれん(丸に林 7割れ)・西側黒縦看板(P←)・東側白日よけ幕が実写t051115.jpg/t051116.jpgと高一致。"
+    },
+    {
+      "id": "721",
+      "name": "佐野御菓子司 大坂屋本店",
+      "file": "src/world/corridorHoncho.js",
+      "lines": "2040-2095",
+      "photos": ["t051107.jpg"],
+      "status": "match_minor_note",
+      "notes": "和風格子ファサード・下屋庇・アーチ型黒漆金文字看板「大坂屋」・両脇縦ポスター・駐車場案内ボードを再現。北向き(例幣使街道面)の配置も問題なし。t051107.jpgは遠景中心のため細部テクスチャ確認は近接写真があればさらに盤石。"
+    },
+    {
+      "id": "honcho_extra_7",
+      "name": "本町 追加7店舗（渡邊硝子店391・亀田商店576・MEN'S SHOPPE SATOHほか）",
+      "file": "src/world/corridorHoncho.js",
+      "lines": "1808-2040",
+      "photos": ["t051112.jpg", "t051113.jpg", "t051107.jpg"],
+      "status": "match",
+      "notes": "渡邊硝子店(391)のTostem/YKK ap袖看板と白2Fファサード、亀田商店(576)の黒縦格子＋金「紙」＋白帯「（株）亀田商店」シャッターがt051112.jpgと一致。"
+    },
+    {
+      "id": "58+3028",
+      "name": "Café どんぐり（北棟58＋車庫棟3028）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "84-97, 1398-1450",
+      "photos": ["t051201.jpg"],
+      "status": "match",
+      "notes": "淡ピンク系2F箱型ファサード＋右側の塔屋・グレー帯「Café どんぐり」看板・南側駐車場と右手の開放車庫棟(3028)＋赤青「どんぐり」看板が実写t051201.jpgと一致。"
+    },
+    {
+      "id": "145",
+      "name": "天満山 妙音寺 本堂（＋参道・石柱）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "230, 1755-1797",
+      "photos": ["t051209.jpg", "t051210.jpg"],
+      "status": "match",
+      "notes": "参道両脇の「南無妙法蓮華経」題目石柱（左）と「天満山」石柱（右）、伸縮ゲート越しに見える切妻本堂、東隣の妙音寺学園育成館幼稚園(89)の波型茶ルーバー・白庇ファサードがt051209.jpg/t051210.jpgと一致。"
+    },
+    {
+      "id": "923",
+      "name": "日野政酒店（2F h=7.2m）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "242, 1798-1830",
+      "photos": ["t051205.jpg"],
+      "status": "match",
+      "notes": "2909（若菜美容室西隣の白漆喰2F町家）の旧誤ラベルを分離済み。2F h=7.2mとして大町通りに配置されていることを確認。"
+    },
+    {
+      "id": "674",
+      "name": "協同組合 栃木情報センター（みちのく研修センター）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "303, 1953-1990",
+      "photos": ["t051214.jpg"],
+      "status": "match",
+      "notes": "白系4Fビル・1F水色帯・青文字縦看板「協同組合 栃木情報センター」＋「有限会社 みちのく研修センター」＋角の「味噌まんじゅう 直進300M左」看板がt051214.jpgと一致。"
+    },
+    {
+      "id": "177",
+      "name": "アカサカ釣具（FISHING TACKLE AKASAKA）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "339, 2020-2099",
+      "photos": ["t051213.jpg", "t051215.jpg", "t051218.jpg"],
+      "status": "match",
+      "notes": "白外壁・緑屋根縁と緑アーチ庇・青い「Fishing Tackle」店舗窓・黒「AKASAKA」看板・黄「ダイワのつり用品」縦看板・青「SHIMANO」縦看板がt051213.jpg/t051215.jpgと一致。橋手前の駐車スペースと北壁スライバー(6426)抑止も整合。"
+    }
+  ],
+  "summary": {
+    "total_checked": 10,
+    "match": 9,
+    "match_minor_note": 1,
+    "mismatch": 0,
+    "action_required": false
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "auditor": "w02-audit-c01-02",
+  "areas": [
+    "01_station_south_plaza",
+    "02_ekimae_dori_east"
+  ],
+  "photos_checked": {
+    "station_plaza": [
+      "t05501.jpg",
+      "t05502.jpg",
+      "t05503.jpg",
+      "t05504.jpg",
+      "t05505.jpg",
+      "t05506.jpg",
+      "t05507.jpg",
+      "t05508.jpg",
+      "t05509.jpg",
+      "t05510.jpg",
+      "t05511.jpg",
+      "t05512.jpg"
+    ],
+    "ekimae_dori": [
+      "t05701.jpg",
+      "t05702.jpg",
+      "t05703.jpg",
+      "t05704.jpg",
+      "t05705.jpg",
+      "t05706.jpg",
+      "t05707.jpg",
+      "t05708.jpg",
+      "t05709.jpg",
+      "t05710.jpg"
+    ],
+    "patrol_comparisons": [
+      "scripts/playtest/patrol_comparisons/c01_01_station_south_plaza_fountain.jpg",
+      "scripts/playtest/patrol_comparisons/c02_01_ekimae_double_ring_south.jpg"
+    ]
+  },
+  "data_cross_check": {
+    "chunks_core_matched": "31/36 hero IDs found (5246, 6183, 6381, 6427, 6460 are plaza prop/sub-structure IDs not in core building list)",
+    "sano_pois_matched": 13,
+    "fountain_water_color_check": {
+      "code_location": "src/world/stationPlaza.js:1217",
+      "code_color": "#1c424b",
+      "comment_note": "src/world/stationPlaza.js:2666 comment still mentions old #366d72 (cosmetic only)",
+      "visual_observation_c01": "c01_01_station_south_plaza_fountain.jpg (captured Dec 31 06:13) shows the fountain surface appearing bright/whitish due to sky reflection/roughness/opacity rather than deep teal-grey #1c424b."
+    }
+  },
+  "findings": [
+    {
+      "id": "C01-FOUNTAIN-WATER",
+      "severity": "minor",
+      "target": "おしどり噴水 (Oshidori Fountain)",
+      "file": "src/world/stationPlaza.js",
+      "status": "code_updated_visual_verify_needed",
+      "detail": "コード側 L1217 は #1c424b に修正済みを確認。ただし c01_01_station_south_plaza_fountain.jpg では反射・透明度の見え方で水面が白っぽく光って見えるため、再撮影時の色味確認と L2666 の旧コメント (#366d72) 整理を推奨。"
+    },
+    {
+      "id": "C01-STATION-PLAZA-LAYOUT",
+      "severity": "ok",
+      "target": "JR・東武佐野駅(6)・ぱるぽーと(135)・時計台・司馬遼太郎文学碑・自由通路南口",
+      "file": "src/world/stationPlaza.js",
+      "status": "pass",
+      "detail": "t05501〜t05512 および c01_01 比較で、駅舎大階段・ぱるぽーとの曲面屋根と垂れ幕・時計台・おしどり噴水の位置関係、交流広場の赤褐色円形メダリオンと緑舗装、せせらぎ水路の並びは実写と概ね一致。"
+    },
+    {
+      "id": "C02-DOUBLE-RING-FRAMING",
+      "severity": "info",
+      "target": "ダブルリング（駅前通り南入口）",
+      "file": "src/world/stationPlaza.js",
+      "status": "pass",
+      "detail": "c02_01_ekimae_double_ring_south.jpg は pos=(x=-8.4, z=24.5) 撮影のため t05701.jpg の手前フレームとなる二重リングアーチ自体は画角外。東側（左：くりた・ライオン堂・W早稲田ゼミ）と西側（右：レンタサイクル・セブン-イレブン7&iポール看板）の左右配置・並び順は実写と一致。"
+    },
+    {
+      "id": "C02-EAST-ORDER",
+      "severity": "ok",
+      "target": "駅前通り東側店舗並び (1862→2676→160→4292→3394→427→1236→3539→3574→1228→2153→3634→4058→1291)",
+      "file": "src/world/corridorEkimae.js",
+      "status": "pass",
+      "detail": "t05705〜t05710 との1棟ずつの照合で、北→南の並び順、W早稲田ゼミ(160)のロゴ・タイル壁、松葉食堂(3394)の黄ベージュ看板と赤黄ストライプ庇・白暖簾、LANCE(427)の白塗り1F、こみやビル(1236)、岩上酒店(1228)、タニ薬局(2153)薄ピンク3F、共和証券(1291)濃茶4Fの階数・向き・看板文字とも実写に整合。"
+    },
+    {
+      "id": "C02-WEST-ORDER",
+      "severity": "ok",
+      "target": "駅前通り西側 (1804, 555, 4908, 2696, 1400, 1314)",
+      "file": "src/world/corridorEkimae.js",
+      "status": "pass",
+      "detail": "t05702, t05704, t05709 との照合で、市営レンタサイクル(1804)・セブン-イレブン(555)と7&iポール看板・魚菜(4908)・ホルモン魂(2696)・旧さのまるの家(1400)・TOKYODO東京堂(1314)の道路左右・看板意匠・階数が一致。"
+    }
+  ],
+  "overall_status": "pass_with_minor_note"
+}

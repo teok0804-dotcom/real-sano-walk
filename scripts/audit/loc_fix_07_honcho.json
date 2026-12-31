@@ -1,0 +1,639 @@
+{
+  "corridor": "07_honcho_reiheishi",
+  "title": "本町・日光例幣使街道（県道67号）店舗位置・向き・写真照合監査レポート",
+  "source_page": "sano11.html",
+  "auditor": "h13-loc-audit-honcho",
+  "date": "2026-12-31",
+  "evidence_sources": {
+    "townphoto_files": [
+      "t051101.jpg", "t051102.jpg", "t051103.jpg", "t051104.jpg", "t051105.jpg",
+      "t051106.jpg", "t051107.jpg", "t051108.jpg", "t051109.jpg", "t051110.jpg",
+      "t051111.jpg", "t051112.jpg", "t051113.jpg", "t051114.jpg", "t051115.jpg",
+      "t051116.jpg", "t051117.jpg", "t051118.jpg"
+    ],
+    "wikimedia_files": [
+      "Sano_Shinkin_Bank_Head_Office.JPG"
+    ],
+    "note_on_photo_index": "photo_index.json has an off-by-one caption shift on sano11.html and omits t051103/t051104 in the captions list; all 18 local JPEGs (t051101..t051118) + Sano_Shinkin_Bank_Head_Office.JPG were inspected visually via view_file.",
+    "ortho18_overlays_inspected": [
+      "/tmp/honcho_ortho_overlay.png",
+      "/tmp/honcho_shinkin_zoom.png",
+      "/tmp/honcho_east_zoom.png",
+      "/tmp/honcho_otake_zoom.png"
+    ],
+    "gsi_address_api_note": "msearch.gsi.go.jp returns town/block centroids for several 本町 lot numbers (e.g. 2906-1/2909/2910 all collapse to (-386.06, 240.79) and 2892/2894/2895 all collapse to (-292.95, 240.79)). Exact building placements were therefore cross-verified against BldA polygons, ortho18 satellite tiles, OSM nodes, NAVITIME lat/lon, and visual photo adjacency."
+  },
+  "road_geometry": {
+    "reiheishi_kaido_east_of_honcho": {
+      "segment": "(-352.5, 295.2) -> (-238.6, 300.7)",
+      "width_m": 12.77,
+      "angle_rad": 0.048,
+      "threejs_yaw_north_side_facing_south": -0.048,
+      "threejs_yaw_south_side_facing_north": 3.0936
+    },
+    "reiheishi_kaido_shinkin_block": {
+      "segment": "(-428.7, 292.5) -> (-354.3, 295.1)",
+      "width_m": 12.77,
+      "angle_rad": 0.035,
+      "threejs_yaw_north_side_facing_south": -0.035,
+      "threejs_yaw_south_side_facing_north": 3.1066
+    },
+    "reiheishi_kaido_araiya_to_omachi": {
+      "segment": "(-498.8, 290.9) -> (-428.7, 292.5)",
+      "width_m": 12.77,
+      "angle_rad": 0.024,
+      "threejs_yaw_north_side_facing_south": -0.024,
+      "threejs_yaw_south_side_facing_north": 3.1176
+    },
+    "hoshinomiya_omotesando_alley": {
+      "segment": "(-428.7, 292.5) -> (-427.6, 248.3)",
+      "width_m": 6.52,
+      "note": "Narrow N-S approach alley separating 新井屋 (west, id=3080) from 佐野信用金庫 本店 (east, id=60)."
+    },
+    "showa_dori_edo_kaido": {
+      "north_segment": "(-352.5, 295.2) -> (-347.5, 180.8)",
+      "south_segment": "(-352.5, 295.2) -> (-354.3, 338.0)",
+      "width_m": 12.77,
+      "intersection_name": "本町交差点 (Honcho)"
+    }
+  },
+  "critical_findings_summary": [
+    "CRITICAL-1 (佐野信用金庫 本店 id=60): z=248.85 IS REAL (set back behind its real south parking lot z=268.9..287.5 fronting 例幣使街道, verified by t051114.jpg & ortho18!). HOWEVER, corridorReiheishi.js builds it 4.8m too wide (w=22.0 vs BldA 17.2) with a +3.2m eastern 1F podium overflow (to x=-397.33) and SE cylindrical rotunda (to x=-397.53), COLLIDING ~6.85–7.05m EAST RIGHT THROUGH 細川金物店 (id=227, west edge x=-404.38)! Also its blue vertical pylon sign sits ~10m too far north (z=274.96 vs sidewalk edge z≈285.0).",
+    "CRITICAL-2 (細川金物店 id=227): corridorReiheishi.js puts cz=270.00, d=16.0, leaving its south facade at z=278.00 — 7.5m TOO FAR NORTH compared to BldA south edge z=285.47 and t051113.jpg! Also overlaps slightly with id=60 if not clamped to x=[-403.5, -394.9].",
+    "CRITICAL-3 (セブン-イレブン 佐野本町店 id=389 vs ortho18): corridorReiheishi.js builds w=11.5 at cx=-369.55 (west edge -375.30), overlapping 亀田商店 (id=576, east edge -374.18) by 1.12m! Furthermore, ortho18 satellite shows the REAL modern 7-Eleven solar-panel store sits set back north at x≈-373, z≈254 (overlapping id=293) behind a corner parking lot covering id=389, whereas 2013 townphoto t051105/t051106 shows a vacant gravel lot with a yellow 篠沼人形本店 pylon sign.",
+    "CRITICAL-4 (大坂屋本店 id=721): corridorReiheishi.js builds w=10.6 (vs BldA 8.7), overlapping east neighbor id=1541 (-313.67) by 1.2m and west neighbor id=601 (-322.82) by 0.24m! Also chunks_core.json mislabels id=1541 as '大坂屋西隣' when it is EAST of 大坂屋.",
+    "CRITICAL-5 (柴田みのる美容室 id=1879 vs id=4628): BldA sliver polygon id=4628 (w=2.8m, x=[-291.66,-288.89]) sits INSIDE id=1879 (x=[-297.07,-288.89]); must suppress 4628 so generic mesh does not z-fight through 柴田みのる美容室.",
+    "CRITICAL-6 (6 iconic shops in s11 photos are NOT custom-modeled): MEN'S SHOPPE SATOH (id=644, 5 photos!), 中屋インテリアファッション (id=114, t051110.jpg, faces EAST onto 江戸街道!), 園芸用品・農業資材 やまもと (id=1342, t051110.jpg, faces EAST!), 渡邊硝子店 (id=391, t051112/13.jpg), ますや化粧品店 (id=2562, t051117/18.jpg), 理容タマカワ (id=497, t051117/18.jpg), パッケージ初谷 (id=2492, t051118.jpg).",
+    "CRITICAL-7 (sano_pois.json errors): ekimae_ashikaga_bank carries relocated address '高砂町2808' instead of noting old 本町 branch; kurawashi_cafe_kakuni pin (-450.37, 320.80) drifts 7.2m east of building id=2616 (-457.44, 322.39); missing POIs for 太田家住宅 (id=1986), 細川金物店 (id=227), 亀田商店 (id=576), 渡邊硝子店 (id=391), MEN'S SHOPPE SATOH (id=644), 中屋インテリアファッション (id=114), 柴田みのる美容室 (id=1879), おもちゃの京屋 (id=955), ますや化粧品店 (id=2562).",
+    "MINOR (新井屋 id=3080, landmarks.js): position (-437.26, 282.60) is exact (0.0m error)! Only fix araiyaYaw 0.0115 -> -0.024 rad (sign flip vs road angle +0.024), granite pillar text '星宮神社 参道' -> '星宮神社 表参道', and optionally deepen rear annex id=2141 d=8.6 -> 11.2."
+  ],
+  "corridor_fixes": [
+    {
+      "id": 60,
+      "absorbs": [5211],
+      "name": "佐野信用金庫 本店",
+      "address": "栃木県佐野市本町2910",
+      "verified_latlon": [36.313991, 139.574379],
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1577-1621",
+      "blda_bbox": { "cx": -411.49, "cz": 248.85, "x": [-420.13, -402.93], "z": [230.55, 267.36], "w": 17.2, "d": 36.8, "h": 19.0 },
+      "canopy_5211_bbox": { "cx": -414.01, "cz": 267.50, "x": [-420.13, -407.86], "z": [266.28, 268.92], "w": 12.3, "d": 2.6 },
+      "position_verdict": "REAL_SETBACK_CONFIRMED — z=248.85 is correct! In t051114.jpg and ortho18 the 5F tower sits ~20m north of 例幣使街道 (z≈293) behind a wide south parking lot (z=268.9..287.5). Note Sano_Shinkin_Bank_Head_Office.JPG is looking east from near 星宮神社 表参道 / west parking edge with 細川金物 visible down the road east; t051114.jpg is the direct south front elevation.",
+      "severity": "CRITICAL",
+      "issues": [
+        "Tower width w=22.0 is 4.8m wider than BldA w=17.2.",
+        "1F podium w+3.2=25.2 shifted x=+1.6 extends east to x=-397.33, colliding 7.05m through 細川金物店 (id=227, west edge -404.38).",
+        "2F SE cylindrical rotunda (x_local=+9.6, r=4.4) extends east to x=-397.53, colliding 6.85m through 細川金物店.",
+        "Blue vertical pylon sign (P→ ATM 365日) at z_local=d*0.5+10.5 (world z=274.96) sits 10m north of the 例幣使街道 sidewalk edge (t051114.jpg & t051116.jpg show it right at the sidewalk edge z≈285.0).",
+        "Loan rate billboard at z_local=d*0.5+9.2 (world z=273.66) also needs moving south to the sidewalk edge z≈285.5 east of parking entry."
+      ],
+      "fix": {
+        "cx": -412.20,
+        "cz": 248.96,
+        "w": 16.8,
+        "d": 34.0,
+        "h": 19.0,
+        "yaw": 0,
+        "facing": "SOUTH (+Z) onto 例幣使街道 across front parking lot; secondary west-facing canopy option along 星宮神社 表参道",
+        "tower_offset_z": -1.5,
+        "podium_1f": { "w": 17.0, "d": 7.0, "x_offset": 0.0, "z_offset_local": 15.0, "comment": "Stops cleanly at x_max=-403.7, z_max=267.5 matching id=5211." },
+        "rotunda_2f": { "radius": 3.0, "x_offset_local": 5.0, "z_offset_local": 12.6, "comment": "SE corner tucked to x_max=-404.2 (zero collision with 細川金物店!)." },
+        "entrance_canopy": { "w": 9.8, "x_offset_local": -1.2, "z_offset_local": 18.8, "comment": "Matches t051114.jpg left-center entrance canopy under main tower." },
+        "pylon_sign": { "world_x": -420.2, "world_z": 285.2, "comment": "Blue vertical '佐野信用金庫 P→ ATM 365日' at SW sidewalk edge matching t051114.jpg & t051116.jpg." },
+        "loan_billboard": { "world_x": -405.8, "world_z": 285.5, "comment": "Rate billboard at SE sidewalk edge right by hedge matching t051114.jpg." },
+        "hedges": "Add low clipped boxwood/hedge line along east border (x≈-403.8, z=268..284) separating parking lot from 細川金物店."
+      },
+      "photos": ["t051114.jpg", "t051116.jpg", "t051105.jpg", "Sano_Shinkin_Bank_Head_Office.JPG"]
+    },
+    {
+      "id": 227,
+      "name": "細川金物店（細川建築板金）",
+      "address": "栃木県佐野市本町2909",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1844-1859",
+      "blda_bbox": { "cx": -399.03, "cz": 270.39, "x": [-404.38, -393.67], "z": [254.53, 285.47], "w": 10.7, "d": 30.9, "h": 7.8 },
+      "severity": "CRITICAL",
+      "issues": [
+        "Built cz=270.00, d=16.0 puts south facade at z=278.00 — 7.5m TOO FAR NORTH of BldA south edge (z=285.47) and t051113.jpg streetline!",
+        "Built w=10.7 centered at -399.02 extends west to -404.37, colliding with 佐野信用金庫 podium/rotunda before id=60 fix, and east to -393.67 (overlaps id=391 渡邊硝子店 west edge -394.87 by 1.2m!).",
+        "Missing 細川建築板金 3-tier weathered wooden signboard & green TOEX vertical sign at SW forecourt corner (t051113.jpg, t051116.jpg)."
+      ],
+      "fix": {
+        "cx": -399.20,
+        "cz": 270.00,
+        "w": 8.6,
+        "d": 30.9,
+        "h": 7.8,
+        "yaw": 0,
+        "facing": "SOUTH (+Z) onto 例幣使街道",
+        "alt_retail_front_only": { "cx": -399.20, "cz": 277.47, "w": 8.6, "d": 16.0, "south_edge_z": 285.47 },
+        "comment": "x=[-403.50, -394.90] gives clean clearance from both id=60 (-403.7) and id=391 (-394.87); south facade flush at z=285.47 with ~3m concrete forecourt matching t051113.jpg. Add corrugated silver side warehouse wall extending north (visible behind right side of t051114.jpg!) and 3-tier 細川建築板金 board + green TOEX blade sign at SW corner."
+      },
+      "photos": ["t051113.jpg", "t051114.jpg", "t051116.jpg", "Sano_Shinkin_Bank_Head_Office.JPG"]
+    },
+    {
+      "id": 391,
+      "name": "渡邊硝子店（Tostem・YKK ap）",
+      "address": "栃木県佐野市本町",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "MISSING — add between id=227 and id=576",
+      "blda_bbox": { "cx": -390.58, "cz": 273.12, "x": [-394.87, -386.45], "z": [256.69, 287.98], "w": 8.4, "d": 31.3, "h": 7.2 },
+      "severity": "HIGH",
+      "issues": [
+        "Named in chunks_core.json and prominently visible in t051112.jpg & t051113.jpg directly between 亀田商店 (576) and 細川金物店 (227), but NOT custom-modeled in corridorReiheishi.js."
+      ],
+      "fix": {
+        "action": "ADD_CUSTOM_HERO",
+        "add_to_REIHEISHI_CORRIDOR_HERO_IDS": 391,
+        "cx": -390.66,
+        "cz": 272.34,
+        "w": 8.2,
+        "d": 31.2,
+        "h": 7.2,
+        "yaw": 0,
+        "facing": "SOUTH (+Z) onto 例幣使街道",
+        "style_notes": "2F light-grey mortar kanban-kenchiku facade with weathered upper fascia '渡邊硝子店', green vertical 'TOSTEM' blade sign on SE corner, blue 'YKK ap' + 'Rinnai' vertical signs on SW corner, open 1F workshop bay displaying sash/plywood sheets (t051112.jpg)."
+      },
+      "photos": ["t051112.jpg", "t051113.jpg"]
+    },
+    {
+      "id": 576,
+      "name": "（株）亀田商店（紙専門店・1772年創業）",
+      "address": "栃木県佐野市本町",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1861-1876",
+      "blda_bbox": { "cx": -380.47, "cz": 280.24, "x": [-386.69, -374.18], "z": [272.40, 288.10], "w": 12.5, "d": 15.7, "h": 7.8 },
+      "severity": "OK",
+      "issues": [],
+      "fix": {
+        "status": "VERIFIED_ACCURATE",
+        "comment": "Position (-380.44, 280.25), size (12.5x15.7x7.8), yaw=0 (facing South +Z) match BldA and t051112.jpg accurately. Note minor overlap clearance: confirm id=389 shrinks w from 11.5 to 9.4 so 亀田商店 east wall (-374.18) stays unobstructed."
+      },
+      "photos": ["t051112.jpg"]
+    },
+    {
+      "id": 389,
+      "name": "セブン-イレブン 佐野本町店",
+      "address": "栃木県佐野市本町2906-1",
+      "verified_latlon": [36.313680, 139.574698],
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1878-1888",
+      "blda_bbox": { "cx": -369.89, "cz": 275.94, "x": [-374.42, -364.68], "z": [259.69, 289.06], "w": 9.7, "d": 29.4, "h": 4.2 },
+      "severity": "CRITICAL",
+      "issues": [
+        "Built w=11.5 at cx=-369.55 extends west to -375.30, overlapping 亀田商店 (id=576, east edge -374.18) by 1.12m!",
+        "ERA DISCREPANCY vs ortho18: On current ortho18 satellite imagery, id=389 is an open asphalt corner parking lot and the REAL modern solar-panel 7-Eleven building sits set back north at x≈-373, z≈254 (overlapping id=293). Meanwhile, in the 2013 townphoto.net set (t051105.jpg, t051106.jpg), this NW corner of 本町交差点 was a vacant gravel lot with a tall yellow '篠沼人形本店' pylon sign."
+      ],
+      "fix": {
+        "option_a_minimal_fix_keep_389": {
+          "cx": -369.55,
+          "cz": 274.38,
+          "w": 9.4,
+          "d": 16.0,
+          "h": 4.2,
+          "yaw": 0,
+          "facing": "SOUTH (+Z) onto 例幣使街道 (secondary fascia East +X onto 昭和通り)",
+          "comment": "x=[-374.25, -364.85] removes 1.12m collision with 亀田商店; keeps 6.7m front apron to road edge z=289."
+        },
+        "option_b_ortho18_exact_modern": {
+          "cx": -372.5,
+          "cz": 254.0,
+          "w": 16.0,
+          "d": 10.5,
+          "h": 4.2,
+          "yaw": 0,
+          "suppress_also": [293],
+          "comment": "Matches current ortho18 satellite: flat white roof with solar panels set back north behind L-shaped corner parking lot spanning x=[-374,-360], z=[260,289]."
+        },
+        "option_c_2013_townphoto_exact": {
+          "comment": "Suppress 389 and leave gravel corner lot + tall yellow '篠沼人形本店' pylon sign matching t051105.jpg / t051106.jpg."
+        },
+        "recommended": "option_a_minimal_fix_keep_389 (preserves live konbini POI while eliminating overlap), or option_b_ortho18_exact_modern if matching satellite parking layout."
+      },
+      "photos": ["t051105.jpg", "t051106.jpg", "ortho18"]
+    },
+    {
+      "id": 644,
+      "name": "MEN'S SHOPPE SATOH",
+      "address": "栃木県佐野市本町（本町交差点北東角）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "MISSING — NE corner of 本町交差点",
+      "blda_bbox": { "cx": -342.25, "cz": 280.52, "x": [-347.24, -337.73], "z": [268.68, 290.14], "w": 9.5, "d": 21.5, "h": 7.6 },
+      "severity": "HIGH",
+      "issues": [
+        "Appears prominently in 5 photos (t051101, t051104, t051105, t051106, t051109) right on the NE corner of 本町交差点, but NOT custom-modeled in corridorReiheishi.js."
+      ],
+      "fix": {
+        "action": "ADD_CUSTOM_HERO",
+        "add_to_REIHEISHI_CORRIDOR_HERO_IDS": 644,
+        "cx": -342.48,
+        "cz": 279.41,
+        "w": 9.4,
+        "d": 21.4,
+        "h": 7.6,
+        "yaw": 0,
+        "facing": "SOUTH (+Z) onto 例幣使街道 (west side faces 昭和通り)",
+        "style_notes": "2F weathered dark horizontal wood clapboard upper story, pale cream plaster 1F with small square barred window on west side, arched green-framed brick-base display window on SW corner, rolled shutter on south face, cream hanging blade sign 'ESTAB 1923 MEN'S SHOPPE SATOH' with 3 gentlemen silhouette above SW corner (t051106.jpg, t051109.jpg)."
+      },
+      "photos": ["t051101.jpg", "t051104.jpg", "t051105.jpg", "t051106.jpg", "t051109.jpg"]
+    },
+    {
+      "id": 45,
+      "name": "足利銀行 佐野支店（本町旧店舗）",
+      "address": "旧：栃木県佐野市本町（現店舗は高砂町2808へ移転）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1190-1247",
+      "blda_bbox": { "cx": -325.99, "cz": 269.46, "x": [-337.49, -312.95], "z": [249.37, 288.10], "w": 24.5, "d": 38.7, "h": 9.2 },
+      "severity": "MEDIUM",
+      "issues": [
+        "Bicycle shelter at x_local = -w*0.5 - 0.9 = -13.15 (world x=-338.37) overlaps east rear edge of MEN'S SHOPPE SATOH (id=644, x_max=-337.73) by 0.64m.",
+        "sano_pois.json ekimae_ashikaga_bank carries relocated address '栃木県佐野市高砂町2808' without noting it is the historic 本町 branch site seen in t051101/t051102.",
+        "ortho18 shows the lot was cleared/redeveloped after the late-2010s relocation to Takasago-cho 2808; keeping the iconic 2013 building matches townphoto t051101/t051102."
+      ],
+      "fix": {
+        "cx": -325.22,
+        "cz": 268.74,
+        "w": 23.2,
+        "d": 18.0,
+        "h": 8.8,
+        "yaw": 0,
+        "facing": "SOUTH (+Z) onto 例幣使街道 across from 大坂屋本店 (id=721)",
+        "bike_shelter_shift_x": "+1.1m (tuck inside x=-337.2, zero overlap with SATOH id=644)"
+      },
+      "photos": ["t051101.jpg", "t051102.jpg", "t051104.jpg", "t051109.jpg"]
+    },
+    {
+      "id": 721,
+      "name": "佐野御菓子司 大坂屋本店",
+      "address": "栃木県佐野市万町2770",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1135-1188",
+      "blda_bbox": { "cx": -317.88, "cz": 314.11, "x": [-322.09, -313.43], "z": [304.05, 324.56], "w": 8.7, "d": 20.5, "h": 7.6 },
+      "severity": "CRITICAL",
+      "issues": [
+        "Built w=10.6 at cx=-317.76 spans x=[-323.06, -312.46], overlapping east neighbor id=1541 (west edge -313.67) by 1.21m AND west neighbor id=601 (east edge -322.82) by 0.24m!",
+        "Built d=16.5 puts north streetfront at z=306.06, recessed 2.0m behind BldA north edge (z=304.05) and t051101.jpg flush sidewalk line."
+      ],
+      "fix": {
+        "cx": -317.76,
+        "cz": 314.30,
+        "w": 8.7,
+        "d": 20.5,
+        "h": 7.6,
+        "yaw": 3.0936,
+        "yaw_simple_fallback": 3.14159,
+        "facing": "NORTH (-Z) directly onto 例幣使街道 across from 足利銀行 (id=45)"
+      },
+      "photos": ["t051101.jpg", "t051109.jpg"]
+    },
+    {
+      "id": 1541,
+      "name": "万町南側 モルタル看板建築（大坂屋東隣）",
+      "file": "public/data/chunks_core.json",
+      "blda_bbox": { "cx": -310.51, "cz": 314.61, "x": [-313.67, -306.94], "z": [304.53, 326.84], "w": 6.7, "d": 22.3, "h": 7.4 },
+      "severity": "LOW",
+      "issues": [
+        "chunks_core.json name says '大坂屋西隣' (west of 大坂屋), which is inverted — x=-310.51 is EAST of 大坂屋 (-317.88)!"
+      ],
+      "fix": { "rename": "万町南側 モルタル看板建築（大坂屋東隣）" },
+      "photos": ["t051101.jpg", "t051109.jpg"]
+    },
+    {
+      "id": 114,
+      "name": "中屋インテリアファッション（Nakaya）",
+      "address": "栃木県佐野市大和町2765",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "MISSING — west side of 江戸街道 south of 本町交差点",
+      "blda_bbox": { "cx": -369.67, "cz": 318.48, "x": [-382.12, -358.30], "z": [309.45, 329.23], "w": 23.8, "d": 19.8, "h": 7.6 },
+      "severity": "HIGH",
+      "issues": [
+        "Featured full-frame in t051110.jpg, NOT custom-modeled in corridorReiheishi.js. Crucial orientation note: faces EAST (+X) onto 江戸街道, NOT north onto 例幣使街道!"
+      ],
+      "fix": {
+        "action": "ADD_CUSTOM_HERO",
+        "add_to_REIHEISHI_CORRIDOR_HERO_IDS": 114,
+        "cx": -370.21,
+        "cz": 319.34,
+        "w": 19.8,
+        "d": 23.8,
+        "h": 7.6,
+        "yaw": 1.5708,
+        "facing": "EAST (+X) onto 江戸街道",
+        "style_notes": "Wide dark charcoal/black textured boxy parapet facade with centered red-cream-yellow-cream-red vertical-striped billboard, white script lettering 'INTERIOR FASHION Nakaya', recessed open display arcade supported by red-brown brick piers (t051110.jpg)."
+      },
+      "photos": ["t051110.jpg"]
+    },
+    {
+      "id": 1342,
+      "name": "園芸用品・農業資材 やまもと",
+      "address": "栃木県佐野市大和町（中屋南隣）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "MISSING — west side of 江戸街道 immediately south of id=114",
+      "blda_bbox": { "cx": -367.00, "cz": 333.90, "x": [-377.43, -358.66], "z": [329.95, 337.99], "w": 18.8, "d": 8.0, "h": 6.6 },
+      "severity": "MEDIUM",
+      "issues": [
+        "Clearly visible immediately south of 中屋インテリア in t051110.jpg, NOT custom-modeled."
+      ],
+      "fix": {
+        "action": "ADD_CUSTOM_HERO",
+        "add_to_REIHEISHI_CORRIDOR_HERO_IDS": 1342,
+        "cx": -368.04,
+        "cz": 333.97,
+        "w": 8.0,
+        "d": 18.8,
+        "h": 6.6,
+        "yaw": 1.5708,
+        "facing": "EAST (+X) onto 江戸街道",
+        "style_notes": "2F tiled timber shop with prominent cobalt-blue boxy awning reading '園芸用品 農業機械 やまもと' over grey corrugated shutters (t051110.jpg)."
+      },
+      "photos": ["t051110.jpg"]
+    },
+    {
+      "id": 1879,
+      "name": "柴田みのる美容室",
+      "address": "栃木県佐野市本町2900",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1465-1482",
+      "blda_bbox": { "cx": -293.01, "cz": 283.41, "x": [-297.07, -288.89], "z": [274.91, 290.62], "w": 8.2, "d": 15.7, "h": 10.6 },
+      "severity": "HIGH",
+      "issues": [
+        "BldA sliver polygon id=4628 (cx=-290.45, cz=283.45, x=[-291.66,-288.89], w=2.8m) overlaps INSIDE the east wall of id=1879! If not suppressed, generic mesh pokes/z-fights through 柴田みのる美容室."
+      ],
+      "fix": {
+        "add_to_REIHEISHI_CORRIDOR_HERO_IDS_to_suppress": [4628],
+        "cx": -292.98,
+        "cz": 282.76,
+        "w": 8.2,
+        "d": 15.7,
+        "h": 10.6,
+        "yaw": -0.048,
+        "yaw_simple_fallback": 0,
+        "facing": "SOUTH (+Z) onto 例幣使街道 across from おもちゃの京屋 (id=955)"
+      },
+      "photos": ["t051104.jpg"]
+    },
+    {
+      "id": 955,
+      "name": "おもちゃの京屋",
+      "address": "栃木県佐野市万町",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1520-1532",
+      "blda_bbox": { "cx": -292.98, "cz": 314.95, "x": [-297.07, -288.65], "z": [305.01, 324.08], "w": 8.4, "d": 19.1, "h": 6.8 },
+      "severity": "OK",
+      "issues": [],
+      "fix": {
+        "status": "VERIFIED_ACCURATE",
+        "comment": "Matches BldA and t051103.jpg/t051104.jpg directly across 例幣使街道 from 柴田みのる美容室 (id=1879)."
+      },
+      "photos": ["t051103.jpg", "t051104.jpg"]
+    },
+    {
+      "id": 1260,
+      "absorbs": [1841],
+      "name": "小沼呉服店（明治21年建築）",
+      "address": "栃木県佐野市本町2894",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1729-1754",
+      "blda_bbox": { "cx": -284.44, "cz": 285.71, "x": [-289.13, -279.75], "z": [278.51, 292.90], "w": 9.4, "d": 14.4, "h": 7.4 },
+      "rear_annex_1841_bbox": { "cx": -283.72, "cz": 259.49, "w": 8.4, "d": 16.6, "h": 7.4 },
+      "severity": "OK",
+      "issues": [],
+      "fix": {
+        "status": "VERIFIED_ACCURATE",
+        "comment": "Both street-facing machiya (1260) and rear annex (1841) match BldA and ortho18 accurately, facing South (+Z) onto 例幣使街道. Note corporate registration closed Jan 2025, historic building preserved."
+      },
+      "photos": ["t051014.jpg"]
+    },
+    {
+      "id": 803,
+      "name": "内藤せんべい",
+      "address": "栃木県佐野市本町2895",
+      "verified_latlon": [36.314204, 139.576045],
+      "file": "public/data/chunks_core.json",
+      "blda_bbox": { "cx": -258.97, "cz": 224.54, "x": [-268.20, -248.96], "z": [218.68, 230.07], "w": 19.2, "d": 11.4, "h": 6.8 },
+      "severity": "OK",
+      "issues": [],
+      "fix": {
+        "status": "VERIFIED_ACCURATE",
+        "comment": "NAVITIME coords (36.314204, 139.576045) project to (-259.2, 221.5) — exact match with id=803 (~65m north of 例幣使街道, west of 殿町通り)! Ensure front facade faces EAST (+X) toward 殿町通り."
+      },
+      "photos": []
+    },
+    {
+      "id": 3080,
+      "rear_annex_id": 2141,
+      "name": "味噌まんじゅう 新井屋 佐野本町店",
+      "address": "栃木県佐野市本町2942",
+      "file": "src/world/landmarks.js",
+      "lines": "3644-3831",
+      "blda_bbox": { "cx": -437.26, "cz": 282.60, "x": [-443.23, -431.56], "z": [279.11, 286.19], "w": 11.7, "d": 7.1, "h": 7.4 },
+      "rear_annex_2141_bbox": { "cx": -437.44, "cz": 274.87, "x": [-443.11, -431.56], "z": [269.04, 281.27], "w": 11.6, "d": 12.2, "h": 7.6 },
+      "severity": "MINOR",
+      "issues": [
+        "Position (-437.26, 282.60) is EXACT (0.0m drift), さのまる on east red bench, solar panel by west bench, and stone pillar on SE corner ALL match t051115.jpg & t051116.jpg!",
+        "araiyaYaw = +0.0115 rad has opposite sign to the actual 例幣使街道 segment angle (+0.024 rad eastbound -> Three.js rotation.y = -0.024 rad, ~2.0° / 0.4m difference across 11.7m).",
+        "Stone pillar inscription reads '星宮神社 参道' instead of exact '星宮神社 表参道' visible in t051115.jpg.",
+        "Rear annex id=2141 is built d=8.6 vs BldA d=12.2 (leaves ~2.2m gap at north rear)."
+      ],
+      "fix": {
+        "araiyaYaw": -0.024,
+        "pillar_text": "星宮神社 表参道",
+        "annex_2141": { "rz": 274.4, "d": 11.0 }
+      },
+      "photos": ["t051113.jpg", "t051115.jpg", "t051116.jpg"]
+    },
+    {
+      "id": 2616,
+      "name": "蔵和紙カフェ カクニ",
+      "address": "栃木県佐野市本町2763",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1907-1920",
+      "blda_bbox": { "cx": -457.44, "cz": 322.39, "x": [-462.48, -452.97], "z": [316.76, 327.68], "w": 9.5, "d": 10.9, "h": 6.8 },
+      "severity": "MEDIUM",
+      "issues": [
+        "corridorReiheishi.js building placement (-457.73, 322.22, yaw=+Math.PI*0.5 facing EAST onto courtyard/parking lot) matches BldA & ortho18.",
+        "sano_pois.json pin kurawashi_cafe_kakuni sits at (-450.37, 320.80) — 7.2m EAST of the actual kura building (GSI centroid drift)."
+      ],
+      "fix": {
+        "sano_pois_xz": [-457.44, 322.39],
+        "building_status": "VERIFIED_ACCURATE"
+      },
+      "photos": []
+    },
+    {
+      "id": 2562,
+      "name": "ますや化粧品店（ますや・大川）",
+      "address": "栃木県佐野市本町2946",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "MISSING — north side western 本町",
+      "blda_bbox": { "cx": -491.89, "cz": 275.84, "x": [-494.84, -489.06], "z": [267.60, 284.03], "w": 5.8, "d": 16.4, "h": 7.2 },
+      "severity": "HIGH",
+      "issues": [
+        "Subject of t051117.jpg & t051118.jpg ('本町西部、ますや化粧品店前'), named in chunks_rest.json, NOT custom-modeled."
+      ],
+      "fix": {
+        "action": "ADD_CUSTOM_HERO",
+        "add_to_REIHEISHI_CORRIDOR_HERO_IDS": 2562,
+        "cx": -491.95,
+        "cz": 275.82,
+        "w": 5.8,
+        "d": 16.4,
+        "h": 7.2,
+        "yaw": -0.024,
+        "facing": "SOUTH (+Z) onto 例幣使街道",
+        "style_notes": "Vertical corrugated cream-and-tan striped upper fascia with dark-blue square letter boxes 'ますや化粧品店', bright turquoise-teal sloped awning reading 'ますや・大川', brick-base Kanebo display window (t051117.jpg, t051118.jpg)."
+      },
+      "photos": ["t051117.jpg", "t051118.jpg"]
+    },
+    {
+      "id": 497,
+      "name": "理容タマカワ",
+      "address": "栃木県佐野市本町／大町境界",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "MISSING — north side west of ますや化粧品店",
+      "blda_bbox": { "cx": -515.15, "cz": 270.64, "x": [-519.13, -510.59], "z": [256.93, 283.07], "w": 8.5, "d": 26.1, "h": 6.8 },
+      "severity": "MEDIUM",
+      "issues": [
+        "Clearly visible in t051117.jpg & t051118.jpg between ますや化粧品店 and チェリー/日本興亜ビル, NOT custom-modeled."
+      ],
+      "fix": {
+        "action": "ADD_CUSTOM_HERO",
+        "add_to_REIHEISHI_CORRIDOR_HERO_IDS": 497,
+        "cx": -514.86,
+        "cz": 270.00,
+        "w": 8.5,
+        "d": 26.0,
+        "h": 6.8,
+        "yaw": -0.024,
+        "facing": "SOUTH (+Z) onto 例幣使街道",
+        "style_notes": "1F/2F white boxy concrete facade with curved orange awning 'タマカワ', square green/white sign, spinning barber pole at SW corner (t051117.jpg, t051118.jpg)."
+      },
+      "photos": ["t051117.jpg", "t051118.jpg"]
+    },
+    {
+      "id": 2492,
+      "name": "パッケージ初谷",
+      "address": "栃木県佐野市本町（ますや向かい）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "MISSING — south side opposite ますや化粧品店",
+      "blda_bbox": { "cx": -486.88, "cz": 305.77, "x": [-490.50, -483.29], "z": [299.14, 312.45], "w": 7.2, "d": 13.3, "h": 7.2 },
+      "severity": "MEDIUM",
+      "issues": [
+        "Clearly visible on left (south) side of t051117.jpg & t051118.jpg, NOT custom-modeled."
+      ],
+      "fix": {
+        "action": "ADD_CUSTOM_HERO",
+        "add_to_REIHEISHI_CORRIDOR_HERO_IDS": 2492,
+        "cx": -486.90,
+        "cz": 305.80,
+        "w": 7.2,
+        "d": 13.3,
+        "h": 7.2,
+        "yaw": 3.1176,
+        "facing": "NORTH (-Z) onto 例幣使街道",
+        "style_notes": "2F white gabled stucco building with vertical blade sign 'パッケージ初谷' and yellow 'ドリームハウス' sign at street edge (t051118.jpg)."
+      },
+      "photos": ["t051117.jpg", "t051118.jpg"]
+    },
+    {
+      "id": 1986,
+      "name": "太田家住宅（見世蔵及び主屋）",
+      "address": "栃木県佐野市大和町字江戸町2582-2",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1890-1905",
+      "blda_bbox": { "cx": -389.74, "cz": 462.25, "x": [-394.51, -383.93], "z": [455.74, 467.73], "w": 10.6, "d": 12.0, "h": 7.2 },
+      "severity": "MINOR",
+      "issues": [
+        "Slight 0.7m offset (-389.22, 461.74 vs BldA -389.74, 462.25); orientation (yaw=+Math.PI*0.5 facing EAST toward 江戸街道/大祝町通り inside walled garden compound) matches ortho18! Missing from sano_pois.json."
+      ],
+      "fix": {
+        "cx": -389.74,
+        "cz": 462.25,
+        "w": 10.6,
+        "d": 12.0,
+        "h": 7.2,
+        "yaw": 1.5708,
+        "facing": "EAST (+X) toward 江戸街道 / 大祝町通り (inside walled compound ~30m west of street)",
+        "add_to_sano_pois": true
+      },
+      "photos": []
+    }
+  ],
+  "sano_pois_fixes": [
+    {
+      "poi_id": "ekimae_ashikaga_bank",
+      "action": "UPDATE_ADDRESS_NOTE",
+      "current_address": "栃木県佐野市高砂町2808",
+      "new_name": "足利銀行 佐野支店（本町旧店舗）",
+      "new_address": "栃木県佐野市本町（現店舗：高砂町2808へ移転）",
+      "reason": "Pin (-325.99, 269.46) is the historic 本町 branch across from 大坂屋本店 (t051101/t051102), NOT the relocated Takasago-cho 2808 site."
+    },
+    {
+      "poi_id": "kurawashi_cafe_kakuni",
+      "action": "MOVE_PIN",
+      "current_xz": [-450.37, 320.80],
+      "new_xz": [-457.44, 322.39],
+      "drift_m": 7.24,
+      "reason": "Snap pin to actual kura footprint id=2616."
+    },
+    {
+      "poi_id": "sano_shinkin_hq",
+      "action": "SNAP_PIN",
+      "current_xz": [-410.00, 245.12],
+      "new_xz": [-412.20, 248.96],
+      "drift_m": 4.42,
+      "reason": "Snap to adjusted center of id=60."
+    },
+    {
+      "poi_id": "seven_eleven_honcho",
+      "action": "SNAP_PIN",
+      "current_xz": [-366.41, 276.52],
+      "new_xz": [-369.55, 274.38],
+      "note": "Or (-372.5, 254.0) if applying option_b_ortho18_exact_modern."
+    },
+    {
+      "poi_id": "osakaya_honten",
+      "action": "SNAP_PIN",
+      "current_xz": [-316.63, 311.70],
+      "new_xz": [-317.88, 314.11],
+      "drift_m": 2.71,
+      "reason": "Snap to center of id=721."
+    },
+    {
+      "poi_id": "naito_senbei",
+      "action": "SNAP_PIN",
+      "current_xz": [-259.31, 221.59],
+      "new_xz": [-258.97, 224.54],
+      "drift_m": 2.97,
+      "reason": "Snap to center of id=803 (already verified against NAVITIME 36.314204, 139.576045)."
+    },
+    {
+      "poi_id": "missing_pois_to_add",
+      "action": "ADD",
+      "items": [
+        { "id": "hosokawa_kanamono", "name": "細川金物店（細川建築板金）", "x": -399.20, "z": 277.47, "cat": "retail_bank", "address": "栃木県佐野市本町2909", "bldgId": 227 },
+        { "id": "kameda_shoten", "name": "（株）亀田商店（紙専門店）", "x": -380.47, "z": 280.24, "cat": "retail_bank", "address": "栃木県佐野市本町", "bldgId": 576 },
+        { "id": "watanabe_glass", "name": "渡邊硝子店", "x": -390.58, "z": 273.12, "cat": "retail_bank", "address": "栃木県佐野市本町", "bldgId": 391 },
+        { "id": "mens_shoppe_satoh", "name": "MEN'S SHOPPE SATOH", "x": -342.25, "z": 280.52, "cat": "retail_bank", "address": "栃木県佐野市本町", "bldgId": 644 },
+        { "id": "nakaya_interior", "name": "中屋インテリアファッション", "x": -370.21, "z": 319.34, "cat": "retail_bank", "address": "栃木県佐野市大和町2765", "bldgId": 114 },
+        { "id": "shibata_beauty", "name": "柴田みのる美容室", "x": -293.01, "z": 283.41, "cat": "retail_bank", "address": "栃木県佐野市本町2900", "bldgId": 1879 },
+        { "id": "kyoya_toys", "name": "おもちゃの京屋", "x": -292.98, "z": 314.95, "cat": "retail_bank", "address": "栃木県佐野市万町", "bldgId": 955 },
+        { "id": "masuya_cosmetics", "name": "ますや化粧品店（ますや・大川）", "x": -491.89, "z": 275.84, "cat": "retail_bank", "address": "栃木県佐野市本町2946", "bldgId": 2562 },
+        { "id": "otake_residence", "name": "太田家住宅（登録有形文化財）", "x": -389.74, "z": 462.25, "cat": "temple_heritage", "address": "栃木県佐野市大和町字江戸町2582-2", "bldgId": 1986 }
+      ]
+    }
+  ],
+  "verified_adjacent_no_change_needed": [
+    { "id": 902, "name": "本町北側 町家（新井屋西隣）", "cx": -448.25, "cz": 277.68 },
+    { "id": 344, "name": "本町北側 白切妻町家（新井屋西2軒目）", "cx": -459.27, "cz": 275.16 },
+    { "id": 2068, "name": "本町北側 町家（新井屋西3軒目）", "cx": -470.66, "cz": 278.21 },
+    { "id": 1848, "name": "本町南側 看板広告敷地東隣 3F商業", "cx": -418.91, "cz": 307.43 },
+    { "id": 523, "name": "本町南側 2F白壁店舗（新井屋向かい）", "cx": -463.28, "cz": 308.54 },
+    { "id": 2425, "name": "本町南西 1F青緑寄棟店舗", "cx": -494.01, "cz": 303.45 },
+    { "id": 2597, "name": "本町南西 3FグレーRCビル", "cx": -506.77, "cz": 303.79 },
+    { "id": 212, "name": "本町北側 黒板塀町家（足利銀行東隣）", "cx": -300.24, "cz": 272.46 },
+    { "id": 1709, "name": "本町北側 町家（小沼呉服店東隣）", "cx": -275.79, "cz": 286.24 },
+    { "id": 2273, "name": "ケーキの店 チェリー（大町境界, t051117.jpg確認）", "cx": -539.91, "cz": 275.61, "note": "Detailed audit owned by h14-loc-audit-oomachi." },
+    { "id": 232, "name": "日本興亜佐野ビル（大町境界, t051117.jpg確認）", "cx": -576.68, "cz": 265.96, "note": "Detailed audit owned by h14-loc-audit-oomachi." }
+  ]
+}

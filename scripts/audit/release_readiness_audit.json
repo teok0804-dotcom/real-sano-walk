@@ -1,0 +1,81 @@
+{
+  "auditDate": "2026-12-31T06:25:00Z",
+  "auditor": "w15-ghpages-precheck",
+  "project": "real-sano-walk",
+  "targetSubpath": "/real-sano-walk/",
+  "overallStatus": "PASS",
+  "checks": {
+    "githubPagesWorkflow": {
+      "file": ".github/workflows/deploy-pages.yml",
+      "status": "PASS",
+      "triggers": ["push (main)", "workflow_dispatch"],
+      "nodeVersion": "22",
+      "permissions": {
+        "contents": "read",
+        "pages": "write",
+        "id-token": "write"
+      },
+      "steps": [
+        "actions/checkout@v4",
+        "actions/setup-node@v4 (cache: npm)",
+        "npm ci",
+        "npm test",
+        "npm run build",
+        "actions/configure-pages@v5",
+        "actions/upload-pages-artifact@v3 (path: ./dist)",
+        "actions/deploy-pages@v4"
+      ]
+    },
+    "viteConfig": {
+      "file": "vite.config.js",
+      "status": "PASS",
+      "base": "./",
+      "target": "es2020",
+      "relativeBaseCompliant": true
+    },
+    "indexHtml": {
+      "file": "index.html",
+      "status": "PASS",
+      "notes": "manifest=./manifest.webmanifest, apple-touch-icon=./icons/apple-touch-icon.png, favicon=data URI. /src/style.css と /src/main.js は Vite ビルド時に ./assets/* へ相対変換済み。"
+    },
+    "distRelativePaths": {
+      "status": "PASS",
+      "distTopEntries": [
+        "assets",
+        "data",
+        "icons",
+        "index.html",
+        "manifest.webmanifest",
+        "models",
+        "textures"
+      ],
+      "distIndexRefsChecked": [
+        "./manifest.webmanifest",
+        "./icons/apple-touch-icon.png",
+        "./assets/index-BS8EZoYV.js",
+        "./assets/three-Bn-i4kHr.js",
+        "./assets/geo-ai-audio-DHsiew-t.js",
+        "./assets/three-addons-Dy7s8PE0.js",
+        "./assets/index-Cpgy-d9V.css"
+      ],
+      "manifestStartUrl": "./",
+      "manifestIconsCount": 2,
+      "bundleAssetRefsChecked": 23,
+      "bundleAssetRefsTotalHits": 36,
+      "missingRefsCount": 0,
+      "absolutePathLeaksCount": 0
+    },
+    "ossLicenseAuditSync": {
+      "status": "PASS",
+      "sourceAudit": "scripts/dev_env/oss_license_audit.json",
+      "packageJsonDirectCount": 36,
+      "ossAuditDirectCount": 36,
+      "missingInAudit": [],
+      "extraInAudit": [],
+      "directNonPermissiveCount": 0,
+      "directCompliant": true,
+      "bundledRuntimeCompliant": true,
+      "paidApiOrCommercialRestrictedCount": 0
+    }
+  }
+}

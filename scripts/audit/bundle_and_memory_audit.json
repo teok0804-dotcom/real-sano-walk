@@ -1,0 +1,125 @@
+{
+  "audit": "bundle_and_memory_audit",
+  "auditor": "w14-bundle-perf-audit",
+  "timestamp": "2026-12-31T06:26:00Z",
+  "target": "dist/",
+  "skills_referenced": [
+    ".agents/skills/web-perf/SKILL.md",
+    ".agents/skills/memory-leak-debugging/SKILL.md"
+  ],
+  "totals": {
+    "file_count": 32,
+    "uncompressed_bytes": 6231557,
+    "uncompressed_mb": 5.94,
+    "gzip_bytes": 2264526,
+    "gzip_mb": 2.16
+  },
+  "by_extension": {
+    ".json": { "count": 6, "bytes": 3146498, "gzip_bytes": 713268 },
+    ".js": { "count": 4, "bytes": 1932184, "gzip_bytes": 598514 },
+    ".webp": { "count": 14, "bytes": 503794, "gzip_bytes": 504241 },
+    ".glb": { "count": 2, "bytes": 456244, "gzip_bytes": 282412 },
+    ".png": { "count": 3, "bytes": 172733, "gzip_bytes": 160114 },
+    ".css": { "count": 1, "bytes": 11134, "gzip_bytes": 2861 },
+    ".html": { "count": 1, "bytes": 8521, "gzip_bytes": 2857 },
+    ".webmanifest": { "count": 1, "bytes": 449, "gzip_bytes": 259 }
+  },
+  "js_chunks": [
+    {
+      "path": "assets/index-BS8EZoYV.js",
+      "bytes": 959127,
+      "gzip_bytes": 310292,
+      "over_chunk_warning_limit_900kb": true
+    },
+    {
+      "path": "assets/three-Bn-i4kHr.js",
+      "bytes": 740133,
+      "gzip_bytes": 210624,
+      "over_chunk_warning_limit_900kb": false
+    },
+    {
+      "path": "assets/geo-ai-audio-DHsiew-t.js",
+      "bytes": 183962,
+      "gzip_bytes": 61541,
+      "over_chunk_warning_limit_900kb": false
+    },
+    {
+      "path": "assets/three-addons-Dy7s8PE0.js",
+      "bytes": 48962,
+      "gzip_bytes": 16057,
+      "over_chunk_warning_limit_900kb": false
+    }
+  ],
+  "top_data_and_media_assets": [
+    { "path": "data/chunks_rest.json", "bytes": 2189224, "gzip_bytes": 492038, "note": "deferred chunk" },
+    { "path": "data/chunks_core.json", "bytes": 568114, "gzip_bytes": 135026, "note": "initial core chunk" },
+    { "path": "models/protagonist_gnm.glb", "bytes": 272772, "gzip_bytes": 165732 },
+    { "path": "models/pedestrian_gnm.glb", "bytes": 183472, "gzip_bytes": 116680 },
+    { "path": "data/sano_pois.json", "bytes": 155131, "gzip_bytes": 29584 },
+    { "path": "data/minimap.json", "bytes": 139218, "gzip_bytes": 35217 },
+    { "path": "icons/icon-512.png", "bytes": 113038, "gzip_bytes": 103506 },
+    { "path": "data/meta.json", "bytes": 50479, "gzip_bytes": 9182 },
+    { "path": "data/terrain.json", "bytes": 44332, "gzip_bytes": 12221 }
+  ],
+  "pwa_icon_consistency": {
+    "status": "pass",
+    "manifest_path": "dist/manifest.webmanifest",
+    "manifest_icons": [
+      { "src": "./icons/icon-192.png", "exists": true, "bytes": 31037 },
+      { "src": "./icons/icon-512.png", "exists": true, "bytes": 113038, "purpose": "any maskable" }
+    ],
+    "html_links": [
+      { "rel": "manifest", "href": "./manifest.webmanifest", "exists": true },
+      { "rel": "apple-touch-icon", "href": "./icons/apple-touch-icon.png", "exists": true, "bytes": 28658 },
+      { "rel": "icon", "href": "data:image/svg+xml,...", "exists": true }
+    ]
+  },
+  "chunk_splitting": {
+    "status": "warn",
+    "manual_chunks": ["three-addons", "three", "geo-ai-audio", "vendor"],
+    "issue": "app entry chunk assets/index-BS8EZoYV.js is 959,127 bytes (310,292 bytes gzip), exceeding Vite chunkSizeWarningLimit (900 kB)."
+  },
+  "world_modules_dispose_audit": {
+    "core_7_modules": [
+      { "file": "src/world/corridorEkimae.js", "has_dispose_method": true, "dispose_calls": 8, "status": "pass" },
+      { "file": "src/world/corridorHoncho.js", "has_dispose_method": true, "dispose_calls": 2, "status": "pass" },
+      { "file": "src/world/corridorReiheishi.js", "has_dispose_method": true, "dispose_calls": 3, "status": "pass" },
+      { "file": "src/world/corridorSouthAndTaisho.js", "has_dispose_method": true, "dispose_calls": 2, "status": "pass" },
+      { "file": "src/world/corridorYorozuTono.js", "has_dispose_method": true, "dispose_calls": 3, "status": "pass" },
+      { "file": "src/world/stationPlaza.js", "has_dispose_method": false, "dispose_calls": 4, "status": "fail" },
+      { "file": "src/world/landmarks.js", "has_dispose_method": false, "dispose_calls": 10, "status": "fail" }
+    ],
+    "supporting_modules_note": [
+      { "file": "src/world/atmosphere.js", "has_dispose_method": true, "dispose_calls": 5 },
+      { "file": "src/world/cityManager.js", "has_dispose_method": true, "dispose_calls": 4 },
+      { "file": "src/world/propsAndLife.js", "has_dispose_method": true, "dispose_calls": 215 },
+      { "file": "src/world/sanoBotanicals.js", "has_dispose_method": true, "dispose_calls": 13 },
+      { "file": "src/world/materials.js", "has_dispose_method": true, "dispose_calls": 2 },
+      { "file": "src/world/postProcess.js", "has_dispose_method": true, "dispose_calls": 4, "note": "arrow function const dispose" },
+      { "file": "src/world/terrain.js", "has_dispose_method": false, "dispose_calls": 0 }
+    ]
+  },
+  "mobile_initial_load_score": {
+    "score": 78,
+    "out_of": 100,
+    "rating": "needs-improvement",
+    "estimated_initial_gzip_excluding_rest_json_mb": 1.69
+  },
+  "recommendations": [
+    {
+      "priority": "high",
+      "area": "chunk_splitting",
+      "detail": "assets/index-BS8EZoYV.js (959 KB / 310 KB gzip) exceeds 900 KB limit. Dynamically import non-initial corridor/world modules (e.g. corridorReiheishi, corridorSouthAndTaisho, corridorYorozuTono) or split world builders into a separate manualChunk."
+    },
+    {
+      "priority": "high",
+      "area": "gpu_memory_leak",
+      "detail": "Add explicit dispose() methods to src/world/stationPlaza.js and src/world/landmarks.js to release geometries, materials, and canvas/procedural textures on unload or context loss (also consider src/world/terrain.js)."
+    },
+    {
+      "priority": "medium",
+      "area": "compression_and_icons",
+      "detail": "icons/icon-512.png is 113 KB (103.5 KB gzip). Re-compressing with pngquant/oxipng can save ~60-80 KB. Also enable COMPRESS=true in production build or verify server-side Brotli/Gzip for JSON/JS."
+    }
+  ]
+}

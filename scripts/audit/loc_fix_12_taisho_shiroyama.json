@@ -1,0 +1,702 @@
+{
+  "schema_version": "2.0.0",
+  "audit_id": "loc_fix_12_taisho_shiroyama",
+  "auditor": "h18-loc-audit-taisho",
+  "corridor_ja": "大正通り・二条通り・朝日町・相生町（sano6.html）＋ 七軒町・上台町・東武佐野市駅方向・城山公園（sano1.html & lite-sano.html）",
+  "map_origin": {
+    "lat": 36.3162,
+    "lon": 139.57895,
+    "bounds": {
+      "xMin": -820.7,
+      "xMax": 470.9,
+      "zMin": -510.4,
+      "zMax": 821.1
+    }
+  },
+  "sources_inspected": {
+    "townphoto_sano6": [
+      "t05601.jpg", "t05602.jpg", "t05603.jpg", "t05604.jpg",
+      "t05605.jpg", "t05606.jpg", "t05607.jpg", "t05608.jpg",
+      "t05609.jpg", "t05610.jpg", "t05611.jpg", "t05612.jpg",
+      "t05613.jpg", "t05614.jpg", "t05615.jpg", "t05616.jpg"
+    ],
+    "townphoto_sano1": [
+      "t05101.jpg", "t05102.jpg", "t05103.jpg", "t05104.jpg",
+      "t05105.jpg", "t05106.jpg", "t05107.jpg", "t05108.jpg",
+      "t05109.jpg", "t05110.jpg", "t05111.jpg", "t05112.jpg",
+      "t05113.jpg", "t05114.jpg", "t05115.jpg", "t05116.jpg"
+    ],
+    "townphoto_lite_sano_unique": [
+      "t05518.jpg"
+    ],
+    "wikimedia_and_ref": [
+      "_JR_20260314-P1080989.jpg",
+      "Sano_Shiroyama_Park.JPG",
+      "ortho_shiroyama.jpg",
+      "shiroyama_kinennkan.jpg"
+    ],
+    "ortho18_crops_generated": [
+      "ortho_taisho_detail.png (x: 40..225, z: 0..165)",
+      "ortho_asahi_hotels.png (x: -480..-230, z: -190..90)",
+      "ortho_church_detail.png (x: -140..-50, z: 520..610)",
+      "ortho_aioi_detail.png (x: 220..390, z: 310..390)",
+      "ortho_kamidai_detail.png (x: 270..360, z: 770..835)"
+    ],
+    "osm_verified_ways": {
+      "536789399": "矢沢本店 (若松町353-1, xz=158.8,33.6 -> b.id=863)",
+      "538623985": "てら岡（有）駅前物件情報センター (xz=56.5,11.3 -> b.id=3171)",
+      "540100545": "ホテルセレクトイン佐野駅前 (xz=98.1,143.5 -> b.id=109)",
+      "540102286": "（有）飯野商店 / KAIRIN予備校 (xz=26.1,48.0 -> b.id=1009)",
+      "540103351": "ライオン堂キ・レ・イ (xz=10.1,52.0 -> b.id=2676)",
+      "536788246": "手打ちそばくりた (xz=10.7,44.3 -> b.id=1862)",
+      "536788915": "レップ・カフェ (xz=81.0,68.1 -> b.id=3796)",
+      "738971601": "日本キリスト教団 佐野教会 (b.id=4621 rear annex; b.id=466 main sanctuary)",
+      "node_kawachi": "カワチ薬品 (-294.9, -94.5 -> b.id=2)",
+      "node_ezura": "医療法人社団 江面医院 (-444.0, -172.0 -> b.id=154)"
+    },
+    "gsi_address_search_note": "GSI AddressSearch returns block-centroid coordinates for several Wakamatsu-cho lot numbers (e.g. 若松町356/155/162 all collapse to 36.315807,139.579315; 若松町355/353-1/147 collapse to 36.316368,139.579727). Final positions below cross-verify OSM footprints, ortho18 roofs, and townphoto camera lines-of-sight."
+  },
+  "summary_findings": {
+    "critical_displacements_and_swaps": 12,
+    "orientation_bugs": 6,
+    "height_or_level_bugs": 2,
+    "missing_gsi_footprints": 1,
+    "custom_hero_specs_count": 10
+  },
+  "poi_and_building_fixes": [
+    {
+      "poi_id": "ekimae_kogure_shokudo",
+      "name": "小暮食堂（小暮直営食堂）",
+      "real_address": "栃木県佐野市若松町356",
+      "severity": "CRITICAL_SWAP_AND_ORIENTATION",
+      "current": {
+        "bldgId": 1738,
+        "x": 94.9,
+        "z": 32.18,
+        "nx": 0.0,
+        "nz": -1.0,
+        "note": "Wrong building (1 lot east, real ゆう美容室) AND facing NORTH instead of WEST."
+      },
+      "fixed": {
+        "bldgId": 422,
+        "chunk": "0_0",
+        "cx": 82.7,
+        "cz": 34.0,
+        "wx": 75.6,
+        "wz": 32.8,
+        "nx": -1.0,
+        "nz": 0.0,
+        "levels": 2,
+        "h": 6.8,
+        "roof": "flat",
+        "wallHex": "#d0cdc6",
+        "roofHex": "#727578",
+        "note": "t05601.jpg + t05616.jpg prove the concrete 2F corner building immediately east of 交番 (1492) across the x≈73 N-S cross street is 小暮食堂. Main 'さしみ定食 小暮食堂' sign mural & white vending machine face WEST (-X) directly toward the station plaza; t05611.jpg shows navy 'お食事' noren & '氷 おさしみの店' sign on its west-facing alley edge opposite 交番's east wall. East half of b=422 (x=83.5..89.9, facing north onto Taisho-dori) houses こぐれ fish shop w/ blue-white striped canvas awning (t05603.jpg)."
+      },
+      "evidence": ["t05601.jpg", "t05603.jpg", "t05611.jpg", "t05616.jpg", "ortho_taisho_detail.png"]
+    },
+    {
+      "name": "ゆう美容室",
+      "real_address": "栃木県佐野市若松町356付近（小暮食堂東隣）",
+      "severity": "CRITICAL_SWAP",
+      "current": {
+        "bldgId": 422,
+        "note": "photo_spec_taisho_shiroyama.json mapped ゆう美容室 onto b=422 (actually 小暮食堂!)."
+      },
+      "fixed": {
+        "bldgId": 1738,
+        "chunk": "0_0",
+        "cx": 94.0,
+        "cz": 33.4,
+        "wx": 94.1,
+        "wz": 26.2,
+        "nx": 0.0,
+        "nz": -1.0,
+        "levels": 2,
+        "h": 6.8,
+        "roof": "gabled",
+        "wallHex": "#e6e2da",
+        "roofHex": "#1c4868",
+        "note": "t05604.jpg (looking east, shadows fall right-to-left => south side!) shows ゆう美容室 east of こぐれ and ~15m west of 安西食料品店, directly matching b=1738 (x=[90.2,98.1]). Clear poiId='ekimae_kogure_shokudo' from b=1738."
+      },
+      "evidence": ["t05604.jpg", "ortho_taisho_detail.png"]
+    },
+    {
+      "name": "安西食料品店 ＋ 珈琲専門店 ラ・ネージュ",
+      "real_address": "栃木県佐野市若松町355",
+      "severity": "CRITICAL_WRONG_SIDE_OF_STREET",
+      "current": {
+        "bldgId": 1410,
+        "note": "photo_spec_taisho_shiroyama.json placed both shops on NORTH-side b=1410 (x=[72.5,80.5], actually アマゾンカバン店!)."
+      },
+      "fixed": {
+        "bldgId": 532,
+        "chunk": "0_0",
+        "cx": 112.0,
+        "cz": 33.4,
+        "wx": 111.5,
+        "wz": 25.7,
+        "nx": 0.0,
+        "nz": -1.0,
+        "levels": 2,
+        "h": 7.0,
+        "roof": "flat",
+        "wallHex": "#d8d4cc",
+        "roofHex": "#767570",
+        "note": "t05605.jpg (looking east, shadows fall right-to-left) & t05606.jpg (looking west, shadows fall left-to-right) confirm 100% that both 安西食料品店 (west half x=105..113) and 珈琲専門店 ラ・ネージュ (east half x=113..119) stand on the SOUTH side of Taisho-dori facing NORTH (-Z). Adjacent west building b=2574 (x=[98.9,105.1]) is the dark-kawara shop seen between ゆう美容室 and 安西 in t05604.jpg."
+      },
+      "evidence": ["t05604.jpg", "t05605.jpg", "t05606.jpg", "ortho_taisho_detail.png"]
+    },
+    {
+      "name": "大正通り北側 靴店（良い品を安く売る店）",
+      "real_address": "栃木県佐野市若松町（大正通り北側・ラ・ネージュ向かい）",
+      "severity": "CRITICAL_WRONG_SIDE_OF_STREET",
+      "current": {
+        "bldgId": 532,
+        "note": "photo_spec_taisho_shiroyama.json put this shoe shop on SOUTH-side b=532."
+      },
+      "fixed": {
+        "bldgId": 1100,
+        "chunk": "0_0",
+        "cx": 117.7,
+        "cz": 11.8,
+        "wx": 117.7,
+        "wz": 19.7,
+        "nx": 0.0,
+        "nz": 1.0,
+        "levels": 2,
+        "h": 6.6,
+        "roof": "gabled",
+        "wallHex": "#d8cfc2",
+        "roofHex": "#525558",
+        "awning": "#9a5c54",
+        "note": "t05606.jpg (looking west: shoe shop on RIGHT = NORTH side, opposite ラ・ネージュ) and t05610.jpg (looking west: shoe shop on RIGHT = NORTH side, east of 新聞販売店) place this distinctive dusty-red vinyl canopy shop directly on b=1100 (x=[113.1,122.8], z=[3.9,19.7]) facing SOUTH (+Z)."
+      },
+      "evidence": ["t05606.jpg", "t05610.jpg", "ortho_taisho_detail.png"]
+    },
+    {
+      "name": "アマゾンカバン店（＋東隣 新聞販売店）",
+      "real_address": "栃木県佐野市若松町（大正通り北側入口）",
+      "severity": "CRITICAL_SWAP",
+      "current": {
+        "bldgId": 2035,
+        "note": "photo_spec_taisho_shiroyama.json swapped アマゾンカバン店 onto b=2035 and put ラ・ネージュ on b=1410."
+      },
+      "fixed": {
+        "bldgId": 1410,
+        "chunk": "0_0",
+        "cx": 76.6,
+        "cz": 8.3,
+        "wx": 76.6,
+        "wz": 16.5,
+        "nx": 0.0,
+        "nz": 1.0,
+        "neighbor_east_newspaper_shop": {
+          "bldgId": 2035,
+          "cx": 82.8,
+          "cz": 9.3,
+          "nx": 0.0,
+          "nz": 1.0,
+          "signs": ["下野新聞", "産経新聞", "サンケイスポーツ", "東京新聞"]
+        },
+        "note": "t05603.jpg (looking east from station throat: LEFT = NORTH side) shows アマゾンカバン店 first (b=1410, white 2F kanban-kenchiku, corrugated shutter, vertical brown blade sign), then newspaper sales agency vertical signs immediately east (b=2035)."
+      },
+      "evidence": ["t05603.jpg", "t05610.jpg", "ortho_taisho_detail.png"]
+    },
+    {
+      "name": "CREPE・DRINK ブローニュの森（＋玉屋 洋品の店）",
+      "real_address": "栃木県佐野市若松町（矢沢本店東隣）",
+      "severity": "CRITICAL_DISPLACEMENT_47M",
+      "current": {
+        "bldgId": 567,
+        "cx": 123.2,
+        "cz": 35.6,
+        "note": "Misplaced 47m too far WEST on b=567."
+      },
+      "fixed": {
+        "bldgId": 2965,
+        "chunk": "0_0",
+        "cx": 170.5,
+        "cz": 29.5,
+        "wx": 170.5,
+        "wz": 24.4,
+        "nx": 0.0,
+        "nz": -1.0,
+        "levels": 1,
+        "h": 4.2,
+        "roof": "shed",
+        "wallHex": "#cdd7d5",
+        "roofHex": "#c8cbc8",
+        "note": "OSM way 536789399 locks 矢沢本店 unambiguously at b=863 (x=[154.5,164.4]). t05607.jpg + t05608.jpg prove ブローニュの森 stands immediately EAST of 矢沢本店 across the small gravel yard (yellow kei van gap x=164.4..166.8) on b=2965 (x=[166.8,175.2], z=[24.4,35.9], 1F shed). Note: east of b=2965 is the gravel parking lot (x=175..184) before 中塚仏具店 (b=620, 若松町351, x=[186,196])."
+      },
+      "evidence": ["t05607.jpg", "t05608.jpg", "t05609.jpg", "ortho_taisho_detail.png", "osm_way_536789399"]
+    },
+    {
+      "name": "中塚仏具店 ／ 酒亭 姫路",
+      "real_address": "栃木県佐野市若松町351（中塚仏具店）",
+      "severity": "ADD_UNMAPPED_LANDMARK",
+      "fixed": {
+        "nakatsuka_butsugu": {
+          "bldgId": 620,
+          "chunk": "0_0",
+          "cx": 192.8,
+          "cz": 32.9,
+          "nx": 0.0,
+          "nz": -1.0,
+          "note": "t05608.jpg (looking east) places 中塚仏具店 on the south side immediately east of the concrete-block gravel lot (x=175..184) past ブローニュの森 (b=2965). Corrugated silver metal 2F w/ green-white striped awning & white vertical blade sign '中塚仏具店 22-2136'."
+        },
+        "shutei_himeji": {
+          "bldgId": 2218,
+          "chunk": "0_0",
+          "cx": 186.2,
+          "cz": 14.4,
+          "nx": 0.0,
+          "nz": 1.0,
+          "note": "t05609.jpg (turn-around shot looking west) shows 酒亭 姫路 (white curved awning with red left panel, beside すみれ寿司) across the street from 中塚仏具店."
+        }
+      },
+      "evidence": ["t05608.jpg", "t05609.jpg", "ortho_taisho_detail.png"]
+    },
+    {
+      "poi_id": "ekimae_iino_shoten",
+      "name": "（有）飯野商店 / KAIRIN予備校ビル",
+      "real_address": "栃木県佐野市若松町162",
+      "severity": "HEIGHT_AND_LEVEL_DEFECT",
+      "current": {
+        "bldgId": 1009,
+        "levels": 3,
+        "h": 11.4,
+        "note": "Understated by 1 full story! Photo clearly shows 4 stories of windows."
+      },
+      "fixed": {
+        "bldgId": 1009,
+        "chunk": "0_0",
+        "cx": 26.3,
+        "cz": 51.3,
+        "wx": 26.21,
+        "wz": 46.54,
+        "nx": -0.01,
+        "nz": -1.0,
+        "levels": 4,
+        "h": 14.2,
+        "roof": "flat",
+        "wallHex": "#b992a0",
+        "roofHex": "#7d797e",
+        "note": "t05602.jpg & t05616.jpg unmistakably show 4 grid-tiled stories above ground + tall green rooftop billboard 'KAIRIN予備校' on BOTH north (-Z) and west (-X) faces + green vertical blade sign '開倫塾' facing west toward the station rotary."
+      },
+      "evidence": ["t05602.jpg", "t05616.jpg", "osm_way_540102286"]
+    },
+    {
+      "name": "居酒屋パブ あいりん（二条通りコーナー）＆ 白鶴 田舎 / 酒処 関所（南路地）",
+      "real_address": "栃木県佐野市若松町（二条通り・南路地）",
+      "severity": "CRITICAL_DISPLACEMENT",
+      "current": {
+        "airin_bldgId": 1181,
+        "inaka_bldgId": 3701,
+        "note": "Both placed WEST of the x≈73 cross street (55m west for 白鶴 田舎!)."
+      },
+      "fixed": {
+        "airin_izakaya": {
+          "bldgId": 4030,
+          "chunk": "0_0",
+          "cx": 80.3,
+          "cz": 50.3,
+          "wx": 76.1,
+          "wz": 50.3,
+          "nx": -1.0,
+          "nz": 0.0,
+          "note": "t05612.jpg -> t05613.jpg (turn left east onto Nijo-dori): retro stucco/ivy corner pub sits on NE corner (LEFT side looking east) at b=4030, opposite the '専用駐車場' lot on SE corner."
+        },
+        "hakutsuru_inaka_sekisho": {
+          "bldgId": 3825,
+          "chunk": "0_0",
+          "cx": 115.2,
+          "cz": 90.5,
+          "wx": 111.5,
+          "wz": 90.5,
+          "nx": -1.0,
+          "nz": 0.0,
+          "note": "t05615.jpg caption says '東へ少し進んだところ。そこで南へ入る路地にも店舗が。' and shows ホテルセレクトイン佐野駅前 (b=109, x=100.7, z=147.7) looming LARGE in the TOP-RIGHT (SSW bearing!). Standing at (114, 70) looking SSW gives exact bearing dx=-13, dz=+78 to Hotel Select Inn — placing 白鶴 田舎 & 関所 ~55m east of b=3701, along the east side of the x≈112 N-S alley (b=3825 / b=1173)."
+        }
+      },
+      "evidence": ["t05612.jpg", "t05613.jpg", "t05614.jpg", "t05615.jpg", "ortho_taisho_detail.png"]
+    },
+    {
+      "poi_id": "ekimae_kissa_903",
+      "name": "喫茶.903（きっさ.くまさん）",
+      "real_address": "栃木県佐野市若松町663-48",
+      "severity": "DISPLACEMENT_AND_ORIENTATION",
+      "current": {
+        "bldgId": 4101,
+        "x": 107.64,
+        "z": 90.99,
+        "wx": 109.52,
+        "wz": 97.33,
+        "nx": 1.0,
+        "nz": 0.09,
+        "note": "POI dot floats 6.6m north over a vacant overgrown lot, and facing vector points EAST straight into neighbor b=1173!"
+      },
+      "fixed": {
+        "bldgId": 4101,
+        "chunk": "0_0",
+        "x": 105.2,
+        "z": 97.0,
+        "wx": 105.2,
+        "wz": 93.8,
+        "nx": 0.0,
+        "nz": -1.0,
+        "note": "Snap POI center cleanly onto b=4101 polygon (x=[100.4,109.8], z=[93.8,100.1]) and turn front wall NORTH (-Z) onto the open apron/lot leading to Nijo-dori (or WEST -X toward alley)."
+      },
+      "evidence": ["ortho_taisho_detail.png", "t05614.jpg"]
+    },
+    {
+      "poi_id": "sano_church",
+      "name": "日本キリスト教団 佐野教会",
+      "real_address": "栃木県佐野市金屋仲町2431（注：上台町ではなく金屋仲町）",
+      "severity": "CRITICAL_WRONG_BUILDING_AND_OFFSET",
+      "current": {
+        "bldgId": 465,
+        "x": -104.14,
+        "z": 572.68,
+        "wx": -84.34,
+        "wz": 549.58,
+        "nx": 0.04,
+        "nz": -1.0,
+        "landmarks_js_pos": {"cx": -105.36, "cz": 573.04},
+        "note": "DOUBLE BUG: (1) sano_pois.json assigned bldgId=465, an UNRELATED grey warehouse 15m EAST, putting the cyan signboard on a stranger's storefront at (-84.34, 549.58)! (2) landmarks.js _buildSanoChurch() centers the sanctuary on rear annex b=4621 (-105.36, 573.04) instead of main sanctuary b=466 (-102.6, 559.8), shifting the entire 1934 church 13m too far SOUTH behind the street!"
+      },
+      "fixed": {
+        "bldgId": 466,
+        "chunk": "-1_2",
+        "x": -102.6,
+        "z": 559.8,
+        "wx": -102.6,
+        "wz": 549.3,
+        "nx": 0.04,
+        "nz": -1.0,
+        "landmarks_js_fix": "Move SanoChurchHeritage root in src/world/landmarks.js lines 3983-3984 from (-105.36, 573.04) to (-102.6, 559.8), extend nave depth to ~15m to match b=466's 10.3x21.0m footprint, keep steeple facing NORTH (-Z) directly onto 金屋仲町通り (z≈549), and clear poiId from b=465!",
+        "clear_poiId_from_bldgId": 465
+      },
+      "evidence": ["ortho_church_detail.png", "src/world/landmarks.js:3979-4068", "web_search_sanochurch_org"]
+    },
+    {
+      "poi_id": "ekimae_super_hotel",
+      "name": "天然温泉 秀郷の湯 スーパーホテル佐野藤岡",
+      "real_address": "栃木県佐野市相生町2826",
+      "severity": "MISSING_GSI_FOOTPRINT_WRONG_BLDGID",
+      "current": {
+        "bldgId": 2900,
+        "x": 347.84,
+        "z": 342.21,
+        "wx": 337.05,
+        "wz": 334.39,
+        "nx": 0.03,
+        "nz": -1.0,
+        "note": "Real 7-story white hotel tower at x=[340.5,353.5], z=[333,376] is completely MISSING from GSI building footprints in chunks_rest.json! So it snapped to tiny 8.4x10.6m neighbor b=2900 12m WEST and extruded that tiny neighbor to h=23.0m, 7F!"
+      },
+      "fixed": {
+        "action": "SYNTHESIZE_NEW_BUILDING_AND_RESTORE_2900",
+        "restore_bldgId_2900": {
+          "chunk": "1_1",
+          "levels": 2,
+          "h": 7.0,
+          "roof": "gabled",
+          "poiId": null,
+          "note": "Restore b=2900 to its real 2F shophouse height visible in ortho_aioi_detail.png."
+        },
+        "new_synthetic_hotel": {
+          "suggested_id": 9001,
+          "chunk": "1_1",
+          "cx": 347.0,
+          "cz": 354.5,
+          "pts": [[340.5, 333.0], [353.5, 333.0], [353.5, 376.0], [340.5, 376.0]],
+          "wx": 347.0,
+          "wz": 333.0,
+          "nx": 0.03,
+          "nz": -1.0,
+          "levels": 7,
+          "h": 23.0,
+          "roof": "flat",
+          "wallHex": "#eceee9",
+          "roofHex": "#d0d4d2",
+          "signText": "スーパーホテル佐野藤岡",
+          "sign_bg_hex": "#f2c600",
+          "sign_fg_hex": "#183c7c",
+          "note": "Place on exact ortho18 white tower footprint with parking lot to the EAST (x=[354,366])."
+        }
+      },
+      "evidence": ["ortho_aioi_detail.png", "GSI_address_search_aioicho_2826"]
+    },
+    {
+      "poi_id": "nomuraya_honten",
+      "name": "野村屋本店（佐野名物 耳うどん）",
+      "real_address": "栃木県佐野市相生町2819",
+      "severity": "SETBACK_SIGN_OCCLUDED",
+      "current": {
+        "bldgId": 1721,
+        "x": 244.87,
+        "z": 353.42,
+        "wx": 247.31,
+        "wz": 346.92,
+        "nx": 0.04,
+        "nz": -1.0,
+        "note": "b=1721 sits directly BEHIND front building b=2220 (x=[241.7,249.4], z=[330.6,347.8]), so its signboard shoots north straight into the back wall of b=2220 instead of fronting 例幣使街道!"
+      },
+      "fixed": {
+        "bldgId": 2220,
+        "paired_rear_bldgId": 1721,
+        "chunk": "1_1",
+        "x": 245.2,
+        "z": 338.4,
+        "wx": 245.2,
+        "wz": 330.6,
+        "nx": 0.04,
+        "nz": -1.0,
+        "note": "ortho_aioi_detail.png shows b=2220 (north streetfront wing) + b=1721 (rear dining hall) forming one continuous lot. Move POI storefront wall anchor to b=2220 north facade (z=330.6) directly on 例幣使街道."
+      },
+      "evidence": ["ortho_aioi_detail.png", "web_search_sctv_nomuraya"]
+    },
+    {
+      "poi_id": "ekimae_ekinan_park",
+      "name": "駅南公園",
+      "real_address": "栃木県佐野市高砂町・若松町",
+      "severity": "WRONG_BLDGID_PARK",
+      "current": {"bldgId": 3900, "x": 183.97, "z": 212.83, "dist_to_bldg_m": 20.5},
+      "fixed": {"bldgId": null, "note": "Park POI was erroneously attached to a 2F house (b=3900, 12.0x6.1m) 20.5m south. Detach bldgId so no shop signboard attaches to a private house."}
+    },
+    {
+      "poi_id": "sano_road_milestone",
+      "name": "佐野町道路元標",
+      "real_address": "栃木県佐野市高砂町（佐野駅入口交差点）",
+      "severity": "WRONG_BLDGID_MONUMENT",
+      "current": {"bldgId": 1674, "x": -53.73, "z": 296.38, "dist_to_bldg_m": 27.5},
+      "fixed": {"bldgId": null, "note": "Freestanding corner stone milestone was wrongly linked to 相沢電機商会 (b=1674) 27.5m south. Detach bldgId."}
+    },
+    {
+      "poi_id": "shiroyama_sannomaru",
+      "name": "城山公園 三の丸広場（佐野城址碑）",
+      "severity": "WRONG_BLDGID_PLAZA",
+      "current": {"bldgId": 5727, "x": -27.72, "z": -122.06, "dist_to_bldg_m": 24.3},
+      "fixed": {"bldgId": null, "note": "Open lawn plaza was snapped to a small shed (b=5727) 24.3m west. Detach bldgId."}
+    },
+    {
+      "poi_id": "shiroyama_horikiri_bridge",
+      "name": "本丸・二の丸間の堀切と木橋",
+      "severity": "WRONG_BLDGID_BRIDGE",
+      "current": {"bldgId": 4388, "x": 9.78, "z": -269.86, "dist_to_bldg_m": 26.5},
+      "fixed": {"bldgId": null, "note": "Bridge landmark was snapped to Ninomaru gazebo (b=4388) 26.5m SW. Detach bldgId."}
+    },
+    {
+      "poi_id": "shiroyama_honmaru",
+      "name": "佐野城跡 本丸（石垣・石畳遺構・土塁）",
+      "severity": "DUPLICATE_HERO_TAG",
+      "current": {"bldgId": 4488, "x": 11.93, "z": -308.48, "hero": "shiroyama_kitademaru"},
+      "fixed": {"bldgId": null, "bldg_4488_hero_rename": "shiroyama_honmaru_gazebo", "note": "Honmaru gazebo b=4488 shares duplicate hero string 'shiroyama_kitademaru' with b=1582 (北出丸 展望あずまや at 38.9,-449.2). Rename b=4488's hero tag to 'shiroyama_honmaru_gazebo' and detach open-ground POI."}
+    }
+  ],
+  "verified_accurate_pois": [
+    {"poi_id": "ekimae_sano_station", "bldgId": 6, "note": "Exact bridge station footprint."},
+    {"poi_id": "ekimae_palport", "bldgId": 135, "note": "Exact Wing A/B footprint facing south onto rotary."},
+    {"poi_id": "ekimae_koban", "bldgId": 1492, "note": "Custom hero in corridorEkimae.js matches t05601/02/11/16."},
+    {"poi_id": "ekimae_teraoka_realestate", "bldgId": 3171, "note": "OSM way 538623985; upgrade w/ custom hero spec below (grey west flank sign!). Note: company HQ later relocated to 万町75."},
+    {"poi_id": "ekimae_yazawa_honten", "bldgId": 863, "note": "OSM way 536789399 (若松町353-1); exact match facing north (-Z) onto Taisho-dori."},
+    {"poi_id": "ekimae_rep_cafe", "bldgId": 3796, "note": "OSM way 536788915; faces north (-Z) onto Nijo-dori."},
+    {"poi_id": "ekimae_hotel_select_inn", "bldgId": 109, "note": "OSM way 540100545; white 5F tower visible in t05615.jpg top-right with yellow rooftop fascia sign."},
+    {"poi_id": "ekimae_hotel_sunroute", "bldgId": 13, "note": "Exact match in ortho_asahi_hotels.png, facing east (+X) onto 昭和通り."},
+    {"poi_id": "ekimae_kawachi_sano_asahi", "bldgId": 2, "note": "OSM node match in ortho_asahi_hotels.png, facing west (-X) across parking lot onto 昭和通り."},
+    {"poi_id": "ekimae_ezura_clinic", "bldgId": 154, "note": "OSM node match in ortho_asahi_hotels.png (terracotta roof), facing south (+Z)."},
+    {"poi_id": "idei_yakisoba", "bldgId": 1500, "note": "Exact match in ortho_kamidai_detail.png at south boundary z=815.5 (上台町2096)."},
+    {"poi_id": "shiroyama_kinennkan", "bldgId": 53, "note": "Exact footprint; ensure 4 round granite columns & lattice gable dormer face WEST (-X) onto fan-paved forecourt (shiroyama_kinennkan.jpg & ortho_shiroyama.jpg)."},
+    {"poi_id": "shiroyama_kitademaru_gazebo", "bldgId": 1582, "note": "Exact hexagonal green-copper gazebo at north hilltop."},
+    {"poi_id": "joto_junior_high", "bldgId": null, "note": "School campus matches ortho_shiroyama.jpg east flank."}
+  ],
+  "custom_hero_specs": [
+    {
+      "rank": 1,
+      "id": "kairin_iino_bldg",
+      "bldgId": 1009,
+      "name": "（有）飯野商店 / KAIRIN予備校ビル",
+      "anchor": {"cx": 26.3, "cz": 51.3, "w": 14.4, "d": 9.7, "facing": "north_and_west"},
+      "source_photos": ["t05602.jpg", "t05616.jpg"],
+      "geometry_spec": {
+        "massing": "4-story rectangular flat-roof RC tower (height 14.2m — raised from 11.4m/3F!), parapet 0.55m with dark grey metal coping cap.",
+        "facade_material": "Mauve-dusty-pink square ceramic tile grid (#b992a0 base, subtle darker mortar lines #8d6d79, roughness 0.62).",
+        "windows": "4 rows of dark anodized aluminum square sliding windows (#2d343a frame, #344858 sky-reflecting glass): 2 bays on west face, 3 bays on north face.",
+        "signage": [
+          "Large L-shaped dark-green rooftop billboard (#1f6b56, 6.2m x 2.6m) wrapping BOTH North and West corners reading 'KAIRIN予備校' with stylized white dove/wing emblem above.",
+          "Tall vertical green blade sign (#1f6b56, 0.75m x 3.8m) projecting from NW corner reading '開倫塾' in white vertical kanji."
+        ],
+        "ground_floor": "Recessed pale corrugated grey steel shutter on west entrance bay + steel mesh bicycle fence along south-west sidewalk edge."
+      }
+    },
+    {
+      "rank": 2,
+      "id": "teraoka_realestate",
+      "bldgId": 3171,
+      "name": "てら岡（有）駅前物件情報センター",
+      "anchor": {"cx": 58.3, "cz": 13.8, "w": 12.1, "d": 6.5, "facing": "south_and_west"},
+      "source_photos": ["t05601.jpg", "t05602.jpg", "t05616.jpg"],
+      "geometry_spec": {
+        "massing": "2-story flat-front RC commercial box (height 6.9m) with subtle pitched rear cap peeking above west gable.",
+        "facade_material": "South front wall: dusty-terracotta/salmon panel grid (#c26a6d, subtle seam lines). West flank facing station plaza: clean pale light-grey painted stucco (#cfd3d6).",
+        "windows": "South 2F: three wide white-framed sliding aluminum windows (#f0f2f4 frame). West gable flank: two asymmetrical square white-framed windows.",
+        "signage": [
+          "South front fascia: dark-blue rectangular signboard (#1f4e84) reading '駅前物件情報センター' in crisp white text + left blue band 'アパート・マンション てら岡'.",
+          "West gable wall (prominent from station plaza in t05616.jpg): bold horizontal blue lettering 'てら岡不動産' directly on the pale-grey wall above the window + red street-level signpost 'てら岡不動産へ'.",
+          "Illuminated standing glass listing cabinet & small dark-crimson sloped mini awnings (#9e2b33) over 1F entrance door and right shutter."
+        ],
+        "props": "Low terracotta sidewalk flower planters along curb edge."
+      }
+    },
+    {
+      "rank": 3,
+      "id": "kogure_shokudo",
+      "bldgId": 422,
+      "name": "さしみ定食 小暮食堂（＋東側 こぐれ鮮魚店）",
+      "anchor": {"cx": 82.7, "cz": 34.0, "w": 14.3, "d": 14.8, "facing": "west_and_north"},
+      "source_photos": ["t05601.jpg", "t05603.jpg", "t05611.jpg", "t05616.jpg"],
+      "geometry_spec": {
+        "massing": "Two-bay Showa concrete corner block (height 6.8m): west bay = flat weathered concrete kanban-kenchiku diner ('小暮食堂'), east bay = narrow 2F storefront ('こぐれ') facing north onto Taisho-dori.",
+        "facade_material": "Weathered off-white/streaked concrete stucco (#d0cdc6 with subtle dark rainwater streak canvas texture along top parapet), concrete base plinth.",
+        "west_diner_face": "Large wall-mounted pale-blue & white signboard facing WEST (-X) toward station plaza reading 'さしみ定食 小暮食堂 TEL 22-0618' beside small vertical white/blue badge, small digital LED ticker, white beverage vending machine flush against wall.",
+        "west_alley_entrance": "On south-west alley side (t05611.jpg): green awning fascia '氷 おさしみの店', dark navy 3-panel 'お食事' noren curtain, wooden waiting chair with red cushion, potted camellia tree.",
+        "north_east_bay": "Blue-and-white striped canvas roll-down awning (#2d5f94 / #e8eaed) over glass fish display counter, white hanging square light sign 'こぐれ', styrofoam fish crates & orange mikan baskets on flush gutter."
+      }
+    },
+    {
+      "rank": 4,
+      "id": "yu_beauty_salon",
+      "bldgId": 1738,
+      "name": "ゆう美容室",
+      "anchor": {"cx": 94.0, "cz": 33.4, "w": 7.9, "d": 15.1, "facing": "north"},
+      "source_photos": ["t05604.jpg"],
+      "geometry_spec": {
+        "massing": "Distinctive 2-story white-stucco Showa retro beauty salon (height 6.8m) with double-tier mansard glazed tile eaves projecting 0.75m forward.",
+        "facade_material": "Textured warm off-white stucco (#e6e2da with light bottom grime), lower brick/reddish-brown kick plinth.",
+        "roof_and_eaves": "TWO iconic stepped mansard fascia skirts clad in glossy cobalt-blue Spanish S-curve ceramic kawara tiles (#1c4868, roughness 0.28, metalness 0.10): one crowning the 2F parapet and one dividing 1F/2F.",
+        "windows": "1F front right: twin semicircular ARCHED dark-bronze framed multipane display windows (w=1.45m, h=2.05m each) with subtle interior curtain warmth. 1F left door: rounded clear polycarbonate curved entrance hood.",
+        "signage": "Round white projecting wall sign 'WELLA', small black glass menu board beside doorway, vertical white pole plaque 'ゆう美容室' on adjacent gooseneck streetlamp."
+      }
+    },
+    {
+      "rank": 5,
+      "id": "anzai_and_la_neige",
+      "bldgId": 532,
+      "name": "安西食料品店（若松町355）＋ 珈琲専門店 ラ・ネージュ",
+      "anchor": {"cx": 112.0, "cz": 33.4, "w": 13.9, "d": 16.5, "facing": "north"},
+      "source_photos": ["t05605.jpg", "t05606.jpg"],
+      "geometry_spec": {
+        "massing": "Twin attached 2F Showa storefronts (west half 8.2m = 安西食料品店, east half 5.7m = ラ・ネージュ, height 7.0m).",
+        "west_anzai_bay": "Wide horizontal corrugated rusty-tan sheet-metal fascia (#9e7c58 with rust streaks along vertical seams) carrying giant bold faded-white kanji '安西食料品店'. Open ground-floor produce market stall sheltered by exposed brown steel truss eaves, stacked colorful cardboard fruit boxes, green/yellow plastic crates, wooden sake crates ('上州屋 とちぎの酒').",
+        "east_la_neige_bay": "Weathered light-grey concrete kanban-kenchiku 2F parapet (#c8c6c0), single 2F aluminum window with thin black iron flowerbox rail, brown ribbed metal 1F transom band, iconic red-green-white striped canvas awning (#c23828 / #247852 / #f2f2ee) above corrugated grey steel shutter.",
+        "signage_and_props": "Projecting tall vertical rusty-brown blade sign '珈琲専門店 ラ・ネージュ', bright red Coca-Cola vending machine flush on dividing pier, projecting tall red vertical blade sign 'フジパン' mounted beside east edge."
+      }
+    },
+    {
+      "rank": 6,
+      "id": "yazawa_honten",
+      "bldgId": 863,
+      "name": "創業明治十年 矢沢本店（うなぎ・若松町353-1）",
+      "anchor": {"cx": 159.4, "cz": 37.1, "w": 9.9, "d": 18.8, "facing": "north"},
+      "source_photos": ["t05607.jpg", "t05610.jpg"],
+      "geometry_spec": {
+        "massing": "Two-tier traditional unagi restaurant: tall 2F white gabled hall set slightly back (h=7.2m, N-S ridge) + lower 1F dark-timber planked front annex projecting toward road (h=3.6m, sloped dark roof).",
+        "facade_material": "2F hall: bright off-white board panels (#e6e2d8) framed cleanly by dark charcoal-brown vertical and horizontal timber battens (#463e38). 1F front annex: warm dark-brown vertical cedar plank siding (#563f2e).",
+        "details_and_signage": "Six large framed calligraphic white menu/history posters mounted inside dark-trimmed glass windows on 1F annex ('うなぎ 蒲焼', '鮒の甘露煮', '味自慢', '氷'). Low dark-timber ground signboard '矢澤本店 うなぎ 鯉 氷' flanked by bamboo railing and potted greenery.",
+        "adjacent_lot_prop": "Gravel forecourt strip along east flank (x=164..166.8) hosting a retro bright-yellow kei van (#e6cb28) parked perpendicular to the road as seen in t05607.jpg."
+      }
+    },
+    {
+      "rank": 7,
+      "id": "boulogne_no_mori",
+      "bldgId": 2965,
+      "name": "CREPE・DRINK ブローニュの森（＋玉屋 洋品の店）",
+      "anchor": {"cx": 170.5, "cz": 29.5, "w": 8.4, "d": 11.5, "facing": "north"},
+      "source_photos": ["t05607.jpg", "t05608.jpg"],
+      "geometry_spec": {
+        "massing": "Quaint 1F low-slung clapboard shop (h=4.2m) with broad steeply-sloped white vinyl tent skirt across the full facade.",
+        "facade_material": "Pale mint-aqua horizontal wood clapboard siding (#cdd7d5 with weathered peeling paint variation).",
+        "signature_awning": "Massive protruding rounded-top white vinyl hood canopy (w=3.2m, h=2.0m, depth=1.1m, #eceee9) centered atop the sloped white skirt, painted with a dark-green arched 'CREPE・DRINK' header, stylized green broadleaf tree emblem, and 'ブローニュの森' lettering below.",
+        "windows_and_props": "Left bay: white 4x3 grid wood-mullion window + vintage vertical brown wooden plaque '玉屋 洋品の店'. Right bay: recessed dark-framed sliding counter window & boarded wooden door."
+      }
+    },
+    {
+      "rank": 8,
+      "id": "amazon_kaban",
+      "bldgId": 1410,
+      "name": "アマゾンカバン店（大正通り北側看板建築）",
+      "anchor": {"cx": 76.6, "cz": 8.3, "w": 8.0, "d": 16.9, "facing": "south"},
+      "source_photos": ["t05603.jpg"],
+      "geometry_spec": {
+        "massing": "Classic 2F flat-parapet kanban-kenchiku corner shop (h=7.0m) on the north side of Taisho-dori's narrow throat.",
+        "facade_material": "Off-white weathered painted plaster facade (#dcdad3 with subtle rust drip stains from roof cap), grey mortar base pier.",
+        "details": "1F wide white corrugated steel roll-down shutter, projecting flat concrete eaves band, 2F full-width aluminum sliding glass windows with slim steel vertical safety railing.",
+        "signage": "Iconic tall vertical projecting blade sign in deep burgundy-brown & white (#7a2a24 / #f4f2ec) reading 'アマゾンカバン店'."
+      }
+    },
+    {
+      "rank": 9,
+      "id": "izakaya_airin",
+      "bldgId": 4030,
+      "name": "居酒屋パブ あいりん / 愛鈴（二条通り角）",
+      "anchor": {"cx": 80.3, "cz": 50.3, "w": 8.5, "d": 6.2, "facing": "west_and_south"},
+      "source_photos": ["t05613.jpg"],
+      "geometry_spec": {
+        "massing": "Compact 2F retro corner izakaya (h=6.9m) anchoring the entrance to Nijo-dori's nightlife alley.",
+        "facade_material": "Aged cream stucco upper wall draped with winter dry ivy vines (#d4ccc0) paired with weathered dark wood horizontal plank west gable wall (#4a3b31).",
+        "details": "1F recessed dark-wood pub door with small arched glass pane, vintage arched wooden louvered window hoods protecting front glass, low concrete planter footing.",
+        "signage": "Backlit pink-bordered fascia sign '居酒屋パブ あいりん', white wall box sign '愛鈴', tall vertical pole blade sign '愛鈴 24-8778', vintage brown-bronze gooseneck saucer-hat streetlamp attached at corner."
+      }
+    },
+    {
+      "rank": 10,
+      "id": "hakutsuru_inaka_sekisho",
+      "bldgId": 3825,
+      "name": "白鶴 田舎 / 酒処 関所（二条通り南路地木造町家）",
+      "anchor": {"cx": 115.2, "cz": 90.5, "w": 7.6, "d": 8.8, "facing": "west"},
+      "source_photos": ["t05615.jpg"],
+      "geometry_spec": {
+        "massing": "Historic 2F dark-timber machiya (h=6.8m, N-S gabled roof) lining the narrow paved nightlife alley looking SSW toward Hotel Select Inn.",
+        "facade_material": "Charred-dark weathered shitami-ita horizontal wood planks (#3d332d) on 2F & 1F walls, pale weathered wood sliding lattice doors.",
+        "roof_and_eaves": "Bright silver-grey glazed S-curve kawara tiles (#8b9094, higher specularity than matte dark tiles) on main gable roof contrasted sharply with vivid cobalt-blue corrugated metal 1F projecting eaves (#1d6db0).",
+        "signage_and_props": "Tall hanging cream cloth banner '清酒 白鶴 季節料理 田舎', hanging vertical backlit izakaya blade sign '金盃 酒処 関所' (further down alley), white corrugated tin neighbor fence with parked retro mama-chari bicycle."
+      }
+    }
+  ],
+  "kamidai_shichiken_reference_specs": {
+    "boundary_note": "sano1.html photos t05101-t05116 lie along Tobu Sano-shi Station & Edo-kaido (七軒町・上台町) south of zMax=821.1 (~z=900..1150). Keep as architectural templates for in-bounds 上台町/七軒町 style shops (including いでい焼きそば店 b=1500 at z=815.5).",
+    "key_photographed_buildings": [
+      {
+        "name": "佐野七軒町郵便局（現・佐野赤坂郵便局として移転済）",
+        "historical_address": "栃木県佐野市七軒町2160-7",
+        "source_photos": ["t05111.jpg", "t05114.jpg"],
+        "visual_spec": "1F flat-roofed cream stucco post office (#e4e0d6), dark-brown trim fascia, recessed side entry ramp with steel shutter, bright red JP postbox ('〒') on sidewalk edge."
+      },
+      {
+        "name": "アルプス商会 / コニカカメラ PHOTO STUDIO",
+        "source_photos": ["t05110.jpg", "t05114.jpg"],
+        "visual_spec": "2F weathered pale-blue ceramic mosaic-tile corner kanban-kenchiku (#9bb6bc with heavy rust drips #6e3824), dark rusted corrugated tin side flank, tan overhang 'PHOTO STUDIO アルプス商会', tall orange/white 'コニカカメラ' blade sign."
+      },
+      {
+        "name": "MEAT SHOP おくざわ（肉の松屋支店）",
+        "source_photos": ["t05109.jpg"],
+        "visual_spec": "2F dark-brown ceramic-tile mansard parapet butcher shop, black fascia 'MEAT SHOP おくざわ', cream-red striped awning '牛豚お惣菜 松屋支店'."
+      },
+      {
+        "name": "糸・ボタン 奥澤 ＆ 茶 川村園",
+        "source_photos": ["t05115.jpg", "t05116.jpg"],
+        "visual_spec": "Modern crisp white 2F commercial box with left recessed garage alcove, pale-yellow roll-down awning, colorful relief letters '糸・ボタン 奥澤' + neighboring red tiled-mansard 1F tea shop '茶 川村園' & dark timber '白雪 楡井酒店'."
+      },
+      {
+        "name": "小川屋ラーメン ＆ 喫茶アミューズ",
+        "source_photos": ["t05102.jpg", "t05103.jpg", "t05108.jpg"],
+        "visual_spec": "2F weathered cream/yellow-striped awning ramen shop ('小川屋') beside red-panel ramen diner; retro mansard-shingled cafe 'アミューズ' with twin circular porthole windows flanking Tobu Sano-shi station throat."
+      }
+    ]
+  },
+  "streetscape_fixes": {
+    "taisho_dori_lanterns": "Place iconic Taisho cube-box gooseneck streetlamps (#dfe2e4 pole, white acrylic cube lantern suspended from semicircular arch, small vertical white shop plate below bend) along x=[73,205] staggered every 13m; switch to dark-green vintage gas-lantern poles (#264038) on the wide west throat x=[36.6,73.2] with low stone bollard lights and terracotta flower planters (t05601/02/16).",
+    "nijo_dori_mood": "Brown-bronze gooseneck poles with wide saucer-hat shades along z=[57,66], overhead utility wires, red chochin lanterns, ivy-draped stucco corners, gravel side-lot '専用駐車場' boards.",
+    "shiroyama_north_exit": "Ensure North Exit curved barrel canopy + asymmetric mono-slope wing roof remain bright brushed silver aluminum (#b8c1ca) with white diagonal-striped green/red signboard '佐野駅自由通路 | 城山公園口', opening cleanly onto Sannomaru dormant-sage lawn with green turf runner, cherry tree + granite seat ring, east-edge 4-post dark tiled bell pavilion (t05518.jpg), and Shiroyama Kinenkan's 4 round granite portico columns & lattice dormer facing WEST (-X)."
+  }
+}

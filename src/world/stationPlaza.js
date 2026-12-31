@@ -215,7 +215,7 @@ function makeReverseExitSignCanvas(w = 640, h = 104) {
   ctx.fillStyle = '#e8eaec';
   ctx.fillRect(bx + 5, h * 0.34, 28, 14);
   ctx.fillStyle = '#20262c';
-  ctx.fillText('バス', bx + 46, h * 0.40);
+  ctx.fillText('バス', bx + 46, h * 0.4);
   ctx.font = '700 18px "Noto Sans JP", sans-serif';
   ctx.fillText('Bus', bx + 46, h * 0.72);
 
@@ -225,7 +225,7 @@ function makeReverseExitSignCanvas(w = 640, h = 104) {
   ctx.fillRect(tx, h * 0.36, 36, 26);
   ctx.fillRect(tx + 8, h * 0.26, 20, 12);
   ctx.font = '900 24px "Noto Sans JP", sans-serif';
-  ctx.fillText('タクシー', tx + 44, h * 0.40);
+  ctx.fillText('タクシー', tx + 44, h * 0.4);
   ctx.font = '700 18px "Noto Sans JP", sans-serif';
   ctx.fillText('Taxi', tx + 44, h * 0.72);
 
@@ -648,7 +648,7 @@ function makeNorthInteriorSignCanvas(w = 384, h = 84) {
   ctx.font = '900 22px "Noto Sans JP", sans-serif';
   ctx.fillText('東武線', w * 0.54, h * 0.36);
   ctx.fillStyle = '#007d3f';
-  ctx.fillText('JR線', w * 0.54, h * 0.70);
+  ctx.fillText('JR線', w * 0.54, h * 0.7);
   return c;
 }
 
@@ -698,7 +698,7 @@ function makePlazaIslandPavingCanvas(w = 512, h = 512) {
   for (const [a0, a1] of sectorAngles) {
     ctx.beginPath();
     ctx.arc(cx, cy, w * 0.49, a0, a1);
-    ctx.arc(cx, cy, w * 0.30, a1, a0, true);
+    ctx.arc(cx, cy, w * 0.3, a1, a0, true);
     ctx.closePath();
     ctx.fill();
   }
@@ -800,6 +800,139 @@ function makeLecternMapCanvas(w = 256, h = 160) {
   return c;
 }
 
+/** Yellow '駐車時間30分以内' drop-off sign behind Shiba stele (t05512.jpg) */
+function makeParking30MinSignCanvas(w = 384, h = 96) {
+  const [c, ctx] = makeCanvas(w, h);
+  ctx.fillStyle = '#e6c634';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#332f1e';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(3, 3, w - 6, h - 6);
+  ctx.fillStyle = '#201e16';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '900 44px "Noto Sans JP", sans-serif';
+  ctx.fillText('駐車時間30分以内', w * 0.5, h * 0.52);
+  return c;
+}
+
+/** Public restroom civic nameplate ('WC お手洗い Restroom') (t05510.jpg) */
+function makeRestroomSignCanvas(w = 256, h = 96) {
+  const [c, ctx] = makeCanvas(w, h);
+  ctx.fillStyle = '#26343d';
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#4e96b8';
+  ctx.fillRect(8, 8, 74, h - 16);
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '900 32px "Arial", sans-serif';
+  ctx.fillText('WC', 45, h * 0.52);
+  ctx.textAlign = 'left';
+  ctx.font = '900 28px "Noto Sans JP", sans-serif';
+  ctx.fillText('お手洗い', 98, h * 0.4);
+  ctx.font = '700 16px "Noto Sans JP", sans-serif';
+  ctx.fillStyle = '#d0dce3';
+  ctx.fillText('Restroom', 100, h * 0.72);
+  return c;
+}
+
+/** Vertical '交流広場 利用上の注意' notice sign in West Exchange Plaza (t05510.jpg) */
+function makeExchangePlazaNoticeCanvas(w = 192, h = 384) {
+  const [c, ctx] = makeCanvas(w, h);
+  ctx.fillStyle = '#f2f3f0';
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#e4c236';
+  ctx.fillRect(8, 8, w - 16, 62);
+  ctx.fillStyle = '#222629';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '900 24px "Noto Sans JP", sans-serif';
+  ctx.fillText('交流広場', w * 0.5, 28);
+  ctx.font = '700 18px "Noto Sans JP", sans-serif';
+  ctx.fillText('利用上の注意', w * 0.5, 54);
+  ctx.strokeStyle = '#333940';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(4, 4, w - 8, h - 8);
+  ctx.fillStyle = '#b93430';
+  for (let i = 0; i < 6; i++) {
+    const ry = 98 + i * 42;
+    ctx.beginPath();
+    ctx.arc(26, ry, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#2c333a';
+    ctx.fillRect(42, ry - 5, 128, 7);
+    ctx.fillRect(42, ry + 7, 98, 5);
+    ctx.fillStyle = '#b93430';
+  }
+  ctx.fillStyle = '#243a4d';
+  ctx.font = '700 16px "Noto Sans JP", sans-serif';
+  ctx.fillText('佐野市', w * 0.5, h - 24);
+  return c;
+}
+
+/** East taxi shelter standing pole sign ('タクシー乗り場 TAXI') (t05507.jpg) */
+function makeTaxiStandSignCanvas(w = 160, h = 256) {
+  const [c, ctx] = makeCanvas(w, h);
+  ctx.fillStyle = '#f2f3f0';
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#1b5f58';
+  ctx.fillRect(0, 0, w, 92);
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '900 38px "Arial Black", sans-serif';
+  ctx.fillText('TAXI', w * 0.5, 48);
+  ctx.fillStyle = '#1c2429';
+  ctx.font = '900 28px "Noto Sans JP", sans-serif';
+  ctx.fillText('タクシー', w * 0.5, 134);
+  ctx.fillText('乗り場', w * 0.5, 174);
+  ctx.fillStyle = '#1b5f58';
+  ctx.fillRect(22, 206, w - 44, 28);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 15px "Noto Sans JP", sans-serif';
+  ctx.fillText('Taxi Stand', w * 0.5, 220);
+  ctx.strokeStyle = '#1c2429';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(3, 3, w - 6, h - 6);
+  return c;
+}
+
+/** Red/white & blue/white Japanese drink vending machine front panel (t05512.jpg) */
+function makeVendingFrontCanvas(accentHex = '#c83432', w = 128, h = 256) {
+  const [c, ctx] = makeCanvas(w, h);
+  ctx.fillStyle = '#eceee9';
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = accentHex;
+  ctx.fillRect(0, 0, w, 24);
+  ctx.fillRect(0, h - 68, w, 68);
+  // Display window with 3 rows of colorful miniature cans
+  ctx.fillStyle = '#dce4ea';
+  ctx.fillRect(10, 32, w - 20, 118);
+  const canCols = ['#d94038', '#2a7ec4', '#389b52', '#e8a828', '#563c2d', '#7a68a6'];
+  for (let row = 0; row < 3; row++) {
+    const ry = 42 + row * 36;
+    ctx.fillStyle = '#aeb6bd';
+    ctx.fillRect(12, ry + 22, w - 24, 5);
+    for (let col = 0; col < 6; col++) {
+      ctx.fillStyle = canCols[(row * 2 + col) % canCols.length];
+      ctx.fillRect(15 + col * 16, ry, 12, 21);
+    }
+  }
+  // Bill/coin panel & dark pickup flap
+  ctx.fillStyle = '#252a30';
+  ctx.fillRect(14, 158, 42, 16);
+  ctx.fillStyle = '#cfd4d8';
+  ctx.fillRect(72, 158, 40, 20);
+  ctx.fillStyle = '#181b1f';
+  ctx.fillRect(14, 198, w - 28, 42);
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'center';
+  ctx.font = '700 11px "Noto Sans JP", sans-serif';
+  ctx.fillText('DRINK', w * 0.5, 13);
+  return c;
+}
+
 /** Seamless procedural concentric/cross water-ripple tangent-space normal map */
 function makeWaterRippleNormalCanvas(w = 256, h = 256) {
   const [c, ctx] = makeCanvas(w, h);
@@ -814,7 +947,7 @@ function makeWaterRippleNormalCanvas(w = 256, h = 256) {
     const b = v * tau;
     return (
       Math.sin(a * 3 + b * 2) * 0.25 +
-      Math.sin(a * 5 - b * 4 + 1.1) * 0.20 +
+      Math.sin(a * 5 - b * 4 + 1.1) * 0.2 +
       Math.cos(a * 7 + b * 6 + 0.6) * 0.14 +
       Math.sin(Math.hypot(u - 0.5, v - 0.5) * tau * 6) * 0.26 +
       Math.sin(a * 11 - b * 9) * 0.08
@@ -970,10 +1103,10 @@ export class SanoStationPlaza {
     }
 
     // Core shared elevations (anchored directly to terrain DEM)
-    this.southApronY = this.terrain.getHeightAt(-8.85, -20.30) + 0.14;
-    this.bridgeFloorY = Math.max(this.southApronY + 5.20, 5.60);
-    this.northExitY = this.terrain.getHeightAt(-12.70, -107.96);
-    this.fountCenter = { x: -8.40, z: 9.00 };
+    this.southApronY = this.terrain.getHeightAt(-8.85, -20.3) + 0.14;
+    this.bridgeFloorY = Math.max(this.southApronY + 5.2, 5.6);
+    this.northExitY = this.terrain.getHeightAt(-12.7, -107.96);
+    this.fountCenter = { x: -8.4, z: 9.0 };
     this.fountPlazaY = this.terrain.getHeightAt(this.fountCenter.x, this.fountCenter.z) + 0.22;
     this.rotaryLaneY = this.terrain.getHeightAt(-2.0, -6.8) + 0.09;
     this.westPlazaY = this.terrain.getHeightAt(-34.0, -28.0) + 0.12;
@@ -1033,7 +1166,7 @@ export class SanoStationPlaza {
     if (!this._matCache.has(key)) {
       this._matCache.set(
         key,
-        new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: metal, side })
+        new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: metal, side }),
       );
     }
     return this._matCache.get(key);
@@ -1070,7 +1203,7 @@ export class SanoStationPlaza {
       roughness: 0.34,
       metalness: 0.22,
       transparent: true,
-      opacity: 0.70,
+      opacity: 0.7,
       side: THREE.DoubleSide,
     });
     const waterNorTex = new THREE.CanvasTexture(makeWaterRippleNormalCanvas(256, 256));
@@ -1081,25 +1214,25 @@ export class SanoStationPlaza {
     this.texWaterNor = waterNorTex;
 
     this.matWater = new THREE.MeshStandardMaterial({
-      color: '#1e6066',
-      emissive: new THREE.Color('#134146'),
-      emissiveIntensity: 0.16,
-      roughness: 0.34,
-      metalness: 0.03,
-      envMapIntensity: 0.24,
+      color: '#1c424b',
+      emissive: new THREE.Color('#0f2c33'),
+      emissiveIntensity: 0.03,
+      roughness: 0.42,
+      metalness: 0.02,
+      envMapIntensity: 0.18,
       normalMap: waterNorTex,
       normalScale: new THREE.Vector2(0.55, 0.55),
       transparent: true,
-      opacity: 0.86,
+      opacity: 0.88,
     });
     this.matSpray = new THREE.MeshStandardMaterial({
-      color: '#eef7fa',
-      emissive: new THREE.Color('#c2e0e6'),
-      emissiveIntensity: 0.14,
-      roughness: 0.24,
+      color: '#d8e6ec',
+      emissive: new THREE.Color('#8faeb8'),
+      emissiveIntensity: 0.06,
+      roughness: 0.28,
       metalness: 0.0,
       transparent: true,
-      opacity: 0.36,
+      opacity: 0.3,
       depthWrite: false,
       side: THREE.DoubleSide,
     });
@@ -1119,8 +1252,8 @@ export class SanoStationPlaza {
       normalScale: new THREE.Vector2(0.85, 0.85),
     });
 
-    this.emissiveMaterials.push({ mat: this.matWater, day: 0.16, night: 0.30 });
-    this.emissiveMaterials.push({ mat: this.matSpray, day: 0.14, night: 0.36 });
+    this.emissiveMaterials.push({ mat: this.matWater, day: 0.03, night: 0.14 });
+    this.emissiveMaterials.push({ mat: this.matSpray, day: 0.06, night: 0.22 });
   }
 
   /** Build a textured, organically displaced conifer needle / clipped shrub blob batched via vertex colors */
@@ -1134,7 +1267,7 @@ export class SanoStationPlaza {
       const bump =
         1.0 +
         0.16 * Math.sin(vx * 5.3 + seedOffset) * Math.cos(vz * 4.7 - seedOffset * 0.6) +
-        0.10 * Math.sin(vy * 6.1 + vx * 3.9 + seedOffset * 1.3);
+        0.1 * Math.sin(vy * 6.1 + vx * 3.9 + seedOffset * 1.3);
       vx *= rx * bump;
       vy *= ry * bump;
       vz *= rz * bump;
@@ -1149,7 +1282,11 @@ export class SanoStationPlaza {
     for (let i = 0; i < pos.count; i++) {
       const py = pos.getY(i) / Math.max(0.05, ry);
       // Subtle sunlit crown / darker underside AO baked into vertex colors
-      const shade = THREE.MathUtils.clamp(0.76 + py * 0.22 + 0.08 * Math.sin(i * 1.7 + seedOffset), 0.56, 1.12);
+      const shade = THREE.MathUtils.clamp(
+        0.76 + py * 0.22 + 0.08 * Math.sin(i * 1.7 + seedOffset),
+        0.56,
+        1.12,
+      );
       colors[i * 3] = baseCol.r * shade;
       colors[i * 3 + 1] = baseCol.g * shade;
       colors[i * 3 + 2] = baseCol.b * shade;
@@ -1265,7 +1402,7 @@ export class SanoStationPlaza {
     const matGraniteDk = this._m('#6d7379', 0.86, 0.03);
     const matCurb = this._m('#8d9094', 0.82, 0.03);
     const matTactile = this._m('#e2b622', 0.72, 0.02);
-    const matRotary = this._m('#636260', 0.90, 0.02);
+    const matRotary = this._m('#636260', 0.9, 0.02);
     const matPaverA = this._m('#6f7379', 0.86, 0.02);
     const matPaverB = this._m('#999da3', 0.86, 0.02);
 
@@ -1290,14 +1427,38 @@ export class SanoStationPlaza {
 
     // Smooth medium-grey rotary carriageway connecting south exit apron to fountain island
     const ry = this.terrain.getHeightAt(-2.0, -6.8) + 0.09;
-    this._box(58.0, 0.30, 10.6, matRotary, 1.0, ry - 0.15, -6.8, 0, 0, 0, true);
+    this._box(58.0, 0.3, 10.6, matRotary, 1.0, ry - 0.15, -6.8, 0, 0, 0, true);
     // East loop road strip
-    this._box(16.0, 0.32, 34.0, matRotary, 20.5, this.terrain.getHeightAt(20.5, 8.0) - 0.08, 8.0, 0, 0, 0, true);
+    this._box(
+      16.0,
+      0.32,
+      34.0,
+      matRotary,
+      20.5,
+      this.terrain.getHeightAt(20.5, 8.0) - 0.08,
+      8.0,
+      0,
+      0,
+      0,
+      true,
+    );
 
     // Striped granite crosswalk (alternating dark & silver-grey bars, t05504, t05508)
     for (let i = 0; i < 12; i++) {
       const bx = -12.6 + i * 0.78;
-      this._box(0.42, 0.022, 9.4, i % 2 === 0 ? this._m('#4a4e53', 0.80, 0.04) : this._m('#c1c3c5', 0.78, 0.04), bx, ry + 0.012, -6.85, 0, 0, 0, true);
+      this._box(
+        0.42,
+        0.022,
+        9.4,
+        i % 2 === 0 ? this._m('#4a4e53', 0.8, 0.04) : this._m('#c1c3c5', 0.78, 0.04),
+        bx,
+        ry + 0.012,
+        -6.85,
+        0,
+        0,
+        0,
+        true,
+      );
     }
 
     // Raised continuous circular fountain island (radius=11.4m, flat extension north to z=-2.2 and south to z=21.2)
@@ -1323,8 +1484,8 @@ export class SanoStationPlaza {
     this.group.add(islMesh);
 
     // Outer granite curb bevel around south/north perimeter of fountain island
-    const curbRimGeom = new THREE.CylinderGeometry(11.65, 11.80, 0.62, 48);
-    curbRimGeom.translate(icx, fy - 0.30, icz);
+    const curbRimGeom = new THREE.CylinderGeometry(11.65, 11.8, 0.62, 48);
+    curbRimGeom.translate(icx, fy - 0.3, icz);
     const curbRimMesh = new THREE.Mesh(curbRimGeom, matCurb);
     curbRimMesh.userData.noShadowCast = true;
     this.group.add(curbRimMesh);
@@ -1338,7 +1499,7 @@ export class SanoStationPlaza {
     // Concentric two-tone paving decal disc around the fountain (t05501, t05502)
     const pavingDisc = new THREE.Mesh(
       new THREE.CircleGeometry(11.55, 48),
-      this._decalMat(makePlazaIslandPavingCanvas(512, 512), '#c7c3b8')
+      this._decalMat(makePlazaIslandPavingCanvas(512, 512), '#c7c3b8'),
     );
     pavingDisc.rotation.x = -Math.PI / 2;
     pavingDisc.position.set(icx, fy + 0.015, icz);
@@ -1367,71 +1528,90 @@ export class SanoStationPlaza {
     // Warm silver-grey anodized aluminum (routed into crisp VC|A bucket, metalness 0.28..0.38)
     const matCanopyLt = this._m('#b4bcc4', 0.36, 0.34);
     const matCanopyMd = this._m('#9aa3ac', 0.38, 0.34);
-    const matCanopyDk = this._m('#6e757d', 0.46, 0.30);
+    const matCanopyDk = this._m('#6e757d', 0.46, 0.3);
     const matRoofSilver = this._m('#b8c1ca', 0.34, 0.34);
-    const matCol = this._m('#cdd4dc', 0.30, 0.38);
+    const matCol = this._m('#cdd4dc', 0.3, 0.38);
     const matMullion = this._m('#d4dae0', 0.32, 0.34);
     const matStairLt = this._m('#a8a9a6', 0.84, 0.03);
     const matStairDk = this._m('#4f5458', 0.82, 0.04);
     const matRiser = this._m('#35393d', 0.86, 0.03);
     const matEscCase = this._m('#2a2e33', 0.46, 0.42);
-    const matEscDeck = this._m('#adb4ba', 0.32, 0.60);
+    const matEscDeck = this._m('#adb4ba', 0.32, 0.6);
     const matRubber = this._m('#181a1c', 0.68, 0.06);
     const matElevDoor = this._m('#b8c0c7', 0.28, 0.38);
-    const matLedWarm = this._mEmissive('#fff8e6', '#ffeaaf', 0.35, 1.35, 0.30, 0.0);
+    const matLedWarm = this._mEmissive('#fff8e6', '#ffeaaf', 0.35, 1.35, 0.3, 0.0);
 
     // 1. Crisp white left elevator core/block (x=[-16.31, -13.06], z=[-36.01, -20.60], h=9.30m)
     const evW = 3.25;
     const evD = 15.41;
-    const evH = 9.30;
+    const evH = 9.3;
     this._box(evW, evH, evD, matWall, -14.685, ay + evH * 0.5, -28.305);
-    // Horizontal & vertical crisp panel reveal lines on south face (t05503, t05504)
+    // Roof parapet aluminum coping cap
+    this._box(evW + 0.14, 0.14, evD + 0.14, matCanopyMd, -14.685, ay + evH + 0.05, -28.305);
+    // Horizontal & vertical crisp panel reveal lines on south, west & north faces (t05503, t05504)
     for (let y = 2.4; y < 9.0; y += 2.2) {
-      this._box(evW + 0.03, 0.05, 0.04, matPanelSeam, -14.685, ay + y, -20.59);
+      this._box(evW + 0.03, 0.05, 0.04, matPanelSeam, -14.685, ay + y, -20.59, 0, 0, 0, true);
+      this._box(0.04, 0.05, evD + 0.02, matPanelSeam, -16.32, ay + y, -28.305, 0, 0, 0, true);
+      this._box(evW + 0.03, 0.05, 0.04, matPanelSeam, -14.685, ay + y, -36.02, 0, 0, 0, true);
     }
-    // Recessed 1F double-leaf silver elevator door facing south (+Z)
-    this._box(1.56, 2.38, 0.14, matCanopyDk, -14.70, ay + 1.19, -20.60);
-    this._box(0.68, 2.20, 0.06, matElevDoor, -15.06, ay + 1.12, -20.56);
-    this._box(0.68, 2.20, 0.06, matElevDoor, -14.34, ay + 1.12, -20.56);
+    for (const vx of [-15.72, -13.66]) {
+      this._box(0.04, evH - 0.1, 0.04, matPanelSeam, vx, ay + evH * 0.5, -20.59, 0, 0, 0, true);
+    }
+    for (let vz = -23.0; vz >= -33.6; vz -= 2.65) {
+      this._box(0.04, evH - 0.1, 0.04, matPanelSeam, -16.32, ay + evH * 0.5, vz, 0, 0, 0, true);
+    }
+    // High louvered exhaust vent & side maintenance slit on west face
+    this._box(0.08, 0.52, 1.35, matCanopyDk, -16.32, ay + 7.75, -24.2);
+    for (let ly = -0.18; ly <= 0.18; ly += 0.12) {
+      this._box(0.1, 0.04, 1.24, matCanopyMd, -16.34, ay + 7.75 + ly, -24.2);
+    }
+    // Recessed 1F double-leaf silver elevator door facing south (+Z) + center seam + call button plate
+    this._box(1.56, 2.38, 0.14, matCanopyDk, -14.7, ay + 1.19, -20.6);
+    this._box(0.68, 2.2, 0.06, matElevDoor, -15.06, ay + 1.12, -20.56);
+    this._box(0.68, 2.2, 0.06, matElevDoor, -14.34, ay + 1.12, -20.56);
+    this._box(0.035, 2.2, 0.075, matCanopyDk, -14.7, ay + 1.12, -20.55);
+    this._box(0.14, 0.34, 0.04, matCanopyDk, -13.78, ay + 1.18, -20.56);
+    this._box(0.06, 0.06, 0.05, matLedWarm, -13.78, ay + 1.24, -20.54);
     // Small horizontal rectangular slit window high on elevator south wall (t05503)
-    this._box(1.22, 0.34, 0.08, matCanopyDk, -14.70, ay + 6.42, -20.58);
-    this._box(1.10, 0.24, 0.05, this.matGlass, -14.70, ay + 6.42, -20.55);
+    this._box(1.22, 0.34, 0.08, matCanopyDk, -14.7, ay + 6.42, -20.58);
+    this._box(1.1, 0.24, 0.05, this.matGlass, -14.7, ay + 6.42, -20.55);
+    this._box(0.06, 0.26, 0.07, matMullion, -14.7, ay + 6.42, -20.54);
 
     // 2. Three-tier stepped warm silver-grey aluminum canopies (t05501, t05504, t05524)
     // Tier 1 (lowest, y=4.85..5.25, z=-18.10..-31.80)
-    this._box(9.70, 0.36, 13.70, matCanopyLt, cx, ay + 5.05, -24.95);
-    this._box(9.78, 0.10, 13.78, matRoofSilver, cx, ay + 5.26, -24.95);
-    this._box(9.50, 0.06, 13.50, matCanopyDk, cx, ay + 4.84, -24.95);
+    this._box(9.7, 0.36, 13.7, matCanopyLt, cx, ay + 5.05, -24.95);
+    this._box(9.78, 0.1, 13.78, matRoofSilver, cx, ay + 5.26, -24.95);
+    this._box(9.5, 0.06, 13.5, matCanopyDk, cx, ay + 4.84, -24.95);
     // 3 recessed circular warm-white LED downlights on Tier 1 soffit (t05524)
     for (const dx of [-2.85, 0.0, 2.85]) {
       this._cyl(0.14, 0.14, 0.04, 14, matLedWarm, cx + dx, ay + 4.81, -19.25);
     }
     // Tier 2 (mid, y=6.05..6.42, z=-19.20..-32.50)
-    this._box(9.20, 0.34, 13.30, matCanopyLt, cx, ay + 6.235, -25.85);
+    this._box(9.2, 0.34, 13.3, matCanopyLt, cx, ay + 6.235, -25.85);
     this._box(9.28, 0.08, 13.38, matCanopyMd, cx, ay + 6.43, -25.85);
-    this._box(9.00, 0.05, 13.10, matCanopyDk, cx, ay + 6.04, -25.85);
+    this._box(9.0, 0.05, 13.1, matCanopyDk, cx, ay + 6.04, -25.85);
     // Tier 3 (upper, y=7.15..7.48, z=-20.20..-33.20)
-    this._box(8.80, 0.30, 13.00, matCanopyLt, cx, ay + 7.315, -26.70);
-    this._box(8.88, 0.07, 13.08, matCanopyMd, cx, ay + 7.49, -26.70);
-    this._box(8.60, 0.05, 12.80, matCanopyDk, cx, ay + 7.14, -26.70);
+    this._box(8.8, 0.3, 13.0, matCanopyLt, cx, ay + 7.315, -26.7);
+    this._box(8.88, 0.07, 13.08, matCanopyMd, cx, ay + 7.49, -26.7);
+    this._box(8.6, 0.05, 12.8, matCanopyDk, cx, ay + 7.14, -26.7);
 
     // Curved asymmetric silver upper wing roof (翼型屋根 rising east, t05501, t05503, t05504)
-    this._wingRoofZ(-13.60, -4.10, -32.20, -20.80, ay + 8.85, ay + 10.48, 0.72, 0.24, matRoofSilver, 18);
+    this._wingRoofZ(-13.6, -4.1, -32.2, -20.8, ay + 8.85, ay + 10.48, 0.72, 0.24, matRoofSilver, 18);
     // Crisp silver-grey fascia trim edges along wing roof
-    this._box(0.18, 0.28, 11.44, matCanopyMd, -13.62, ay + 8.76, -26.50);
-    this._box(0.18, 0.28, 11.44, matCanopyMd, -4.08, ay + 10.38, -26.50);
+    this._box(0.18, 0.28, 11.44, matCanopyMd, -13.62, ay + 8.76, -26.5);
+    this._box(0.18, 0.28, 11.44, matCanopyMd, -4.08, ay + 10.38, -26.5);
 
     // 3. Overhead Signboards
     // Front white fascia signboard: 佐野駅自由通路 | 南口 Exit (diagonal green & red stripes)
-    this._box(5.00, 0.74, 0.14, matCanopyDk, cx, ay + 4.46, -18.85);
+    this._box(5.0, 0.74, 0.14, matCanopyDk, cx, ay + 4.46, -18.85);
     this._box(
-      4.90,
+      4.9,
       0.66,
       0.04,
       this._signMat(makeFreedomPassageSignCanvas('南口', 768, 112), '#f2f4f5'),
       cx,
       ay + 4.46,
-      -18.77
+      -18.77,
     );
     // Supporting hanger struts to Tier 1 soffit
     for (const dx of [-2.1, 2.1]) {
@@ -1440,16 +1620,16 @@ export class SanoStationPlaza {
 
     // Reverse hanging directional exit sign (-Z facing, visible walking out south, t05508)
     const revSign = this._box(
-      4.20,
+      4.2,
       0.64,
       0.04,
       this._signMat(makeReverseExitSignCanvas(640, 104), '#e8eaec'),
       cx,
-      ay + 4.30,
-      -20.02
+      ay + 4.3,
+      -20.02,
     );
     revSign.rotation.y = Math.PI;
-    this._box(4.28, 0.70, 0.10, matCanopyDk, cx, ay + 4.30, -20.08);
+    this._box(4.28, 0.7, 0.1, matCanopyDk, cx, ay + 4.3, -20.08);
 
     // Column directional sign: ← エレベーター Elevator (t05508, t05524)
     this._box(1.18, 0.38, 0.06, matCanopyDk, -12.75, ay + 2.42, -19.22);
@@ -1460,17 +1640,17 @@ export class SanoStationPlaza {
       this._signMat(makeElevatorSignCanvas(256, 84), '#f2f3f2'),
       -12.75,
       ay + 2.42,
-      -19.18
+      -19.18,
     );
 
     // 4. Wide Open Grand Staircase (5.20m wide, 30 steps, bottom 4 pale granite, upper dark charcoal)
     const stepCount = 30;
-    const stairZ0 = -20.40;
-    const stairZ1 = -31.80;
+    const stairZ0 = -20.4;
+    const stairZ1 = -31.8;
     const stairDz = (stairZ1 - stairZ0) / stepCount;
     const stairDy = (by - ay) / stepCount;
     const stairCx = -7.45;
-    const stairW = 5.20;
+    const stairW = 5.2;
     for (let i = 0; i < stepCount; i++) {
       const syTop = ay + (i + 1) * stairDy;
       const sz = stairZ0 + (i + 0.5) * stairDz;
@@ -1492,12 +1672,24 @@ export class SanoStationPlaza {
       0.5 * (stairZ0 + stairZ1),
       stairPitch,
       0,
-      0
+      0,
     );
 
     // Brushed stainless handrails on both sides + central double dividing rail
     for (const rx of [-10.02, -7.45, -4.88]) {
-      this._cyl(0.035, 0.035, stairLen + 0.4, 8, matCol, rx, 0.5 * (ay + by) + 0.92, 0.5 * (stairZ0 + stairZ1), stairPitch + Math.PI / 2, 0, 0);
+      this._cyl(
+        0.035,
+        0.035,
+        stairLen + 0.4,
+        8,
+        matCol,
+        rx,
+        0.5 * (ay + by) + 0.92,
+        0.5 * (stairZ0 + stairZ1),
+        stairPitch + Math.PI / 2,
+        0,
+        0,
+      );
       for (const t of [0.0, 0.25, 0.5, 0.75, 1.0]) {
         const px = rx;
         const pz = THREE.MathUtils.lerp(stairZ0, stairZ1, t);
@@ -1508,23 +1700,102 @@ export class SanoStationPlaza {
 
     // 5. Left-Side Escalator (2.00m wide, x=[-12.35, -10.35], t05524)
     const escCx = -11.35;
-    this._box(0.28, 0.98, stairLen + 0.9, matEscCase, -12.22, 0.5 * (ay + by) + 0.42, 0.5 * (stairZ0 + stairZ1), stairPitch, 0, 0);
-    this._box(0.28, 0.98, stairLen + 0.9, matEscCase, -10.48, 0.5 * (ay + by) + 0.42, 0.5 * (stairZ0 + stairZ1), stairPitch, 0, 0);
-    this._box(0.22, 0.06, stairLen + 1.0, matEscDeck, -12.22, 0.5 * (ay + by) + 0.88, 0.5 * (stairZ0 + stairZ1), stairPitch, 0, 0);
-    this._box(0.22, 0.06, stairLen + 1.0, matEscDeck, -10.48, 0.5 * (ay + by) + 0.88, 0.5 * (stairZ0 + stairZ1), stairPitch, 0, 0);
+    this._box(
+      0.28,
+      0.98,
+      stairLen + 0.9,
+      matEscCase,
+      -12.22,
+      0.5 * (ay + by) + 0.42,
+      0.5 * (stairZ0 + stairZ1),
+      stairPitch,
+      0,
+      0,
+    );
+    this._box(
+      0.28,
+      0.98,
+      stairLen + 0.9,
+      matEscCase,
+      -10.48,
+      0.5 * (ay + by) + 0.42,
+      0.5 * (stairZ0 + stairZ1),
+      stairPitch,
+      0,
+      0,
+    );
+    this._box(
+      0.22,
+      0.06,
+      stairLen + 1.0,
+      matEscDeck,
+      -12.22,
+      0.5 * (ay + by) + 0.88,
+      0.5 * (stairZ0 + stairZ1),
+      stairPitch,
+      0,
+      0,
+    );
+    this._box(
+      0.22,
+      0.06,
+      stairLen + 1.0,
+      matEscDeck,
+      -10.48,
+      0.5 * (ay + by) + 0.88,
+      0.5 * (stairZ0 + stairZ1),
+      stairPitch,
+      0,
+      0,
+    );
     // Moving black rubber handrails
-    this._cyl(0.048, 0.048, stairLen + 0.9, 10, matRubber, -12.22, 0.5 * (ay + by) + 0.98, 0.5 * (stairZ0 + stairZ1), stairPitch + Math.PI / 2, 0, 0);
-    this._cyl(0.048, 0.048, stairLen + 0.9, 10, matRubber, -10.48, 0.5 * (ay + by) + 0.98, 0.5 * (stairZ0 + stairZ1), stairPitch + Math.PI / 2, 0, 0);
+    this._cyl(
+      0.048,
+      0.048,
+      stairLen + 0.9,
+      10,
+      matRubber,
+      -12.22,
+      0.5 * (ay + by) + 0.98,
+      0.5 * (stairZ0 + stairZ1),
+      stairPitch + Math.PI / 2,
+      0,
+      0,
+    );
+    this._cyl(
+      0.048,
+      0.048,
+      stairLen + 0.9,
+      10,
+      matRubber,
+      -10.48,
+      0.5 * (ay + by) + 0.98,
+      0.5 * (stairZ0 + stairZ1),
+      stairPitch + Math.PI / 2,
+      0,
+      0,
+    );
     // Rounded escalator entry noses
     this._cyl(0.46, 0.46, 0.28, 12, matEscCase, -12.22, ay + 0.46, stairZ0 + 0.45, 0, 0, Math.PI / 2);
     this._cyl(0.46, 0.46, 0.28, 12, matEscCase, -10.48, ay + 0.46, stairZ0 + 0.45, 0, 0, Math.PI / 2);
     // Escalator ribbed dark-metal slope deck
-    this._box(1.48, 0.28, stairLen + 0.3, matRiser, escCx, 0.5 * (ay + by) + 0.06, 0.5 * (stairZ0 + stairZ1), stairPitch, 0, 0);
+    this._box(
+      1.48,
+      0.28,
+      stairLen + 0.3,
+      matRiser,
+      escCx,
+      0.5 * (ay + by) + 0.06,
+      0.5 * (stairZ0 + stairZ1),
+      stairPitch,
+      0,
+      0,
+    );
     // Pair of brushed steel U-bar safety bollards guarding escalator base (t05524)
     for (const bx of [-12.25, -10.45]) {
       this._cyl(0.045, 0.045, 0.88, 10, matCol, bx, ay + 0.44, -19.55);
     }
-    this._cyl(0.045, 0.045, 0.88, 10, matCol, -12.90, ay + 0.44, -19.55);
+    this._cyl(0.045, 0.045, 0.88, 10, matCol, -12.9, ay + 0.44, -19.55);
     this._box(0.66, 0.06, 0.06, matCol, -12.575, ay + 0.84, -19.55);
 
     // 6. Side cylindrical columns + full-height blue-grey glass curtain walls
@@ -1535,12 +1806,12 @@ export class SanoStationPlaza {
     }
     // Side glazing bays (3 horizontal tiers × 4 vertical bays)
     for (const gx of [-12.88, -4.62]) {
-      this._box(0.05, 4.90, 12.20, this.matGlass, gx, ay + 2.45, -26.00);
+      this._box(0.05, 4.9, 12.2, this.matGlass, gx, ay + 2.45, -26.0);
       for (const my of [1.85, 3.35, 4.85]) {
-        this._box(0.10, 0.09, 12.40, matMullion, gx, ay + my, -26.00);
+        this._box(0.1, 0.09, 12.4, matMullion, gx, ay + my, -26.0);
       }
       for (const mz of [-22.6, -25.8, -29.0]) {
-        this._box(0.10, 4.95, 0.09, matMullion, gx, ay + 2.48, mz);
+        this._box(0.1, 4.95, 0.09, matMullion, gx, ay + 2.48, mz);
       }
     }
   }
@@ -1555,7 +1826,7 @@ export class SanoStationPlaza {
     const matWall = this._m('#eceee9', 0.72, 0.04);
     const matRoof = this._m('#c9cfd5', 0.36, 0.34);
     const matTrim = this._m('#8d959d', 0.42, 0.32);
-    const matDark = this._m('#3e4348', 0.58, 0.40);
+    const matDark = this._m('#3e4348', 0.58, 0.4);
     const matPlatform = this._m('#a4a6a3', 0.85, 0.03);
     const matTactile = this._m('#e2b622', 0.74, 0.02);
 
@@ -1567,20 +1838,30 @@ export class SanoStationPlaza {
     const midZ = 0.5 * (zS + zN);
     const midFloorY = 0.5 * (by + ny);
     const slopeAngle = Math.atan2(ny - by, len);
-    const wallH = 4.60;
+    const wallH = 4.6;
 
     // Floor slab + walls + barrel roof
     this._box(9.14, 0.58, len, matWall, -11.74, midFloorY - 0.29, midZ, slopeAngle, 0, 0);
     this._box(0.45, wallH, len, matWall, -16.08, midFloorY + wallH * 0.5, midZ, slopeAngle, 0, 0);
-    this._box(0.45, wallH, len, matWall, -7.40, midFloorY + wallH * 0.5, midZ, slopeAngle, 0, 0);
+    this._box(0.45, wallH, len, matWall, -7.4, midFloorY + wallH * 0.5, midZ, slopeAngle, 0, 0);
     // West wall glass brise-soleil + aluminum louver awnings (t05522)
     this._box(0.08, 2.75, len - 6.0, this.matGlass, -16.32, midFloorY + 2.35, midZ, slopeAngle, 0, 0);
     this._box(0.85, 0.14, len - 6.0, matRoof, -16.65, midFloorY + 3.65, midZ, slopeAngle, 0, 0);
     for (let z = -38; z >= -98; z -= 4.2) {
       const t = (zS - z) / len;
       const fy = THREE.MathUtils.lerp(by, ny, t);
-      this._box(0.14, 3.65, 0.14, matTrim, -16.32, fy + 1.82, z);
+      this._box(0.14, 3.65, 0.14, matTrim, -16.32, fy + 1.82, z, 0, 0, 0, true);
+      // East wall matching vertical pilaster seams + upper window bay accents
+      this._box(0.1, wallH - 0.12, 0.12, matTrim, -7.14, fy + wallH * 0.5, z, 0, 0, 0, true);
+      if (z <= -42 && z >= -90) {
+        this._box(0.08, 1.35, 3.2, matDark, -7.15, fy + 2.75, z - 2.1, slopeAngle, 0, 0, true);
+        this._box(0.05, 1.21, 3.04, this.matGlass, -7.11, fy + 2.75, z - 2.1, slopeAngle, 0, 0, true);
+        this._box(0.1, 1.28, 0.08, matRoof, -7.1, fy + 2.75, z - 2.1, 0, 0, 0, true);
+      }
     }
+    // East wall continuous horizontal aluminum spandrel seam band
+    this._box(0.08, 0.16, len, matTrim, -7.14, midFloorY + 1.88, midZ, slopeAngle, 0, 0, true);
+    this._box(0.08, 0.14, len, matTrim, -7.14, midFloorY + 3.56, midZ, slopeAngle, 0, 0, true);
     // Shallow curved barrel-vault roof over bridge corridor, pitched cleanly to match floor slope
     const corrRoof = this._barrelVaultZ(-4.86, 4.86, -0.5 * len - 0.8, 0.5 * len, 0, 0.95, 0.26, matRoof, 14);
     corrRoof.position.set(-11.74, midFloorY + wallH, midZ);
@@ -1592,30 +1873,79 @@ export class SanoStationPlaza {
       const fy = THREE.MathUtils.lerp(by, ny, t);
       const gy = this.terrain.getHeightAt(-11.74, pz);
       const ph = Math.max(1.0, fy - gy);
-      this._box(0.95, ph, 0.95, matTrim, -15.40, gy + ph * 0.5, pz);
-      this._box(0.95, ph, 0.95, matTrim, -8.10, gy + ph * 0.5, pz);
+      this._box(0.95, ph, 0.95, matTrim, -15.4, gy + ph * 0.5, pz);
+      this._box(0.95, ph, 0.95, matTrim, -8.1, gy + ph * 0.5, pz);
     }
 
     // JR Elevated Hall (x=[-6.21, 18.21], z=[-82.90, -41.65])
     const jrW = 24.42;
     const jrD = 41.25;
-    const jrCx = 6.00;
+    const jrCx = 6.0;
     const jrCz = -62.27;
-    const jrH = 5.80;
+    const jrH = 5.8;
+    const matJrWinBack = this._mEmissive('#2c3d4b', '#ffebb8', 0.04, 0.42, 0.28, 0.18);
     this._box(jrW, jrH, jrD, matWall, jrCx, by + jrH * 0.5, jrCz);
     this._box(jrW + 0.6, 0.34, jrD + 0.6, this._m('#d4d8da', 0.48, 0.45), jrCx, by + jrH + 0.17, jrCz);
-    // Central skylight grid atop JR hall roof
-    this._box(11.0, 0.42, 8.5, matTrim, 3.0, by + jrH + 0.50, -58.0);
+    // Subtle dark aluminum horizontal fascia & panel seam bands around all 4 JR hall facades
+    for (const sy of [1.45, 3.85, 5.45]) {
+      this._box(jrW + 0.1, 0.09, jrD + 0.1, matTrim, jrCx, by + sy, jrCz, 0, 0, 0, true);
+    }
+    // South & North framed clerestory ribbon windows with mullions (t05504)
+    for (const [wz, sgn] of [
+      [-41.62, 1],
+      [-82.92, -1],
+    ]) {
+      this._box(19.6, 1.48, 0.12, matJrWinBack, jrCx, by + 4.62, wz, 0, 0, 0, true);
+      this._box(19.8, 0.1, 0.18, matTrim, jrCx, by + 5.38, wz + sgn * 0.02, 0, 0, 0, true);
+      this._box(19.8, 0.1, 0.18, matTrim, jrCx, by + 3.86, wz + sgn * 0.02, 0, 0, 0, true);
+      for (let mx = -3.8; mx <= 15.8; mx += 2.45) {
+        this._box(0.09, 1.56, 0.18, matRoof, mx, by + 4.62, wz + sgn * 0.03, 0, 0, 0, true);
+      }
+      // Lower louvered mechanical vent bays
+      for (const vx of [-2.2, 12.6]) {
+        this._box(3.2, 1.15, 0.1, matDark, vx, by + 2.35, wz, 0, 0, 0, true);
+        for (let ly = -0.42; ly <= 0.42; ly += 0.21) {
+          this._box(3.05, 0.05, 0.14, matTrim, vx, by + 2.35 + ly, wz + sgn * 0.03, 0, 0, 0, true);
+        }
+      }
+    }
+    // East & West flank vertical seams, framed ribbon windows & side service door
+    for (const [wx, sgn] of [
+      [18.24, 1],
+      [-6.24, -1],
+    ]) {
+      this._box(0.12, 1.42, 30.0, matJrWinBack, wx, by + 4.62, jrCz, 0, 0, 0, true);
+      for (let mz = -77.0; mz <= -47.0; mz += 3.0) {
+        this._box(0.18, 1.52, 0.09, matRoof, wx + sgn * 0.03, by + 4.62, mz, 0, 0, 0, true);
+      }
+      for (const vz of [-48.5, -75.5]) {
+        this._box(0.1, 1.25, 2.8, matDark, wx, by + 2.42, vz, 0, 0, 0, true);
+        for (let ly = -0.45; ly <= 0.45; ly += 0.22) {
+          this._box(0.14, 0.05, 2.66, matTrim, wx + sgn * 0.03, by + 2.42 + ly, vz, 0, 0, 0, true);
+        }
+      }
+    }
+    // West flank service entrance door + small overhang hood
+    this._box(0.16, 2.25, 1.2, matDark, -6.24, by + 1.12, -55.0, 0, 0, 0, true);
+    this._box(0.12, 2.12, 1.04, matRoof, -6.28, by + 1.1, -55.0, 0, 0, 0, true);
+    this._box(0.72, 0.08, 1.55, matTrim, -6.55, by + 2.32, -55.0, 0, 0, 0, true);
+    // Central skylight grid atop JR hall roof + compact rooftop HVAC units
+    this._box(11.0, 0.42, 8.5, matTrim, 3.0, by + jrH + 0.5, -58.0);
     this._box(10.2, 0.12, 7.7, this.matGlass, 3.0, by + jrH + 0.72, -58.0);
+    for (const hx of [-2.8, 12.2]) {
+      this._box(2.8, 1.25, 2.2, matTrim, hx, by + jrH + 0.92, -68.5);
+      this._box(2.2, 0.72, 0.08, matDark, hx, by + jrH + 0.95, -67.38, 0, 0, 0, true);
+      this._cyl(0.45, 0.45, 0.14, 10, matDark, hx, by + jrH + 1.58, -68.5);
+    }
     // Iconic south-facing JR 佐野駅 sign visible in gap between South Exit & Palport (t05501, t05504, t05524)
     this._box(
-      6.60,
+      6.6,
       1.44,
       0.16,
       this._signMat(makeJrStationSignCanvas(512, 112), '#f4f6f3'),
-      -1.80,
+      -1.8,
       by + 2.65,
-      -41.55
+      -41.55,
     );
     // Support piers under JR hall clear of rail corridor
     for (const px of [-4.5, 4.0, 12.5, 17.0]) {
@@ -1627,15 +1957,31 @@ export class SanoStationPlaza {
     }
 
     // Tobu transfer spur east of north bridge (t05516)
-    this._box(16.0, 3.80, 9.2, this._m('#dde3e8', 0.68, 0.10), 2.0, ny - 1.20, -98.0);
+    this._box(16.0, 3.8, 9.2, this._m('#dde3e8', 0.68, 0.1), 2.0, ny - 1.2, -98.0);
+    // Roof coping, horizontal panel seam & south/north framed clerestory windows + east louver vent
+    this._box(16.36, 0.2, 9.56, matTrim, 2.0, ny + 0.76, -98.0);
+    this._box(16.08, 0.08, 9.28, matTrim, 2.0, ny - 1.65, -98.0, 0, 0, 0, true);
+    for (const [wz, sgn] of [
+      [-93.38, 1],
+      [-102.62, -1],
+    ]) {
+      this._box(6.4, 1.05, 0.1, matJrWinBack, -1.8, ny - 0.15, wz, 0, 0, 0, true);
+      for (let mx = -4.2; mx <= 0.6; mx += 1.6) {
+        this._box(0.08, 1.12, 0.15, matRoof, mx, ny - 0.15, wz + sgn * 0.02, 0, 0, 0, true);
+      }
+    }
+    this._box(0.1, 1.15, 2.6, matDark, 10.02, ny - 0.55, -98.0, 0, 0, 0, true);
+    for (let ly = -0.38; ly <= 0.38; ly += 0.19) {
+      this._box(0.14, 0.04, 2.48, matTrim, 10.04, ny - 0.55 + ly, -98.0, 0, 0, 0, true);
+    }
     this._box(
-      5.80,
+      5.8,
       1.18,
       0.16,
       this._signMat(makeTobuStationSignCanvas(512, 104), '#dde3e8'),
       3.5,
-      ny - 0.10,
-      -93.35
+      ny - 0.1,
+      -93.35,
     );
 
     // Sawtooth / folded-plate JR Ryomo Line platform canopies (t05503, t05509, t05510, t05519)
@@ -1669,30 +2015,30 @@ export class SanoStationPlaza {
   // =========================================================================
 
   _buildSanoStationNorthExit() {
-    const cx = -12.70;
+    const cx = -12.7;
     const zFace = -107.96;
     const ny = this.northExitY;
 
     // Bright brushed silver-grey anodized aluminum (VC|A bucket)
     const matRoof = this._m('#b8c1ca', 0.34, 0.32);
     const matFascia = this._m('#9099a2', 0.36, 0.34);
-    const matSoffit = this._m('#aeb7c0', 0.38, 0.30);
-    const matSilver = this._m('#cdd4dc', 0.30, 0.38);
+    const matSoffit = this._m('#aeb7c0', 0.38, 0.3);
+    const matSilver = this._m('#cdd4dc', 0.3, 0.38);
     const matSteelRail = this._m('#d2d8de', 0.24, 0.68);
     const matMullion = this._m('#eceeee', 0.42, 0.32);
     const matApron = this._m('#ba9480', 0.84, 0.03);
     const matApronLine = this._m('#9a7765', 0.86, 0.02);
     const matFootpath = this._m('#b4b0a8', 0.85, 0.03);
-    const matTurf = this._m('#5d7f5c', 0.90, 0.02);
+    const matTurf = this._m('#5d7f5c', 0.9, 0.02);
     const matConc = this._m('#a0a4a4', 0.84, 0.03);
     const matTactile = this._m('#e2b622', 0.74, 0.02);
-    const matFloorInt = this._m('#cfd2ce', 0.80, 0.03);
+    const matFloorInt = this._m('#cfd2ce', 0.8, 0.03);
     const matStepTread = this._m('#a3a7ab', 0.82, 0.03);
     const matStepNose = this._m('#4f545a', 0.78, 0.05);
     const matIntWall = this._m('#e2e5e2', 0.76, 0.03);
-    const matLedStrip = this._mEmissive('#fff8ea', '#ffefc6', 0.40, 1.35, 0.28, 0.0);
+    const matLedStrip = this._mEmissive('#fff8ea', '#ffefc6', 0.4, 1.35, 0.28, 0.0);
     const matBarkCherry = this._m('#4f4944', 0.92, 0.01);
-    const matBarkMaple = this._m('#5c413d', 0.90, 0.01);
+    const matBarkMaple = this._m('#5c413d', 0.9, 0.01);
     const matTwigRed = this._m('#8a4345', 0.86, 0.01);
     const matBud = this._m('#c98e96', 0.86, 0.01);
 
@@ -1712,10 +2058,7 @@ export class SanoStationPlaza {
       lPos.setXYZ(i, wx, this.terrain.getHeightAt(wx, wz) + 0.032, wz);
     }
     lawnGeom.computeVertexNormals();
-    const lawnMesh = new THREE.Mesh(
-      lawnGeom,
-      this._decalMat(makeNorthParkLawnCanvas(512, 384), '#b7a780')
-    );
+    const lawnMesh = new THREE.Mesh(lawnGeom, this._decalMat(makeNorthParkLawnCanvas(512, 384), '#b7a780'));
     lawnMesh.userData.noShadowCast = true;
     this.group.add(lawnMesh);
 
@@ -1732,37 +2075,48 @@ export class SanoStationPlaza {
       this._box(2.35, 0.04, 1.85, matFootpath, px, py, pz, 0, 0.42, 0, true);
     }
     // Green ribbed artificial turf mat runner extending straight north onto Sannomaru lawn
-    this._box(2.90, 0.03, 12.2, matTurf, cx, ny + 0.052, zFace - 10.8, 0, 0, 0, true);
+    this._box(2.9, 0.03, 12.2, matTurf, cx, ny + 0.052, zFace - 10.8, 0, 0, 0, true);
     // Yellow tactile paving strip across left/east entry edge turning west into concourse
     this._box(0.38, 0.02, 5.2, matTactile, cx + 3.2, ny + 0.052, zFace - 1.2, 0, 0, 0, true);
     this._box(7.8, 0.02, 0.38, matTactile, cx, ny + 0.052, zFace + 0.9, 0, 0, 0, true);
 
     // 2. Clean curved bright silver-grey barrel-arch canopy (0.22m shell, NO vertical side flaps!)
-    this._barrelVaultZ(cx - 5.30, cx + 5.30, zFace - 4.30, zFace + 0.30, ny + 2.95, ny + 4.22, 0.22, matRoof, 24);
+    this._barrelVaultZ(cx - 5.3, cx + 5.3, zFace - 4.3, zFace + 0.3, ny + 2.95, ny + 4.22, 0.22, matRoof, 24);
     // Subtle standing-seam ribs running N-S across arch curve
     for (let i = 1; i <= 9; i++) {
       const t = i / 10;
-      const rx = cx - 5.30 + t * 10.60;
+      const rx = cx - 5.3 + t * 10.6;
       const ry = ny + 2.95 + Math.sin(t * Math.PI) * 1.27 + 0.025;
-      this._box(0.045, 0.05, 4.56, matFascia, rx, ry, zFace - 2.00);
+      this._box(0.045, 0.05, 4.56, matFascia, rx, ry, zFace - 2.0);
     }
 
     // 3. Clean upper flat-edged mono-slope pavilion roof (bright silver aluminum, NO protruding dark beam!)
     // Rises gently east (+X, left in Shot 7) matching _JR_20260314-P1080989.jpg
-    this._wingRoofZ(cx - 5.40, cx + 5.40, zFace - 0.85, zFace + 7.40, ny + 4.42, ny + 5.26, 0.0, 0.28, matRoof, 8);
-    const monoSlope = Math.atan2(5.26 - 4.42, 10.80);
-    this._box(10.82, 0.08, 8.20, matSoffit, cx, ny + 4.52, zFace + 3.28, 0, 0, monoSlope);
+    this._wingRoofZ(
+      cx - 5.4,
+      cx + 5.4,
+      zFace - 0.85,
+      zFace + 7.4,
+      ny + 4.42,
+      ny + 5.26,
+      0.0,
+      0.28,
+      matRoof,
+      8,
+    );
+    const monoSlope = Math.atan2(5.26 - 4.42, 10.8);
+    this._box(10.82, 0.08, 8.2, matSoffit, cx, ny + 4.52, zFace + 3.28, 0, 0, monoSlope);
 
     // 4. Overhead White Signboard mounted cleanly atop front arch edge on twin slender struts
-    this._box(5.40, 0.82, 0.14, matFascia, cx, ny + 4.68, zFace - 3.60);
+    this._box(5.4, 0.82, 0.14, matFascia, cx, ny + 4.68, zFace - 3.6);
     const nSign = this._box(
-      5.30,
+      5.3,
       0.74,
       0.04,
       this._signMat(makeFreedomPassageSignCanvas('城山公園口', 768, 112), '#f2f4f5'),
       cx,
       ny + 4.68,
-      zFace - 3.68
+      zFace - 3.68,
     );
     nSign.rotation.y = Math.PI;
     for (const dx of [-1.95, 1.95]) {
@@ -1774,60 +2128,95 @@ export class SanoStationPlaza {
       const colTop = dx > 0 ? 4.94 : 4.24;
       this._cyl(0.115, 0.115, colTop, 12, matSilver, cx + dx, ny + colTop * 0.5, zFace - 0.78);
       this._cyl(0.115, 0.115, colTop, 12, matSilver, cx + dx, ny + colTop * 0.5, zFace + 0.08);
-      this._cyl(0.11, 0.11, 3.05, 12, matSilver, cx + dx, ny + 1.525, zFace - 3.50);
+      this._cyl(0.11, 0.11, 3.05, 12, matSilver, cx + dx, ny + 1.525, zFace - 3.5);
     }
     // Side glass & vertical mullions meeting mono-slope roof cleanly
-    for (const sx of [cx - 4.30, cx + 4.30]) {
-      const sideH = sx > cx ? 4.90 : 4.24;
-      this._box(0.05, sideH, 6.20, this.matGlass, sx, ny + sideH * 0.5, zFace + 2.40);
+    for (const sx of [cx - 4.3, cx + 4.3]) {
+      const sideH = sx > cx ? 4.9 : 4.24;
+      this._box(0.05, sideH, 6.2, this.matGlass, sx, ny + sideH * 0.5, zFace + 2.4);
       for (let z = zFace - 0.4; z <= zFace + 5.2; z += 1.05) {
         this._box(0.09, sideH + 0.04, 0.08, matMullion, sx, ny + sideH * 0.5, z);
       }
     }
     // Open-centered back/south frame: glazed flanking bays + bright metallic upper louver vents
     for (const bx of [cx - 3.45, cx + 3.45]) {
-      this._box(1.75, 2.95, 0.05, this.matGlass, bx, ny + 1.48, zFace + 5.40);
+      this._box(1.75, 2.95, 0.05, this.matGlass, bx, ny + 1.48, zFace + 5.4);
     }
-    for (const mx of [cx - 4.30, cx - 2.60, cx + 2.60, cx + 4.30]) {
-      this._box(0.09, 3.05, 0.09, matMullion, mx, ny + 1.52, zFace + 5.40);
+    for (const mx of [cx - 4.3, cx - 2.6, cx + 2.6, cx + 4.3]) {
+      this._box(0.09, 3.05, 0.09, matMullion, mx, ny + 1.52, zFace + 5.4);
     }
-    for (let ly = ny + 3.12; ly <= ny + 4.10; ly += 0.18) {
-      this._box(8.60, 0.075, 0.11, matSilver, cx, ly, zFace + 5.38);
+    for (let ly = ny + 3.12; ly <= ny + 4.1; ly += 0.18) {
+      this._box(8.6, 0.075, 0.11, matSilver, cx, ly, zFace + 5.38);
     }
 
     // 6. Visible bright interior floor, ascending concourse stairs/ramp & stainless handrails
-    this._box(8.60, 0.12, 6.80, matFloorInt, cx, ny + 0.02, zFace + 2.60, 0, 0, 0, true);
+    this._box(8.6, 0.12, 6.8, matFloorInt, cx, ny + 0.02, zFace + 2.6, 0, 0, 0, true);
     // Bright interior ceiling soffit LED strip lights so enclosure reads open & inviting
-    this._box(3.40, 0.06, 0.22, matLedStrip, cx, ny + 4.26, zFace + 1.60);
-    this._box(3.40, 0.06, 0.22, matLedStrip, cx, ny + 4.26, zFace + 3.80);
+    this._box(3.4, 0.06, 0.22, matLedStrip, cx, ny + 4.26, zFace + 1.6);
+    this._box(3.4, 0.06, 0.22, matLedStrip, cx, ny + 4.26, zFace + 3.8);
     // Interior pale side wainscoting panels flanking central ramp/stairway
-    this._box(0.28, 1.05, 5.80, matIntWall, cx - 4.15, ny + 0.54, zFace + 2.70);
-    this._box(0.28, 1.05, 5.80, matIntWall, cx + 4.15, ny + 0.54, zFace + 2.70);
+    this._box(0.28, 1.05, 5.8, matIntWall, cx - 4.15, ny + 0.54, zFace + 2.7);
+    this._box(0.28, 1.05, 5.8, matIntWall, cx + 4.15, ny + 0.54, zFace + 2.7);
     // Central ascending concourse stairway (8 visible crisp stepped treads rising gently into passage) + side ramp
     const intSteps = 8;
-    const stairZ0 = zFace + 2.10;
-    const stairZ1 = zFace + 6.90;
+    const stairZ0 = zFace + 2.1;
+    const stairZ1 = zFace + 6.9;
     const stairDz = (stairZ1 - stairZ0) / intSteps;
     const stairRise = 0.96;
     const stairDy = stairRise / intSteps;
     for (let i = 0; i < intSteps; i++) {
       const sy = ny + (i + 1) * stairDy;
       const sz = stairZ0 + (i + 0.5) * stairDz;
-      this._box(3.30, stairDy, stairDz + 0.04, matStepTread, cx - 0.85, sy - stairDy * 0.5, sz);
-      this._box(3.30, 0.028, 0.08, matStepNose, cx - 0.85, sy - 0.008, sz - stairDz * 0.44);
+      this._box(3.3, stairDy, stairDz + 0.04, matStepTread, cx - 0.85, sy - stairDy * 0.5, sz);
+      this._box(3.3, 0.028, 0.08, matStepNose, cx - 0.85, sy - 0.008, sz - stairDz * 0.44);
     }
     // Accessible sloping ramp beside stairs with subtle dark nosing curb
     const rampLen = Math.hypot(stairZ1 - stairZ0, stairRise);
     const rampPitch = Math.atan2(stairRise, stairZ1 - stairZ0);
-    this._box(1.70, 0.16, rampLen, matStepTread, cx + 1.85, ny + stairRise * 0.5, 0.5 * (stairZ0 + stairZ1), -rampPitch, 0, 0);
+    this._box(
+      1.7,
+      0.16,
+      rampLen,
+      matStepTread,
+      cx + 1.85,
+      ny + stairRise * 0.5,
+      0.5 * (stairZ0 + stairZ1),
+      -rampPitch,
+      0,
+      0,
+    );
     // Bright stainless tubular double handrails (outer side rails + stair/ramp center dividers)
     for (const rx of [cx - 3.95, cx + 3.95]) {
       this._cyl(0.03, 0.03, 6.2, 8, matSteelRail, rx, ny + 0.94, zFace + 1.8, Math.PI / 2, 0, 0);
       this._cyl(0.03, 0.03, 6.2, 8, matSteelRail, rx, ny + 0.72, zFace + 1.8, Math.PI / 2, 0, 0);
     }
     for (const rx of [cx - 2.52, cx + 0.82, cx + 2.72]) {
-      this._cyl(0.032, 0.032, rampLen + 0.3, 8, matSteelRail, rx, ny + stairRise * 0.5 + 0.92, 0.5 * (stairZ0 + stairZ1), Math.PI / 2 - rampPitch, 0, 0);
-      this._cyl(0.028, 0.028, rampLen + 0.3, 8, matSteelRail, rx, ny + stairRise * 0.5 + 0.68, 0.5 * (stairZ0 + stairZ1), Math.PI / 2 - rampPitch, 0, 0);
+      this._cyl(
+        0.032,
+        0.032,
+        rampLen + 0.3,
+        8,
+        matSteelRail,
+        rx,
+        ny + stairRise * 0.5 + 0.92,
+        0.5 * (stairZ0 + stairZ1),
+        Math.PI / 2 - rampPitch,
+        0,
+        0,
+      );
+      this._cyl(
+        0.028,
+        0.028,
+        rampLen + 0.3,
+        8,
+        matSteelRail,
+        rx,
+        ny + stairRise * 0.5 + 0.68,
+        0.5 * (stairZ0 + stairZ1),
+        Math.PI / 2 - rampPitch,
+        0,
+        0,
+      );
       for (const t of [0.0, 0.5, 1.0]) {
         const pz = THREE.MathUtils.lerp(stairZ0, stairZ1, t);
         const py = ny + t * stairRise;
@@ -1837,19 +2226,19 @@ export class SanoStationPlaza {
 
     // Hanging orange interior directional sign ('南口方面 ↑ / 東武線 / JR線')
     const intSign = this._box(
-      2.60,
+      2.6,
       0.56,
       0.04,
       this._signMat(makeNorthInteriorSignCanvas(384, 84), '#eceee9'),
       cx,
       ny + 2.85,
-      zFace + 0.50
+      zFace + 0.5,
     );
     intSign.rotation.y = Math.PI;
 
     // Stainless U-bar barrier gate on two tapered grey concrete cone footings (_JR_20260314-P1080989.jpg)
     const gx = cx + 3.15;
-    const gz = zFace - 4.10;
+    const gz = zFace - 4.1;
     this._cyl(0.18, 0.28, 0.42, 12, matConc, gx - 0.92, ny + 0.21, gz);
     this._cyl(0.18, 0.28, 0.42, 12, matConc, gx + 0.92, ny + 0.21, gz);
     this._cyl(0.045, 0.045, 0.72, 10, matSteelRail, gx - 0.92, ny + 0.72, gz);
@@ -1860,15 +2249,15 @@ export class SanoStationPlaza {
     // Iconic rounded clipped lime-olive shrub mound on west/right side of canopy
     const moundBaseY = this.terrain.getHeightAt(-18.6, -111.6);
     this._foliageBlob(1.45, 0.92, 1.25, '#6e872c', -18.6, moundBaseY + 0.62, -111.6, 1, 1.2, true);
-    this._foliageBlob(0.95, 0.70, 0.92, '#5a7325', -19.8, moundBaseY + 0.48, -112.4, 1, 2.5, true);
-    this._foliageBlob(0.85, 0.60, 0.80, '#789235', -17.6, moundBaseY + 0.44, -110.8, 1, 3.8, true);
+    this._foliageBlob(0.95, 0.7, 0.92, '#5a7325', -19.8, moundBaseY + 0.48, -112.4, 1, 2.5, true);
+    this._foliageBlob(0.85, 0.6, 0.8, '#789235', -17.6, moundBaseY + 0.44, -110.8, 1, 3.8, true);
     // Low border shrubs along east/left edge and west park slope
     const northShrubs = [
       [-6.8, -111.2, 1.05, 0.68, 0.95, '#4b6432', 4.1],
-      [-5.3, -113.0, 0.85, 0.56, 0.80, '#5a7038', 5.2],
+      [-5.3, -113.0, 0.85, 0.56, 0.8, '#5a7038', 5.2],
       [-21.8, -114.6, 1.15, 0.74, 1.05, '#5b7230', 6.3],
       [-23.2, -116.0, 0.95, 0.58, 0.88, '#755c34', 7.4],
-      [-25.4, -119.2, 1.10, 0.66, 0.96, '#4d6734', 8.5],
+      [-25.4, -119.2, 1.1, 0.66, 0.96, '#4d6734', 8.5],
     ];
     for (const [sx, sz, rx, ry, rz, col, sd] of northShrubs) {
       const sy = this.terrain.getHeightAt(sx, sz);
@@ -1899,7 +2288,7 @@ export class SanoStationPlaza {
           const sx = tipX + Math.cos(sa) * Math.sin(st) * sLen * 0.45;
           const sz = tipZ + Math.sin(sa) * Math.sin(st) * sLen * 0.45;
           const sy = tipY + Math.cos(st) * sLen * 0.45;
-          this._cyl(0.014, 0.030, sLen, 5, twigMat, sx, sy, sz, Math.sin(sa) * st, 0, -Math.cos(sa) * st);
+          this._cyl(0.014, 0.03, sLen, 5, twigMat, sx, sy, sz, Math.sin(sa) * st, 0, -Math.cos(sa) * st);
           if (addBuds) {
             const bx = tipX + Math.cos(sa) * Math.sin(st) * sLen * 0.9;
             const bz = tipZ + Math.sin(sa) * Math.sin(st) * sLen * 0.9;
@@ -1926,33 +2315,33 @@ export class SanoStationPlaza {
     const ay = this.southApronY;
     const matWhite = this._m('#f1f3ef', 0.68, 0.04);
     const matPierWhite = this._m('#f4f6f2', 0.64, 0.05);
-    const matSagePanel = this._m('#d3dcd6', 0.60, 0.16);
+    const matSagePanel = this._m('#d3dcd6', 0.6, 0.16);
     const matMullion = this._m('#d8dee4', 0.34, 0.32);
-    const matMintRoof = this._m('#74b8a1', 0.40, 0.30);
+    const matMintRoof = this._m('#74b8a1', 0.4, 0.3);
     const matMintRib = this._m('#56947e', 0.42, 0.32);
-    const matMintFascia = this._m('#5f8276', 0.44, 0.30);
+    const matMintFascia = this._m('#5f8276', 0.44, 0.3);
     const matCanopy = this._m('#c5ccd2', 0.34, 0.34);
-    const matSilver = this._m('#d0d6dc', 0.30, 0.38);
+    const matSilver = this._m('#d0d6dc', 0.3, 0.38);
     const matPipe = this._m('#5d646b', 0.48, 0.34);
     const matWinBacking = this._mEmissive('#30414f', '#ffebb8', 0.04, 0.48, 0.28, 0.18);
-    const matBlind = this._m('#e5e7e4', 0.80, 0.02);
+    const matBlind = this._m('#e5e7e4', 0.8, 0.02);
 
     // ---- Wing A: West 2F White Grid-Framed Glass Cube (x=[-0.07, 9.00], z=[-38.89, -24.38], h=7.60m) ----
     const aW = 9.07;
     const aD = 14.51;
     const aCx = 4.465;
     const aCz = -31.635;
-    const aH = 7.60;
+    const aH = 7.6;
     this._box(aW, aH, aD, matWhite, aCx, ay + aH * 0.5, aCz);
     // Dark sky-reflecting recessed 2F interior glazing backing behind mullions (subtle blinds on inner bay)
-    this._box(6.70, 3.60, 0.12, matWinBacking, 3.35, ay + 5.38, -24.42);
+    this._box(6.7, 3.6, 0.12, matWinBacking, 3.35, ay + 5.38, -24.42);
     for (let bx = 0.65; bx < 6.0; bx += 1.68) {
-      this._box(0.44, 3.10, 0.03, matBlind, bx, ay + 5.35, -24.38);
+      this._box(0.44, 3.1, 0.03, matBlind, bx, ay + 5.35, -24.38);
     }
     // South face crisp 2-bay structural frame: bold off-white column piers + thick 1F/2F & parapet bands (t05504.jpg)
-    this._box(6.72, 3.55, 0.06, this.matGlass, 3.35, ay + 5.40, -24.30);
+    this._box(6.72, 3.55, 0.06, this.matGlass, 3.35, ay + 5.4, -24.3);
     // Thick white 1F/2F horizontal spandrel fascia band & top parapet band
-    this._box(9.28, 0.58, 0.28, matPierWhite, aCx, ay + 3.40, -24.28);
+    this._box(9.28, 0.58, 0.28, matPierWhite, aCx, ay + 3.4, -24.28);
     this._box(9.28, 0.52, 0.28, matPierWhite, aCx, ay + 7.36, -24.28);
     // Bold vertical off-white structural column piers dividing south facade into crisp bays
     for (const gx of [-0.04, 3.36, 6.74, 8.98]) {
@@ -1960,27 +2349,27 @@ export class SanoStationPlaza {
     }
     // Crisp 2x2 thin silver-white sub-mullions inside each main structural bay
     for (const mx of [1.66, 5.05]) {
-      this._box(0.08, 3.58, 0.12, matMullion, mx, ay + 5.40, -24.28);
+      this._box(0.08, 3.58, 0.12, matMullion, mx, ay + 5.4, -24.28);
     }
-    this._box(6.80, 0.09, 0.12, matMullion, 3.35, ay + 5.40, -24.28);
+    this._box(6.8, 0.09, 0.12, matMullion, 3.35, ay + 5.4, -24.28);
 
     // West face glass curtain wall with matching bold white piers, thick spandrel band & 2x2 panes per bay (t05504, t05524)
-    this._box(0.12, 3.60, 10.60, matWinBacking, -0.08, ay + 5.38, -29.60);
-    this._box(0.06, 3.55, 10.60, this.matGlass, -0.10, ay + 5.40, -29.60);
-    this._box(0.28, 0.58, 14.70, matPierWhite, -0.12, ay + 3.40, aCz);
-    this._box(0.28, 0.52, 14.70, matPierWhite, -0.12, ay + 7.36, aCz);
+    this._box(0.12, 3.6, 10.6, matWinBacking, -0.08, ay + 5.38, -29.6);
+    this._box(0.06, 3.55, 10.6, this.matGlass, -0.1, ay + 5.4, -29.6);
+    this._box(0.28, 0.58, 14.7, matPierWhite, -0.12, ay + 3.4, aCz);
+    this._box(0.28, 0.52, 14.7, matPierWhite, -0.12, ay + 7.36, aCz);
     // Bold structural piers (3 bays along west face)
-    for (const gz of [-24.30, -27.84, -31.38, -34.92]) {
-      this._box(0.28, 7.62, 0.30, matPierWhite, -0.12, ay + 3.81, gz);
+    for (const gz of [-24.3, -27.84, -31.38, -34.92]) {
+      this._box(0.28, 7.62, 0.3, matPierWhite, -0.12, ay + 3.81, gz);
     }
     // Thin 2x2 silver-white sub-mullions per west bay
     for (const gz of [-26.07, -29.61, -33.15]) {
-      this._box(0.12, 3.58, 0.08, matMullion, -0.12, ay + 5.40, gz);
+      this._box(0.12, 3.58, 0.08, matMullion, -0.12, ay + 5.4, gz);
     }
-    this._box(0.12, 0.09, 10.65, matMullion, -0.12, ay + 5.40, -29.60);
+    this._box(0.12, 0.09, 10.65, matMullion, -0.12, ay + 5.4, -29.6);
 
     // Vertical silver-sage metallic panel bay on SW corner
-    this._box(0.08, 7.50, 3.90, matSagePanel, -0.11, ay + 3.75, -36.90);
+    this._box(0.08, 7.5, 3.9, matSagePanel, -0.11, ay + 3.75, -36.9);
     // Right-side twin dark-tinted windows beside Koshien banner (t05505)
     for (const wy of [2.1, 4.45, 6.15]) {
       this._box(1.56, 1.38, 0.08, matWinBacking, 7.86, ay + wy, -24.34);
@@ -1992,23 +2381,36 @@ export class SanoStationPlaza {
     this._box(9.05, 0.055, 0.055, matMullion, aCx, railY + 1.15, -24.42);
     this._box(9.05, 0.045, 0.045, matMullion, aCx, railY + 0.12, -24.42);
     for (let x = 0.05; x <= 8.95; x += 0.28) {
-      this._cyl(0.016, 0.016, 1.10, 6, matMullion, x, railY + 0.58, -24.42);
+      this._cyl(0.016, 0.016, 1.1, 6, matMullion, x, railY + 0.58, -24.42);
     }
-    this._box(0.055, 0.055, 14.40, matMullion, -0.02, railY + 1.15, aCz);
+    this._box(0.055, 0.055, 14.4, matMullion, -0.02, railY + 1.15, aCz);
     for (let z = -24.5; z >= -38.8; z -= 0.42) {
-      this._cyl(0.016, 0.016, 1.10, 6, matMullion, -0.02, railY + 0.58, z);
+      this._cyl(0.016, 0.016, 1.1, 6, matMullion, -0.02, railY + 0.58, z);
     }
 
     // 1F Flat Silver-White Colonnade Canopy (walkable underneath!)
-    this._box(10.65, 0.24, 3.00, matCanopy, 3.72, ay + 3.22, -23.10);
-    for (const px of [-1.45, 1.25, 4.10, 6.85]) {
-      this._cyl(0.09, 0.09, 3.12, 10, matSilver, px, ay + 1.56, -21.90);
+    this._box(10.65, 0.24, 3.0, matCanopy, 3.72, ay + 3.22, -23.1);
+    for (const px of [-1.45, 1.25, 4.1, 6.85]) {
+      this._cyl(0.09, 0.09, 3.12, 10, matSilver, px, ay + 1.56, -21.9);
     }
     // Curved west side acrylic door overhang visible on right side of t05524
-    this._barrelVaultZ(-1.90, -0.02, -26.50, -22.20, ay + 2.85, ay + 3.30, 0.06, this.matCanopyPoly, 12);
-    // 1F recessed automatic double glass entrance door
-    this._box(3.00, 2.38, 0.10, this.matGlass, 3.25, ay + 1.19, -24.34);
-    this._box(3.16, 0.12, 0.14, matMullion, 3.25, ay + 2.40, -24.32);
+    this._barrelVaultZ(-1.9, -0.02, -26.5, -22.2, ay + 2.85, ay + 3.3, 0.06, this.matCanopyPoly, 12);
+    // 1F recessed automatic double glass entrance door w/ aluminum frame & mullions (t05505)
+    this._box(3.0, 2.38, 0.1, this.matGlass, 3.25, ay + 1.19, -24.34);
+    this._box(3.16, 0.12, 0.14, matMullion, 3.25, ay + 2.4, -24.32);
+    for (const dx of [-1.5, -0.75, 0.0, 0.75, 1.5]) {
+      this._box(0.08, 2.4, 0.12, matMullion, 3.25 + dx, ay + 1.2, -24.31);
+    }
+    this._box(3.08, 0.08, 0.12, matMullion, 3.25, ay + 1.05, -24.31);
+    // Wing A north/rear facade framed windows & panel seams (prevents blank rear box)
+    for (const sy of [3.4, 5.45, 7.36]) {
+      this._box(aW + 0.06, 0.1, 0.08, matPierWhite, aCx, ay + sy, -38.91, 0, 0, 0, true);
+    }
+    for (const wx of [1.8, 4.5, 7.2]) {
+      this._box(1.65, 1.35, 0.08, matWinBacking, wx, ay + 5.25, -38.91, 0, 0, 0, true);
+      this._box(1.78, 1.46, 0.04, matMullion, wx, ay + 5.25, -38.94, 0, 0, 0, true);
+      this._box(0.07, 1.38, 0.12, matMullion, wx, ay + 5.25, -38.94, 0, 0, 0, true);
+    }
 
     // Vertical Grey `ぱるぽーと` Totem Sign (t05504, t05509)
     this._box(0.58, 2.85, 0.22, this._m('#9aa1a6', 0.56, 0.24), 2.25, ay + 1.425, -21.25);
@@ -2019,7 +2421,7 @@ export class SanoStationPlaza {
       this._signMat(makePalportTotemCanvas(128, 512), '#9aa1a6'),
       2.25,
       ay + 1.44,
-      -21.12
+      -21.12,
     );
     const backTotem = this._box(
       0.54,
@@ -2028,38 +2430,38 @@ export class SanoStationPlaza {
       this._signMat(makePalportTotemCanvas(128, 512), '#9aa1a6'),
       2.25,
       ay + 1.44,
-      -21.38
+      -21.38,
     );
     backTotem.rotation.y = Math.PI;
 
     // Iconic Vertical Red/Black `祝 甲子園出場 佐野日大` Hanging Banner (t05501, t05504, t05505, t05507)
     this._box(
       0.92,
-      3.80,
+      3.8,
       0.05,
       this._signMat(makeKoshienBannerCanvas(144, 512), '#f2f3f2'),
       6.45,
       ay + 5.25,
-      -24.16
+      -24.16,
     );
 
     // ---- Wing B: Center 3F White Tower w/ Iconic Mint-Green Copper Barrel-Vault Roof ----
-    const bW = 7.40;
-    const bD = 15.40;
-    const bCx = 12.70;
-    const bCz = -31.60;
-    const bH = 10.20;
+    const bW = 7.4;
+    const bD = 15.4;
+    const bCx = 12.7;
+    const bCz = -31.6;
+    const bH = 10.2;
     this._box(bW, bH, bD, matWhite, bCx, ay + bH * 0.5, bCz);
 
     // Iconic barrel-vault patina mint-green copper roof (arches E-W, ridge runs N-S!)
     this._barrelVaultZ(8.15, 17.25, -40.15, -23.05, ay + bH, ay + 11.95, 0.24, matMintRoof, 24);
-    this._barrelVaultZ(8.12, 17.28, -23.12, -22.98, ay + bH - 0.04, ay + 11.97, 0.30, matMintFascia, 22);
+    this._barrelVaultZ(8.12, 17.28, -23.12, -22.98, ay + bH - 0.04, ay + 11.97, 0.3, matMintFascia, 22);
     // Standing-seam patina ribs running N-S over arch
     for (let i = 1; i <= 11; i++) {
       const t = i / 12;
-      const rx = 8.15 + t * 9.10;
+      const rx = 8.15 + t * 9.1;
       const ry = ay + bH + Math.sin(t * Math.PI) * 1.75 + 0.03;
-      this._box(0.06, 0.07, 17.0, matMintRib, rx, ry, -31.60);
+      this._box(0.06, 0.07, 17.0, matMintRib, rx, ry, -31.6);
     }
     // White semicircular tympanum gable wall + 3 fan-arranged arched clerestory windows (t05504, t05507)
     const tympShape = new THREE.Shape();
@@ -2074,65 +2476,89 @@ export class SanoStationPlaza {
       [0.0, 0.65, 1.25, 0.88],
       [1.55, 0.42, 0.88, 0.72],
     ]) {
-      this._box(ww, wh, 0.08, matWinBacking, bCx + wx, ay + bH + wy, -23.70);
+      this._box(ww, wh, 0.08, matWinBacking, bCx + wx, ay + bH + wy, -23.7);
       this._box(ww + 0.08, wh + 0.08, 0.04, matMullion, bCx + wx, ay + bH + wy, -23.73);
     }
 
     // Full-height central recessed 3×5 grid window shaft showing interior stair rails (t05505)
     this._box(5.05, 8.85, 0.14, matWinBacking, bCx, ay + 4.95, -23.92);
     // Interior white horizontal stair landing rails visible behind glass
-    for (const sy of [2.65, 4.70, 6.65]) {
-      this._box(4.80, 0.14, 0.06, matWhite, bCx, ay + sy, -23.86);
+    for (const sy of [2.65, 4.7, 6.65]) {
+      this._box(4.8, 0.14, 0.06, matWhite, bCx, ay + sy, -23.86);
     }
     this._box(5.05, 8.85, 0.06, this.matGlass, bCx, ay + 4.95, -23.82);
     for (const gx of [bCx - 2.52, bCx - 0.84, bCx + 0.84, bCx + 2.52]) {
-      this._box(0.11, 8.95, 0.14, matMullion, gx, ay + 4.95, -23.80);
+      this._box(0.11, 8.95, 0.14, matMullion, gx, ay + 4.95, -23.8);
     }
-    for (const gy of [0.55, 2.35, 4.15, 5.95, 7.75, 9.40]) {
-      this._box(5.16, 0.11, 0.14, matMullion, bCx, ay + gy, -23.80);
+    for (const gy of [0.55, 2.35, 4.15, 5.95, 7.75, 9.4]) {
+      this._box(5.16, 0.11, 0.14, matMullion, bCx, ay + gy, -23.8);
     }
     // Twin dark grey vertical rainwater downpipes flanking window shaft (t05505)
     for (const dx of [-3.35, 3.35]) {
-      this._cyl(0.055, 0.055, 10.10, 8, matPipe, bCx + dx, ay + 5.05, -23.76);
+      this._cyl(0.055, 0.055, 10.1, 8, matPipe, bCx + dx, ay + 5.05, -23.76);
     }
-
-    // Subtle Palport 3F decorative round wall clock on upper-left pilaster with animated hands
-    const pcX = 9.85;
-    const pcY = ay + 9.45;
-    const pcZ = -23.76;
-    this._cyl(0.46, 0.46, 0.10, 20, matPipe, pcX, pcY, pcZ, Math.PI / 2, 0, 0);
-    const pcDial = new THREE.Mesh(
-      new THREE.CircleGeometry(0.40, 20),
-      this._decalMat(makeClockDialCanvas(256, 256), '#f2f2ee')
-    );
-    pcDial.position.set(pcX, pcY, pcZ + 0.06);
-    this.group.add(pcDial);
-    this._addAnimatedClockHands(pcX, pcY, pcZ + 0.08, 0.34, 0, false);
+    // Clean horizontal architectural panel reveal lines across Wing B pilasters & north facade
+    // (Phantom 3F round wall clock removed per loc_fix_01_station.json — confirmed absent in t05501/t05504/t05505/t05507)
+    for (const py of [2.4, 4.8, 7.2, 9.4]) {
+      this._box(bW + 0.06, 0.04, 0.04, matSagePanel, bCx, ay + py, -23.89, 0, 0, 0, true);
+      this._box(bW + 0.06, 0.04, 0.04, matSagePanel, bCx, ay + py, -39.32, 0, 0, 0, true);
+    }
+    // North rear facade stair-shaft window strip + louver vent
+    this._box(3.8, 7.2, 0.1, matWinBacking, bCx, ay + 5.1, -39.32, 0, 0, 0, true);
+    for (const gx of [bCx - 1.9, bCx, bCx + 1.9]) {
+      this._box(0.09, 7.3, 0.14, matMullion, gx, ay + 5.1, -39.34, 0, 0, 0, true);
+    }
+    for (const gy of [2.4, 4.8, 7.2]) {
+      this._box(3.92, 0.09, 0.14, matMullion, bCx, ay + gy, -39.34, 0, 0, 0, true);
+    }
 
     // ---- Wing C: East 2F White Wing (ゆめぽけっと, x=[16.40, 24.71], z=[-39.61, -25.10], eaveH=7.10m) ----
     const cW = 8.31;
     const cD = 14.51;
     const cCx = 20.555;
     const cCz = -32.355;
-    const cH = 7.10;
+    const cH = 7.1;
     this._box(cW, cH, cD, matWhite, cCx, ay + cH * 0.5, cCz);
+    // Horizontal panel reveal bands around south, east & north walls
+    for (const py of [3.42, 6.2]) {
+      this._box(cW + 0.05, 0.04, 0.04, matSagePanel, cCx, ay + py, -25.08, 0, 0, 0, true);
+      this._box(0.04, 0.04, cD + 0.05, matSagePanel, 24.72, ay + py, cCz, 0, 0, 0, true);
+      this._box(cW + 0.05, 0.04, 0.04, matSagePanel, cCx, ay + py, -39.62, 0, 0, 0, true);
+    }
     // Low gently-curved mint-green patina copper roof overhanging east & south (t05507)
-    this._wingRoofZ(16.20, 25.45, -40.25, -24.45, ay + 7.65, ay + 6.95, 0.62, 0.22, matMintRoof, 14);
+    this._wingRoofZ(16.2, 25.45, -40.25, -24.45, ay + 7.65, ay + 6.95, 0.62, 0.22, matMintRoof, 14);
     this._box(9.28, 0.24, 0.16, matMintFascia, 20.82, ay + 7.28, -24.42, 0, 0, -0.075);
     // 2F south 5-bay horizontal ribbon window w/ colorful ゆめぽけっと decal (t05505)
     this._box(
-      7.10,
+      7.1,
       1.55,
       0.08,
       this._signMat(makeYumePocketRibbonCanvas(512, 128), '#5e7688'),
-      20.60,
+      20.6,
       ay + 5.25,
-      -25.06
+      -25.06,
     );
-    // 1F south recessed double glass entrance alcove + left twin vertical window + ORIXレンタカー banner
-    this._box(4.20, 2.55, 0.14, matWinBacking, 22.10, ay + 1.28, -25.06);
-    this._box(4.20, 2.55, 0.06, this.matGlass, 22.10, ay + 1.28, -25.00);
-    this._box(2.15, 2.15, 0.08, matWinBacking, 18.20, ay + 1.72, -25.06);
+    this._box(7.24, 0.08, 0.12, matMullion, 20.6, ay + 6.06, -25.04, 0, 0, 0, true);
+    this._box(7.24, 0.1, 0.14, matMullion, 20.6, ay + 4.44, -25.03, 0, 0, 0, true);
+    // 1F south recessed double glass entrance alcove w/ crisp frame, transom, mullions & vertical door handles (t05505)
+    this._box(4.2, 2.55, 0.14, matWinBacking, 22.1, ay + 1.28, -25.06);
+    this._box(4.2, 2.55, 0.06, this.matGlass, 22.1, ay + 1.28, -25.0);
+    for (const dx of [-2.1, -1.05, 0.0, 1.05, 2.1]) {
+      this._box(0.08, 2.58, 0.12, matMullion, 22.1 + dx, ay + 1.29, -24.98, 0, 0, 0, true);
+    }
+    this._box(4.32, 0.09, 0.14, matMullion, 22.1, ay + 2.56, -24.98, 0, 0, 0, true);
+    this._box(4.28, 0.07, 0.12, matMullion, 22.1, ay + 1.98, -24.98, 0, 0, 0, true);
+    // Twin vertical brushed stainless door pull handles
+    for (const hx of [21.98, 22.22]) {
+      this._cyl(0.018, 0.018, 0.56, 6, matSilver, hx, ay + 1.12, -24.92, 0, 0, 0, true);
+    }
+    // Left twin vertical window w/ aluminum frame & central mullion + verified ORIXレンタカー banner (t05505)
+    this._box(2.15, 2.15, 0.08, matWinBacking, 18.2, ay + 1.72, -25.06);
+    this._box(2.26, 0.08, 0.12, matMullion, 18.2, ay + 2.81, -25.02, 0, 0, 0, true);
+    this._box(2.26, 0.09, 0.13, matMullion, 18.2, ay + 0.63, -25.02, 0, 0, 0, true);
+    for (const dx of [-1.09, 0.0, 1.09]) {
+      this._box(0.08, 2.22, 0.12, matMullion, 18.2 + dx, ay + 1.72, -25.02, 0, 0, 0, true);
+    }
     this._box(
       0.72,
       1.85,
@@ -2140,13 +2566,32 @@ export class SanoStationPlaza {
       this._signMat(makeOrixBannerCanvas(128, 320), '#f5f5f2'),
       16.95,
       ay + 1.75,
-      -24.94
+      -24.94,
     );
-    // East wall 2F windows + 1F glazed side entry overlooking taxi bay (t05507)
+    // East wall 2F framed windows w/ mullions & sills + 2 circular exhaust vents under eave + 1F framed side door (t05507)
     for (const wz of [-28.2, -31.8, -35.4]) {
       this._box(0.08, 1.35, 1.65, matWinBacking, 24.72, ay + 5.25, wz);
+      this._box(0.12, 1.44, 0.08, matMullion, 24.74, ay + 5.25, wz - 0.84, 0, 0, 0, true);
+      this._box(0.12, 1.44, 0.08, matMullion, 24.74, ay + 5.25, wz + 0.84, 0, 0, 0, true);
+      this._box(0.12, 1.38, 0.07, matMullion, 24.74, ay + 5.25, wz, 0, 0, 0, true);
+      this._box(0.14, 0.08, 1.76, matMullion, 24.75, ay + 5.95, wz, 0, 0, 0, true);
+      this._box(0.16, 0.09, 1.8, matMullion, 24.76, ay + 4.55, wz, 0, 0, 0, true);
     }
-    this._box(0.08, 2.40, 2.80, this.matGlass, 24.72, ay + 1.20, -28.0);
+    for (const vz of [-29.9, -33.7]) {
+      this._cyl(0.14, 0.14, 0.08, 12, matPipe, 24.74, ay + 6.42, vz, 0, 0, Math.PI / 2, true);
+    }
+    this._box(0.08, 2.4, 2.8, matWinBacking, 24.71, ay + 1.2, -28.0);
+    this._box(0.06, 2.36, 2.74, this.matGlass, 24.74, ay + 1.2, -28.0);
+    for (const dz of [-29.38, -28.0, -26.62]) {
+      this._box(0.12, 2.44, 0.09, matMullion, 24.75, ay + 1.22, dz, 0, 0, 0, true);
+    }
+    this._box(0.14, 0.09, 2.9, matMullion, 24.76, ay + 2.42, -28.0, 0, 0, 0, true);
+    // North rear wall framed windows & louver vent on Wing C
+    for (const wx of [18.5, 22.0]) {
+      this._box(1.75, 1.32, 0.08, matWinBacking, wx, ay + 5.25, -39.62, 0, 0, 0, true);
+      this._box(0.08, 1.38, 0.12, matMullion, wx, ay + 5.25, -39.64, 0, 0, 0, true);
+      this._box(1.88, 0.09, 0.13, matMullion, wx, ay + 4.56, -39.64, 0, 0, 0, true);
+    }
   }
 
   // =========================================================================
@@ -2164,27 +2609,39 @@ export class SanoStationPlaza {
     const matBottomTile = this._m('#232d30', 0.48, 0.08);
     const matBronze = this._m('#3e594f', 0.34, 0.66);
     const matBird = this._m('#4d6a5d', 0.32, 0.68);
-    const matBirdAccent = this._m('#5c7969', 0.30, 0.66);
-    const matGrate = this._m('#3f454a', 0.50, 0.38);
+    const matBirdAccent = this._m('#5c7969', 0.3, 0.66);
+    const matGrate = this._m('#3f454a', 0.5, 0.38);
 
     // Outer white-grey textured cylindrical base wall (Ø 10.0m, r=5.00m, h=0.52m, smooth 64 segs)
-    this._cyl(5.00, 5.04, 0.52, 64, matBaseStone, cx, fy + 0.26, cz);
+    this._cyl(5.0, 5.04, 0.52, 64, matBaseStone, cx, fy + 0.26, cz);
     // 6 subtle rectangular maintenance plaques evenly around stone wall (noShadowCast prevents speckles)
     for (let i = 0; i < 6; i++) {
       const a = (i / 6) * Math.PI * 2 + 0.35;
-      this._box(0.46, 0.22, 0.028, matPlaqueFace, cx + Math.sin(a) * 5.025, fy + 0.25, cz + Math.cos(a) * 5.025, 0, a, 0, true);
+      this._box(
+        0.46,
+        0.22,
+        0.028,
+        matPlaqueFace,
+        cx + Math.sin(a) * 5.025,
+        fy + 0.25,
+        cz + Math.cos(a) * 5.025,
+        0,
+        a,
+        0,
+        true,
+      );
     }
 
     // Overhanging flat-topped double-stepped black-granite coping ring (64 segs, noShadowCast eliminates wall speckles!)
     // Profile runs counter-clockwise (bottom -> outer top -> inner top -> inner base) so LatheGeometry normals face OUTWARD
     const copingProfile = [
       new THREE.Vector2(4.52, 0.12),
-      new THREE.Vector2(4.60, 0.12),
-      new THREE.Vector2(4.60, 0.44),
+      new THREE.Vector2(4.6, 0.12),
+      new THREE.Vector2(4.6, 0.44),
       new THREE.Vector2(4.96, 0.44),
-      new THREE.Vector2(4.96, 0.50),
-      new THREE.Vector2(5.20, 0.50),
-      new THREE.Vector2(5.20, 0.58),
+      new THREE.Vector2(4.96, 0.5),
+      new THREE.Vector2(5.2, 0.5),
+      new THREE.Vector2(5.2, 0.58),
       new THREE.Vector2(5.16, 0.62),
       new THREE.Vector2(4.82, 0.62),
       new THREE.Vector2(4.78, 0.66),
@@ -2200,14 +2657,14 @@ export class SanoStationPlaza {
 
     // East overflow spillway cutout + stepped black-granite weir + flush grated trough (t05501 far right)
     this._box(0.95, 0.56, 1.18, matBlackGranite, cx + 5.18, fy + 0.28, cz + 0.35, 0, 0, 0, true);
-    this._box(0.76, 0.08, 0.90, matGrate, cx + 5.42, fy + 0.03, cz + 0.35, 0, 0, 0, true);
+    this._box(0.76, 0.08, 0.9, matGrate, cx + 5.42, fy + 0.03, cz + 0.35, 0, 0, 0, true);
     const spillWater = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.48, 0.72), this.matSpray);
     spillWater.position.set(cx + 5.38, fy + 0.28, cz + 0.35);
     this.group.add(spillWater);
     this.sprayMeshes.push(spillWater);
 
     // Dark wet-granite basin floor (#232d30) + translucent deep aqua-teal ripple-normal water surface (#366d72)
-    this._cyl(4.58, 4.58, 0.10, 64, matBottomTile, cx, fy + 0.14, cz, 0, 0, 0, true);
+    this._cyl(4.58, 4.58, 0.1, 64, matBottomTile, cx, fy + 0.14, cz, 0, 0, 0, true);
     const poolMesh = new THREE.Mesh(new THREE.CylinderGeometry(4.57, 4.57, 0.04, 64), this.matWater);
     poolMesh.position.set(cx, fy + 0.48, cz);
     poolMesh.userData.noShadowCast = true;
@@ -2226,18 +2683,18 @@ export class SanoStationPlaza {
       cz + 1.56,
       -0.25,
       0,
-      0
+      0,
     );
 
     // Warm verdigris-bronze umbrella pedestal + 8 flared curved ribbed buttress struts (t05503)
-    this._cyl(0.80, 1.08, 1.25, 24, matBronze, cx, fy + 1.12, cz);
+    this._cyl(0.8, 1.08, 1.25, 24, matBronze, cx, fy + 1.12, cz);
     this._cyl(1.88, 0.92, 0.36, 28, matBronze, cx, fy + 1.82, cz);
     this._cyl(1.94, 1.88, 0.16, 28, matBirdAccent, cx, fy + 1.98, cz);
     for (let i = 0; i < 8; i++) {
       const a = (i / 8) * Math.PI * 2;
       const curve = new THREE.CatmullRomCurve3([
         new THREE.Vector3(cx + Math.cos(a) * 1.48, fy + 0.48, cz + Math.sin(a) * 1.48),
-        new THREE.Vector3(cx + Math.cos(a) * 1.10, fy + 1.16, cz + Math.sin(a) * 1.10),
+        new THREE.Vector3(cx + Math.cos(a) * 1.1, fy + 1.16, cz + Math.sin(a) * 1.1),
         new THREE.Vector3(cx + Math.cos(a) * 1.82, fy + 1.92, cz + Math.sin(a) * 1.82),
       ]);
       const rib = new THREE.Mesh(new THREE.TubeGeometry(curve, 12, 0.082, 8, false), matBronze);
@@ -2278,21 +2735,38 @@ export class SanoStationPlaza {
 
       // Graceful curved neck rising out of sculpted breast
       const neckCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, isMale ? 0.42 : 0.30, 0.36),
+        new THREE.Vector3(0, isMale ? 0.42 : 0.3, 0.36),
         new THREE.Vector3(0, isMale ? 0.66 : 0.52, 0.44),
         new THREE.Vector3(0, isMale ? 0.86 : 0.69, 0.38),
       ]);
       addPart(new THREE.TubeGeometry(neckCurve, 10, isMale ? 0.13 : 0.115, 10, false), matBird, 0, 0, 0);
 
       // Sculpted head + distinct swept-back mandarin crest plume
-      const headY = isMale ? 0.90 : 0.72;
+      const headY = isMale ? 0.9 : 0.72;
       const headZ = 0.39;
-      addPart(new THREE.SphereGeometry(isMale ? 0.16 : 0.14, 14, 12), matBirdAccent, 0, headY, headZ, 0, 0, 0, 0.86, 0.92, 1.18);
+      addPart(
+        new THREE.SphereGeometry(isMale ? 0.16 : 0.14, 14, 12),
+        matBirdAccent,
+        0,
+        headY,
+        headZ,
+        0,
+        0,
+        0,
+        0.86,
+        0.92,
+        1.18,
+      );
       // Swept crest plume (longer & prouder on male drake)
       const crestShape = new THREE.Shape();
       crestShape.moveTo(0, 0);
-      crestShape.quadraticCurveTo(isMale ? -0.22 : -0.12, isMale ? 0.12 : 0.06, isMale ? -0.36 : -0.20, isMale ? -0.02 : -0.04);
-      crestShape.quadraticCurveTo(isMale ? -0.18 : -0.10, -0.06, 0, -0.08);
+      crestShape.quadraticCurveTo(
+        isMale ? -0.22 : -0.12,
+        isMale ? 0.12 : 0.06,
+        isMale ? -0.36 : -0.2,
+        isMale ? -0.02 : -0.04,
+      );
+      crestShape.quadraticCurveTo(isMale ? -0.18 : -0.1, -0.06, 0, -0.08);
       crestShape.closePath();
       const crestGeom = new THREE.ExtrudeGeometry(crestShape, { depth: 0.07, bevelEnabled: false });
       crestGeom.translate(0, 0, -0.035);
@@ -2300,26 +2774,47 @@ export class SanoStationPlaza {
       addPart(crestGeom, matBirdAccent, 0, headY + 0.06, headZ - 0.06);
 
       // Crisp tapered bill
-      addPart(new THREE.ConeGeometry(0.055, 0.22, 8), matBirdAccent, 0, headY - 0.02, headZ + 0.22, Math.PI * 0.54, 0, 0, 0.88, 1.0, 0.65);
+      addPart(
+        new THREE.ConeGeometry(0.055, 0.22, 8),
+        matBirdAccent,
+        0,
+        headY - 0.02,
+        headZ + 0.22,
+        Math.PI * 0.54,
+        0,
+        0,
+        0.88,
+        1.0,
+        0.65,
+      );
 
       // Folded sculpted wing flanks & upturned iconic mandarin sail feathers (ichou wing-sails)
       for (const sgn of [-1, 1]) {
         const wingShape = new THREE.Shape();
-        wingShape.moveTo(0.20, 0.0);
-        wingShape.quadraticCurveTo(-0.08, -0.10, -0.44, 0.06);
+        wingShape.moveTo(0.2, 0.0);
+        wingShape.quadraticCurveTo(-0.08, -0.1, -0.44, 0.06);
         wingShape.lineTo(-0.34, 0.24);
-        wingShape.quadraticCurveTo(-0.02, 0.26, 0.20, 0.12);
+        wingShape.quadraticCurveTo(-0.02, 0.26, 0.2, 0.12);
         wingShape.closePath();
         const wingGeom = new THREE.ExtrudeGeometry(wingShape, { depth: 0.075, bevelEnabled: false });
         wingGeom.translate(0, 0, -0.0375);
         wingGeom.rotateY(Math.PI / 2);
-        addPart(wingGeom, matBirdAccent, sgn * 0.26, isMale ? 0.36 : 0.26, -0.02, 0.08, sgn * -0.16, sgn * 0.14);
+        addPart(
+          wingGeom,
+          matBirdAccent,
+          sgn * 0.26,
+          isMale ? 0.36 : 0.26,
+          -0.02,
+          0.08,
+          sgn * -0.16,
+          sgn * 0.14,
+        );
 
         if (isMale) {
           // Proud fan-shaped upturned mandarin wing-sail blade rising from back flanks
           const sailShape = new THREE.Shape();
           sailShape.moveTo(-0.06, 0.0);
-          sailShape.quadraticCurveTo(-0.18, 0.26, -0.32, 0.40);
+          sailShape.quadraticCurveTo(-0.18, 0.26, -0.32, 0.4);
           sailShape.quadraticCurveTo(-0.14, 0.34, 0.04, 0.14);
           sailShape.closePath();
           const sailGeom = new THREE.ExtrudeGeometry(sailShape, { depth: 0.045, bevelEnabled: false });
@@ -2330,14 +2825,14 @@ export class SanoStationPlaza {
       }
 
       // Upturned fanned tail wedge
-      addPart(new THREE.BoxGeometry(0.24, 0.055, 0.30), matBird, 0, isMale ? 0.48 : 0.36, -0.50, -0.62, 0, 0);
+      addPart(new THREE.BoxGeometry(0.24, 0.055, 0.3), matBird, 0, isMale ? 0.48 : 0.36, -0.5, -0.62, 0, 0);
       // Legs/feet anchored firmly onto bronze pedestal deck
       if (isMale) {
         addPart(new THREE.CylinderGeometry(0.032, 0.045, 0.24, 8), matBronze, -0.11, 0.12, 0.02);
         addPart(new THREE.CylinderGeometry(0.032, 0.045, 0.24, 8), matBronze, 0.11, 0.12, -0.06);
       }
     };
-    addMandarinDuck(cx - 0.50, cz + 0.10, 1.38, 1.06, true);
+    addMandarinDuck(cx - 0.5, cz + 0.1, 1.38, 1.06, true);
     addMandarinDuck(cx + 0.52, cz - 0.08, -1.85, 0.94, false);
 
     // 360° lacy curtain of fine glistening parabolic water jets + subtle mist arcs (t05501, t05503)
@@ -2347,7 +2842,11 @@ export class SanoStationPlaza {
       const reach = 3.28 + (i % 3) * 0.14;
       const curve = new THREE.CatmullRomCurve3([
         new THREE.Vector3(cx + Math.cos(a) * 1.88, fy + 1.94, cz + Math.sin(a) * 1.88),
-        new THREE.Vector3(cx + Math.cos(a) * (2.48 + (i % 2) * 0.10), fy + 1.62, cz + Math.sin(a) * (2.48 + (i % 2) * 0.10)),
+        new THREE.Vector3(
+          cx + Math.cos(a) * (2.48 + (i % 2) * 0.1),
+          fy + 1.62,
+          cz + Math.sin(a) * (2.48 + (i % 2) * 0.1),
+        ),
         new THREE.Vector3(cx + Math.cos(a) * (reach - 0.32), fy + 1.04, cz + Math.sin(a) * (reach - 0.32)),
         new THREE.Vector3(cx + Math.cos(a) * reach, fy + 0.46, cz + Math.sin(a) * reach),
       ]);
@@ -2358,9 +2857,13 @@ export class SanoStationPlaza {
       const a2 = a + Math.PI / 16;
       const reach2 = 3.05 + (i % 2) * 0.22;
       const curve2 = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(cx + Math.cos(a2) * 1.90, fy + 1.92, cz + Math.sin(a2) * 1.90),
-        new THREE.Vector3(cx + Math.cos(a2) * 2.40, fy + 1.50, cz + Math.sin(a2) * 2.40),
-        new THREE.Vector3(cx + Math.cos(a2) * (reach2 - 0.25), fy + 0.96, cz + Math.sin(a2) * (reach2 - 0.25)),
+        new THREE.Vector3(cx + Math.cos(a2) * 1.9, fy + 1.92, cz + Math.sin(a2) * 1.9),
+        new THREE.Vector3(cx + Math.cos(a2) * 2.4, fy + 1.5, cz + Math.sin(a2) * 2.4),
+        new THREE.Vector3(
+          cx + Math.cos(a2) * (reach2 - 0.25),
+          fy + 0.96,
+          cz + Math.sin(a2) * (reach2 - 0.25),
+        ),
         new THREE.Vector3(cx + Math.cos(a2) * reach2, fy + 0.47, cz + Math.sin(a2) * reach2),
       ]);
       const tg2 = new THREE.TubeGeometry(curve2, 10, 0.011, 4, false);
@@ -2387,31 +2890,31 @@ export class SanoStationPlaza {
   // =========================================================================
 
   _buildKatakuriClockTower() {
-    const cx = 0.80;
-    const cz = -1.80;
+    const cx = 0.8;
+    const cz = -1.8;
     const gy = this.fountPlazaY;
     const matSteel = this._m('#ced5dc', 0.28, 0.38);
     const matHousing = this._m('#b4bcc4', 0.32, 0.36);
-    const matVine = this._m('#456157', 0.50, 0.32);
+    const matVine = this._m('#456157', 0.5, 0.32);
     const matKatakuri = this._m('#d47fa0', 0.54, 0.06);
     const matSolar = this._m('#1b222c', 0.22, 0.44);
 
     // Concrete mounting pad
-    this._box(1.50, 0.22, 0.72, this._m('#999d9f', 0.82, 0.04), cx, gy + 0.11, cz);
+    this._box(1.5, 0.22, 0.72, this._m('#999d9f', 0.82, 0.04), cx, gy + 0.11, cz);
 
     // Twin cylindrical stainless columns (spacing 0.96m, height 6.65m -> clock center y=5.85m)
-    this._cyl(0.11, 0.11, 6.20, 14, matSteel, cx - 0.48, gy + 3.20, cz);
-    this._cyl(0.11, 0.11, 6.20, 14, matSteel, cx + 0.48, gy + 3.20, cz);
+    this._cyl(0.11, 0.11, 6.2, 14, matSteel, cx - 0.48, gy + 3.2, cz);
+    this._cyl(0.11, 0.11, 6.2, 14, matSteel, cx + 0.48, gy + 3.2, cz);
     // Horizontal cross-bars framing floral panel & top cap
     this._box(1.06, 0.12, 0.14, matSteel, cx, gy + 2.75, cz);
-    this._box(1.06, 0.12, 0.14, matSteel, cx, gy + 5.10, cz);
+    this._box(1.06, 0.12, 0.14, matSteel, cx, gy + 5.1, cz);
 
     // Openwork patina-green vine/stem lattice spanning y=2.75..5.10 (t05503, t05504)
-    this._box(0.84, 2.30, 0.04, this._m('#374b44', 0.56, 0.30), cx, gy + 3.92, cz);
+    this._box(0.84, 2.3, 0.04, this._m('#374b44', 0.56, 0.3), cx, gy + 3.92, cz);
     for (const [dx, rot] of [
       [-0.22, 0.18],
       [0.0, -0.05],
-      [0.22, -0.20],
+      [0.22, -0.2],
     ]) {
       this._cyl(0.025, 0.03, 2.18, 6, matVine, cx + dx, gy + 3.92, cz + 0.04, 0, 0, rot);
       this._cyl(0.025, 0.03, 2.18, 6, matVine, cx + dx, gy + 3.92, cz - 0.04, 0, 0, rot);
@@ -2428,7 +2931,7 @@ export class SanoStationPlaza {
           this.group.add(petal);
         }
         // Green sepal cap
-        this._cyl(0.04, 0.10, 0.09, 6, matVine, cx, gy + fyOff + 0.16, cz + zOff);
+        this._cyl(0.04, 0.1, 0.09, 6, matVine, cx, gy + fyOff + 0.16, cz + zOff);
       }
     }
 
@@ -2477,7 +2980,7 @@ export class SanoStationPlaza {
 
     const minPivot = new THREE.Group();
     minPivot.userData.dynamic = true;
-    const minMesh = new THREE.Mesh(new THREE.BoxGeometry(0.032, radius * 0.80, 0.02), handMat);
+    const minMesh = new THREE.Mesh(new THREE.BoxGeometry(0.032, radius * 0.8, 0.02), handMat);
     minMesh.position.y = radius * 0.35;
     minPivot.add(minMesh);
     g.add(minPivot);
@@ -2490,18 +2993,18 @@ export class SanoStationPlaza {
   // =========================================================================
 
   _buildDoubleRingMonument() {
-    const cx = -8.40;
-    const cz = 19.80;
+    const cx = -8.4;
+    const cz = 19.8;
     const fy = this.fountPlazaY;
     const matPlinth = this._m('#1e242a', 0.14, 0.28);
     const matSteel = this._m('#d4dce4', 0.24, 0.72);
-    const matCheek = this._m('#9a9e9f', 0.80, 0.04);
+    const matCheek = this._m('#9a9e9f', 0.8, 0.04);
 
     // Low 0.36m polished black-granite plinth framing 駅前通り straight south (t05701)
-    this._box(5.60, 0.36, 0.86, matPlinth, cx, fy + 0.18, cz);
+    this._box(5.6, 0.36, 0.86, matPlinth, cx, fy + 0.18, cz);
     // Low chamfered grey stone cheek piers flanking far left & right ends
-    this._box(0.64, 0.96, 1.06, matCheek, cx - 3.10, fy + 0.48, cz);
-    this._box(0.64, 0.96, 1.06, matCheek, cx + 3.10, fy + 0.48, cz);
+    this._box(0.64, 0.96, 1.06, matCheek, cx - 3.1, fy + 0.48, cz);
+    this._box(0.64, 0.96, 1.06, matCheek, cx + 3.1, fy + 0.48, cz);
 
     // Double concentric brushed stainless rings (Ø 4.70m outer, Ø 4.34m inner, center y=fy+2.26m)
     const ringCenterY = fy + 2.26;
@@ -2519,7 +3022,7 @@ export class SanoStationPlaza {
       this._cyl(
         0.022,
         0.022,
-        0.20,
+        0.2,
         6,
         matSteel,
         cx + Math.cos(a) * 2.26,
@@ -2527,7 +3030,7 @@ export class SanoStationPlaza {
         cz,
         0,
         0,
-        a + Math.PI / 2
+        a + Math.PI / 2,
       );
     }
   }
@@ -2538,11 +3041,11 @@ export class SanoStationPlaza {
 
   _buildEastScreenWallsAndSeseragi() {
     const fy = this.fountPlazaY;
-    const matConc = this._m('#c4c6c2', 0.80, 0.03);
+    const matConc = this._m('#c4c6c2', 0.8, 0.03);
     const matConcReveal = this._m('#9ea29e', 0.84, 0.03);
     const matConcDk = this._m('#555a5e', 0.82, 0.04);
     const matSteel = this._m('#cfd6dc', 0.24, 0.72);
-    const matRock = this._m('#636058', 0.90, 0.03);
+    const matRock = this._m('#636058', 0.9, 0.03);
     const matPinkSphere = this._m('#c48a7f', 0.22, 0.16);
     const matLampWarm = this._mEmissive('#f8f2df', '#ffdd99', 0.25, 1.15, 0.35, 0.0);
     const matBark = this._m('#565048', 0.92, 0.01);
@@ -2550,7 +3053,7 @@ export class SanoStationPlaza {
     // East 3-slit architectural concrete monument + sweeping stainless arc (visible right foreground of Shot 1, t05501!)
     // Built from 4 vertical light-grey pillars + top lintel + bottom base forming 3 GENUINE OPEN SEE-THROUGH SLOTS
     const monGroup = new THREE.Group();
-    monGroup.position.set(4.20, fy, 4.60);
+    monGroup.position.set(4.2, fy, 4.6);
     monGroup.rotation.y = -0.32;
     this.group.add(monGroup);
 
@@ -2565,8 +3068,8 @@ export class SanoStationPlaza {
     // 4 vertical light-grey pillars (gaps create 3 wide see-through slots: x = -0.82, 0.0, +0.82)
     for (const [px, pw] of [
       [-1.24, 0.44],
-      [-0.41, 0.30],
-      [0.41, 0.30],
+      [-0.41, 0.3],
+      [0.41, 0.3],
       [1.24, 0.44],
     ]) {
       addMonMesh(new THREE.BoxGeometry(pw, 1.32, 0.26), matConc, px, 0.84, 0);
@@ -2575,15 +3078,33 @@ export class SanoStationPlaza {
       addMonMesh(new THREE.BoxGeometry(pw + 0.02, 0.025, 0.28), matConcReveal, px, 1.12, 0);
     }
     // Top lintel & base beam (total monument height ≈ 1.65m)
-    addMonMesh(new THREE.BoxGeometry(2.92, 0.16, 0.30), matConc, 0, 1.57, 0);
-    addMonMesh(new THREE.BoxGeometry(2.92, 0.18, 0.30), matConc, 0, 0.09, 0);
+    addMonMesh(new THREE.BoxGeometry(2.92, 0.16, 0.3), matConc, 0, 1.57, 0);
+    addMonMesh(new THREE.BoxGeometry(2.92, 0.18, 0.3), matConc, 0, 0.09, 0);
     // Slender curved brushed stainless-steel quarter-circle arc flanking the right end (t05501)
-    addMonMesh(new THREE.TorusGeometry(1.52, 0.055, 10, 32, Math.PI * 0.56), matSteel, 1.46, 0.04, 0, 0, 0, -0.14);
-    addMonMesh(new THREE.TorusGeometry(1.36, 0.032, 8, 28, Math.PI * 0.52), matSteel, 1.46, 0.04, 0, 0, 0, -0.14);
+    addMonMesh(
+      new THREE.TorusGeometry(1.52, 0.055, 10, 32, Math.PI * 0.56),
+      matSteel,
+      1.46,
+      0.04,
+      0,
+      0,
+      0,
+      -0.14,
+    );
+    addMonMesh(
+      new THREE.TorusGeometry(1.36, 0.032, 8, 28, Math.PI * 0.52),
+      matSteel,
+      1.46,
+      0.04,
+      0,
+      0,
+      0,
+      -0.14,
+    );
 
     // Secondary SE low scored concrete retaining wall & stainless pipe rail (t05502 right edge)
-    this._box(4.20, 1.10, 0.36, matConc, 6.2, fy + 0.55, 14.5);
-    this._cyl(0.03, 0.03, 3.80, 8, matSteel, 6.2, fy + 0.82, 13.8, 0, 0, Math.PI / 2);
+    this._box(4.2, 1.1, 0.36, matConc, 6.2, fy + 0.55, 14.5);
+    this._cyl(0.03, 0.03, 3.8, 8, matSteel, 6.2, fy + 0.82, 13.8, 0, 0, Math.PI / 2);
 
     // 駅前広場 せせらぎ・小さな池 (t05511) centered around (8.5, 8.0)
     const streamPool = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.04, 10.4), this.matWater);
@@ -2597,26 +3118,26 @@ export class SanoStationPlaza {
     const pyrZ = 6.2;
     for (let tier = 0; tier < 4; tier++) {
       const sz = 1.65 - tier * 0.32;
-      this._box(sz, 0.34, sz, this._m('#9d9f9c', 0.80, 0.03), pyrX, fy + 0.17 + tier * 0.34, pyrZ);
+      this._box(sz, 0.34, sz, this._m('#9d9f9c', 0.8, 0.03), pyrX, fy + 0.17 + tier * 0.34, pyrZ);
     }
 
     // Half-submerged polished pink-granite sphere (Ø 0.65m) in dark collar ring
-    this._cyl(0.38, 0.40, 0.16, 16, matConcDk, 8.6, fy + 0.08, 11.4);
+    this._cyl(0.38, 0.4, 0.16, 16, matConcDk, 8.6, fy + 0.08, 11.4);
     const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.33, 18, 14), matPinkSphere);
     sphere.position.set(8.6, fy + 0.24, 11.4);
     this.group.add(sphere);
 
     // Low unobtrusive stone sconce pier on far east bank of seseragi (does NOT block Shot 1 right vista!)
-    this._box(0.46, 1.05, 1.80, matConcDk, 10.7, fy + 0.525, 7.2);
-    this._cyl(0.14, 0.14, 0.10, 10, matLampWarm, 10.44, fy + 0.78, 6.75, 0, 0, Math.PI / 2);
-    this._cyl(0.14, 0.14, 0.10, 10, matLampWarm, 10.44, fy + 0.78, 7.65, 0, 0, Math.PI / 2);
+    this._box(0.46, 1.05, 1.8, matConcDk, 10.7, fy + 0.525, 7.2);
+    this._cyl(0.14, 0.14, 0.1, 10, matLampWarm, 10.44, fy + 0.78, 6.75, 0, 0, Math.PI / 2);
+    this._cyl(0.14, 0.14, 0.1, 10, matLampWarm, 10.44, fy + 0.78, 7.65, 0, 0, Math.PI / 2);
 
     // Naturalistic mossy boulders lining brook edge
     const boulders = [
       [6.2, 4.2, 0.55],
       [6.5, 6.6, 0.44],
       [6.4, 9.8, 0.52],
-      [10.2, 4.8, 0.60],
+      [10.2, 4.8, 0.6],
       [10.4, 8.4, 0.48],
       [10.0, 10.8, 0.56],
       [7.4, 3.2, 0.46],
@@ -2652,7 +3173,7 @@ export class SanoStationPlaza {
           const sLen = bLen * 0.62;
           this._cyl(
             0.013,
-            0.030,
+            0.03,
             sLen,
             5,
             matBark,
@@ -2661,7 +3182,7 @@ export class SanoStationPlaza {
             tipZ + Math.sin(sa) * Math.sin(st) * sLen * 0.46,
             Math.sin(sa) * st,
             0,
-            -Math.cos(sa) * st
+            -Math.cos(sa) * st,
           );
         }
       }
@@ -2681,7 +3202,7 @@ export class SanoStationPlaza {
 
     const addScoredPlanter = (x, z, w, d, h) => {
       this._box(w, h, d, matPlanter, x, fy + h * 0.5, z);
-      this._box(w - 0.36, 0.10, d - 0.36, matSoil, x, fy + h - 0.02, z);
+      this._box(w - 0.36, 0.1, d - 0.36, matSoil, x, fy + h - 0.02, z);
       for (let ry = 0.22; ry < h - 0.08; ry += 0.22) {
         this._box(w + 0.04, 0.032, d + 0.04, matRib, x, fy + ry, z);
       }
@@ -2699,9 +3220,20 @@ export class SanoStationPlaza {
           const jz = Math.cos(sd * 2.3) * 0.14;
           const rx = 0.52 + 0.14 * Math.abs(Math.sin(sd));
           const ry = 0.28 + 0.08 * Math.abs(Math.cos(sd * 1.3));
-          const rz = 0.50 + 0.12 * Math.abs(Math.sin(sd * 0.7));
+          const rz = 0.5 + 0.12 * Math.abs(Math.sin(sd * 0.7));
           const col = cols[(ix + iz * 2) % cols.length];
-          this._foliageBlob(rx, ry, rz, col, x + u * (lenX - 0.7) + jx, baseY + ry * 0.62, z + v * (lenZ - 0.7) + jz, 1, sd, true);
+          this._foliageBlob(
+            rx,
+            ry,
+            rz,
+            col,
+            x + u * (lenX - 0.7) + jx,
+            baseY + ry * 0.62,
+            z + v * (lenZ - 0.7) + jz,
+            1,
+            sd,
+            true,
+          );
         }
       }
     };
@@ -2709,10 +3241,10 @@ export class SanoStationPlaza {
     // NW stepped ribbed grey-stone planter framing South Exit stairs (t05501, t05503)
     // NO tall orange-brown rectangular block behind the hedge — only low clipped azalea shrub beds!
     addScoredPlanter(-17.4, 1.4, 7.6, 5.2, 0.86);
-    addScoredPlanter(-15.6, 5.8, 4.4, 4.4, 0.60);
+    addScoredPlanter(-15.6, 5.8, 4.4, 4.4, 0.6);
     // Low textured multi-mound clipped azalea & boxwood shrub beds
     addShrubMoundRow(-17.0, 2.7, fy + 0.86, 5.4, 1.9, ['#3d5832', '#4c693d', '#344d2b', '#694e31'], 1.0);
-    addShrubMoundRow(-15.4, 5.8, fy + 0.60, 3.3, 2.4, ['#35522d', '#446336', '#2c4625'], 12.0);
+    addShrubMoundRow(-15.4, 5.8, fy + 0.6, 3.3, 2.4, ['#35522d', '#446336', '#2c4625'], 12.0);
 
     // Sculpted cloud-pruned Japanese black pine (仕立松) at (-16.8, 0.2) (t05501, t05503)
     const px = -16.8;
@@ -2720,18 +3252,18 @@ export class SanoStationPlaza {
     const py = fy + 0.86;
     const trunkCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(px, py - 0.05, pz),
-      new THREE.Vector3(px - 0.42, py + 0.88, pz + 0.20),
-      new THREE.Vector3(px + 0.20, py + 1.85, pz - 0.14),
+      new THREE.Vector3(px - 0.42, py + 0.88, pz + 0.2),
+      new THREE.Vector3(px + 0.2, py + 1.85, pz - 0.14),
       new THREE.Vector3(px - 0.06, py + 2.78, pz),
     ]);
     this.group.add(new THREE.Mesh(new THREE.TubeGeometry(trunkCurve, 16, 0.16, 8, false), matBark));
     // Cloud-pruned irregular multi-sub-cluster conifer needle pads + gnarled curved branches
     const pinePads = [
       [0.0, 2.95, 0.0, 1.15, 0.34, 0.0],
-      [-1.18, 2.28, 0.36, 0.98, 0.30, 2.1],
+      [-1.18, 2.28, 0.36, 0.98, 0.3, 2.1],
       [1.12, 2.12, -0.24, 1.05, 0.31, 4.3],
       [-0.82, 1.48, -0.52, 0.88, 0.28, 6.5],
-      [0.88, 1.40, 0.62, 0.94, 0.29, 8.7],
+      [0.88, 1.4, 0.62, 0.94, 0.29, 8.7],
       [-1.38, 1.18, 0.24, 0.76, 0.25, 10.9],
       [0.42, 2.55, 0.48, 0.78, 0.26, 13.1],
     ];
@@ -2740,16 +3272,17 @@ export class SanoStationPlaza {
       const [ox, oy, oz, rad, hh, sd] = pinePads[i];
       // Gnarled curved dark pine branch connecting trunk to pad
       const startY = py + Math.max(0.55, oy - 0.46);
+      const bLat = Math.hypot(ox, oz) < 0.2 ? 0.025 : i % 2 === 0 ? 0.12 : -0.12;
       const bCurve = new THREE.CatmullRomCurve3([
         new THREE.Vector3(px + ox * 0.06, startY, pz + oz * 0.06),
-        new THREE.Vector3(px + ox * 0.48, startY + (oy - (startY - py)) * 0.55, pz + oz * 0.48 + (i % 2 === 0 ? 0.12 : -0.12)),
+        new THREE.Vector3(px + ox * 0.48, startY + (oy - (startY - py)) * 0.55, pz + oz * 0.48 + bLat),
         new THREE.Vector3(px + ox * 0.92, py + oy - 0.12, pz + oz * 0.92),
       ]);
       this.group.add(new THREE.Mesh(new THREE.TubeGeometry(bCurve, 10, 0.065, 6, false), matBark));
       // Cluster of 6 overlapping jittered irregular conifer needle tufts per cloud pad
       for (let k = 0; k < 6; k++) {
         const ka = (k / 6) * Math.PI * 2 + sd * 0.4;
-        const kr = k === 0 ? 0.0 : rad * (0.40 + 0.18 * Math.sin(sd + k * 2.1));
+        const kr = k === 0 ? 0.0 : rad * (0.4 + 0.18 * Math.sin(sd + k * 2.1));
         const subRx = rad * (k === 0 ? 0.56 : 0.42 + 0.08 * Math.cos(k * 1.7));
         const subRy = hh * (k === 0 ? 0.92 : 0.68 + 0.16 * Math.sin(sd + k * 1.3));
         const subRz = subRx * (0.86 + 0.18 * Math.sin(k * 2.3 + sd));
@@ -2763,23 +3296,23 @@ export class SanoStationPlaza {
           pz + oz + Math.sin(ka) * kr * 0.88,
           1,
           sd + k * 1.7,
-          true
+          true,
         );
       }
     }
 
     // NE stepped planter bordering Katakuri clock tower (t05501, t05504)
-    addScoredPlanter(0.95, 1.20, 4.9, 5.2, 0.60);
-    addShrubMoundRow(1.15, 1.35, fy + 0.60, 3.8, 3.6, ['#465f34', '#39522d', '#6e4e2f', '#526b39'], 22.0);
-    addShrubMoundRow(0.20, 3.00, fy + 0.60, 2.2, 1.4, ['#3a5730', '#486839'], 33.0);
+    addScoredPlanter(0.95, 1.2, 4.9, 5.2, 0.6);
+    addShrubMoundRow(1.15, 1.35, fy + 0.6, 3.8, 3.6, ['#465f34', '#39522d', '#6e4e2f', '#526b39'], 22.0);
+    addShrubMoundRow(0.2, 3.0, fy + 0.6, 2.2, 1.4, ['#3a5730', '#486839'], 33.0);
 
     // 司馬遼太郎『この国のかたち』文学碑 at (-19.50, 12.80) (t05512)
-    const sx = -19.50;
-    const sz = 12.80;
+    const sx = -19.5;
+    const sz = 12.8;
     this._box(2.15, 0.58, 1.35, this._m('#1f2326', 0.18, 0.22), sx, fy + 0.29, sz, 0, -0.45, 0);
     this._box(1.38, 0.94, 0.24, this._m('#7f4f45', 0.24, 0.18), sx, fy + 1.02, sz, 0, -0.45, 0);
     this._box(
-      1.30,
+      1.3,
       0.86,
       0.04,
       this._signMat(makeShibaSteleCanvas(384, 256), '#7f4f45'),
@@ -2788,11 +3321,72 @@ export class SanoStationPlaza {
       sz + Math.cos(-0.45) * 0.13,
       0,
       -0.45,
-      0
+      0,
     );
     // Textured Nandina / azalea shrub mounds framing stele (t05512)
     addShrubMoundRow(sx - 1.45, sz + 0.4, fy, 1.6, 1.4, ['#6a4a2c', '#455c32'], 44.0);
     addShrubMoundRow(sx + 1.45, sz - 0.3, fy, 1.6, 1.4, ['#3b5630', '#4c6839'], 55.0);
+
+    // Yellow '駐車時間30分以内' drop-off sign at (-21.0, 10.5) (t05512.jpg, loc_fix_01_station.json)
+    const matPost = this._m('#5d6369', 0.4, 0.56);
+    const pSignX = -21.0;
+    const pSignZ = 10.5;
+    this._cyl(0.032, 0.036, 1.62, 8, matPost, pSignX, fy + 0.81, pSignZ - 0.42);
+    this._cyl(0.032, 0.036, 1.62, 8, matPost, pSignX, fy + 0.81, pSignZ + 0.42);
+    this._box(0.08, 0.36, 1.24, this._m('#3a3e42', 0.58, 0.28), pSignX, fy + 1.38, pSignZ);
+    const pSignMat = this._signMat(makeParking30MinSignCanvas(384, 96), '#e6c634');
+    const pFaceE = this._box(
+      1.18,
+      0.3,
+      0.03,
+      pSignMat,
+      pSignX + 0.05,
+      fy + 1.38,
+      pSignZ,
+      0,
+      Math.PI / 2,
+      0,
+      true,
+    );
+    const pFaceW = this._box(
+      1.18,
+      0.3,
+      0.03,
+      pSignMat,
+      pSignX - 0.05,
+      fy + 1.38,
+      pSignZ,
+      0,
+      -Math.PI / 2,
+      0,
+      true,
+    );
+    pFaceE.userData.noShadowCast = true;
+    pFaceW.userData.noShadowCast = true;
+
+    // Pair of red/white & blue/white drink vending machines along west island edge facing drop-off bay (t05512.jpg)
+    const vendSpecs = [
+      { z: 6.8, bodyHex: '#c83432', accent: '#c83432' },
+      { z: 5.75, bodyHex: '#2c68a4', accent: '#2c68a4' },
+    ];
+    for (const vs of vendSpecs) {
+      this._box(0.74, 1.82, 0.96, this._m(vs.bodyHex, 0.42, 0.22), -20.55, fy + 0.91, vs.z);
+      this._box(0.78, 0.06, 1.0, this._m('#3d4248', 0.55, 0.28), -20.55, fy + 1.84, vs.z, 0, 0, 0, true);
+      const vf = this._box(
+        0.88,
+        1.7,
+        0.04,
+        this._signMat(makeVendingFrontCanvas(vs.accent, 128, 256), '#eceee9'),
+        -20.93,
+        fy + 0.9,
+        vs.z,
+        0,
+        -Math.PI / 2,
+        0,
+        true,
+      );
+      vf.userData.noShadowCast = true;
+    }
   }
 
   // =========================================================================
@@ -2804,17 +3398,17 @@ export class SanoStationPlaza {
     const fy = this.fountPlazaY;
     const matBronze = this._m('#3d342c', 0.44, 0.56);
     const matStone = this._m('#8c9094', 0.78, 0.04);
-    const matStoneDk = this._m('#5a5e62', 0.72, 0.10);
-    const matPole = this._m('#5d6369', 0.40, 0.62);
-    const matPot = this._m('#c46d45', 0.80, 0.02);
+    const matStoneDk = this._m('#5a5e62', 0.72, 0.1);
+    const matPole = this._m('#5d6369', 0.4, 0.62);
+    const matPot = this._m('#c46d45', 0.8, 0.02);
     const matSteel = this._m('#b8c0c6', 0.32, 0.76);
     const matLampGlow = this._mEmissive('#eef2f4', '#ffe9b8', 0.25, 1.45, 0.28, 0.0);
-    const matSlotGlow = this._mEmissive('#dce2e6', '#ffe49e', 0.18, 1.25, 0.30, 0.0);
+    const matSlotGlow = this._mEmissive('#dce2e6', '#ffe49e', 0.18, 1.25, 0.3, 0.0);
     const matPhoneSign = this._signMat(makePhoneStripCanvas(256, 64), '#1c7c54');
 
     // 3 dark-bronze twin-arch public phone booths (公衆電話) at (7.50, -14.20) (t05504)
-    for (const bx of [6.35, 7.50, 8.65]) {
-      this._box(0.92, 0.08, 0.92, matBronze, bx, ay + 0.04, -14.20);
+    for (const bx of [6.35, 7.5, 8.65]) {
+      this._box(0.92, 0.08, 0.92, matBronze, bx, ay + 0.04, -14.2);
       // 4 corner posts
       for (const [ox, oz] of [
         [-0.42, -0.42],
@@ -2822,14 +3416,14 @@ export class SanoStationPlaza {
         [-0.42, 0.42],
         [0.42, 0.42],
       ]) {
-        this._box(0.08, 2.02, 0.08, matBronze, bx + ox, ay + 1.05, -14.20 + oz);
+        this._box(0.08, 2.02, 0.08, matBronze, bx + ox, ay + 1.05, -14.2 + oz);
       }
       // Glass sides
       this._box(0.82, 1.72, 0.04, this.matGlass, bx, ay + 1.08, -14.62);
-      this._box(0.04, 1.72, 0.82, this.matGlass, bx - 0.42, ay + 1.08, -14.20);
-      this._box(0.04, 1.72, 0.82, this.matGlass, bx + 0.42, ay + 1.08, -14.20);
+      this._box(0.04, 1.72, 0.82, this.matGlass, bx - 0.42, ay + 1.08, -14.2);
+      this._box(0.04, 1.72, 0.82, this.matGlass, bx + 0.42, ay + 1.08, -14.2);
       // Twin curved barrel-arch roof + green 公衆電話 header strip
-      this._barrelVaultZ(bx - 0.50, bx + 0.50, -14.70, -13.70, ay + 2.02, ay + 2.34, 0.08, matBronze, 10);
+      this._barrelVaultZ(bx - 0.5, bx + 0.5, -14.7, -13.7, ay + 2.02, ay + 2.34, 0.08, matBronze, 10);
       this._box(0.76, 0.16, 0.04, matPhoneSign, bx, ay + 1.98, -13.74);
       // Interior phone unit
       this._box(0.28, 0.56, 0.18, this._m('#2f9e66', 0.45, 0.2), bx, ay + 1.24, -14.48);
@@ -2839,35 +3433,50 @@ export class SanoStationPlaza {
     const lecternMap = this._signMat(makeLecternMapCanvas(256, 160), '#263138');
     const addLectern = (x, z) => {
       this._box(0.92, 0.88, 0.54, matStoneDk, x, ay + 0.44, z);
-      this._box(0.98, 0.08, 0.68, matStone, x, ay + 0.90, z, 0.45, 0, 0);
+      this._box(0.98, 0.08, 0.68, matStone, x, ay + 0.9, z, 0.45, 0, 0);
       this._box(0.88, 0.03, 0.58, lecternMap, x, ay + 0.95, z + 0.02, 0.45, 0, 0);
-      this._box(0.68, 0.22, 0.30, matPot, x, ay + 0.11, z + 0.32);
+      this._box(0.68, 0.22, 0.3, matPot, x, ay + 0.11, z + 0.32);
     };
-    for (const lx of [3.05, 4.20, 5.35]) addLectern(lx, -14.20);
-    for (const lx of [-17.0, -15.6]) addLectern(lx, -14.80);
+    for (const lx of [3.05, 4.2, 5.35]) addLectern(lx, -14.2);
+    for (const lx of [-17.0, -15.6]) addLectern(lx, -14.8);
 
     // SANO PREMIUM OUTLETS bus sign (-13.60, -14.50) (t05508)
-    this._box(0.46, 1.32, 0.10, matStoneDk, -13.60, ay + 0.66, -14.50);
+    this._box(0.46, 1.32, 0.1, matStoneDk, -13.6, ay + 0.66, -14.5);
     this._box(
       0.42,
       1.18,
       0.03,
       this._signMat(makeOutletBusSignCanvas(128, 256), '#f2f3f0'),
-      -13.60,
+      -13.6,
       ay + 0.72,
-      -14.43
+      -14.43,
     );
 
     // Large freestanding 佐野市観光案内 area map board at (27.50, -24.50) (t05506, t05507)
-    const mbX = 27.50;
-    const mbZ = -24.50;
+    const mbX = 27.5;
+    const mbZ = -24.5;
     this._cyl(0.08, 0.08, 2.95, 10, matPole, mbX - 1.72, ay + 1.475, mbZ);
     this._cyl(0.08, 0.08, 2.95, 10, matPole, mbX + 1.72, ay + 1.475, mbZ);
     this._box(3.92, 2.24, 0.18, matStoneDk, mbX, ay + 1.85, mbZ);
     const mapMat = this._signMat(makeAreaMapBoardCanvas(768, 432), '#f0f2f0');
-    this._box(3.80, 2.12, 0.04, mapMat, mbX, ay + 1.85, mbZ + 0.10);
-    const mapBack = this._box(3.80, 2.12, 0.04, mapMat, mbX, ay + 1.85, mbZ - 0.10);
+    this._box(3.8, 2.12, 0.04, mapMat, mbX, ay + 1.85, mbZ + 0.1);
+    const mapBack = this._box(3.8, 2.12, 0.04, mapMat, mbX, ay + 1.85, mbZ - 0.1);
     mapBack.rotation.y = Math.PI;
+
+    // Compact grey electrical utility cubicle (キュービクル) east of Palport Wing C (t05507.jpg)
+    const cabX = 25.85;
+    const cabZ = -21.95;
+    const matCab = this._m('#adb2ad', 0.54, 0.34);
+    const matCabDk = this._m('#62686c', 0.52, 0.4);
+    this._box(1.58, 0.16, 1.02, matStoneDk, cabX, ay + 0.08, cabZ, 0, 0, 0, true);
+    this._box(1.44, 1.38, 0.88, matCab, cabX, ay + 0.85, cabZ);
+    this._box(1.54, 0.08, 0.98, matCabDk, cabX, ay + 1.56, cabZ, 0, 0, 0, true);
+    // Double service doors, center seam, handles & lower louver vents
+    this._box(0.03, 1.24, 0.04, matCabDk, cabX, ay + 0.85, cabZ + 0.45, 0, 0, 0, true);
+    for (const dx of [-0.34, 0.34]) {
+      this._box(0.56, 0.24, 0.04, matCabDk, cabX + dx, ay + 0.46, cabZ + 0.45, 0, 0, 0, true);
+      this._box(0.04, 0.16, 0.05, matSteel, cabX + dx * 0.22, ay + 0.92, cabZ + 0.46, 0, 0, 0, true);
+    }
 
     // Inverted-cone black lattice streetlamps (t05504, t05508, t05510)
     const lampCoords = [
@@ -2882,11 +3491,39 @@ export class SanoStationPlaza {
       // 4 slim angled struts rising to circular cap disc (Ø 0.85m)
       for (let i = 0; i < 4; i++) {
         const a = (i / 4) * Math.PI * 2 + 0.4;
-        this._cyl(0.014, 0.014, 0.82, 6, matPole, lx + Math.cos(a) * 0.22, ly + 4.30, lz + Math.sin(a) * 0.22, Math.sin(a) * 0.35, 0, -Math.cos(a) * 0.35);
+        this._cyl(
+          0.014,
+          0.014,
+          0.82,
+          6,
+          matPole,
+          lx + Math.cos(a) * 0.22,
+          ly + 4.3,
+          lz + Math.sin(a) * 0.22,
+          Math.sin(a) * 0.35,
+          0,
+          -Math.cos(a) * 0.35,
+        );
       }
-      this._cyl(0.32, 0.10, 0.44, 14, matLampGlow, lx, ly + 4.34, lz);
+      this._cyl(0.32, 0.1, 0.44, 14, matLampGlow, lx, ly + 4.34, lz);
       this._cyl(0.44, 0.42, 0.06, 16, matPole, lx, ly + 4.62, lz);
     }
+    // Security dome camera arm on West Exchange Plaza lamp (-32.0, -20.5) (t05510.jpg)
+    this._box(0.42, 0.06, 0.06, matSteel, -32.22, this.westPlazaY + 2.85, -20.5, 0, 0, 0, true);
+    this._cyl(
+      0.11,
+      0.11,
+      0.16,
+      10,
+      this._m('#d8dde0', 0.32, 0.32),
+      -32.42,
+      this.westPlazaY + 2.75,
+      -20.5,
+      0,
+      0,
+      0,
+      true,
+    );
 
     // Rectangular slot-lit granite bollards lining crosswalk & east taxi curb (t05504, t05508)
     const bollards = [
@@ -2916,7 +3553,7 @@ export class SanoStationPlaza {
 
     // East Cantilevered Curved Taxi Shelter (29.00, -11.50, t05507)
     const sg = new THREE.Group();
-    sg.position.set(29.00, ay, -11.50);
+    sg.position.set(29.0, ay, -11.5);
     sg.rotation.y = -0.25;
     this.group.add(sg);
 
@@ -2924,26 +3561,61 @@ export class SanoStationPlaza {
       sg.add(mesh);
       return mesh;
     };
-    // Curb posts
+    // Curb posts + concrete anchor plinths + rear windscreen glass panels
     for (const sz of [-4.8, -1.6, 1.6, 4.8]) {
-      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.10, 2.75, 10), matPole);
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.2, 10), matStoneDk);
+      base.position.set(1.05, 0.1, sz);
+      base.userData.noShadowCast = true;
+      addToShelter(base);
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.1, 2.75, 10), matPole);
       p.position.set(1.05, 1.375, sz);
       addToShelter(p);
       // Curved steel arch rib cantilevering toward taxi lane (-X)
       const curve = new THREE.CatmullRomCurve3([
         new THREE.Vector3(1.05, 2.15, sz),
         new THREE.Vector3(0.45, 2.95, sz),
-        new THREE.Vector3(-0.75, 3.20, sz),
+        new THREE.Vector3(-0.75, 3.2, sz),
         new THREE.Vector3(-1.85, 3.05, sz),
       ]);
       addToShelter(new THREE.Mesh(new THREE.TubeGeometry(curve, 12, 0.055, 8, false), matPole));
     }
+    // Framed translucent rear windscreen panels & horizontal rail between posts
+    for (const bz of [-3.2, 0.0, 3.2]) {
+      const glassPane = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.82, 3.04), this.matGlass);
+      glassPane.position.set(1.05, 1.24, bz);
+      addToShelter(glassPane);
+      const railTop = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 3.16), matSteel);
+      railTop.position.set(1.05, 2.16, bz);
+      railTop.userData.noShadowCast = true;
+      addToShelter(railTop);
+      const railBot = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 3.16), matSteel);
+      railBot.position.set(1.05, 0.34, bz);
+      railBot.userData.noShadowCast = true;
+      addToShelter(railBot);
+    }
+    // Standing green/white 'タクシー乗り場 TAXI' pole sign on front end of shelter
+    const txPole = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.042, 2.38, 8), matPole);
+    txPole.position.set(-1.35, 1.19, 5.45);
+    addToShelter(txPole);
+    const txPlate = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.78, 0.06), matStoneDk);
+    txPlate.position.set(-1.35, 1.92, 5.45);
+    addToShelter(txPlate);
+    const taxiSignMat = this._signMat(makeTaxiStandSignCanvas(160, 256), '#f2f3f0');
+    const txF = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.74, 0.03), taxiSignMat);
+    txF.position.set(-1.35, 1.92, 5.49);
+    txF.userData.noShadowCast = true;
+    addToShelter(txF);
+    const txB = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.74, 0.03), taxiSignMat);
+    txB.position.set(-1.35, 1.92, 5.41);
+    txB.rotation.y = Math.PI;
+    txB.userData.noShadowCast = true;
+    addToShelter(txB);
     // Sweeping perforated translucent curved canopy shell
     const shShape = new THREE.Shape();
-    shShape.moveTo(1.25, 2.60);
+    shShape.moveTo(1.25, 2.6);
     shShape.quadraticCurveTo(-0.35, 3.38, -1.95, 3.06);
     shShape.lineTo(-1.95, 2.98);
-    shShape.quadraticCurveTo(-0.35, 3.30, 1.25, 2.52);
+    shShape.quadraticCurveTo(-0.35, 3.3, 1.25, 2.52);
     shShape.closePath();
     const shGeom = new THREE.ExtrudeGeometry(shShape, { depth: 12.0, bevelEnabled: false });
     shGeom.translate(0, 0, -6.0);
@@ -2964,10 +3636,12 @@ export class SanoStationPlaza {
     const matMintLine = this._m('#54857a', 0.86, 0.02);
     const matBrickBorder = this._m('#b69682', 0.86, 0.02);
     const matFence = this._m('#252a2f', 0.45, 0.65);
-    const matWood = this._m('#8d5a34', 0.80, 0.04);
+    const matWood = this._m('#8d5a34', 0.8, 0.04);
     const matRestWall = this._m('#cfd2d4', 0.78, 0.04);
-    const matRestRoof = this._m('#8c9399', 0.36, 0.60);
+    const matRestSeam = this._m('#a4a8ac', 0.8, 0.04);
+    const matRestRoof = this._m('#8c9399', 0.36, 0.6);
     const matConc = this._m('#9a9d9e', 0.84, 0.03);
+    const matSteel = this._m('#b8c0c6', 0.32, 0.66);
 
     // Tan-brown brick apron border + mint-teal open exchange square (t05509, t05510)
     this._box(35.0, 0.36, 22.0, matBrickBorder, -39.5, wy - 0.18, -28.7, 0, 0, 0, true);
@@ -2979,18 +3653,27 @@ export class SanoStationPlaza {
 
     // Concentric radial terracotta brick medallion centered at (-24.50, -28.00) (t05510)
     const med = new THREE.Mesh(
-      new THREE.CircleGeometry(4.50, 36),
-      this._decalMat(makeTerracottaMedallionCanvas(256, 256), '#c9806e')
+      new THREE.CircleGeometry(4.5, 36),
+      this._decalMat(makeTerracottaMedallionCanvas(256, 256), '#c9806e'),
     );
     med.rotation.x = -Math.PI / 2;
-    med.position.set(-24.50, wy + 0.04, -28.00);
+    med.position.set(-24.5, wy + 0.04, -28.0);
     med.userData.noShadowCast = true;
     this.group.add(med);
+
+    // Vertical '交流広場 利用上の注意' notice sign next to lamp post (-31.2, -21.8) (t05510.jpg)
+    this._cyl(0.028, 0.032, 1.95, 8, matFence, -31.85, wy + 0.975, -21.05);
+    this._cyl(0.028, 0.032, 1.95, 8, matFence, -31.35, wy + 0.975, -21.05);
+    this._box(0.62, 1.18, 0.05, matFence, -31.6, wy + 1.38, -21.05);
+    const noticeMat = this._signMat(makeExchangePlazaNoticeCanvas(192, 384), '#f2f3f0');
+    this._box(0.58, 1.14, 0.03, noticeMat, -31.6, wy + 1.38, -21.01, 0, 0, 0, true);
+    const nBack = this._box(0.58, 1.14, 0.03, noticeMat, -31.6, wy + 1.38, -21.09, 0, Math.PI, 0, true);
+    nBack.userData.noShadowCast = true;
 
     // Black vertical-picket steel railway fence along z=-39.7 (t05510)
     this._box(34.5, 0.06, 0.06, matFence, -39.5, wy + 1.05, -39.7);
     this._box(34.5, 0.06, 0.06, matFence, -39.5, wy + 0.16, -39.7);
-    for (let x = -56.5; x <= -22.5; x += 0.90) {
+    for (let x = -56.5; x <= -22.5; x += 0.9) {
       this._box(0.05, 1.08, 0.05, matFence, x, wy + 0.54, -39.7);
     }
 
@@ -3009,13 +3692,80 @@ export class SanoStationPlaza {
     const rCx = -52.5;
     const rCz = -19.2;
     const rBaseY = this.terrain.getHeightAt(rCx, rCz) + 0.08;
-    this._box(8.10, 2.75, 5.80, matRestWall, rCx, rBaseY + 1.375, rCz);
-    // Curved barrel-vault metal roof bringing total apex cleanly to 3.60m
-    this._barrelVaultZ(rCx - 4.45, rCx + 4.45, rCz - 3.30, rCz + 3.30, rBaseY + 2.72, rBaseY + 3.60, 0.18, matRestRoof, 18);
-    // Recessed entry screen & dark louvered clerestory bands
-    this._box(2.20, 2.10, 0.22, matConc, rCx + 4.05, rBaseY + 1.05, rCz + 0.80);
-    this._box(7.80, 0.42, 0.08, matFence, rCx, rBaseY + 2.38, rCz + 2.92);
-    this._box(7.80, 0.42, 0.08, matFence, rCx, rBaseY + 2.38, rCz - 2.92);
+    this._box(8.1, 2.75, 5.8, matRestWall, rCx, rBaseY + 1.375, rCz);
+    // Darker stone plinth base band + horizontal & vertical ashlar panel seam reveals
+    this._box(8.22, 0.36, 5.92, matConc, rCx, rBaseY + 0.18, rCz, 0, 0, 0, true);
+    for (const ry of [1.1, 2.02]) {
+      this._box(8.16, 0.04, 5.86, matRestSeam, rCx, rBaseY + ry, rCz, 0, 0, 0, true);
+    }
+    for (const rx of [-55.2, -53.4, -51.6, -49.8]) {
+      this._box(0.04, 2.68, 5.86, matRestSeam, rx, rBaseY + 1.38, rCz, 0, 0, 0, true);
+    }
+    // Curved barrel-vault metal roof bringing total apex cleanly to 3.60m + eave fascia edge trim
+    this._barrelVaultZ(
+      rCx - 4.45,
+      rCx + 4.45,
+      rCz - 3.3,
+      rCz + 3.3,
+      rBaseY + 2.72,
+      rBaseY + 3.6,
+      0.18,
+      matRestRoof,
+      18,
+    );
+    this._box(0.14, 0.22, 6.68, matConc, rCx - 4.45, rBaseY + 2.64, rCz, 0, 0, 0, true);
+    this._box(0.14, 0.22, 6.68, matConc, rCx + 4.45, rBaseY + 2.64, rCz, 0, 0, 0, true);
+    // Corner rainwater downpipes
+    for (const [dx, dz] of [
+      [-4.06, -2.92],
+      [4.06, -2.92],
+      [-4.06, 2.92],
+      [4.06, 2.92],
+    ]) {
+      this._cyl(0.045, 0.045, 2.72, 6, matFence, rCx + dx, rBaseY + 1.36, rCz + dz, 0, 0, 0, true);
+    }
+    // Recessed entry screen, dark interior doorway alcove, frame/mullions & WC お手洗い signage
+    this._box(2.2, 2.1, 0.22, matConc, rCx + 4.05, rBaseY + 1.05, rCz + 0.8);
+    this._box(
+      0.16,
+      1.98,
+      1.05,
+      this._m('#23282d', 0.8, 0.05),
+      rCx + 4.06,
+      rBaseY + 0.99,
+      rCz - 1.3,
+      0,
+      0,
+      0,
+      true,
+    );
+    this._box(0.2, 0.08, 1.18, matSteel, rCx + 4.08, rBaseY + 2.02, rCz - 1.3, 0, 0, 0, true);
+    this._box(
+      1.04,
+      0.38,
+      0.04,
+      this._signMat(makeRestroomSignCanvas(256, 96), '#26343d'),
+      rCx + 4.18,
+      rBaseY + 2.26,
+      rCz + 0.15,
+      0,
+      Math.PI / 2,
+      0,
+      true,
+    );
+    // Dark louvered clerestory ventilation bands with vertical aluminum slats
+    for (const lz of [rCz + 2.92, rCz - 2.92]) {
+      this._box(7.8, 0.42, 0.08, matFence, rCx, rBaseY + 2.38, lz);
+      for (let sx = -3.4; sx <= 3.4; sx += 0.68) {
+        this._box(0.06, 0.4, 0.11, matSteel, rCx + sx, rBaseY + 2.38, lz, 0, 0, 0, true);
+      }
+    }
+    // West flank twin exhaust fan vent grilles
+    for (const vz of [rCz - 1.2, rCz + 1.2]) {
+      this._box(0.1, 0.46, 0.62, matFence, rCx - 4.06, rBaseY + 2.15, vz, 0, 0, 0, true);
+      this._box(0.12, 0.05, 0.56, matSteel, rCx - 4.08, rBaseY + 2.22, vz, 0, 0, 0, true);
+      this._box(0.12, 0.05, 0.56, matSteel, rCx - 4.08, rBaseY + 2.08, vz, 0, 0, 0, true);
+    }
   }
 
   // =========================================================================
@@ -3044,7 +3794,7 @@ export class SanoStationPlaza {
     this.group.traverse((obj) => {
       if (!obj.isMesh || obj.isInstancedMesh) return;
       const mat = Array.isArray(obj.material) ? obj.material[0] : obj.material;
-      const isTransparent = !!(mat && mat.transparent && mat.opacity < 0.9);
+      const isTransparent = !!(mat?.transparent && mat.opacity < 0.9);
       const isFlatGround = !!obj.userData.noShadowCast;
       if (isTransparent) {
         obj.castShadow = false;
@@ -3091,7 +3841,7 @@ export class SanoStationPlaza {
       let atlasEntry = null;
       let isSignAtlas = false;
       let isDecalAtlas = false;
-      if (mat.userData && mat.userData.atlasRef) {
+      if (mat.userData?.atlasRef) {
         const ref = mat.userData.atlasRef;
         proxyDisposables.add(mat);
         mat = ref.atlas.material;
@@ -3121,7 +3871,7 @@ export class SanoStationPlaza {
         !mat.transparent &&
         (!mat.emissive || mat.emissive.getHex() === 0)
       ) {
-        const tier = mat.metalness >= 0.55 ? 'M' : mat.metalness >= 0.20 ? 'A' : 'D';
+        const tier = mat.metalness >= 0.55 ? 'M' : mat.metalness >= 0.2 ? 'A' : 'D';
         useVertexColor = true;
         key = `VC|${tier}|${mat.side}|${flagKey}`;
         vcMeta = { tier, side: mat.side };
@@ -3134,7 +3884,7 @@ export class SanoStationPlaza {
         !mat.emissiveMap &&
         !mat.transparent
       ) {
-        const tier = mat.metalness >= 0.55 ? 'M' : mat.metalness >= 0.20 ? 'A' : 'D';
+        const tier = mat.metalness >= 0.55 ? 'M' : mat.metalness >= 0.2 ? 'A' : 'D';
         const emEntry = this.emissiveMaterials.find((e) => e.mat === mat);
         if (emEntry) {
           useVertexColor = true;
@@ -3158,7 +3908,15 @@ export class SanoStationPlaza {
       }
 
       if (!buckets.has(key)) {
-        buckets.set(key, { items: [], mat: sharedMat, useVertexColor, vcMeta, castShadow, receiveShadow, skipGtao });
+        buckets.set(key, {
+          items: [],
+          mat: sharedMat,
+          useVertexColor,
+          vcMeta,
+          castShadow,
+          receiveShadow,
+          skipGtao,
+        });
       }
       buckets.get(key).items.push({ mesh, rawMat: mesh.material, atlasEntry });
     }
@@ -3227,10 +3985,12 @@ export class SanoStationPlaza {
       let finalMat = bucket.mat;
       if (useVertexColor) {
         const tier = vcMeta.tier || 'D';
-        let avgRough = weightSum > 0 ? roughSum / weightSum : tier === 'M' ? 0.26 : tier === 'A' ? 0.36 : 0.78;
-        let avgMetal = weightSum > 0 ? metalSum / weightSum : tier === 'M' ? 0.72 : tier === 'A' ? 0.33 : 0.04;
+        let avgRough =
+          weightSum > 0 ? roughSum / weightSum : tier === 'M' ? 0.26 : tier === 'A' ? 0.36 : 0.78;
+        let avgMetal =
+          weightSum > 0 ? metalSum / weightSum : tier === 'M' ? 0.72 : tier === 'A' ? 0.33 : 0.04;
         if (tier === 'A') {
-          avgRough = THREE.MathUtils.clamp(avgRough, 0.30, 0.44);
+          avgRough = THREE.MathUtils.clamp(avgRough, 0.3, 0.44);
           avgMetal = THREE.MathUtils.clamp(avgMetal, 0.28, 0.38);
         }
         if (vcMeta.emissive) {
@@ -3279,7 +4039,7 @@ export class SanoStationPlaza {
     const pruneEmpty = (node) => {
       for (let i = node.children.length - 1; i >= 0; i--) {
         const child = node.children[i];
-        if (child.isGroup && (!child.userData || child.userData.dynamic !== true)) {
+        if (child.isGroup && child.userData?.dynamic !== true) {
           pruneEmpty(child);
           if (child.children.length === 0) node.remove(child);
         }
@@ -3328,37 +4088,37 @@ export class SanoStationPlaza {
     };
 
     // Station left elevator core & back track walls (grand staircase [-10.05..-4.85] remains walkable!)
-    addBox('elev_core', -16.31, -13.06, -36.01, -20.60);
-    addBox('jr_hall_solid', -6.21, 18.21, -82.90, -41.65);
+    addBox('elev_core', -16.31, -13.06, -36.01, -20.6);
+    addBox('jr_hall_solid', -6.21, 18.21, -82.9, -41.65);
 
     // Palport solid walls (recessed south of colonnade pillars so 1F colonnade stays walkable!)
-    addBox('palport_wing_a', -0.07, 9.00, -38.89, -24.45);
-    addBox('palport_wing_b', 9.00, 16.40, -39.30, -24.10);
-    addBox('palport_wing_c', 16.40, 24.71, -39.61, -25.15);
+    addBox('palport_wing_a', -0.07, 9.0, -38.89, -24.45);
+    addBox('palport_wing_b', 9.0, 16.4, -39.3, -24.1);
+    addBox('palport_wing_c', 16.4, 24.71, -39.61, -25.15);
     addBox('palport_totem', 1.85, 2.65, -21.55, -20.95);
 
     // Central おしどり fountain outer basin rim (Ø 10.0m, r=5.0m)
     addCircle('fountain_rim', this.fountCenter.x, this.fountCenter.z, 5.15, 20);
 
     // Katakuri clock tower concrete pad & NE/NW stepped planters
-    addBox('katakuri_pad', 0.05, 1.55, -2.20, -1.40);
+    addBox('katakuri_pad', 0.05, 1.55, -2.2, -1.4);
     addBox('planter_nw_1', -21.2, -13.6, -1.2, 4.0);
     addBox('planter_nw_2', -17.8, -13.4, 3.6, 8.0);
     addBox('planter_ne', -1.5, 3.4, -1.4, 3.8);
 
     // Double-ring monument side cheek piers ONLY (center opening stays walkable straight down 駅前通り!)
-    addBox('ring_cheek_w', -11.90, -11.15, 19.25, 20.35);
-    addBox('ring_cheek_e', -5.65, -4.90, 19.25, 20.35);
+    addBox('ring_cheek_w', -11.9, -11.15, 19.25, 20.35);
+    addBox('ring_cheek_e', -5.65, -4.9, 19.25, 20.35);
 
     // East 3-slit monument, seseragi stream basin & Shiba stele
-    addBox('east_screen', 2.65, 5.75, 3.90, 5.30);
+    addBox('east_screen', 2.65, 5.75, 3.9, 5.3);
     addBox('seseragi_basin', 5.0, 11.4, 2.4, 12.8);
     addBox('shiba_stele', -20.7, -18.3, 11.9, 13.7);
 
     // Phone booths, lecterns & area map board
     addBox('phone_booths', 5.8, 9.2, -14.75, -13.65);
-    addBox('lecterns_e', 2.5, 5.9, -14.60, -13.80);
-    addBox('lecterns_w', -17.6, -15.0, -15.20, -14.40);
+    addBox('lecterns_e', 2.5, 5.9, -14.6, -13.8);
+    addBox('lecterns_w', -17.6, -15.0, -15.2, -14.4);
     addBox('area_map', 25.5, 29.5, -24.75, -24.25);
 
     // 1F Public Restroom (id=4432)
@@ -3408,9 +4168,9 @@ export class SanoStationPlaza {
     }
     this.matWater.roughness = 0.32 + 0.03 * Math.sin(this.animTime * 3.1);
     // Fine sparkling mist opacity modulation
-    this.matSpray.opacity = 0.30 + 0.10 * Math.sin(this.animTime * 6.5);
+    this.matSpray.opacity = 0.3 + 0.1 * Math.sin(this.animTime * 6.5);
 
-    // Live-advancing clock hands on Katakuri Clock Tower & Palport 3F wall clock
+    // Live-advancing clock hands on Katakuri Clock Tower (double-sided)
     const now = new Date();
     const mins = now.getMinutes() + now.getSeconds() / 60;
     const hrs = (now.getHours() % 12) + mins / 60;
@@ -3420,5 +4180,21 @@ export class SanoStationPlaza {
       ch.hrPivot.rotation.z = hrAngle;
       ch.minPivot.rotation.z = minAngle;
     }
+  }
+
+  dispose() {
+    if (this.group) {
+      if (this.group.parent) {
+        this.group.parent.remove(this.group);
+      }
+      this.group.traverse((obj) => {
+        if (obj.geometry && typeof obj.geometry.dispose === 'function') {
+          obj.geometry.dispose();
+        }
+      });
+    }
+    this.emissiveMaterials = [];
+    this.waterMeshes = [];
+    this.clockHands = [];
   }
 }

@@ -36,6 +36,8 @@ const DESTINATION_SHORT_LABELS = {
   ramen_street: { label: '本町 · 日光例幣使街道', radius: 46 },
   yakuyoke_daishi: { label: '金井上町 · 佐野厄除け大師', radius: 75 },
   shiroyama_park: { label: '若松町 · 城山公園（佐野城跡）', radius: 85 },
+  tenmyo_nakacho: { label: '天明町 · 天明・仲町', radius: 55 },
+  taisho_dori: { label: '若松町 · 大正通り', radius: 48 },
 };
 
 export class MinimapRenderer {
@@ -137,9 +139,7 @@ export class MinimapRenderer {
     for (const pk of this.data.parks || []) {
       const pts = pk.pts;
       if (!pts || pts.length < 3) continue;
-      ctx.fillStyle = pk.kind === 'park'
-        ? 'rgba(52, 92, 62, 0.52)'
-        : 'rgba(116, 88, 66, 0.42)';
+      ctx.fillStyle = pk.kind === 'park' ? 'rgba(52, 92, 62, 0.52)' : 'rgba(116, 88, 66, 0.42)';
       ctx.beginPath();
       ctx.moveTo(toScreenX(pts[0][0]), toScreenY(pts[0][1]));
       for (let i = 1; i < pts.length; i++) {
@@ -187,10 +187,7 @@ export class MinimapRenderer {
       if (!pts || pts.length < 2) continue;
       const first = pts[0];
       const last = pts[pts.length - 1];
-      if (
-        Math.abs(first[0] - px) > cullR &&
-        Math.abs(last[0] - px) > cullR
-      ) {
+      if (Math.abs(first[0] - px) > cullR && Math.abs(last[0] - px) > cullR) {
         continue;
       }
 
@@ -471,5 +468,17 @@ export class MinimapRenderer {
 
     if (pz < -160) return '若松町 · 城山公園';
     return '佐野市 中心市街地';
+  }
+
+  dispose() {
+    this.visible = false;
+    this.ctx = null;
+    this.canvas = null;
+    this.locationLabelEl = null;
+    this.data = null;
+    this.destinations = [];
+    this._sortedRoads = [];
+    this._roadLabelAnchors = [];
+    this._lastLocationText = '';
   }
 }

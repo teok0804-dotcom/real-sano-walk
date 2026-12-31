@@ -1,0 +1,398 @@
+{
+  "corridor": "11_tenmyo_nakacho_nakahashi",
+  "title": "天明町・仲町通り・中橋付近（sano4.html）店舗位置・向き・外観フォト監査レポート",
+  "source_page": "https://townphoto.net/tochigi/sano4.html",
+  "photo_count_note": "sano4.html explicitly states 'ページ内の記事写真19枚' (t05401.jpg..t05419.jpg). All 19 JPGs are cached locally in scripts/.cache/townphoto/ and were inspected via view_file; t05420.jpg does not exist on townphoto.net.",
+  "audit_sources": [
+    "All 19 cached street photographs (t05401.jpg..t05419.jpg, March 2014)",
+    "GSI ortho18 tiles: 232703_102658, 232704_102658, 232703_102659, 232704_102659",
+    "GSI Address Search API (https://msearch.gsi.go.jp/address-search/AddressSearch)",
+    "Google Search verification (tochinavi, rurubu, navitime, gBizINFO, chikuhobby, imachika, sano-kankokk)",
+    "public/data/chunks_rest.json, public/data/sano_pois.json, src/world/corridorReiheishi.js (daishiSouthGroup), scripts/build_sano_data.py"
+  ],
+  "map_bounds_note": "Map bounds xMin=-820.7, xMax=470.9, zMin=-510.4, zMax=821.1. Note: west bank of Akiyama River beyond x=-821 (しまむら, 7&i, 木村電業舎) lies near/outside xMin and serves as background skyline context.",
+  "coordinate_convention": {
+    "origin_lat": 36.3162,
+    "origin_lon": 139.57895,
+    "x_axis": "East (+X) / West (-X)",
+    "z_axis": "South (+Z) / North (-Z)",
+    "character_yaw": {
+      "0": "facing South (+Z)",
+      "1.5708": "facing East (+X)",
+      "3.1416": "facing North (-Z)",
+      "-1.5708": "facing West (-X)"
+    },
+    "building_local_front": "+Z in local builder space; b.push(cx, y, cz, rotY) maps local +Z to: rotY=0 -> South (+Z), rotY=PI/2 -> East (+X), rotY=PI -> North (-Z), rotY=-PI/2 -> West (-X)"
+  },
+  "critical_findings_summary": {
+    "critical_misplaced_hero": [
+      "日限地蔵尊 (corridorReiheishi.js:2005 uses b.id=3348 on the EAST side of the N-S road at cx=-729.53, cz=451.66 facing WEST -X). Real location proven by t05409.jpg, t05410.jpg, and ortho18 is on the WEST side of the 天明町 N-S street immediately north of white garage box b.id=4325 (east streetfront wing of 涅槃寺 b.id=244, z=479.0..487.3, x=-749.5..-742.5), facing EAST (+X, rotY=+PI/2)!"
+    ],
+    "critical_poi_normal_and_warp_bugs": [
+      "ramen_ra_tenmyo (b.id=1172, 青竹手打ち佐野ラーメンの店 Ra): public/data/sano_pois.json has nx=0.07, nz=-0.998 (facing NORTH -Z) and warp=(-761.71, 440.45, yaw=-0.07), whereas t05409.jpg, t05410.jpg, t05411.jpg, and corridorReiheishi.js prove Ra faces EAST (+X) onto its 4-5 car striped parking apron fronting the 天明町 N-S road!"
+    ],
+    "critical_occlusion_and_footprint_bugs": [
+      "b.id=4704 (cx=-752.87, cz=454.09, arch=9 canopy) sits directly between Ra (1172, cx=-762.62) and the 天明町 N-S road (x=-738.1). It is actually Ra's projecting brown polycarbonate canopy/porch and MUST be suppressed so it does not occlude Ra's storefront. Also Ra's modeled N-S frontage w=13.0m exceeds real ~9.6m (z=449.4..459.0) and risks clipping b.id=3780."
+    ],
+    "missing_hero_buildings_and_bridges": [
+      "b.id=244 涅槃寺 (main hall, gateposts, white 築地塀 wall, bronze 一遍上人像 statue, 天明町2229)",
+      "b.id=4325 涅槃寺角 白ガレージボックス (NW corner white 1F open garage box + twin-globe 涅槃寺 pole sign)",
+      "b.id=1456 天明町交差点南東角 焦茶ラーメン店 (おみやげとお食事処 手打ち さのラーメン, t05401.jpg)",
+      "b.id=3453 総合食品 うおたけ・たけしの餃子と唐揚 (天明町2227, TEL 0283-22-0797, t05416.jpg & t05419.jpg)",
+      "b.id=722 株式会社第二須藤 (天明町2735, 3F sky-blue steel warehouse, t05413.jpg & t05414.jpg)",
+      "b.id=78 仲町通り北側 クリーム3Fビル & b.id=95 若草色屋根3Fビル (t05414.jpg)",
+      "中橋 (sky-blue steel truss pedestrian side-bridge on south side, x=-838..-786.5, z=392.8..394.8, t05417..t05418)",
+      "天明大橋 (dark bronze-green picket railings, traditional 行灯型 lamps, koi mural plaque, x=-847.5..-796.6, z=512.7..524.5, t05405..t05408)"
+    ],
+    "road_marking_bugs": [
+      "天明町 N-S street (-740.1,509.9) -> (-738.1,439.6) -> (-737.5,397.1) has centerLine='dashed' in chunks_rest.json, but t05409/t05410/t05412 show a solid yellow/orange centerline ('yellow_solid')!",
+      "仲町通り WEST of (-737.5,397.1) and 中橋 have centerLine='dashed' in chunks_rest.json, but t05416/t05419 show NO centerline ('none') and NO blue bike lanes — blue bike lanes (#2a77b5) + flexible bollards exist ONLY east of (-737.5,397.1)!",
+      "Riverbank levee roads at (-797.6,463.3)->(-796.6,512.7) and (-844.1,366.3)->(-844.8,392.7) are mislabeled '天明大橋' and '中橋'."
+    ],
+    "cross_corridor_items_found": [
+      "レトロ和家 なごみや (b.id=608, 栃木県佐野市大祝町2272) — belongs to Corridor 10 (sano2.html t05207/t05209), missing from sano_pois.json & corridorReiheishi.js",
+      "さのらーめん しんざん (b.id=2494, 栃木県佐野市大祝町2278) — belongs to Corridor 10 (sano2.html t05204), missing from sano_pois.json & corridorReiheishi.js"
+    ]
+  },
+  "verified_landmarks": [
+    {
+      "key": "jusanya",
+      "name": "十三屋（御菓子処 十三屋 / 菓道一筋百余年）",
+      "real_address": "栃木県佐野市天明町2214",
+      "gsi_geocode_note": "GSI AddressSearch returns block centroid 36.312908, 139.570404 -> (-766.6, 365.2); exact NW corner lot verified via t05412/t05415/t05419 and ortho18 232704_102658.",
+      "in_bounds": true,
+      "bldg_id": 1835,
+      "cx": -745.11,
+      "cz": 385.05,
+      "footprint_bounds": { "xMin": -750.0, "xMax": -740.5, "zMin": 378.8, "zMax": 391.2, "w": 9.5, "d": 12.5 },
+      "road_side": "NW corner of 仲町通り × 天明町 N-S street",
+      "true_facing": "SOUTH (+Z) primary fascia '菓道一筋百余年 ◯ 十三屋' onto 仲町通り; EAST (+X) wrap fascia '御菓子 十三屋' onto 天明町 N-S street",
+      "true_rotY": 0,
+      "status": "LOCATION_OK_DETAIL_FIXES_NEEDED",
+      "corridor_reiheishi_audit": "corridorReiheishi.js:1983-2003 places b.id=1835 at (-745.23, 385.00), w=9.5, d=12.5, h=7.2, rotY=0 — accurate position & facing! Detail fixes: (1) use separate East fascia texture ('御菓子 十三屋') instead of repeating '菓道一筋百余年' on both faces; (2) add curved L-shaped white corner guardrail wrapping SE corner; (3) add green vertical pole sign '十三屋 P' on NE/east corner and white corrugated '← P' annex west of building (b.id=6080/4947); (4) add 2F brown wood shutters & upper balcony on west side (visible in t05412.jpg & t05415.jpg).",
+      "sano_pois_audit": "wagashi_jusanya (bldgId=1835, nx=-0.065, nz=0.998, warpX=-746.03, warpZ=400.41, warpYaw=3.0766) — ACCURATE. Minor optional refinement: warpYaw=3.10 looks squarely North at main fascia.",
+      "photos": ["t05412.jpg", "t05415.jpg", "t05419.jpg"]
+    },
+    {
+      "key": "higiri_jizoson",
+      "name": "日限地蔵尊（涅槃寺境内の地蔵堂）",
+      "real_address": "栃木県佐野市天明町2229（涅槃寺と同住所・北東側道路沿い）",
+      "in_bounds": true,
+      "current_wrong_bldg_id": 3348,
+      "current_wrong_pos": { "cx": -729.53, "cz": 451.66, "rotY": -1.5708, "facing": "WEST (-X) from EAST side of 天明町 N-S road" },
+      "true_location": {
+        "anchor_bldg_id": 244,
+        "sub_zone": "East streetfront wing of 涅槃寺 precinct immediately NORTH of white garage box b.id=4325 (z=487.3..494.5), extending north via shutter garage, wooden gate, and white wall w/ 7 red nobori flags toward b.id=2729 (z=466.1..476.9)",
+        "cx": -746.0,
+        "cz": 482.5,
+        "approx_footprint": { "xMin": -749.5, "xMax": -742.5, "zMin": 478.2, "zMax": 487.3, "w_ns": 9.1, "d_ew": 7.0 },
+        "road_side": "WEST side of 天明町 N-S street (x=-740..-738)",
+        "true_facing": "EAST (+X)",
+        "true_rotY": 1.5708
+      },
+      "status": "CRITICAL_WRONG_SIDE_OF_STREET_AND_NORTH_OFFSET",
+      "corridor_reiheishi_audit": "MAJOR BUG at corridorReiheishi.js:2005-2029: 日限地蔵尊 is modeled on b.id=3348 (-729.53, 451.66), which is an ordinary residential house on the EAST side of the street ~35m too far north! MUST MOVE 日限地蔵尊 hero to the WEST side directly north of b.id=4325 (cx=-746.0, cz=482.5, rotY=+PI/2 facing EAST +X) with: gabled charcoal kawara hall, wooden '日限地蔵尊' plaque, dark-vermilion porch pillars, white standing sign 'お願ひがかなうお地蔵さん 日限地蔵尊', wooden '木造地蔵菩薩立像' pillar on south edge, white roll-up shutter garage immediately north, small wooden 冠木門 gate, and white plastered 築地塀 wall stretching north to z≈465.5 lined with 7 bright-red '奉納 日限地蔵尊' nobori flags backed by a pruned black pine! De-hero b.id=3348 back to ordinary 2F/1F east-side residential house (archId=0).",
+      "sano_pois_audit": "MISSING from public/data/sano_pois.json — add 'temple_higiri_jizoson' anchored to b.id=244 (or dedicated coordinate on east edge x=-742.8, z=482.5, nx=1.0, nz=0.0, warpX=-736.0, warpZ=482.5, warpYaw=-1.5708 looking West at the hall).",
+      "photos": ["t05409.jpg", "t05410.jpg"]
+    },
+    {
+      "key": "ramen_ra",
+      "name": "青竹手打ち佐野ラーメンの店 Ra（ラー）",
+      "real_address": "栃木県佐野市天明町2227",
+      "phone": "0283-23-3389",
+      "in_bounds": true,
+      "bldg_id": 1172,
+      "current_bldg_pos": { "cx": -762.62, "cz": 454.13, "xMin": -770.5, "xMax": -754.7, "zMin": 449.4, "zMax": 459.0 },
+      "suppress_occluding_bldg_id": 4704,
+      "recommended_hero_pos": { "cx": -756.5, "cz": 454.2, "w_ns_frontage": 10.2, "d_ew_depth": 8.6, "rotY": 1.5708 },
+      "parking_apron": { "xMin": -749.5, "xMax": -741.2, "zMin": 449.5, "zMax": 461.5, "spaces": "4-5 white-striped diagonal/parallel spaces in front of Ra facing N-S road" },
+      "road_side": "WEST side of 天明町 N-S street (set back ~8m west behind striped parking lot)",
+      "true_facing": "EAST (+X) onto parking lot & 天明町 N-S street (verified by t05409/t05410 yellow 'ラー' sign, vending machine, flags, BS dish facing SSW/camera-left in t05411, and adjacent grey 2F house b.id=2729 on the right/SOUTH in t05411!)",
+      "true_rotY": 1.5708,
+      "status": "CRITICAL_POI_NORMAL_WRONG_PLUS_CANOPY_OCCLUSION",
+      "corridor_reiheishi_audit": "corridorReiheishi.js:2031-2051 has correct rotY=+PI/2 (facing EAST +X), BUT 4 fixes needed: (1) suppress b.id=4704 (cx=-752.87, cz=454.09, arch=9 canopy) which is Ra's own brown polycarbonate porch roof and currently blocks Ra's front! (2) shift Ra hero east from cx=-762.61 to cx=-756.5 so porch canopy sits cleanly at x≈-750..-752 behind the open striped parking apron (x=-749.5..-741.2), backed by 2F cream hipped house b.id=4247; (3) trim N-S frontage w from 13.0m down to 10.2m so it matches real footprint (z=449.4..459.0) and avoids clipping b.id=3780 (z=444.2..448.8); (4) add the iconic 3D さのまる (Sanomaru) statue standing on a wooden bench platform right under the brown polycarbonate canopy (t05411.jpg!), plus red '下野国 らーめんの郷' vertical banner, wooden waiting bench, ashtray pole, small red gooseneck lamps, white vending machine at SE street corner, and yellow/red street-edge flags!",
+      "sano_pois_audit": "BUG in public/data/sano_pois.json: ramen_ra_tenmyo currently has nx=0.07, nz=-0.998 (facing NORTH -Z!) and warpX=-761.71, warpZ=440.45, warpYaw=-0.07. Fix to wx=-752.0, wz=454.2, nx=1.0, nz=0.0, warpX=-737.8, warpZ=454.2, warpYaw=-1.5708 (standing on 天明町 N-S road looking West at Ra & Sanomaru!).",
+      "photos": ["t05409.jpg", "t05410.jpg", "t05411.jpg"]
+    },
+    {
+      "key": "nehanji",
+      "name": "天明山 根本院 涅槃寺（時宗）",
+      "real_address": "栃木県佐野市天明町2229",
+      "phone": "0283-22-4820",
+      "in_bounds": true,
+      "bldg_id": 244,
+      "cx": -754.85,
+      "cz": 484.87,
+      "footprint_bounds": { "xMin": -765.7, "xMax": -743.1, "zMin": 478.1, "zMax": 493.9, "w": 22.6, "d": 15.8 },
+      "road_side": "NORTH side of 金井通り (NW quadrant of 天明町 intersection)",
+      "true_facing": "SOUTH (+Z) onto 金井通り",
+      "true_rotY": 0,
+      "status": "MISSING_HERO_AND_POI",
+      "corridor_reiheishi_audit": "Currently generic archId=10 temple box. Needs custom hero in daishiSouthGroup: (1) steep gabled charcoal kawara 本堂 with ornate curved 唐破風 entrance porch, wooden offering box, twin bronze incense burners, and circular mon crests on upper white gables (t05403.jpg); (2) tall square granite gateposts inscribed '涅槃寺' (west/left) and '時宗' (east/right); (3) continuous white plastered 築地塀 wall with kawara coping running along 金井通り (x=-778..-744, z≈501.5); (4) bronze standing statue of 宗祖 一遍上人像 on dark granite pedestal west of the gate + green offering stand + sculpted hedge & tall sotoba wooden tablets behind wall (t05403.jpg, t05404.jpg); (5) tall cream-yellow '新墓地受付中' vertical billboard further west + tall ovoid evergreen tree (t05402.jpg).",
+      "sano_pois_audit": "MISSING from public/data/sano_pois.json — add 'temple_nehanji' (栃木県佐野市天明町2229, bldgId=244, nx=0.0, nz=1.0, warpX=-754.8, warpZ=508.0, warpYaw=3.1416 looking North at gate, statue & 本堂).",
+      "photos": ["t05401.jpg", "t05402.jpg", "t05403.jpg", "t05404.jpg"]
+    },
+    {
+      "key": "nehanji_corner_garage",
+      "name": "涅槃寺角 白ガレージボックス",
+      "real_address": "栃木県佐野市天明町2229（涅槃寺南東角）",
+      "in_bounds": true,
+      "bldg_id": 4325,
+      "cx": -746.37,
+      "cz": 490.88,
+      "footprint_bounds": { "xMin": -749.2, "xMax": -743.5, "zMin": 487.3, "zMax": 494.5, "w": 5.8, "d": 7.2 },
+      "road_side": "NW corner of 金井通り × 天明町 N-S street",
+      "true_facing": "Open car bay facing SOUTH (+Z) onto 金井通り / side wall along EAST (+X)",
+      "true_rotY": 0,
+      "status": "MISSING_CUSTOM_HERO",
+      "corridor_reiheishi_audit": "Currently plain white flat box (arch=9). Build as open 1F white concrete garage box with dark shadowed interior bays (2 parked white sedans visible in t05409.jpg), metal roll-up shutter trim, and signature twin white globe-lamp steel pole sign reading '涅槃寺' mounted on the NE/SE corner facing down 金井通り & 天明町通り (t05409.jpg).",
+      "photos": ["t05401.jpg", "t05409.jpg"]
+    },
+    {
+      "key": "uotake_takeshi_gyoza",
+      "name": "総合食品 うおたけ・たけしの餃子と唐揚",
+      "note": "Referenced in prompt as '魚竹 / たけし餃子'; exact photographed fascia reads '総合食品 うおたけ TEL.22-0797 FAX.24-9791' (east) + red 'たけしの餃子と唐揚' (west).",
+      "real_address": "栃木県佐野市天明町2227",
+      "phone": "0283-22-0797",
+      "fax": "0283-24-9791",
+      "in_bounds": true,
+      "bldg_id": 3453,
+      "cx": -780.13,
+      "cz": 405.05,
+      "footprint_bounds": { "xMin": -784.6, "xMax": -775.6, "zMin": 401.1, "zMax": 409.1, "w": 9.0, "d": 8.0 },
+      "road_side": "SOUTH side of 仲町通り just east of 中橋",
+      "true_facing": "NORTH (-Z) onto 仲町通り",
+      "true_rotY": 3.1416,
+      "status": "MISSING_HERO_AND_POI",
+      "corridor_reiheishi_audit": "Currently plain arch=3 white box. Build custom hero in daishiSouthGroup facing NORTH (-Z, rotY=Math.PI): 1F white kanban storefront with dark kawara pitched roof behind, blue-and-white striped fabric awning across east storefront, bold blue '総合食品 うおたけ TEL.22-0797 FAX.24-9791' fascia with 4 small gooseneck sign lamps, adjacent crimson 'たけしの餃子と唐揚' panel on west half, blue 'お惣菜' nobori flags, red postbox on west corner, and twin-globe '仲町通り' white streetlamp pole on west side (t05416.jpg, t05419.jpg).",
+      "sano_pois_audit": "MISSING from public/data/sano_pois.json — add 'shop_uotake_takeshi' (栃木県佐野市天明町2227, bldgId=3453, nx=0.0, nz=-1.0, warpX=-780.1, warpZ=395.5, warpYaw=0.0 looking South at storefront from 仲町通り).",
+      "photos": ["t05416.jpg", "t05419.jpg"]
+    },
+    {
+      "key": "daini_sudo",
+      "name": "株式会社第二須藤（青3F鉄骨倉庫・車庫）",
+      "real_address": "栃木県佐野市天明町2735",
+      "corporate_id": "2060001020460",
+      "in_bounds": true,
+      "bldg_id": 722,
+      "cx": -712.72,
+      "cz": 380.82,
+      "footprint_bounds": { "xMin": -718.6, "xMax": -705.6, "zMin": 371.7, "zMax": 389.6, "w": 13.0, "d": 17.9 },
+      "road_side": "NORTH side of 仲町通り, east of 十三屋 intersection",
+      "true_facing": "SOUTH (+Z) onto 仲町通り",
+      "true_rotY": 0,
+      "status": "MISSING_CUSTOM_HERO",
+      "corridor_reiheishi_audit": "Currently arch=9 pale-blue residential fallback. Build custom 3F flat-roofed sky-blue corrugated steel warehouse (#87b6df) with tall recessed dark open ground-floor garage bay, dark-blue vertical lettering '第二須藤' + red diamond crest across 2F lintel, 2F sliding windows, red-blue '30' speed & no-parking pole signs in front, and dark-grey bollards along the blue bike lane curb (t05413.jpg, t05414.jpg).",
+      "photos": ["t05413.jpg", "t05414.jpg", "t05419.jpg"]
+    },
+    {
+      "key": "tenmyo_se_ramen",
+      "name": "おみやげとお食事処 手打ち さのラーメン（天明町交差点南東角）",
+      "real_address": "栃木県佐野市天明町2229付近（金井通り×天明町交差点南東角）",
+      "in_bounds": true,
+      "bldg_id": 1456,
+      "cx": -727.48,
+      "cz": 523.70,
+      "footprint_bounds": { "xMin": -733.1, "xMax": -722.3, "zMin": 517.6, "zMax": 530.0, "w": 10.8, "d": 12.4 },
+      "road_side": "SE corner of 金井通り × 天明町 N-S street",
+      "true_facing": "WEST (-X) & NORTH (-Z) corner storefront (primary glass sliding door + faded red 'おみやげとお食事処 手打ち さのラーメン' fascia faces NORTH/WEST onto crosswalk in t05401.jpg!)",
+      "true_rotY": -1.5708,
+      "status": "MISSING_CUSTOM_HERO_VERIFY_CORNER_SIDE",
+      "corridor_reiheishi_audit": "Currently arch=2 generic dark-brown shophouse (#4c382c, roof=#3c4044, L=2). In t05401.jpg (camera on SE corner looking WEST toward 天明大橋), the dark-brown horizontal clapboard ramen shop sits on the LEFT foreground immediately south of the east-west crosswalk! Add faded crimson fascia 'おみやげとお食事処 手打ち さのラーメン' on its NORTH (+Z/-Z -> north) and WEST (-X) walls with dark aluminum sliding glass storefront doors, concrete block low wall, and '佐野厄よけ大師 / 佐野水子地蔵尊 手前30m' blue-white sign + '藤沼人形本店 →' utility pole plate in front.",
+      "photos": ["t05401.jpg"]
+    },
+    {
+      "key": "retro_nagomiya",
+      "name": "レトロ和家 なごみや（Prompt: 和や）",
+      "real_address": "栃木県佐野市大祝町2272",
+      "phone": "0283-22-8776",
+      "corridor_note": "NOT in 天明町/sano4.html — actually on 大祝町通り (Corridor 10 / sano2.html, t05207.jpg & t05209.jpg). Audited here because explicitly listed in brief.",
+      "in_bounds": true,
+      "bldg_id": 608,
+      "cx": -385.44,
+      "cz": 632.15,
+      "footprint_bounds": { "xMin": -395.9, "xMax": -376.6, "zMin": 627.1, "zMax": 638.0, "w": 19.3, "d": 10.9 },
+      "road_side": "WEST side of 大祝町通り (just north of E-W side street at z=642.3)",
+      "true_facing": "EAST (+X) onto 大祝町通り (x=-369)",
+      "true_rotY": 1.5708,
+      "status": "CROSS_CORRIDOR_MISSING_HERO_AND_POI",
+      "corridor_reiheishi_audit": "Not built in corridorReiheishi.js and missing from sano_pois.json. Verify in Corridor 10 (sano2.html) — b.id=608 currently has L=2, arch=4, fe=1, wall=#ebe8e0, roof=#3b4045. Note frontEdge=1 faces East/South onto 大祝町通り.",
+      "photos": ["t05207.jpg", "t05209.jpg (sano2.html)"]
+    },
+    {
+      "key": "ramen_shinzan",
+      "name": "さのらーめん しんざん（Prompt: らーめん しんざん）",
+      "real_address": "栃木県佐野市大祝町2278",
+      "phone": "0283-22-3227",
+      "corridor_note": "NOT in 天明町/sano4.html — actually on 大祝町通り (Corridor 10 / sano2.html, t05204.jpg). Audited here because explicitly listed in brief.",
+      "in_bounds": true,
+      "bldg_id": 2494,
+      "cx": -382.07,
+      "cz": 687.12,
+      "footprint_bounds": { "xMin": -387.5, "xMax": -376.4, "zMin": 682.4, "zMax": 691.7, "w": 11.1, "d": 9.3 },
+      "road_side": "WEST side of 大祝町通り (south of z=642.3)",
+      "true_facing": "EAST (+X) onto 大祝町通り (x=-372)",
+      "true_rotY": 1.5708,
+      "status": "CROSS_CORRIDOR_MISSING_HERO_AND_POI",
+      "corridor_reiheishi_audit": "Not built in corridorReiheishi.js and missing from sano_pois.json. Verify in Corridor 10 (sano2.html) — b.id=2494 currently has L=2, arch=4, fe=1, wall=#d8cec0, roof=#363b40 (matches dark-wood 2F machiya spec).",
+      "photos": ["t05204.jpg (sano2.html)"]
+    }
+  ],
+  "neighboring_building_overrides": [
+    { "bldg_id": 3348, "cx": -729.67, "cz": 452.45, "action": "DE_HERO_TO_RESIDENTIAL", "archId": 0, "style": "residential", "levels": 2, "wallHex": "#dfd9cc", "roofHex": "#525658", "reason": "Currently misidentified as 日限地蔵尊! Real building on EAST side of 天明町 N-S street is an ordinary residential house." },
+    { "bldg_id": 4704, "cx": -752.87, "cz": 454.09, "action": "SUPPRESS", "reason": "Actually Ra's own projecting brown polycarbonate front canopy (t05411.jpg); keeping it occludes Ra's storefront & Sanomaru." },
+    { "bldg_id": 2729, "cx": -749.72, "cz": 471.43, "action": "UPDATE_APPEARANCE", "levels": 2, "wallHex": "#8a8d8f", "roofHex": "#2e3236", "roof": "gabled", "balcony": true, "reason": "Matches the prominent 2F grey horizontal-siding house with black roof & black east balcony seen immediately north of 日限地蔵尊's red-flag wall in t05409.jpg/t05410.jpg and on the right (south) side of Ra in t05411.jpg!" },
+    { "bldg_id": 6293, "cx": -744.04, "cz": 465.65, "action": "UPDATE_APPEARANCE", "levels": 1, "wallHex": "#f0f0ec", "roofHex": "#6f99bc", "roof": "gabled", "reason": "Small white booth/shed with pale blue gabled roof immediately north of the red nobori row & utility pole (t05410.jpg)." },
+    { "bldg_id": 3004, "cx": -745.77, "cz": 406.41, "action": "UPDATE_APPEARANCE", "levels": 2, "wallHex": "#6e5236", "roofHex": "#3c4044", "roof": "gabled", "reason": "SW corner of 十三屋 intersection — 2F dark-brown vertical wood-siding house visible in t05412.jpg left foreground & t05415.jpg left foreground (currently cream #e6dfd0!)." },
+    { "bldg_id": 2925, "cx": -754.43, "cz": 406.01, "action": "UPDATE_APPEARANCE", "levels": 2, "wallHex": "#dad4c6", "roofHex": "#4d5256", "reason": "Cream 2F residential house directly east of うおたけ's neighbor 1565 (t05415.jpg, t05419.jpg)." },
+    { "bldg_id": 1565, "cx": -768.91, "cz": 405.29, "action": "KEEP_MATCH", "levels": 2, "wallHex": "#e6dfc4", "roofHex": "#4a4e52", "reason": "2F pale-yellow/cream gabled house immediately east of 総合食品 うおたけ (t05419.jpg right side)." },
+    { "bldg_id": 1731, "cx": -792.39, "cz": 408.16, "action": "UPDATE_APPEARANCE", "levels": 2, "wallHex": "#b5a694", "roofHex": "#2e6494", "roof": "hipped", "reason": "2F tan/brown modern house with blue hipped roof immediately west of うおたけ at 中橋 east approach (t05416.jpg; currently L=1!)." },
+    { "bldg_id": 6080, "cx": -754.79, "cz": 388.65, "action": "UPDATE_APPEARANCE", "levels": 1, "archId": 9, "wallHex": "#9a7450", "roofHex": "#7c8882", "reason": "十三屋 P annex / brown vertical wood siding wall immediately west of 十三屋 (t05415.jpg & t05419.jpg left edge; currently L=2!)." },
+    { "bldg_id": 4947, "cx": -759.55, "cz": 388.35, "action": "UPDATE_APPEARANCE", "levels": 1, "archId": 9, "wallHex": "#f0eee6", "roofHex": "#b4b6b2", "reason": "White/cream corrugated shutter parking garage ('← P' arrow painted on side wall) on north side of 仲町通り across from うおたけ (t05415.jpg & t05416.jpg right edge; currently L=2!)." },
+    { "bldg_id": 5800, "cx": -763.99, "cz": 387.51, "action": "UPDATE_APPEARANCE", "levels": 1, "archId": 9, "wallHex": "#f0eee6", "roofHex": "#b4b6b2", "reason": "Continuation of cream corrugated shutter garage facing うおたけ (t05416.jpg)." },
+    { "bldg_id": 5558, "cx": -709.02, "cz": 390.93, "action": "SUPPRESS", "reason": "Small canopy stub right in front of 第二須藤 (b.id=722) ground-floor open garage bay; occludes 第二須藤's entrance (t05414.jpg)." },
+    { "bldg_id": 1632, "cx": -701.40, "cz": 377.54, "action": "UPDATE_APPEARANCE", "levels": 1, "wallHex": "#625244", "roofHex": "#52463c", "reason": "Small 1F dark-timber awning shop nestled between 第二須藤 (722) and cream 3F building (78) along north side of 仲町通り (t05414.jpg; currently L=3!)." },
+    { "bldg_id": 78, "cx": -686.70, "cz": 378.52, "action": "CUSTOM_HERO_OPTIONAL", "levels": 3, "wallHex": "#e0dec9", "roofHex": "#6a6b68", "reason": "Prominent 3F tall cream concrete-block commercial building east of 第二須藤 on 仲町通り (t05414.jpg)." },
+    { "bldg_id": 95, "cx": -651.34, "cz": 381.85, "action": "CUSTOM_HERO_OPTIONAL", "levels": 3, "wallHex": "#e5e6e8", "roofHex": "#95b38f", "roof": "shed", "reason": "Prominent white 3-4F building with pale sage-green sloped roof further east on 仲町通り (t05414.jpg)." },
+    { "bldg_id": 2650, "cx": -718.73, "cz": 496.16, "action": "UPDATE_APPEARANCE", "levels": 1, "wallHex": "#c2c2be", "roofHex": "#4a4e52", "reason": "NE corner of 天明町×金井通り intersection is a concrete block wall + dark evergreen trees + '松島眼科医院 →' pole sign, NOT a tall 2F shophouse flush to the corner (t05409.jpg right edge)." }
+  ],
+  "poi_fixes": [
+    {
+      "action": "UPDATE",
+      "id": "ramen_ra_tenmyo",
+      "bldgId": 1172,
+      "current": { "x": -762.62, "z": 454.13, "wx": -762.37, "wz": 449.93, "nx": 0.07, "nz": -0.998, "warpX": -761.71, "warpZ": 440.45, "warpYaw": -0.07 },
+      "fixed": { "x": -756.5, "z": 454.2, "wx": -752.0, "wz": 454.2, "nx": 1.0, "nz": 0.0, "warpX": -737.8, "warpZ": 454.2, "warpYaw": -1.5708 },
+      "reason": "Ra faces EAST (+X) onto its striped parking apron & 天明町 N-S street (t05409, t05410, t05411), NOT North (-Z)!"
+    },
+    {
+      "action": "ADD",
+      "id": "temple_higiri_jizoson",
+      "name": "日限地蔵尊（涅槃寺）",
+      "address": "栃木県佐野市天明町2229",
+      "category": "temple_heritage",
+      "bldgId": 244,
+      "fixed": { "x": -746.0, "z": 482.5, "wx": -742.6, "wz": 482.5, "nx": 1.0, "nz": 0.0, "warpX": -736.5, "warpZ": 482.5, "warpYaw": -1.5708 },
+      "reason": "Iconic photographed landmark (t05409.jpg, t05410.jpg) currently missing from sano_pois.json & mistakenly placed on b.id=3348 east side in corridorReiheishi.js."
+    },
+    {
+      "action": "ADD",
+      "id": "temple_nehanji",
+      "name": "天明山 根本院 涅槃寺",
+      "address": "栃木県佐野市天明町2229",
+      "category": "temple_heritage",
+      "bldgId": 244,
+      "fixed": { "x": -754.85, "z": 484.87, "wx": -754.85, "wz": 501.2, "nx": 0.0, "nz": 1.0, "warpX": -754.85, "warpZ": 508.5, "warpYaw": 3.1416 },
+      "reason": "Featured in t05402..t05404.jpg; currently missing from sano_pois.json."
+    },
+    {
+      "action": "ADD",
+      "id": "shop_uotake_takeshi",
+      "name": "総合食品 うおたけ・たけしの餃子と唐揚",
+      "address": "栃木県佐野市天明町2227",
+      "category": "retail_food",
+      "bldgId": 3453,
+      "fixed": { "x": -780.13, "z": 405.05, "wx": -780.13, "wz": 401.1, "nx": 0.0, "nz": -1.0, "warpX": -780.13, "warpZ": 395.3, "warpYaw": 0.0 },
+      "reason": "Featured in t05416.jpg & t05419.jpg; currently missing from sano_pois.json."
+    },
+    {
+      "action": "ADD_CROSS_CORRIDOR",
+      "id": "shop_retro_nagomiya",
+      "name": "レトロ和家 なごみや",
+      "address": "栃木県佐野市大祝町2272",
+      "bldgId": 608,
+      "fixed": { "x": -385.44, "z": 632.15, "nx": 1.0, "nz": 0.0, "warpX": -368.5, "warpZ": 632.15, "warpYaw": -1.5708 },
+      "reason": "Cross-referenced from prompt ('和や'); located in 大祝町 (sano2.html t05207/t05209)."
+    },
+    {
+      "action": "ADD_CROSS_CORRIDOR",
+      "id": "ramen_shinzan",
+      "name": "さのらーめん しんざん",
+      "address": "栃木県佐野市大祝町2278",
+      "bldgId": 2494,
+      "fixed": { "x": -382.07, "z": 687.12, "nx": 1.0, "nz": 0.0, "warpX": -371.5, "warpZ": 687.12, "warpYaw": -1.5708 },
+      "reason": "Cross-referenced from prompt ('らーめん しんざん'); located in 大祝町 (sano2.html t05204)."
+    },
+    {
+      "action": "KEEP_VERIFY",
+      "id": "wagashi_jusanya",
+      "bldgId": 1835,
+      "current": { "x": -745.11, "z": 385.05, "wx": -745.41, "wz": 390.93, "nx": -0.065, "nz": 0.998, "warpX": -746.03, "warpZ": 400.41, "warpYaw": 3.0766 },
+      "reason": "Exact location & south-facing orientation confirmed by t05412/t05415/t05419 and ortho18."
+    }
+  ],
+  "road_and_bridge_fixes": [
+    {
+      "segment": "天明町 N-S street (-740.11,509.95) -> (-738.07,439.55) -> (-737.47,397.11)",
+      "chunk": "-4_2",
+      "current_centerLine": "dashed",
+      "fixed_centerLine": "yellow_solid",
+      "hasBraille": false,
+      "evidence": "t05409.jpg, t05410.jpg, t05412.jpg clearly show a solid orange/yellow centerline running north from 金井通り to 仲町通り!"
+    },
+    {
+      "segment": "仲町通り WEST of intersection (-737.47,397.11) -> (-774.76,395.43) -> (-784.38,394.95)",
+      "chunk": "-4_1",
+      "current_centerLine": "dashed",
+      "fixed_centerLine": "none",
+      "bikeLaneHex": null,
+      "evidence": "t05415.jpg, t05416.jpg, t05419.jpg confirm NO centerline and NO blue bike lanes west of the 十三屋 intersection (white edge line on south curb only)."
+    },
+    {
+      "segment": "中橋 (-786.55,394.83) -> (-794.97,394.59) -> (-799.54,394.35) -> (-838.03,392.79)",
+      "chunk": "-4_1",
+      "current_centerLine": "dashed",
+      "fixed_centerLine": "none",
+      "needs_custom_bridge": true,
+      "bridge_spec": "Add custom NakahashiBridge builder: low weathered concrete parapet on NORTH side, iconic sky-blue steel truss pedestrian side-bridge (#3e8bc0) attached along SOUTH side, concrete abutment stone markers reading '中橋' (t05417.jpg, t05418.jpg).",
+      "evidence": "t05417.jpg, t05418.jpg"
+    },
+    {
+      "segment": "仲町通り EAST of intersection (-737.47,397.11) -> (-503.62,408.38)",
+      "chunk": "-4_2",
+      "current_bikeLaneHex": "#2a77b5",
+      "current_centerLine": "dashed",
+      "add_props": "Add slim dark-grey flexible curb bollards with white reflective collars along both shoulders starting east of crosswalk (-735..-505), yellow painted '30' speed pavement marking near 第二須藤, and blue circular pedestrian/bike sign (t05413.jpg, t05414.jpg).",
+      "evidence": "t05413.jpg, t05414.jpg"
+    },
+    {
+      "segment": "天明大橋 (-796.65,512.7) -> (-798.57,513.06) -> (-847.53,524.45)",
+      "chunk": "-4_2 / -5_2",
+      "needs_custom_bridge": true,
+      "bridge_spec": "Add custom TenmeiOhashiBridge builder: dark bronze-green vertical steel picket balustrades, traditional Japanese 行灯型 lantern lamp posts on both sides, midspan koi mural plaque facing upstream (north), grey block-paved sidewalks (t05405.jpg, t05406.jpg, t05408.jpg).",
+      "evidence": "t05405.jpg..t05408.jpg"
+    },
+    {
+      "segment": "East levee road (-797.61,463.3) -> (-796.65,512.7) & West levee road (-844.05,366.29) -> (-844.77,392.67)",
+      "chunk": "-4_2 / -5_1",
+      "action": "FIX_ROAD_NAME",
+      "reason": "Currently mislabeled '天明大橋' and '中橋'; these are the north-south Akiyama River levee roads, not the bridge spans."
+    }
+  ],
+  "street_props_and_signage_to_add": [
+    "Signalized 4-way intersection at 十三屋 (-737.5, 397.1): overhead horizontal 3-light traffic signals, yellow-black striped pole wraps, stop bars, pedestrian crosswalks on all 4 arms, '松島眼科 →' & '藤沼人形本店' pole plates (t05412, t05413, t05415, t05419).",
+    "Signalized 4-way intersection at 天明町×金井通り (-740.1, 509.9): overhead horizontal 3-light traffic signals, '佐野厄よけ大師 / 佐野水子地蔵尊 手前30m' sign on SW corner, '藤沼人形本店 →' plate, '松島眼科医院 →' blue plate on NE corner (t05401, t05409).",
+    "Background skyline cues west of Akiyama River (if extending backdrop beyond x=-821): '木村電業舎' cream 2F building straight west across 中橋 (t05404, t05416, t05417), yellow 3F apartment south of 天明大橋 west approach + red 'ファッションセンター しまむら' pylon + '7&i' pole sign (t05402, t05405, t05408)."
+  ],
+  "photo_inventory_sano4": [
+    { "file": "t05401.jpg", "camera": "金井通り×天明町 SE corner looking WEST", "subjects": "1456 dark-brown '手打ち さのラーメン' (left), crosswalk, '佐野厄よけ大師 手前30m', 4325 white garage & 244 涅槃寺 white wall (right)" },
+    { "file": "t05402.jpg", "camera": "金井通り east of 涅槃寺 looking WEST toward 天明大橋", "subjects": "244 涅槃寺 stone gateposts, white 築地塀 wall, 一遍上人像, '新墓地受付中' sign, 天明大橋 lantern lamps, yellow 3F bldg & 7&i across river" },
+    { "file": "t05403.jpg", "camera": "Across 金井通り looking NORTH straight at 涅槃寺", "subjects": "244 本堂 gabled charcoal roof + 唐破風 porch, '涅槃寺'/'時宗' granite gateposts, bronze 宗祖 一遍上人像, white walls" },
+    { "file": "t05404.jpg", "camera": "Close-up looking NORTH at 一遍上人像", "subjects": "Bronze statue pedestal, white 築地塀 wall, sotoba wooden tablets, background '木村電業舎' across river" },
+    { "file": "t05405.jpg", "camera": "East approach of 天明大橋 looking WEST", "subjects": "Dark bronze-green picket railings, traditional 行灯型 lamps, dashed white centerline, yellow 3F bldg, 7&i & しまむら" },
+    { "file": "t05406.jpg", "camera": "Midspan of 天明大橋 looking NORTH (upstream)", "subjects": "Koi mural plaque, dark green 行灯型 lamp, sky-blue 中橋 truss bridge upstream, white riverbanks" },
+    { "file": "t05407.jpg", "camera": "Midspan of 天明大橋 looking SOUTH (downstream)", "subjects": "Akiyama River rocky channel, levee roads & residential houses on both banks" },
+    { "file": "t05408.jpg", "camera": "West end of 天明大橋 looking WEST", "subjects": "'ファッションセンター しまむら' red sign, '7&i 銀行ATM たばこ 酒' pole sign, '佐野厄よけ大師 参拝者無料' banner" },
+    { "file": "t05409.jpg", "camera": "金井通り×天明町 intersection looking NORTH", "subjects": "4325 white open garage w/ twin-globe '涅槃寺' sign, 日限地蔵尊 hall directly north on WEST side, white wall w/ red nobori, yellow 'ラー' sign, solid yellow centerline, '松島眼科医院 →' on east side" },
+    { "file": "t05410.jpg", "camera": "天明町 N-S road looking NORTH-WEST", "subjects": "日限地蔵尊 gabled hall facing EAST (+X), white shutter garage, wooden 冠木門 gate, white wall w/ 7 red nobori + pruned pine, grey 2F house (2729), blue-roof booth (6293), vending machine + yellow 'ラー' sign & red/yellow flags" },
+    { "file": "t05411.jpg", "camera": "Ra parking lot looking WEST at Ra (1172)", "subjects": "Corrugated beige 1F, brown polycarbonate canopy, twin giant yellow signs '青竹手打ち佐野ラーメンの店 ラー Ra', 3D さのまる statue on bench, 'らーめんの郷' banner, white-striped parking spaces, grey 2F house (2729) on right/south" },
+    { "file": "t05412.jpg", "camera": "天明町 N-S road south of 仲町通り looking NORTH/NW", "subjects": "3004 dark-brown SW corner house (left foreground), 1835 十三屋 ('菓道一筋百余年 十三屋' L-shaped cream fascia, dark 2F machiya, curved white corner guardrail, 'いちご大福' & '十三屋 P' signs), solid yellow centerline ahead" },
+    { "file": "t05413.jpg", "camera": "十三屋 intersection looking EAST down 仲町通り", "subjects": "Blue bicycle lanes (#2a77b5) + flexible curb bollards starting east of crosswalk, 722 第二須藤 sky-blue 3F warehouse, cream 3F bldg (78), pale sage-green roof bldg (95)" },
+    { "file": "t05414.jpg", "camera": "Telephoto EAST down 仲町通り", "subjects": "722 '第二須藤' lettering + open garage + '30' sign, 1632 small 1F dark-wood shop, 78 cream 3F bldg, 95 sage-green sloped roof bldg, painted yellow '30', blue bike lane & bollards" },
+    { "file": "t05415.jpg", "camera": "十三屋 intersection looking WEST down 仲町通り", "subjects": "1835 十三屋 (right/north), 4947/5800 cream corrugated '← P' garage, 3004 dark-brown house (left/south), NO centerline & NO bike lanes, '木村電業舎' far ahead" },
+    { "file": "t05416.jpg", "camera": "仲町通り west of intersection looking WEST", "subjects": "3453 '総合食品 うおたけ TEL.22-0797 FAX.24-9791' + red 'たけしの餃子と唐揚' + blue/white striped awning (left/south), 1731 2F tan house w/ blue roof, 4947/5800 cream shutter garage (right/north), 中橋 blue truss ahead" },
+    { "file": "t05417.jpg", "camera": "中橋 east approach looking WEST", "subjects": "Sky-blue steel truss pedestrian side-bridge on SOUTH side, low concrete parapet on NORTH side, '中橋' endpost, '木村電業舎' straight ahead on west bank" },
+    { "file": "t05418.jpg", "camera": "中橋 looking NORTH (upstream)", "subjects": "Akiyama River upstream view toward 大橋 bridge in distance" },
+    { "file": "t05419.jpg", "camera": "仲町通り near 中橋 looking EAST", "subjects": "3453 うおたけ (right/south) + 1565 pale-cream 2F house, 6080/4947 '十三屋 P' brown wood/cream annex (left/north), signalized intersection, 722 第二須藤 blue 3F in distance, blue bike lane starts past intersection" }
+  ]
+}

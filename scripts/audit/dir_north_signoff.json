@@ -1,0 +1,369 @@
+{
+  "schema_version": "1.0.0",
+  "director": "dir-north",
+  "department": "北部都市開発部（佐野駅南口・北口・ぱるぽーと・若松町ロータリー・駅前通り・駅前一番街・ギオン通り・市役所周辺・高砂町中央通り）",
+  "status": "SIGNED_OFF_READY_FOR_QA_AND_PHASE_B",
+  "generated_by": "n-signoff",
+  "generated_at": "2026-12-31T05:24:00Z",
+  "source_board_refs": {
+    "qa_remand": "#219",
+    "audit_verification": "#222",
+    "station_plaza_done": "#227",
+    "corridor_ekimae_done": "#228",
+    "props_stop_a_done": "#248",
+    "north_tests_done": "#249",
+    "patrol_bot_ready": "#252"
+  },
+  "modules": {
+    "stationPlaza": {
+      "path": "src/world/stationPlaza.js",
+      "lines": 3841,
+      "bytes": 160612,
+      "author_worker": "n-station-plaza",
+      "board_ref": "#227",
+      "metrics": {
+        "drawCalls": 21,
+        "drawCallBudget": "< 25",
+        "drawCallPass": true,
+        "tris": 50684,
+        "trisBaseline": 45952,
+        "nans": 0,
+        "flipped": 0,
+        "flippedBaseline": 4,
+        "castShadowCullM": 42,
+        "castShadowCullBudgetM": "<= 55",
+        "castShadowCullPass": true,
+        "nearCast": 9,
+        "farCast": 0,
+        "clockHands": 2,
+        "clockNote": "ぱるぽーと Wing B (id=135) 3Fの幻の丸壁時計（ベゼル・文字盤・針）を削除（3→2、カタクリ両面時計のみ維持）。Wing C 1F ORIXレンタカーバナーは実写確認済みのため維持。",
+        "colliders": 21,
+        "signEntries": 25,
+        "mapSynthWebpLoads": 0
+      },
+      "exports": {
+        "STATION_PLAZA_HERO_IDS": [6, 135, 4432, 5246, 6183, 6381, 6427, 6460],
+        "heroIdCount": 8,
+        "duplicateIds": 0,
+        "crossModuleOverlaps": 0
+      },
+      "key_fixes": [
+        "ぱるぽーと Wing B (id=135) 3F 幻の丸壁時計・針を削除（loc_fix_01_station.json lines 2099-2110準拠、clockHands: 3→2）。",
+        "ぱるぽーと Wing C 1F ORIXレンタカーバナー（16.95, ay+1.75, -24.94）および全モニュメント座標・STATION_PLAZA_HERO_IDS（8 ID）・SanoStationPlaza API を維持。",
+        "仕立松（松樹冠リーダー TubeGeometry）の急折り返し曲げを緩和（hypot(ox, oz) < 0.2 時 bLat=0.025）し flipped: 4→0 を達成（QA-REMAND-NORTH-01 解消）。",
+        "南口エレベーターコア：パラペット笠木、南/西/北パネル目地、西ルーバー排気口、エレベーター扉中央目地・呼出ボタン、スリット窓マリオンを追加。",
+        "自由通路東壁・JR高架駅舎・東武乗換部：スパンドレル帯、付け柱目地、4面クリアストーリー帯窓＆マリオン、機械ルーバー、西勝手口庇、屋上空調機を追加。",
+        "ぱるぽーと Wing A/B/C：各棟1F扉マリオン・北背面窓・階段室窓・Wing C 南入口プルハンドル/1F連窓/東2F窓・丸排気口2基・東1F勝手口を追加。",
+        "東ロータリー・タクシー乗場：キュービクル（25.85, ay, -21.95）、タクシーシェルター基礎台座・背面ガラスパネル・緑白「タクシー乗り場 TAXI」自立ポールサインを追加。",
+        "西降車場（t05512.jpg）：黄両面「駐車時間30分以内」標識（-21.0, 10.5）および赤白/青白自販機（-20.55, 5.75..6.80）を追加。",
+        "西交流広場・公衆トイレ (id=4432, t05510.jpg)：「交流広場 利用上の注意」縦看板、照明柱防犯ドームカメラ、トイレ台座/目地/軒先トリム/縦樋/入口枠＆WCプレート/縦ルーバー/排気口を追加。",
+        "MapSynth .webp 重複ロードは0（プロシージャル CanvasAtlas＋頂点カラーPBRバケットのみ使用）。"
+      ]
+    },
+    "corridorEkimae": {
+      "path": "src/world/corridorEkimae.js",
+      "lines": 3092,
+      "bytes": 154446,
+      "author_worker": "n-corridor-ekimae",
+      "board_ref": "#228",
+      "metrics": {
+        "drawCalls": 11,
+        "drawCallBudget": "< 25",
+        "drawCallPass": true,
+        "tris": 33428,
+        "trisBaseline": 24506,
+        "nans": 0,
+        "flipped": 0,
+        "castShadowCullM": 55,
+        "castShadowCullBudgetM": "<= 55",
+        "castShadowCullPass": true,
+        "nearCast": 6,
+        "teraokaCast": 6,
+        "far56Cast": 0,
+        "boundsZMin": 8,
+        "boundsZMax": 404,
+        "cullDistM": 420,
+        "remainingChildrenAfterDispose": 0,
+        "ghostsWithCollider": 0
+      },
+      "exports": {
+        "EKIMAE_CORRIDOR_HERO_IDS": [
+          1009, 3171, 1862, 2676, 160, 4292, 3394, 427, 1236, 2912,
+          3539, 1772, 3574, 1228, 2153, 3634, 4058, 1291, 730, 2837,
+          1469, 3042, 3114, 3259, 4315, 4191, 2097, 3337, 1804, 555,
+          4908, 2696, 4069, 1400, 1314, 356, 1492, 56, 62, 166,
+          336, 1605, 4, 69, 1674, 174, 3305
+        ],
+        "heroIdCount": 47,
+        "EKIMAE_SUPPRESSED_GHOST_IDS": [3305, 3929, 4074, 6131, 6234],
+        "suppressedGhostIdCount": 5,
+        "duplicateIds": 0,
+        "crossModuleOverlaps": 0,
+        "ghostSuppressionNote": "3305は互換維持のためEKIMAE_CORRIDOR_HERO_IDSにも残留しつつ、keepFootprintCollider: falseで再登録済み（岬広場の歩行可能領域を確保）。"
+      },
+      "key_fixes": [
+        "555 セブン-イレブン佐野駅前店：実13頂点ポリゴン（h=4.3m）、主ファサード・自動ドアを北向き（-Z）へ正配置、北東面取り辺（[-26.29,34.61]->[-21.48,38.69]）および西面へ帯をラップ。1804ポスト位置を東（-20.6, 43.05）へ補正。",
+        "1492 佐野駅前交番：2F/側面窓＆枠、1F引戸ガラスマリオン・段差、枠なし二重表記ファサード（左「佐野駅前交番」・右「佐野警察署」）、赤灯・路側ビーコン、西側白格子柵、駐車警らスクーターを追加。",
+        "1009 KAIRIN予備校 佐野校：4Fダスティモーブタイル（14.2m polyPrism）、全周4F窓、翼紋付き緑屋上看板（+3.0m）、北東「開倫塾」縦袖看板を追加。",
+        "3171 てら岡不動産：2F東西切妻（roofH≈2.15m）、白西妻壁（「てら岡不動産」＋赤地サイン）、ダスティローズ南面（「駅前物件情報センター」「てら岡」袖看板・赤庇・物件ボード）を新規実装。",
+        "160 W早稲田ゼミ：南北ウイング反転バグ修正（北3F棟 10.6m z=67.0..82.2、南2F後棟 x>=9.2 に限定し4292と非重複化）。",
+        "1228 岩上酒店：非対称鋸歯切妻・縦看板「酒 果実 乾物」を南面（+Z, z=157.9）へ90度回転、2F/3F開放バルコニー・南西「Fruits & Wine」ファサード・自販機/果物コンテナを移設。",
+        "2153 タニ薬局：北西面取りedge 4（rotY=-2.382 rad）へorientedWindowPane・看板を正整列、西側出窓と浅い寄棟mansardFrustum屋根を追加。",
+        "1291 共和証券：北西欠け込み実ポリゴンで4058との重複解消、庇張出を短縮（cx=6.25, wX=15.4, 西端x=-1.45）。",
+        "174 MARUMIYA Build / Axis：14.2×21.8m本体＋外向き法線の矩形mansardFrustum（上面10.6×17.8m, h=3.2m）、西丸窓・プレート・Axis看板をSW角（z=296.8）へ移動。",
+        "新規ヒーロー追加（14件）：4292（B.c ベリーカフェ）、427（LANCE）、3574（白切妻セットバック）、3634（白シャッター2F）、4058（洋品の小野屋）、1469（黄土色3F）、3042（開倫塾2014）、3259（EMMA 3F）、4315（薄茶3F）、4191（白角3F）、3337（餃子太郎分店）、336（鈴木〇〇店・loc_fix_04準拠）、1605（くすり 小菅薬局・loc_fix_04準拠）、4（ライフケアマンション / Sun Clinic）。",
+        "既存ヒーロー修正：1236（凛青緑袖看板・北シャッター）、3539（アーチ入口・サインポール）、730（白ミント三角庇）、2837（双段切妻・尖頭窓）、3114（レンガパラペット・3×2屋根裏窓）、2097（市役所前店コメント・3Fアーチ・左ひょうたん）、4908（一番街袖看板壁面密着・「鉄板屋 BAR」）、2696+4069（円筒階段塔と非干渉）、1400（実L字形状）、1314（曲面ペディメント・3段窓・SEIKO縦看板・トランス箱）、356（偽東バナー撤去・南面-0.033 rad傾斜・トップライトr=1.8・SE三角窓・Realize修正）、166（12.2→14.8m 4F化・4F窓・濃茶縦看板）、69（南東カーブ角コメント修正）、3305跡（岬広場低層石フィン塀＋花崗岩ボラード4基）。",
+        "駅前一番街ゲートアーチ（_buildEkimaeIchibangaiArch）：上部トラス先端（xGate±0.36, yU(t=1)）へ双線テンションワイヤーと端タイバーを直結し浮き端を解消。",
+        "CorridorBatcher：tile/ribbedボックスにワールド空間UVを付与し伸縮防止。"
+      ]
+    }
+  },
+  "audits_verified": [
+    {
+      "file": "scripts/audit/loc_fix_01_station.json",
+      "bytes": 33477,
+      "jsonValid": true,
+      "buildingsChecked": 14,
+      "missingBuildingIdsInData": 0,
+      "status": "VERIFIED"
+    },
+    {
+      "file": "scripts/audit/loc_fix_02_ekimae_east.json",
+      "bytes": 55037,
+      "jsonValid": true,
+      "buildingsChecked": 27,
+      "missingBuildingIdsInData": 0,
+      "status": "VERIFIED_WITH_CONFLICT_OVERRIDE",
+      "conflict_override_note": "order 28（lines 676-697, 951-963, 1004）は336を『くすり 小菅薬局』と誤記。t05801.jpg/t05811.jpgおよびloc_fix_04により、正しくは 336=鈴木〇〇店、1605=くすり 小菅薬局 としてオーバーライド済み。"
+    },
+    {
+      "file": "scripts/audit/loc_fix_03_ekimae_west.json",
+      "bytes": 44028,
+      "jsonValid": true,
+      "buildingsChecked": 31,
+      "missingBuildingIdsInData": 0,
+      "status": "VERIFIED"
+    },
+    {
+      "file": "scripts/audit/loc_fix_04_cityhall_takasago.json",
+      "bytes": 44436,
+      "jsonValid": true,
+      "buildingsChecked": 35,
+      "missingBuildingIdsInData": 0,
+      "criticalBugsCount": 12,
+      "status": "VERIFIED_AND_PATCHED",
+      "patches_applied_by_n_north_audit_verify": [
+        "足利銀行 佐野支店（高砂町2808）および庇 4077 の参照チャンクを chunks_rest.json → chunks_core.json (chunk 0_1, cx=[0.4,199.5], cz=[200.1,399.7]) に訂正（chunks_rest.json 1_1 は 1721, 2220, 2900 のみ）。",
+        "sano_pois.json の ekimae_ashikaga_bank（addr='高砂町2808'）が bldgId=45（本町旧店舗 wx=-336.89, wz=268.62）へ誤結合している件を明記。",
+        "corridorSouthAndTaisho.js 既存の 2900（2F復元）＋合成 9001（7F h=23.0m スーパーホテル佐野藤岡）と監査推定（9F h=29.0m）の整合要項を追記。",
+        "b.id=166（佐野未来館）3Fの窓形状記述を t05803.jpg 実写準拠（北/面取り連続帯窓・東面角窓）に精緻化。",
+        "b.id=106（スーパーオバナ）旧行参照更新（corridorReiheishi.js:1516-1532、obanaPylon 1529、自販機1530）と corridorYorozuTono.js 移管を注記（b.id=45 は corridorHoncho.js 移管）。",
+        "336=『鈴木〇〇店』／1605=『くすり 小菅薬局』のIDスワップ誤記修正を確定（t05801/t05811写真裏取り済）。"
+      ]
+    }
+  ],
+  "verification": {
+    "unit_tests": {
+      "command": "npx vitest run tests/station_plaza_fix.test.js tests/corridor_ekimae_fix.test.js",
+      "totalFiles": 2,
+      "totalTests": 22,
+      "passed": 22,
+      "failed": 0,
+      "durationSec": 1.56,
+      "suites": [
+        {
+          "file": "tests/station_plaza_fix.test.js",
+          "passed": 8,
+          "total": 8,
+          "baselinePassed": 6,
+          "status": "PASS"
+        },
+        {
+          "file": "tests/corridor_ekimae_fix.test.js",
+          "passed": 14,
+          "total": 14,
+          "baselinePassed": 5,
+          "baselineTotal": 13,
+          "notes": "createRecordingBatcher に polyPrism/mansardFrustum/orientedWindowPane 記録を追加し、1009 の 4F 高さ・屋上看板検証および 336/1605 修正検証テストを追加。",
+          "status": "PASS"
+        }
+      ]
+    },
+    "syntax_check": {
+      "command": "node --check src/world/stationPlaza.js && node --check src/world/corridorEkimae.js",
+      "stationPlazaJs": "PASS",
+      "corridorEkimaeJs": "PASS"
+    },
+    "biome_check": {
+      "tests": {
+        "files": ["tests/station_plaza_fix.test.js", "tests/corridor_ekimae_fix.test.js"],
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "status": "CLEAN"
+      },
+      "src_read_only": {
+        "files": ["src/world/stationPlaza.js", "src/world/corridorEkimae.js"],
+        "formatDiffs": 2,
+        "warnings": 3,
+        "warningDetails": "src/world/stationPlaza.js の lint/complexity/useOptionalChain × 3（非ブロッキング）",
+        "errors": 0,
+        "status": "NON_BLOCKING"
+      }
+    }
+  },
+  "phase_b_handoff_for_dir_south_eng": {
+    "targets": ["scripts/build_sano_data.py", "public/data/chunks_core.json", "public/data/chunks_rest.json", "public/data/sano_pois.json"],
+    "source_refs": ["#219", "#222", "#228"],
+    "ghost_suppress_ids": {
+      "remove_or_suppress": [3305, 3929, 4074, 6131, 6234],
+      "details": [
+        { "id": 6234, "chunk": "0_-1", "reason": "東ロータリー歩道上の幽霊キャノピー" },
+        { "id": 3929, "chunk": "0_0", "reason": "KAIRIN予備校 北西角歩道の幽霊3F建物" },
+        { "id": 4074, "chunk": "0_0", "reason": "KAIRIN東側駐車場内の幽霊3F建物" },
+        { "id": 6131, "chunk": "0_0", "reason": "KAIRIN東側駐車場内の幽霊2F建物" },
+        { "id": 3305, "chunk": "0_1", "reason": "岬広場開放空間上の幽霊2F建物（低層石フィン塀に置換済み）" }
+      ],
+      "already_integrated_or_suppressed_verify": [1772, 2912, 4069]
+    },
+    "missing_osm_buildings_to_synthesize": [
+      {
+        "ref": "way/737395259",
+        "chunk": "core:0_-1",
+        "cx": 51.8,
+        "cz": 4.2,
+        "bounds": { "x": [46.8, 55.4], "z": [0.2, 11.2] },
+        "levels": 2,
+        "h": 7.0,
+        "roof": "hipped",
+        "wallHex": "#d8d1c2",
+        "roofHex": "#585552",
+        "note": "佐野合同自動車 (266) と てら岡不動産 (3171) の間に欠落している2F建物。"
+      },
+      {
+        "ref": "north_parking_shop_between_1400_and_gap",
+        "chunk": "core:-1_0",
+        "cx": -29.0,
+        "cz": 103.5,
+        "bounds": { "x": [-37.0, -21.5], "z": [99.0, 108.2] },
+        "note": "旧さのまるの家 (1400) 北側の欠落白屋根店舗/駐車棟。"
+      },
+      {
+        "ref": "ashikaga_bank_sano_branch_takasago_2808",
+        "chunk": "core:0_1",
+        "name": "足利銀行 佐野支店（高砂町2808）",
+        "cx": 150.0,
+        "cz": 360.5,
+        "sizeM": [34.0, 28.0],
+        "levels": 4,
+        "h": 16.0,
+        "archId": 6,
+        "pylonXZ": [152.0, 326.0],
+        "note": "chunks_core.json 0_1に庇4077のみ残存。本体合成＋青色縦パイロン配置が必要。"
+      },
+      {
+        "ref": "super_hotel_sano_fujioka_9001",
+        "chunk": "rest:1_1",
+        "name": "天然温泉 秀郷の湯 スーパーホテル佐野藤岡（相生町2826）",
+        "annexId": 2900,
+        "annexXZ": [336.8, 339.4],
+        "syntheticId": 9001,
+        "bounds": { "x": [340.5, 358.5], "z": [327.0, 368.5] },
+        "heightReconcileM": "23.0（corridorSouthAndTaisho.js 7F現行）〜 29.0（loc_fix_04 9F推定）を統合側で整合",
+        "note": "corridorSouthAndTaisho.js が 2900 復元＋9001 合成済みのためデータ側ID/高さを整合。"
+      }
+    ],
+    "chunks_core_attribute_patches": [
+      { "id": 336, "patch": { "name": "鈴木〇〇店" }, "note": "1605と名前・属性スワップ（t05801/t05811確認済）" },
+      { "id": 1605, "patch": { "name": "くすり 小菅薬局" }, "note": "336と名前・属性スワップ（t05801/t05811確認済）" },
+      { "id": 1009, "patch": { "name": "KAIRIN予備校 佐野校（1F 飯野商店）", "levels": 4, "h": 14.2, "roof": "flat", "roofH": 0.0, "wallHex": "#b88fa0", "roofHex": "#7c747a", "style": "commercial" } },
+      { "id": 3171, "patch": { "name": "てら岡不動産（有）駅前物件情報センター", "roof": "gabled", "roofYaw": 0.0, "roofH": 2.15, "eave": 0.42, "wallHex": "#c26a6d", "roofHex": "#4e5256" } },
+      { "id": 555, "patch": { "frontEdge": 12, "roof": "flat", "roofH": 0.0, "h": 4.3, "wallHex": "#9e826c", "roofHex": "#b4ada6" }, "note": "loc_fix_01はwallHex=#ebe4d8案、loc_fix_03/#222は#9e826c/#b4ada6案。" },
+      { "id": 2153, "patch": { "frontEdge": 4, "name": "有限会社 タニ薬局" } },
+      { "id": 166, "patch": { "levels": 4, "h": 14.8 }, "note": "12.2m→14.8m 復元" },
+      { "id": 3259, "patch": { "levels": 3, "h": 9.8, "name": "タピオカのお店EMMA 佐野店" } },
+      { "id": 4315, "patch": { "levels": 3, "h": 10.2, "roof": "shed", "wallHex": "#d9c5b4" } },
+      { "id": 4191, "patch": { "levels": 3, "h": 9.6, "roof": "flat", "wallHex": "#f2f3f5" } },
+      { "id": 3764, "patch": { "levels": 2, "h": 6.8 }, "note": "3.89m→6.8m" },
+      { "id": 2318, "patch": { "archId": 5, "wallHex": "#6d9bc3", "name": "アコム / 佐野プラザ" } },
+      { "id": 266, "patch": { "name": "佐野合同自動車（タクシー営業所）", "roof": "gabled", "roofYaw": 0.0, "roofH": 2.1, "eave": 0.45, "wallHex": "#e2ded5", "roofHex": "#4d5155" } },
+      { "id": 348, "patch": { "name": "豊丸水産 佐野駅南口店", "roof": "gabled", "roofYaw": 0.0, "roofH": 1.6, "wallHex": "#5a3b2e", "roofHex": "#45484c" } },
+      { "id": 2657, "patch": { "name": "大正通り入口角 伝統町家商店（マルヤ）", "roof": "gabled", "roofYaw": 1.57, "roofH": 2.2, "wallHex": "#5e6875", "roofHex": "#42484d" } },
+      { "id": 42, "patch": { "name": "マンションスカイレジデンス（西側8F白マンション）", "levels": 8, "h": 25.5, "roof": "flat", "roofH": 0.0, "wallHex": "#ebeae6", "roofHex": "#8c9094", "style": "apartment" } },
+      { "id": 441, "patch": { "name": "南口西 2F住宅店舗", "roof": "hipped", "roofH": 2.3, "wallHex": "#dbd0a6", "roofHex": "#4a4845" } },
+      { "id": 1134, "patch": { "name": "永楽屋書店（東棟）" } },
+      { "id": 4292, "patch": { "roof": "gabled", "name": "B.c ベリーカフェ" } },
+      { "id": 962, "patch": { "levels": 3, "h": 10.2, "roof": "flat", "wallHex": "#e6e8ea" } },
+      { "id": 682, "patch": { "name": "マルダイビル（明光義塾 佐野教室）" } },
+      { "id": 2097, "patch": { "name": "養老乃瀧 佐野市役所前店" } },
+      { "id": 956, "patch": { "levels": 3, "h": 9.2 } },
+      { "id": 4058, "patch": { "name": "洋品の小野屋", "wallHex": "#e2ddd4" } },
+      { "id": 3042, "patch": { "name": "開倫塾 佐野校（2014）", "wallHex": "#525558" } }
+    ],
+    "front_edge_fixes": [
+      { "id": 5279, "frontEdge": 1 },
+      { "id": 5029, "frontEdge": 2 },
+      { "id": 4379, "frontEdge": 0 },
+      { "id": 4639, "frontEdge": 2 },
+      { "id": 4389, "frontEdge": 2 },
+      { "id": 3565, "frontEdge": 0 },
+      { "id": 1420, "frontEdge": 0 },
+      { "id": 2153, "frontEdge": 4 }
+    ],
+    "sano_pois_fixes": {
+      "qa_audit_flagged_pois_from_219": [
+        { "poi_id": "ekimae_izakaya_homerun", "bldgId": 4379, "issue": "poi_sign_facing_away", "action": "frontEdge=0（N -Z）へ整合" },
+        { "poi_id": "ekimae_iino_shoten", "bldgId": 1009, "issue": "poi_sign_facing_away", "action": "KAIRIN予備校 佐野校（若松町151）併記・levels=4・wallHex=#b88fa0・向き補正" },
+        { "poi_id": "ekimae_ekinan_park", "bldgId": 3900, "issue": "poi_far_from_footprint (18.09m) + frontEdge=2", "action": "フットプリント・前面辺をsano_spatial_engine基準で再アンカー" },
+        { "poi_id": "sano_station_north_bridge", "bldgId": 156, "issue": "poi_sign_facing_away", "action": "看板法線・正面辺を自由通路実向きへ整合" }
+      ],
+      "existing_poi_updates": [
+        { "poi_id": "ekimae_ashikaga_bank", "action": "REANCHOR", "detail": "bldgId=45（本町旧店舗 wx=-336.89, wz=268.62）から新規高砂町2808（150.0, 360.5）へ付け替え、旧本町店舗は別POIとして分離。" },
+        { "poi_id": "ekimae_sano_city_hall", "bldgId": 1, "action": "UPDATE", "detail": "入口を西壁(-77.4, 203.7)から南正面車寄せ(-50.5, 232.0, nx=0.03, nz=1.00)へ更新。" },
+        { "poi_id": "sano_road_milestone", "bldgId": null, "action": "DETACH", "detail": "bldgId=1674（相沢電機商会）から切り離し、wx=-53.73, wz=296.38, nx=0, nz=1へ更新。" },
+        { "poi_id": "ekimae_super_hotel", "bldgId": 9001, "action": "UPDATE", "detail": "wx=349.5, wz=327.0, nx=0.03, nz=-1.00 へ更新（corridorSouthAndTaisho.jsと整合）。" },
+        { "poi_id": "ekimae_qualier", "bldgId": 1645, "action": "UPDATE", "detail": "住所を「栃木県佐野市高砂町22」へ確定更新。" },
+        { "poi_id": "ekimae_sano_godo_taxi", "bldgId": 266, "action": "UPDATE", "detail": "住所を「若松町143付近」から「栃木県佐野市若松町145」へ更新。" },
+        { "poi_id": "ekimae_teraoka_realestate", "bldgId": 3171, "action": "UPDATE", "detail": "roof_shapeをflat→gabledへ更新。" },
+        { "poi_id": "ekimae_7eleven_station", "bldgId": 555, "action": "UPDATE", "detail": "roof_shape=flat, roof_hex=#b4ada6, wall_hex=#9e826cへ更新。" },
+        { "poi_id": "ekimae_emma_tapioca", "bldgId": 3259, "action": "UPDATE", "detail": "levels=3, h=9.8, 住所「栃木県佐野市高砂町50」へ更新。" },
+        { "poi_id": "ekimae_hotel_select_inn", "bldgId": 109, "action": "UPDATE", "detail": "sign_bg_hex=#2e8b46, sign_fg_hex=#f8e04b（実写の緑地黄文字）へ更新。" }
+      ],
+      "missing_pois_to_add_bldg_ids": [1605, 336, 174, 339, 2392, 106, 514, 4, 62, 1674, 990, 45, 2097, 3337, 682, 4292, 3394, 1236, 3539, 1228, 2153, 4058, 1291, 3042, 3114, 1804, 4908, 2696, 1400, 1314, 356]
+    }
+  },
+  "props_and_life_stop_a_record": {
+    "target_file": "src/world/propsAndLife.js",
+    "discovered_by": ["n-north-audit-verify (#222)", "n-station-plaza (#227)", "n-corridor-ekimae (#228)"],
+    "fixed_by": "s-oss-world-polish (#248)",
+    "verification_status": "CODE_FIXED_PENDING_PATROL_VIDEO_RECHECK",
+    "items": [
+      {
+        "item": "ロータリー駅入口（z=33.2）・スパントラス（z=165.3）の空中終端ワイヤー／支線",
+        "before": "propsAndLife.js:2650-2660, 2702-2703 にて支持柱・アンカーなく空中終端",
+        "after": "上部テンションステー3本を東片持アーム実点（armEndX/headX/armEndX+0.85）へ再アンカー、斜め支線5本を地面鋼製アンカーカラー（ay+0.18）へ接地完了。"
+      },
+      {
+        "item": "信号機レンズの昼間視認性・踏切矢印LEDボックス未点灯",
+        "before": "非点灯レンズ拡散下限0.20 / loEm=0.02、踏切矢印ボックスが素の暗色金属箱",
+        "after": "非点灯拡散下限0.20→0.52、loEm 0.02→0.10 へ引き上げ、矢印ボックスへ交互点灯赤LED '<' / '>' シェブロンを追加（追加draw call 0、verts: [54, 54]）。"
+      },
+      {
+        "item": "岬広場の重複西側ベンチ塀・ボラード",
+        "before": "propsAndLife.js:4040-4055 が誤って駅前通り西側（ekimaeCenterX(z) - 9.4）に重複配置",
+        "after": "重複ループを削除。正本である東側石フィン塀・ボラードは corridorEkimae.js _buildMisakiHiroba() 専有を維持。"
+      },
+      {
+        "item": "高砂町中央通り「シートベルトをしめよう」横断アーチ位置",
+        "before": "propsAndLife.js:4014 が (88.0, 316.8) に配置（約140m西寄り）",
+        "after": "(225.0, 323.5) へ東側移設完了。"
+      }
+    ],
+    "s_oss_verification": "node --check PASS / tests/atmosphere_solar.test.js 5/5 PASS / signalLensMat mixes 0.52=true, loEm=0.1, crossingRedL/R verts=[54,54], negDetMeshes=0。"
+  },
+  "read_only_cross_module_notes": [
+    "STATION_PLAZA_HERO_IDS（8 ID）および EKIMAE_CORRIDOR_HERO_IDS（47 ID）は相互および他全モジュール（HONCHO/YOROZU_TONO/REIHEISHI/SOUTH_TAISHO）との交差0・重複0。",
+    "#228時点で観測された corridorHoncho.js × corridorReiheishi.js の既存13 ID重複は #253（c-reiheishi-clean）で整理済み（dir-north管轄外）。",
+    "パトロールボット予備メモ（#252、旧dist/スモーク1枚）：ぱるぽーと3F幻時計は#227で解消済み。おしどり噴水の水面が実写より白飛びして見えた点はPhase B再ビルド後の本番映像監査で再確認。"
+  ]
+}

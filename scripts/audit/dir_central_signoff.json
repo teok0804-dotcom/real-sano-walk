@@ -1,0 +1,499 @@
+{
+  "schema_version": "1.0.0",
+  "director": "dir-central",
+  "department": "中央・例幣使街道開発部（本町・万町・殿町通り・ギオン小路・あいさつ通り・三日月通り・仲町通り・大町・日光例幣使街道〜大橋東詰）",
+  "status": "SIGNED_OFF_READY_FOR_QA_AND_PHASE_B",
+  "generated_by": "c-central-signoff",
+  "generated_at": "2026-12-31T05:33:00Z",
+  "source_board_refs": {
+    "qa_photo_matrix": "#216",
+    "qa_cross_audit": "#217",
+    "qa_remand": "#221",
+    "reiheishi_stage2_tests_brief": "#254",
+    "yorozu_fix_done": "#255",
+    "signoff_brief": "#258",
+    "central_tests_done": "#260",
+    "central_tests_confirm": "#261"
+  },
+  "audits_completed": [
+    {
+      "file": "scripts/audit/loc_fix_05_aisatsu_mikazuki.json",
+      "corridor": "05_aisatsu_mikazuki",
+      "source_page": "sano9.html",
+      "bytes": 41305,
+      "photos": {
+        "photo_index_entry_count": 19,
+        "unique_photo_count": 18,
+        "newly_downloaded_photos": 8
+      },
+      "summary_counts": {
+        "corridor_reiheishi_js_bugs": 1,
+        "misplaced_shops_fixed": 14,
+        "street_furniture_and_road_fixes": 5,
+        "custom_hero_specs": 10,
+        "chunk_b_id_overrides": 23,
+        "remaining_unverified_minor_signs": 4
+      },
+      "status": "COMPLETED_AND_APPLIED"
+    },
+    {
+      "file": "scripts/audit/loc_fix_06_yorozucho_tono.json",
+      "corridor": "06_yorozucho_tonomachi_gion",
+      "source_page": "sano10.html",
+      "bytes": 45921,
+      "photos": {
+        "townphoto_files_sano10": 17,
+        "cross_ref_townphoto_files": 7,
+        "ortho18_overlays_inspected": 5
+      },
+      "summary_counts": {
+        "critical_findings_summary": 10,
+        "corridor_fixes": 19,
+        "custom_hero_specs": 8,
+        "chunk_data_fixes": 5,
+        "sano_pois_fixes": 9,
+        "verified_adjacent_no_change_needed": 9
+      },
+      "status": "COMPLETED_AND_APPLIED"
+    },
+    {
+      "file": "scripts/audit/loc_fix_07_honcho.json",
+      "corridor": "07_honcho_reiheishi",
+      "source_page": "sano11.html",
+      "bytes": 36230,
+      "photos": {
+        "townphoto_files": 18,
+        "wikimedia_files": 1,
+        "ortho18_overlays_inspected": 4
+      },
+      "summary_counts": {
+        "critical_findings_summary": 8,
+        "corridor_fixes": 21,
+        "sano_pois_fixes": 7,
+        "verified_adjacent_no_change_needed": 11
+      },
+      "status": "COMPLETED_AND_APPLIED"
+    },
+    {
+      "file": "scripts/audit/loc_fix_08_oomachi.json",
+      "corridor": "08_oomachi_reiheishi",
+      "source_page": "sano12.html",
+      "bytes": 63430,
+      "photos": {
+        "townphoto_files": 21,
+        "border_cross_ref_photos": 2,
+        "lite_sano_cross_ref": 3,
+        "ortho18_overlays_inspected": 5
+      },
+      "summary_counts": {
+        "oomachi_owned_hero_ids": 22,
+        "oomachi_suppress_ids": 5,
+        "ghost_ids_to_remove_from_corridorReiheishi_js": 1,
+        "critical_findings_summary": 9,
+        "corridor_fixes": 22,
+        "custom_hero_specs": 22,
+        "chunk_data_fixes": 12,
+        "sano_pois_fixes": 7,
+        "camera_verification_stops": 13,
+        "verified_adjacent_no_change_needed": 14
+      },
+      "status": "COMPLETED_AND_APPLIED"
+    }
+  ],
+  "modules": {
+    "corridorHoncho": {
+      "path": "src/world/corridorHoncho.js",
+      "lines": 2309,
+      "bytes": 91587,
+      "exports": {
+        "HONCHO_CORRIDOR_HERO_IDS": [
+          60, 5211, 227, 391, 576, 389, 644, 45, 721, 114,
+          1342, 1879, 4628, 955, 4213, 1260, 1841, 803, 1986, 2616,
+          2562, 497, 2492
+        ],
+        "honchoHeroIdCount": 23,
+        "HONCHO_BUILDING_SPECS_count": 20,
+        "HONCHO_BUILDING_SPECS_ids": [
+          60, 227, 391, 576, 389, 644, 45, 721, 114, 1342,
+          1879, 955, 1260, 1841, 803, 1986, 2616, 2562, 497, 2492
+        ],
+        "factory": "createHonchoCorridor(options = {})",
+        "class": "HonchoCorridorHeroes(scene, terrain, cityManager, meta = null)"
+      },
+      "metrics": {
+        "drawCalls": 12,
+        "drawCallBudget": "< 25",
+        "drawCallPass": true,
+        "tris": 14942,
+        "flipped": 0,
+        "zeroNormals": 0,
+        "nans": 0,
+        "doubleSide": 0,
+        "minY": -0.45,
+        "groundedPass": true,
+        "shadowCullM": 55,
+        "shadowCullBudgetM": "<= 55",
+        "groupCullM": 440,
+        "shadowCasters": 3,
+        "specPairOverlaps": 0,
+        "postDisposeSceneChildren": 0
+      },
+      "key_fixes": [
+        "佐野信用金庫 本店 (id=60, absorbs=[5211]): w=16.8（底盤幅17.2m, overrideBounds x=[-420.70, -403.70], z=[230.46, 267.46]）にクランプし、東側の細川金物店 (id=227) への溢出・衝突を解消。",
+        "佐野信用金庫 路肩青パイロン看板: 世界座標 (-420.2, 285.2) に東西向き（Math.PI * 0.5）で正配置。最適視点 (-385, 295, yaw=-1.89, pitch=0.07) および要望視点 (-415, 296, yaw=-1.52) の前方視界を確認。",
+        "細川金物店（細川建築板金, id=227）: cx=-399.2, cz=270.02, w=8.6, d=30.9（南面 maxZ=285.47, x=[-403.5, -394.9]）で BldA 実位置・道路境界に整列。",
+        "欠落していた本町7店舗をカスタムヒーロー化追加: 644 (MEN'S SHOPPE SATOH), 114 (中屋インテリアファッション), 1342 (やまもと), 391 (渡邊硝子店), 2562 (ますや化粧品店), 497 (理容タマカワ), 2492 (パッケージ初谷)。",
+        "全20棟の HONCHO_BUILDING_SPECS でペア重複 0・接地 minY=-0.45 (<= 0)・shadowCullM=55m・dispose() 後 scene.children=0 を確認。"
+      ]
+    },
+    "corridorYorozuTono": {
+      "path": "src/world/corridorYorozuTono.js",
+      "lines": 2199,
+      "bytes": 103337,
+      "board_ref": "#255",
+      "exports": {
+        "YOROZU_TONO_CORRIDOR_HERO_IDS": [
+          2469, 409, 462, 1949, 3446, 671, 799, 494, 511, 1691,
+          598, 4338, 4102, 67, 2030, 3635, 1645, 514, 106, 899,
+          491, 843, 5054, 602, 5104, 1839, 3350, 438, 198, 707
+        ],
+        "yorozuTonoHeroIdCount": 30,
+        "YOROZU_TONO_BUILDING_SPECS_count": 30,
+        "YOROZU_TONO_ACTIVE_SPECS_count": 29,
+        "GION_GATEWAY_PILLARS": {
+          "px": [-173.6, -166.2],
+          "pz": 294.5,
+          "centerX": -169.9,
+          "clearOpeningM": 7.4,
+          "northCurbZ": 296.7
+        },
+        "RIONET_BLADE_SIGN": {
+          "x": -182.2,
+          "z": 291.5,
+          "h": 5.8,
+          "text": "リオネットセンター佐野"
+        },
+        "ISHII_CURB_PYLON": {
+          "x": -103.5,
+          "z": 295.0,
+          "h": 5.4,
+          "text": "石井眼科"
+        },
+        "TOWA_CURB_PYLON": {
+          "x": -238.0,
+          "z": 428.5,
+          "h": 9.8,
+          "text": "TOWA 東和銀行"
+        },
+        "factory": "createYorozuTonoCorridor(options = {})",
+        "class": "YorozuTonoCorridorHeroes(scene, terrain, cityManager, meta = null)"
+      },
+      "metrics": {
+        "drawCalls": 15,
+        "drawCallBudget": "< 25",
+        "drawCallPass": true,
+        "tris": 13726,
+        "flipped": 0,
+        "zeroNormals": 0,
+        "zeroNormalsBaseline": 60,
+        "nans": 0,
+        "doubleSide": 0,
+        "minY": -0.45,
+        "groundedPass": true,
+        "shadowCullM": 55,
+        "shadowCullBudgetM": "<= 55",
+        "groupCullM": 440,
+        "shadowCasters": 6,
+        "specPairOverlaps": 0,
+        "postDisposeSceneChildren": 0
+      },
+      "key_fixes": [
+        "ギオン小路入口の双柱（GION_GATEWAY_PILLARS）を車道内（z=301.2）から北側歩道上（px=[-173.6, -166.2], pz=294.5 < northCurbZ 296.7, clearOpeningM=7.4m）へ退避。",
+        "ナカダのパン本店（id=491, maxX=-188.6）と山田屋酒店（id=843, minX=-183.8）を退避させ、三日月通り幅員 4.8m の歩行空間を確保。",
+        "ヤシカア（id=602）を東側（cx=-192.2, cz=343.0）へ移設し、背後の小屋ポリゴン id=5104 を抑止。",
+        "欠落・主要店舗を再構築: 不二せんべい・魚良（id=598）、サントリーレッド（id=1691）、カトウ薬局（id=438）、医療法人 ヤマト医院（id=198）、東和銀行 佐野支店（id=707）、らんか寿司/藍花（id=3350, z=388 東向き移設）。",
+        "c-yorozu-fix (#255): バウンディング重複2件を解消（id=511 w=9.14->7.96, cx=-216.92 / id=1691 w=7.7->7.3, cx=-209.06 で 494×511 隙間 0.200m・511×1691 隙間 0.230m・1691×598 隙間 0.235m；id=514 w=14.8->14.4, cx=-107.15 で 514×106 隙間 0.250m）。アクティブ29棟ペア重複 0。",
+        "c-yorozu-fix (#255): id=462（4Fオレンジ帯ビル）makeSweptShape の円弧ループ i <= segs -> i < segs 修正により縮退エッジを除去し zeroNormals 60 -> 0 を達成。"
+      ]
+    },
+    "corridorReiheishi": {
+      "path": "src/world/corridorReiheishi.js",
+      "lines": 1537,
+      "bytes": 74387,
+      "board_ref": "#254",
+      "qa_remand_01_status": "RESOLVED",
+      "exports": {
+        "REIHEISHI_CORRIDOR_HERO_IDS": [
+          58, 3028, 219, 2273, 232, 5, 311, 1742, 1391, 2909,
+          1409, 89, 145, 923, 1497, 824, 2324, 3035, 674, 582,
+          549, 177, 752, 1913, 3865, 5191, 6426
+        ],
+        "reiheishiHeroIdCount": 27,
+        "OOMACHI_OWNED_HERO_IDS": [
+          5, 58, 89, 145, 177, 219, 232, 311, 549, 582,
+          674, 824, 923, 1391, 1409, 1497, 1742, 2273, 2324, 2909,
+          3028, 3035
+        ],
+        "oomachiOwnedCount": 22,
+        "OOMACHI_SUPPRESS_IDS": [752, 1913, 3865, 5191, 6426],
+        "oomachiSuppressCount": 5,
+        "OOMACHI_BUILDING_SPECS_count": 22,
+        "class": "ReiheishiCorridorHeroes(scene, terrain, cityManager, meta = null)",
+        "factory": "createReiheishiCorridor(options = {})"
+      },
+      "metrics": {
+        "drawCalls": 10,
+        "drawCallBudget": "< 25",
+        "drawCallPass": true,
+        "tris": 14852,
+        "flipped": 0,
+        "zeroNormals": 0,
+        "nans": 0,
+        "doubleSide": 0,
+        "minY": -0.45,
+        "groundedPass": true,
+        "shadowCullM": 55,
+        "shadowCullBudgetM": "<= 55",
+        "groupCullM": 440,
+        "cullSubgroups": [
+          { "name": "OomachiEastHeroes", "minX": -625, "maxX": -515, "minZ": 175, "maxZ": 355, "cullDist": 440, "shadowDist": 55 },
+          { "name": "OomachiWestHeroes", "minX": -790, "maxX": -625, "minZ": 155, "maxZ": 315, "cullDist": 440, "shadowDist": 55 }
+        ],
+        "specPairOverlaps": 0,
+        "postDisposeSceneChildren": 0
+      },
+      "key_fixes": [
+        "旧31 ID（Honcho / YorozuTono / DaishiSouth）の完全移行・重複解消（QA-REMAND-CENTRAL-01 #221 指摘の旧DaishiSouth 5 ID [815, 425, 1835, 3348, 1172] を全削除）。",
+        "public/data/*.json に存在しない幽霊ID 334 を削除（REIHEISHI_CORRIDOR_HERO_IDS.includes(334) === false）。",
+        "loc_fix_08_oomachi.json 全22棟を Stage 2 完全再構築（うち欠落12棟を新規追加）＋抑制5 ID [752, 1913, 3865, 5191, 6426] を keepFootprintCollider: false で登録。",
+        "主要修正: id=923 日野政酒店（2F h=7.2m・id=2909 白漆喰2F町家と分離）、id=58 Café どんぐり北棟＋id=3028 車庫棟、id=145 天満山妙音寺石柱（歩道端 z=278.2 に正配置）、id=89 妙音寺学園育成館幼稚園（yaw=-0.0557・id=3865 南側キャノピー吸収）、id=674 栃木情報センター（yaw=3.0713・北西角青看板）、id=177 アカサカ釣具（yaw=-0.1148・id=6426 北壁スライバー吸収・SW角 Daiwa/SHIMANO 看板）。"
+      ]
+    }
+  },
+  "disjointness_verification": {
+    "verified_by": "node --input-type=module read-only import check + landmarks.js registerCustomHeroIds source parse",
+    "modules_checked": {
+      "corridorHoncho": { "count": 23, "unique": 23, "internalDups": 0 },
+      "corridorYorozuTono": { "count": 30, "unique": 30, "internalDups": 0 },
+      "corridorReiheishi": { "count": 27, "unique": 27, "internalDups": 0 },
+      "stationPlaza": { "count": 8, "unique": 8, "internalDups": 0 },
+      "corridorEkimae": { "count": 47, "unique": 47, "internalDups": 0 },
+      "corridorSouthAndTaisho": { "count": 45, "unique": 45, "internalDups": 0 },
+      "landmarks": {
+        "count": 18,
+        "unique": 18,
+        "internalDups": 0,
+        "ids": [1, 10, 27, 53, 90, 99, 223, 466, 484, 503, 1582, 2141, 2511, 3080, 3696, 4274, 4488, 4621]
+      }
+    },
+    "sumOfCounts": 198,
+    "uniqueUnionSize": 198,
+    "globalCollisions": 0,
+    "pairsChecked": 21,
+    "pairwiseOverlaps": [],
+    "centralVsEkimaeSuppressedGhosts": {
+      "ekimaeSuppressedGhostIds": [3305, 3929, 4074, 6131, 6234],
+      "overlapCount": 0
+    },
+    "reiheishiDecomposition": {
+      "ownedCount": 22,
+      "suppressCount": 5,
+      "totalCount": 27,
+      "ownedAndSuppressDisjoint": true,
+      "ghost334Removed": true
+    }
+  },
+  "test_and_lint_results": {
+    "board_ref": "#260 / #261",
+    "vitest": {
+      "command": "npx vitest run tests/corridor_honcho.test.js tests/corridor_yorozu_tono.test.js tests/corridor_reiheishi_fix.test.js",
+      "filesPassed": 3,
+      "filesTotal": 3,
+      "testsPassed": 19,
+      "testsTotal": 19,
+      "duration": "1.45s",
+      "breakdown": [
+        { "file": "tests/corridor_honcho.test.js", "passed": 6, "total": 6, "duration": "370ms" },
+        { "file": "tests/corridor_yorozu_tono.test.js", "passed": 8, "total": 8, "duration": "333ms" },
+        { "file": "tests/corridor_reiheishi_fix.test.js", "passed": 5, "total": 5, "duration": "361ms" }
+      ]
+    },
+    "biome": {
+      "command": "npx biome check tests/corridor_honcho.test.js tests/corridor_yorozu_tono.test.js tests/corridor_reiheishi_fix.test.js",
+      "errors": 0,
+      "warnings": 0,
+      "formatDiffs": 0
+    }
+  },
+  "wiring_for_cityManager_and_main": {
+    "current_status_in_src_main_js": {
+      "ReiheishiCorridorHeroes": "WIRED (src/main.js lines 8, 146, 322)",
+      "HonchoCorridorHeroes": "NOT_YET_WIRED (Phase B target)",
+      "YorozuTonoCorridorHeroes": "NOT_YET_WIRED (Phase B target)"
+    },
+    "imports": [
+      "import { HonchoCorridorHeroes } from './world/corridorHoncho.js';",
+      "import { YorozuTonoCorridorHeroes } from './world/corridorYorozuTono.js';",
+      "import { ReiheishiCorridorHeroes } from './world/corridorReiheishi.js';"
+    ],
+    "instantiation_before_loadInitialAround": [
+      "const honchoHeroes = new HonchoCorridorHeroes(scene, terrain, cityManager, meta);",
+      "const yorozuTonoHeroes = new YorozuTonoCorridorHeroes(scene, terrain, cityManager, meta);",
+      "const reiheishiHeroes = new ReiheishiCorridorHeroes(scene, terrain, cityManager, meta);"
+    ],
+    "registerCustomHeroIds_behavior": {
+      "HonchoCorridorHeroes": "コンストラクタ内 createHonchoCorridor() が cityManager.registerCustomHeroIds(HONCHO_CORRIDOR_HERO_IDS, { keepFootprintCollider: true }) を自動呼び出し（23 ID）。呼び出し側での重複呼び出し不要。",
+      "YorozuTonoCorridorHeroes": "コンストラクタ内 createYorozuTonoCorridor() が cityManager.registerCustomHeroIds(YOROZU_TONO_CORRIDOR_HERO_IDS, { keepFootprintCollider: true }) を自動呼び出し（30 ID）。呼び出し側での重複呼び出し不要。",
+      "ReiheishiCorridorHeroes": "コンストラクタ内で OOMACHI_OWNED_HERO_IDS (22 ID, keepFootprintCollider: true) と OOMACHI_SUPPRESS_IDS (5 ID, keepFootprintCollider: false) の2回を自動呼び出し。呼び出し側での重複呼び出し不要。",
+      "note": "src/main.js の loadInitialAround 実行前に必ず3インスタンスを生成すること（既存コメント L142 準拠）。"
+    },
+    "update_loop_calls": {
+      "signature_note": "src/main.js の実ループシグネチャ (dt, nightMix, character.position) に一致。playerPos/cameraPos は距離カリング（440m）とシャドウ切替（<=55m）に使用。",
+      "calls": [
+        "honchoHeroes.update(dt, nightMix, character.position);",
+        "yorozuTonoHeroes.update(dt, nightMix, character.position);",
+        "reiheishiHeroes.update(dt, nightMix, character.position);"
+      ]
+    },
+    "dispose_calls": [
+      "honchoHeroes.dispose();",
+      "yorozuTonoHeroes.dispose();",
+      "reiheishiHeroes.dispose();"
+    ]
+  },
+  "build_sano_data_py_patch_notes": {
+    "target_files": [
+      "scripts/build_sano_data.py",
+      "public/data/chunks_core.json",
+      "public/data/chunks_rest.json",
+      "public/data/sano_pois.json"
+    ],
+    "ghost_ids": {
+      "suppress_in_build_sano_data": [4213, 4628],
+      "removed_from_code_only_absent_in_json": [334],
+      "notes": {
+        "4213": "chunks_core.json (-2_1): おもちゃの京屋 (id=955) 東壁に3.00m重複するスライバー。抑止必須。",
+        "4628": "chunks_core.json (-2_1): 柴田みのる美容室 (id=1879) 東壁に2.77m・小沼呉服店 (id=1260) 西壁に0.25m重複するスライバー。抑止必須。",
+        "334": "public/data/*.json に実在しない幽霊ID。corridorReiheishi.js から削除済（再混入防止のため記録）。"
+      }
+    },
+    "oomachi_suppress_ids": {
+      "chunk_file": "public/data/chunks_rest.json",
+      "chunk": "-4_1",
+      "ids": [752, 1913, 3865, 5191, 6426],
+      "details": [
+        { "id": 752, "reason": "id=414 内重複ポリゴン (175.1m²)" },
+        { "id": 1913, "reason": "id=675 内重複ポリゴン (118.8m²)" },
+        { "id": 3865, "reason": "id=89 育成館幼稚園 南側キャノピー（カスタムヒーローへ吸収）" },
+        { "id": 5191, "reason": "id=3035 金子折箱店 北側キャノピー (15.9m²)" },
+        { "id": 6426, "reason": "id=177 アカサカ釣具 北壁屋上スライバー (3.85x2.28m)" }
+      ]
+    },
+    "duplicate_road_segment_trim": {
+      "chunk_file": "public/data/chunks_rest.json",
+      "chunk": "-4_1",
+      "road": "例幣使街道 (w=12.77m)",
+      "overlap_length_m": 19.3,
+      "overlap_x_range": [-784.4, -765.1],
+      "fix": "重複する1本目を (-784.4, 272.2) でトリムし、[[-795,271],[-784.4,272.2]] と [[-784.4,272.2],[-774.8,273.4],[-733.4,278.1]] に統合または接続。"
+    },
+    "chunk_data_fixes_summary": {
+      "loc_fix_05": "chunk_b_id_overrides 23件（あいさつ通り・三日月通り・仲町通り）",
+      "loc_fix_06": "5件（id=1541 ラベル『大坂屋西隣→大坂屋東隣』、id=4628/4213 抑止、id=491/843 三日月通り側へ退避）",
+      "loc_fix_08": "12件（id=219/2909/3035/549 名称修正、id=923 日野政酒店 2F h=10.2->7.2m・levels 3->2、id=752/1913/3865/5191/6426 抑止、例幣使街道19.3m重複トリム等）"
+    },
+    "sano_pois_fixes_summary": {
+      "loc_fix_06_updates": [
+        "ekimae_ashikaga_bank (45: 南向き +Z・本町旧店舗注記)",
+        "nakada_pan_honten (491: 万町2785確認・三日月通り東向き角)",
+        "ekimae_qualier (1645: 住所更新)"
+      ],
+      "loc_fix_06_missing_pois_to_add": [
+        "rionet_sano(2469)", "chikyu_inari(4338)", "jisatei(4102)",
+        "shibata_minoru_salon(1879)", "yamadaya_liquor(843)", "yashikaa(602)",
+        "toys_kyoya(955)", "yamaguchi_fruits(799)", "super_obana(106)",
+        "ishii_eye_clinic(514)"
+      ],
+      "loc_fix_07_updates": [
+        "ekimae_ashikaga_bank (高砂町2808移転注記)",
+        "kurawashi_cafe_kakuni (7.24m移動 -> id=2616)",
+        "sano_shinkin_hq (4.42mスナップ -> id=60)",
+        "seven_eleven_honcho (id=389スナップ／ortho18注記)",
+        "osakaya_honten (2.71mスナップ -> id=721)",
+        "naito_senbei (2.97mスナップ -> id=803)"
+      ],
+      "loc_fix_07_missing_pois_to_add": [
+        "hosokawa_kanamono(227)", "kameda_shoten(576)", "watanabe_glass(391)",
+        "mens_shoppe_satoh(644)", "nakaya_interior(114)", "shibata_beauty(1879)",
+        "kyoya_toys(955)", "masuya_cosmetics(2562)", "otake_residence(1986)"
+      ],
+      "loc_fix_08_updates": [
+        "sano_library (5: 南正面入口ワープ・看板色 #c9a28d/#35281f)",
+        "myoonji_temple (145: 参道南口 (-655.5, 288.5, yaw=0) へワープ移動)",
+        "cherry_cake_omachi (2273: 看板色 #f3efe4/#8e3824・庇 #1a6e4c)",
+        "donguri_omachi (219 -> 58 付け替え・ワープ (-526, 292, yaw=3.07))",
+        "izakaya_tsumugi (1497: ms.you cafe 時代変遷注記)",
+        "akasaka_fishing (177: スナップ・庇色 #1f6c53)"
+      ],
+      "loc_fix_08_missing_pois_to_add": [
+        "ikuseikan_kindergarten(89)", "wakana_beauty(1391)", "hagino_sekizai(1409)",
+        "hinomasa_saketen(923)", "yajima_yakuhin(824)", "silver_barber_katsura(2324)",
+        "kaneko_oribako(3035)", "tochigi_info_center(674)", "toriyasan_ohashi(549)",
+        "ohashi_bridge(null)"
+      ]
+    },
+    "qa_221_geospatial_defects": {
+      "poi_anomalies": [
+        { "poi_id": "sano_road_milestone", "bldgId": 1674, "issue": "poi_far_from_footprint (20.77m)", "fix": "bldgId=null へ切離し、(-53.73, 296.38, nx=0, nz=1) へ移動（相沢電機商会1674は別POI化）。" },
+        { "poi_id": "sano_cci", "bldgId": 2227, "issue": "building_front_edge_facing_away (suggested frontEdge=2)" },
+        { "poi_id": "iijima_shoten", "bldgId": 3358, "issue": "poi_sign_facing_away", "note": "loc_fix_05: frontEdge=4 は南向き (+Z)、sano_pois.json は西向き (-X)。" },
+        { "poi_id": "azuma_nihonryori", "bldgId": 3592, "issue": "poi_sign_facing_away" }
+      ],
+      "polygon_overlaps": [
+        { "pair": "2↔71", "overlap_area_m2": 503.34 },
+        { "pair": "1772↔3539", "overlap_area_m2": 64.55 }
+      ]
+    },
+    "propsAndLife_notes_from_loc_fix_05": [
+      "お話しブロンズ像: (-156.5, 295.0) -> (-156.5, 298.4)",
+      "あいさつ通り銘板: (-159.8, 295.0, rotY=0.05) -> (-159.8, 298.4, rotY=3.1416 北向き)",
+      "三日月通り: 建築ファサードを x=[-188.6, -183.6] 外側へ退避し 4.8–5.0m 確保",
+      "仲町通り: 両路肩の青自転車レーン（#2c7bb6, 幅~0.8m）＋ボラード＋『仲町通り』バナー付き二重球街灯"
+    ]
+  },
+  "camera_verification_stops": {
+    "honcho": [
+      {
+        "id": "honcho_shinkin_optimal",
+        "url": "?x=-385&z=295&yaw=-1.89&pitch=0.07",
+        "check": "最適視点：佐野信用金庫 (id=60) 青パイロン (-420.2, 285.2) が 16:9 hFOV 中央付近に入り、細川金物店 (id=227) との非干渉を確認。"
+      },
+      {
+        "id": "honcho_shinkin_requested",
+        "url": "?x=-415&z=296&yaw=-1.52",
+        "check": "要望通り視点：西向き前方半球内に佐野信用金庫青パイロンが収まることを確認。"
+      }
+    ],
+    "oomachi": [
+      { "id": "om_01_donguri", "photo": "t051201.jpg", "url": "?x=-532.0&z=290.0&yaw=3.10&pitch=0.05" },
+      { "id": "om_02_cherry_west", "photo": "t051202.jpg", "url": "?x=-529.0&z=287.5&yaw=1.57&pitch=0.04" },
+      { "id": "om_03_nihonkoa_lib_jct", "photo": "t051203.jpg", "url": "?x=-560.0&z=289.0&yaw=1.62&pitch=0.08" },
+      { "id": "om_04_library", "photo": "t051204.jpg", "url": "?x=-560.0&z=226.0&yaw=0.58&pitch=0.05" },
+      { "id": "om_05_wakana_hagino", "photo": "t051205.jpg", "url": "?x=-602.0&z=286.0&yaw=1.62&pitch=0.03" },
+      { "id": "om_06_myoonji_crosswalk_w", "photo": "t051207.jpg", "url": "?x=-650.0&z=284.5&yaw=1.64&pitch=0.04" },
+      { "id": "om_07_myoonji_gate", "photo": "t051209.jpg", "url": "?x=-655.5&z=286.5&yaw=0.00&pitch=0.05" },
+      { "id": "om_08_ikuseikan_east", "photo": "t051210.jpg", "url": "?x=-652.0&z=285.5&yaw=-1.45&pitch=0.04" },
+      { "id": "om_09_msyou_yajima", "photo": "t051211.jpg", "url": "?x=-678.0&z=282.5&yaw=1.64&pitch=0.04" },
+      { "id": "om_10_ohashi_jct_w", "photo": "t051213.jpg", "url": "?x=-734.0&z=278.0&yaw=1.69&pitch=0.03" },
+      { "id": "om_11_ohashi_jct_e", "photo": "t051214.jpg", "url": "?x=-742.0&z=277.0&yaw=-1.50&pitch=0.05" },
+      { "id": "om_12_akasaka_ohashi", "photo": "t051215.jpg", "url": "?x=-762.0&z=274.5&yaw=1.80&pitch=0.04" },
+      { "id": "om_13_ohashi_portal", "photo": "t051216.jpg", "url": "?x=-788.0&z=271.5&yaw=1.71&pitch=0.02" }
+    ],
+    "yorozu_tono_landmark_coords": {
+      "gion_gateway_pillars": { "px": [-173.6, -166.2], "pz": 294.5 },
+      "rionet_blade_sign": { "x": -182.2, "z": 291.5, "h": 5.8 },
+      "ishii_curb_pylon": { "x": -103.5, "z": 295.0, "h": 5.4 },
+      "towa_curb_pylon": { "x": -238.0, "z": 428.5, "h": 9.8 }
+    }
+  }
+}

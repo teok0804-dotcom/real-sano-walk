@@ -1,0 +1,412 @@
+{
+  "schema_version": "1.0",
+  "corridor": "09_daishi_kanai",
+  "title": "佐野厄除け大師（惣宗寺）・佐野市観光物産会館・金井上町・大師通り・金井通り (sano3.html)",
+  "auditor": "h15-loc-audit-daishi",
+  "date": "2026-12-31",
+  "strict_ownership_note": "Audit-only fix specification. No src/ or public/data/ files were modified.",
+  "coordinate_system": {
+    "origin_lat": 36.3162,
+    "origin_lon": 139.57895,
+    "projection": "equirectangular local meters (+X=East, -X=West, +Z=South, -Z=North)",
+    "yaw_convention": "characterController.js: yaw=0 looks South (+Z), yaw=PI looks North (-Z), yaw=+PI/2 looks East (+X), yaw=-PI/2 looks West (-X)"
+  },
+  "sources_verified": {
+    "townphoto_sano3": {
+      "total_on_sano3_html": 18,
+      "note": "Verified directly against https://townphoto.net/tochigi/sano3.html — t05319.jpg returns 302->404; only t05301.jpg..t05318.jpg exist and all 18 were viewed via view_file.",
+      "files": [
+        "t05301.jpg", "t05302.jpg", "t05303.jpg", "t05304.jpg", "t05305.jpg", "t05306.jpg",
+        "t05307.jpg", "t05308.jpg", "t05309.jpg", "t05310.jpg", "t05311.jpg", "t05312.jpg",
+        "t05313.jpg", "t05314.jpg", "t05315.jpg", "t05316.jpg", "t05317.jpg", "t05318.jpg"
+      ]
+    },
+    "townphoto_cross_check": ["t05401.jpg"],
+    "ref_photos": [
+      "ortho_daishi.jpg", "daishi_map.jpg", "bussan.jpg", "daishi_front.jpg",
+      "daishi_bell.jpg", "daishi_goldbell.jpg", "daishi_mizuko.jpg", "daishian.jpg",
+      "daishian_ext.jpg", "kannonji.jpg", "soshuji_wiki.jpg"
+    ],
+    "wikimedia": [
+      "Soshu-ji_Temple.JPG", "Soushuuji_001.jpg", "Soushuuji_002.jpg",
+      "Soushuuji_003.jpg", "Soushuuji_004.jpg",
+      "Grave_of_Tanaka_Shozo_at_Sano-Yakuyoke.jpg", "Stone_statue_of_kikujido.jpg"
+    ],
+    "gsi_ortho18_tiles": "tiles x=232704..232706, y=102658..102660 (0 missing)",
+    "osm_nodes_verified": [
+      { "id": 915554222, "type": "traffic_signals", "x": -739.73, "z": 510.94, "note": "大師通り×金井通り signalized intersection (t05401.jpg, t05317.jpg)" },
+      { "id": 4469941123, "type": "bus_stop", "name": "佐野厄除け大師 (関東自動車)", "x": -667.94, "z": 520.58, "note": "South-side stop where t05318.jpg looks EAST toward 大師庵 & 物産会館" },
+      { "id": 4469941178, "type": "bus_stop", "name": "佐野厄除け大師 (関東自動車)", "x": -595.71, "z": 512.43, "note": "North-side stop east of 観光物産会館" },
+      { "id": 6818694612, "type": "post_box", "x": -625.30, "z": 509.01, "note": "Red cylindrical postbox at SW corner of 観光物産会館 (t05311.jpg)" },
+      { "id": 4469941346, "type": "place_of_worship", "name": "観音寺", "x": -567.61, "z": 548.19, "note": "観音寺（三方観音寺・佐野七福神 大黒天）" }
+    ],
+    "gsi_address_search_results": [
+      { "query": "栃木県佐野市金井上町2519", "title": "佐野市観光物産会館", "lat": 36.311199, "lon": 139.572525, "note": "GSI town-block centroid; exact building verified by ortho18 b.id=27" },
+      { "query": "栃木県佐野市金井上町2522", "title": "佐野ラーメン 大師庵", "lat": 36.311790, "lon": 139.572021, "note": "Confirmed immediately WEST of 観光物産会館 via t05318.jpg/t05311.jpg/ortho18 b.id=715" },
+      { "query": "栃木県佐野市金井上町2516", "title": "麺家 らっかせい (閉店)", "lat": 36.311790, "lon": 139.572021, "note": "Confirmed EAST of 観光物産会館 & b.id=815 house via t05310.jpg/t05308.jpg/ortho18 b.id=2397" },
+      { "query": "栃木県佐野市金井上町2233", "title": "惣宗寺 (佐野厄除け大師)", "lat": 36.311378, "lon": 139.571686 },
+      { "query": "栃木県佐野市金井上町2265", "title": "秀吉 / からあげ家 なるねこ (2265-6)", "lat": 36.311127, "lon": 139.574066 },
+      { "query": "栃木県佐野市金井上町2248-3", "title": "中華そば ほりこし", "note": "ramendb: 三方観音寺の東側の細い通りを南に入り、しばらく進んで左手; red tent awning" },
+      { "query": "栃木県佐野市金井上町2513", "title": "イモフライ 厄除け大師通り", "note": "Confirmed NW of signalized intersection east of 観音寺 (t05305.jpg/t05306.jpg/ortho18 b.id=535)" }
+    ]
+  },
+  "summary_of_critical_bugs": [
+    "BUG-1 [CRITICAL, 48.8m displacement]: 佐野ラーメン 大師庵 (金井上町2522) is wrongly placed on b.id=815 (x=-588.80, EAST of 観光物産会館!) in corridorReiheishi.js, sano_pois.json, and chunks_rest.json. Real location is b.id=715 (x=-637.63, z=499.02, + rear 2F b.id=4624) immediately WEST of 観光物産会館 (b.id=27). Proven 100% by t05318.jpg (taken from OSM bus_stop 4469941123 looking EAST across 有料駐車場 at 大師庵 with 物産会館 behind it), t05311.jpg, and ortho18.",
+    "BUG-2 [CRITICAL, 112.0m displacement]: イモフライ 厄除け大師通り (金井上町2513) in sano_pois.json is wrongly attached to b.id=715 (-634.16, which is actually 大師庵!). Real location is b.id=535 (-522.21, z=508.04), stone-tile shopfront with bright blue glazed kawara roof immediately west of the signalized intersection (t05305.jpg, t05306.jpg, t05307.jpg).",
+    "BUG-3 [CRITICAL, 15.1m chain-shift]: 麺家 らっかせい (金井上町2516, crisp white 1F modern flat-roof box shop in t05310.jpg & t05308.jpg) is wrongly assigned to b.id=1675 (-565.18, which has a BLUE glazed kawara roof in ortho18!). Real location is b.id=2397 (-580.33, z=499.94, + south front patio b.id=4504). Meanwhile b.id=815 (-588.80) is actually the 2F traditional dark-kawara hipped residence sandwiched between 物産会館 and らっかせい.",
+    "BUG-4 [CRITICAL, wrong facing in sano_pois.json]: daishi_hondo (b.id=90) in landmarks.js correctly faces EAST (+X), but sano_pois.json puts its wall anchor/normal facing SOUTH (nx=-0.006, nz=1.0, warpYaw=2.7167) on the side wall instead of the EAST front plaza.",
+    "BUG-5 [CRITICAL, wrong buildingId/warp]: daishi_tanaka_shozo_grave in sano_pois.json is bound to bldgId=4274 (金銅大梵鐘 bell tower!) and warps players to (-630.2, 620.59) instead of the grave boulder mound at (-609.9, 619.2).",
+    "BUG-6 [CRITICAL, swapped temple halls in landmarks.js]: b.id=484 (-684.14, 555.34, 13.3x14.0m square green-copper pyramidal 宝形造 roof with central gold finial visible in ortho18!) is 水子地蔵尊堂 (t05313.jpg, Soushuuji_002.jpg) facing EAST (+X) onto the stone walk north of 本堂 — NOT 佐野東照宮! landmarks.js wrongly placed 水子地蔵尊堂 at b.id=503/99 (z=616.59, a 30m E-W 入母屋 hall SOUTH of 本堂!) facing NORTH (-Z). 佐野東照宮 sits in the NW corner enclosure (b.id=2511, -693.82, 541.48) south of 向唐門 (t05316.jpg, t05317.jpg).",
+    "BUG-7 [HIGH, z-fighting]: landmarks.js:1679 building suppression list omits b.id=223 (惣宗寺 レイ明殿), causing generic chunk building box to overlap the custom reimei hall built at landmarks.js:5283.",
+    "BUG-8 [HIGH, wrong facing/building]: ramen_horikoshi (中華そば ほりこし, 金井上町2248-3) in sano_pois.json sits on b.id=619 facing NORTH onto 金井通り, where t05305.jpg actually shows 鶴里青竹打ちラーメン 造元直売 あおやま. ramendb confirms ほりこし is south down the narrow N-S lane east of 観音寺 (facing WEST -X onto x≈-508 lane, with a red tent awning).",
+    "BUG-9 [MEDIUM, prop/wall misalignments]: 佐野市観光物産会館 (b.id=27) shifted -3.0m X from polygon centroid; mature evergreen tree placed too far SW (-622.4, 505.3 instead of center-west facade -612.5, 504.0); red postbox slightly off OSM node 6818694612 (-625.30, 509.01); 向唐門 set back ~5m too far south from 金井通り sidewalk (kz=525.5 vs 520.5); 山門 west wing wall overlaps b.id=2256."
+  ],
+  "ordered_kanai_dori_north_west_to_east": [
+    {
+      "order": 1,
+      "b_id": 715,
+      "companion_b_id": 4624,
+      "cx": -637.63,
+      "cz": 499.02,
+      "current_label": "佐野ラーメン・いもフライ（物産会館西） / sano_pois: imofry_daishidori",
+      "correct_name": "佐野ラーメン 大師庵",
+      "address": "栃木県佐野市金井上町2522",
+      "correct_facing": "south (+Z) main storefront onto 金井通り; secondary painted mural & large yellow sign on WEST (-X) wall facing 有料駐車場",
+      "visual_spec": "1F dark-kawara storefront with bright yellow horizontal '佐野ラーメン' sign, yellow/red nobori flags, 3 white vending machines facing south; rear 2F white plaster gable (b.id=4624) with '手打ち 佐野ラーメン 大師庵 / 佐野らーめん会' west-wall mural and bold yellow wall sign; yellow '有料駐車場' pole sign at SW corner driveway.",
+      "photo_refs": ["t05318.jpg", "t05311.jpg", "ortho_daishi.jpg"],
+      "status": "CRITICAL_FIX_REQUIRED"
+    },
+    {
+      "order": 2,
+      "b_id": 27,
+      "cx": -608.62,
+      "cz": 483.02,
+      "current_label": "佐野市観光物産会館",
+      "correct_name": "佐野市観光物産会館",
+      "address": "栃木県佐野市金井上町2519",
+      "correct_facing": "south (+Z) onto 金井通り",
+      "visual_spec": "3F vertical russet-terracotta brick facade (#aa6b44), open white concrete frame east rooftop corner terrace, continuous dark-mullioned 1F smoked glass with vertical decals, crisp white canopy fascia reading ONLY '佐野市観光物産会館' in black kanji, diecut さのまる standee left of entrance, mature round broadleaf evergreen tree center-west in front of glass (-612.5, 504.0), red postbox at SW curb OSM 6818694612 (-625.30, 509.01), tour bus bays east/center.",
+      "photo_refs": ["bussan.jpg", "t05310.jpg", "t05311.jpg", "t05318.jpg"],
+      "status": "MINOR_PROP_AND_OFFSET_FIX"
+    },
+    {
+      "order": 3,
+      "b_id": 815,
+      "companion_b_id": 5890,
+      "cx": -588.80,
+      "cz": 499.97,
+      "current_label": "佐野ラーメン 大師庵 (WRONG!)",
+      "correct_name": "伝統和風2F黒瓦住宅（物産会館東隣）",
+      "address": "栃木県佐野市金井上町（2517-2518付近）",
+      "correct_facing": "south (+Z) onto 金井通り",
+      "visual_spec": "2F traditional dark-kawara hipped-roof residence (#3c4044 roof, plaster/dark-wood facade, low concrete block front wall & metal sliding gate). Remove ALL 大師庵 signage/vending machines/postbox from this polygon!",
+      "photo_refs": ["t05310.jpg", "kanai_north_zoom.png"],
+      "status": "CRITICAL_FIX_REQUIRED_REMOVE_DAISHIAN"
+    },
+    {
+      "order": 4,
+      "b_id": 2397,
+      "companion_b_id": 4504,
+      "cx": -580.33,
+      "cz": 499.94,
+      "current_label": "大師庵東隣 伝統和風2F住宅 (WRONG!)",
+      "correct_name": "麺家 らっかせい（旧店舗・閉店）",
+      "address": "栃木県佐野市金井上町2516",
+      "correct_facing": "south (+Z) onto 金井通り",
+      "visual_spec": "L=1 crisp white modern flat-roof box shop (#f0eee8 wall, #4a4b4d parapet roof), dark horizontal eave/awning over south entrance, compact yellow noren, dark-framed square display window, potted plants & small front patio (b.id=4504). Downgrade height from 6.9m to ~3.8m.",
+      "photo_refs": ["t05310.jpg", "t05308.jpg", "kanai_north_zoom.png"],
+      "status": "CRITICAL_FIX_REQUIRED"
+    },
+    {
+      "order": 5,
+      "b_id": 1675,
+      "cx": -565.18,
+      "cz": 500.16,
+      "current_label": "麺屋らっかせい (WRONG!)",
+      "correct_name": "青瓦屋根2F建物（観音寺北向かい）",
+      "address": "栃木県佐野市金井上町（2514-2515付近）",
+      "correct_facing": "south (+Z) onto 金井通り",
+      "visual_spec": "Building with distinct bright blue glazed kawara roof visible in ortho18 (kanai_north_zoom.png) directly across 金井通り from 観音寺 entrance (b.id=1066). Remove らっかせい assignment from this building.",
+      "photo_refs": ["t05306.jpg", "t05308.jpg", "kanai_north_zoom.png"],
+      "status": "CRITICAL_FIX_REQUIRED_REASSIGN"
+    },
+    {
+      "order": 6,
+      "b_id": 2993,
+      "cx": -543.63,
+      "cz": 506.77,
+      "current_label": "いもフライ西隣 白漆喰土蔵風",
+      "correct_name": "白漆喰2F瓦住宅（いもフライ西隣）",
+      "address": "栃木県佐野市金井上町",
+      "correct_facing": "south (+Z) onto 金井通り",
+      "visual_spec": "White stucco 2F gabled kawara house with traditional porch gable west of blue-roofed いもフライ shop.",
+      "photo_refs": ["t05306.jpg"],
+      "status": "OK"
+    },
+    {
+      "order": 7,
+      "b_id": 535,
+      "cx": -522.21,
+      "cz": 508.04,
+      "current_label": "佐野名物 いもフライ（金井通り）",
+      "correct_name": "佐野名物 いもフライ（イモフライ 厄除け大師通り）",
+      "address": "栃木県佐野市金井上町2513",
+      "correct_facing": "south (+Z) onto 金井通り",
+      "visual_spec": "2F building with stone-tile 1F front fascia holding white '佐野名物 いもフライ' banner, bright blue glazed kawara lower roof (#1d5a8a), red '甘酒' table, yellow いもフライ nobori flags, DyDo vending machine.",
+      "photo_refs": ["t05305.jpg", "t05306.jpg", "t05307.jpg"],
+      "status": "CRITICAL_FIX_POI_BINDING_FROM_715"
+    },
+    {
+      "order": 8,
+      "b_id": 1852,
+      "cx": -501.33,
+      "cz": 510.61,
+      "current_label": "メンズショップ チャンピオン",
+      "correct_name": "メンズショップ チャンピオン",
+      "address": "栃木県佐野市金井上町",
+      "correct_facing": "south (+Z) onto 金井通り",
+      "visual_spec": "2F mustard-yellow shopfront with grey tiled lower awning roof and white vertical sign 'メンズショップ チャンピオン TEL 23-9934'.",
+      "photo_refs": ["t05305.jpg"],
+      "status": "OK"
+    },
+    {
+      "order": 9,
+      "b_id": null,
+      "approx_x": -445.0,
+      "approx_z": 512.0,
+      "candidate_b_ids": [1770, 2268, 369],
+      "correct_name": "阿部材木店・松沢燃料店 / 炭専門店 / 佐野ラーメン 秀吉",
+      "address": "栃木県佐野市金井上町2265付近",
+      "correct_facing": "south (+Z) onto 金井通り",
+      "visual_spec": "Walking east-to-west in t05303.jpg & t05304.jpg: ラーメン 秀吉 (1F dark wood kawara + red vertical 'ラーメン' sign, 金井上町2265) -> traditional dark-wood 2F kawara house -> salmon-orange 2F '炭専門店' w/ maroon awning -> pale yellow/cream '阿部材木店' / '松沢燃料店' w/ Takara Standard banner.",
+      "photo_refs": ["t05301.jpg", "t05303.jpg", "t05304.jpg"],
+      "status": "MISSING_POIS_TO_ADD"
+    }
+  ],
+  "ordered_kanai_dori_south_west_to_east": [
+    {
+      "b_id": 1456,
+      "cx": -727.96,
+      "cz": 521.93,
+      "name": "おみやげとお食事処 手打ち さのラーメン（天明町交差点南東角）",
+      "correct_facing": "north (-Z) and west (-X) onto 交差点",
+      "photo_refs": ["t05401.jpg"],
+      "status": "VERIFIED_OK"
+    },
+    {
+      "b_id": 2256,
+      "cx": -643.21,
+      "cz": 528.83,
+      "name": "山門西隣 赤茶2F建物",
+      "correct_facing": "north (-Z) onto 金井通り (behind white 築地塀)",
+      "photo_refs": ["daishi_bell.jpg", "t05312.jpg"],
+      "status": "FIX_SANMON_WING_WALL_OVERLAP"
+    },
+    {
+      "b_id": 1066,
+      "companion_b_id": 425,
+      "cx": -567.49,
+      "cz": 530.99,
+      "name": "観音寺（庫裏・入口） / 本堂 b.id=425 (-561.92, 549.03)",
+      "address": "栃木県佐野市金井上町2237-1",
+      "correct_facing": "north (-Z) onto 金井通り",
+      "photo_refs": ["t05308.jpg", "t05309.jpg", "kannonji.jpg"],
+      "status": "OK_CHECK_PROP_DETAIL",
+      "note": "t05308/t05309 show stone-paved entry path, row of 6 Jizo statues, red/green 佐野七福神 nobori flags, sculpted pine, concrete block fence."
+    },
+    {
+      "b_id": 619,
+      "cx": -497.81,
+      "cz": 536.46,
+      "current_label": "中華そば ほりこし (MISASSIGNED FACING/SHOP!)",
+      "correct_name": "鶴里青竹打ちラーメン 造元直売 あおやま（関東三大みやげ店）",
+      "correct_facing": "north (-Z) onto 金井通り",
+      "photo_refs": ["t05305.jpg"],
+      "status": "HIGH_FIX_REQUIRED",
+      "note": "t05305.jpg clearly shows 'テレビ放映 鶴里青竹打ちラーメン 造元直売 あおやま' + '松島眼科指定 青山駐車場 P←' + blue Asahi vending machine at the SE corner of the signalized intersection, NOT ほりこし's red tent."
+    },
+    {
+      "b_id": 2043,
+      "cx": -503.0,
+      "cz": 554.0,
+      "candidate_b_ids": [2043, 2190, 196],
+      "correct_name": "中華そば ほりこし",
+      "address": "栃木県佐野市金井上町2248-3",
+      "correct_facing": "west (-X) onto the narrow N-S lane east of 観音寺 (x≈-508)",
+      "photo_refs": ["horikoshi.jpg"],
+      "status": "HIGH_FIX_REQUIRED_RELOCATE_AND_ROTATE",
+      "note": "ramendb explicitly states: '三方観音寺の東側の細い通りを南に入り、しばらく進んで左手' with signature red tent awning (赤いテント)."
+    },
+    {
+      "b_id": 2789,
+      "cx": -391.77,
+      "cz": 538.58,
+      "name": "金井通り南側 赤茶タイル2F建物（ジャークチキン/HOT BOX・No.12/13看板脇）",
+      "correct_facing": "north (-Z) onto 金井通り",
+      "photo_refs": ["t05301.jpg", "t05303.jpg"],
+      "status": "OK_ENHANCE_SIGNAGE"
+    },
+    {
+      "b_id": 144,
+      "cx": -437.89,
+      "cz": 581.31,
+      "name": "からあげ家 なるねこ",
+      "address": "栃木県佐野市金井上町2265-6",
+      "correct_facing": "south (+Z) per sano_pois normal (nx=-0.056, nz=+0.998)",
+      "status": "VERIFIED_PLAUSIBLE"
+    }
+  ],
+  "corridor_reiheishi_js_fixes": [
+    {
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "51, 1933-1955",
+      "severity": "CRITICAL",
+      "current": "HERO_IDS includes 815; _buildDaishiSouth() builds 佐野ラーメン 大師庵 at (-589.81, 501.85) with secondary yellow sign facing EAST (+X) and red postbox on west edge.",
+      "fix": [
+        "Replace HERO_ID 815 with 715 (and optionally add 2397 for 麺家 らっかせい and 535 for 佐野名物 いもフライ).",
+        "Move 大師庵 hero build from (-589.81, 501.85) to b.id=715 centroid (-637.63, 499.02), w=10.6, d=16.7 (paired with rear 2F white gable b.id=4624 at -637.85, 491.87).",
+        "Keep main front (+Z local -> South +Z world) facing 金井通り with bright yellow horizontal '佐野ラーメン' fascia, 3 white vending machines, and yellow/red nobori flags.",
+        "Rotate secondary yellow '手打ち 佐野ラーメン 大師庵' wall sign + painted 2F gable mural ('佐野らーめん会') from Math.PI*0.5 (EAST +X) to -Math.PI*0.5 (WEST -X) so it faces the paid parking driveway & t05318.jpg viewpoint!",
+        "Move the red cylindrical postbox to OSM node 6818694612 (-625.30, 509.01) or keep a small wall-mounted red postbox on the west driveway pillar per t05318.jpg.",
+        "Build b.id=815 (-588.80, 499.97) as a neutral traditional 2F dark-kawara hipped house (no ramen signage!).",
+        "Build b.id=2397 (-580.33, 499.94) as crisp white L=1 flat-roof box shop '麺家 らっかせい' (downgrade height 6.9m -> 3.8m, dark awning, yellow noren, potted plants, south-facing patio b.id=4504)."
+      ]
+    },
+    {
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1957-1981",
+      "severity": "LOW",
+      "current": "id=425 観音寺 at (-561.90, 549.28) facing NORTH (-Z).",
+      "fix": "Position & NORTH facing are accurate. Optional visual upgrade: add row of 6 small stone Jizo statues, red/green 佐野七福神 nobori flags, and sculpted niwaki pine matching t05308.jpg/t05309.jpg."
+    }
+  ],
+  "landmarks_js_fixes": [
+    {
+      "file": "src/world/landmarks.js",
+      "lines": "1679",
+      "severity": "HIGH",
+      "issue": "Building ID suppression list omits 223 (惣宗寺 レイ明殿) — and 350 (客殿), 2511 (if promoted to 東照宮).",
+      "fix": "Add 223 to the suppressed building ID list so the generic chunk box does not z-fight inside the custom reimei group built at line 5283."
+    },
+    {
+      "file": "src/world/landmarks.js",
+      "lines": "4542, 5105-5281",
+      "severity": "CRITICAL",
+      "issue": "水子地蔵尊堂 (2-story red/white hall w/ square green-copper pyramidal roof & central gold finial, Soushuuji_002.jpg, t05313.jpg) is swapped onto b.id=503/99 (-675.45, 616.59, a 30m E-W 入母屋 hall south of 本堂!) facing NORTH (-Z), while 佐野東照宮 sits on b.id=484 (-684.14, 555.34, which IS the exact square green-copper pyramidal roof!).",
+      "fix": [
+        "Move 水子地蔵尊堂 (red/white 2F pagoda hall + 常香炉 incense pavilion + flanking sculpted evergreens) to b.id=484 (-684.14, 555.34) and rotate rotation.y = -Math.PI * 0.5 (Wait: local front is -Z, so rotation.y = -Math.PI * 0.5 turns -Z to +X EAST, facing the stone walk from the central courtyard per t05313.jpg & ortho18!).",
+        "Place 佐野東照宮 shrine inside the NW enclosure (b.id=2511, -693.82, 541.48) immediately south of the north-facing 向唐門.",
+        "Keep b.id=503/99 (-677.3, 614.7..620.5) as the wide 30m E-W copper-roofed 寺務所・祈祷控え棟 south of 本堂.",
+        "Update 参道 ribbon at line 4542 to connect the central courtyard (-630.5, 555.34) straight west to 水子地蔵尊堂 (-672.0, 555.34) AND keep north-south link past 元三大師堂/お掃除小僧 to 本堂 (-684.15, 589.67)."
+      ]
+    },
+    {
+      "file": "src/world/landmarks.js",
+      "lines": "5126-5183",
+      "severity": "MEDIUM",
+      "issue": "向唐門 placed at (-684.1, 525.5), ~5m too far south of the 金井通り sidewalk wall line (t05317.jpg shows Karamon flush with the north wall along the sidewalk) and slightly east of b.id=2511.",
+      "fix": "Move Karamon north to kz=520.5 (flush with the north wall/sidewalk) and align x to -689..-693 in front of b.id=2511 (still facing NORTH -Z onto 金井通り)."
+    },
+    {
+      "file": "src/world/landmarks.js",
+      "lines": "4636-4650",
+      "severity": "MEDIUM",
+      "issue": "山門 west flanking 築地塀 wing wall extends from x=-636.7 to x=-648.3 at z=534.73, clipping through b.id=2256 (-643.21, 528.83, red-brown 2F building).",
+      "fix": "Shorten west wing wall to terminate cleanly at x=-638.5 (or move wing wall line north to z=521.5 matching the street wall)."
+    },
+    {
+      "file": "src/world/landmarks.js",
+      "lines": "5394-5528",
+      "severity": "MEDIUM",
+      "issue": "佐野市観光物産会館 (b.id=27) shifted -3.0m X from polygon centroid (-611.62 vs -608.62); mature evergreen tree placed too far SW (-622.4, 505.3), blocking sightline from 大師庵; red postbox at (-623.8, 504.9) vs real OSM node 6818694612 (-625.30, 509.01).",
+      "fix": [
+        "Set bkx=-608.62, bkz=483.02 (keep east open-frame terrace corner aligned).",
+        "Move addMatureShadeTree from (bkx-10.8, bkz+23.0) to (-612.5, 504.0) (center-west front glass facade per ortho18 & t05311.jpg).",
+        "Place red postbox at exact OSM node 6818694612 (-625.30, 509.01) beside the SW curb lane."
+      ]
+    }
+  ],
+  "sano_pois_json_fixes": [
+    {
+      "id": "ramen_daishian",
+      "severity": "CRITICAL",
+      "current": { "bldgId": 815, "x": -591.28, "z": 501.89, "wx": -590.53, "wz": 510.42, "sign_bg_hex": "#b82820" },
+      "fix": { "bldgId": 715, "x": -637.63, "z": 499.02, "wx": -637.6, "wz": 507.4, "nx": 0.0, "nz": 1.0, "warpX": -637.6, "warpZ": 518.5, "warpYaw": 3.14159, "sign_bg_hex": "#f0b624", "sign_fg_hex": "#1d1c1a" },
+      "reason": "Real 大師庵 (金井上町2522) is immediately WEST of 観光物産会館 with bright yellow signage, NOT east on b.id=815."
+    },
+    {
+      "id": "imofry_daishidori",
+      "severity": "CRITICAL",
+      "current": { "bldgId": 715, "x": -634.16, "z": 501.56, "wx": -636.90, "wz": 509.83 },
+      "fix": { "bldgId": 535, "x": -522.21, "z": 508.04, "wx": -522.2, "wz": 514.4, "nx": 0.0, "nz": 1.0, "warpX": -522.2, "warpZ": 521.0, "warpYaw": 3.14159 },
+      "reason": "Real blue-roofed stone-tile いもフライ shop (金井上町2513, t05306.jpg) sits NW of signalized intersection east of 観音寺 (112m east of b.id=715)."
+    },
+    {
+      "id": "daishi_hondo",
+      "severity": "CRITICAL",
+      "current": { "bldgId": 90, "wx": -684.24, "wz": 601.02, "nx": -0.006, "nz": 1.0, "warpX": -690.22, "warpZ": 614.23, "warpYaw": 2.7167 },
+      "fix": { "bldgId": 90, "wx": -669.3, "wz": 589.69, "nx": 1.0, "nz": 0.0, "warpX": -656.0, "warpZ": 589.69, "warpYaw": -1.5708 },
+      "reason": "本堂 faces EAST (+X) toward the central courtyard (Soushuuji_001.jpg, landmarks.js:4710), NOT south."
+    },
+    {
+      "id": "daishi_tanaka_shozo_grave",
+      "severity": "CRITICAL",
+      "current": { "bldgId": 4274, "x": -609.94, "z": 619.18, "wx": -631.13, "wz": 606.12, "warpX": -630.2, "warpZ": 620.59 },
+      "fix": { "bldgId": null, "x": -609.9, "z": 619.2, "wx": -609.9, "wz": 617.0, "nx": 0.0, "nz": -1.0, "warpX": -612.0, "warpZ": 613.5, "warpYaw": 0.25 },
+      "reason": "Previously bound to 金銅大梵鐘 bldgId=4274, warping users to the bell tower instead of 田中正造's boulder mound."
+    },
+    {
+      "id": "daishi_mizuko_jizo",
+      "severity": "CRITICAL",
+      "current": { "bldgId": 503, "x": -683.04, "z": 612.52, "wx": -693.08, "wz": 617.99, "nx": -1.0, "nz": 0.0 },
+      "fix": { "bldgId": 484, "x": -684.14, "z": 555.34, "wx": -676.0, "wz": 555.34, "nx": 1.0, "nz": 0.0, "warpX": -655.0, "warpZ": 555.34, "warpYaw": -1.5708 },
+      "reason": "Square green-copper pyramidal roof hall visible in ortho18 at b.id=484 matches 水子地蔵尊堂 (t05313.jpg, Soushuuji_002.jpg) facing EAST (+X)."
+    },
+    {
+      "id": "daishi_toshogu_karamon",
+      "severity": "HIGH",
+      "current": { "bldgId": 484, "x": -683.31, "z": 555.82, "wx": -684.18, "wz": 548.32, "warpX": -684.18, "warpZ": 533.82 },
+      "fix": { "bldgId": 2511, "x": -693.82, "z": 541.48, "wx": -691.0, "wz": 520.5, "nx": 0.0, "nz": -1.0, "warpX": -691.0, "warpZ": 516.5, "warpYaw": 0.0 },
+      "reason": "Relocate to NW enclosure b.id=2511 immediately south of Karamon along 金井通り (timesclub.jp, t05316/t05317.jpg)."
+    },
+    {
+      "id": "ramen_horikoshi",
+      "severity": "HIGH",
+      "current": { "bldgId": 619, "wx": -496.7, "wz": 529.01, "nx": 0.029, "nz": -1.0, "warpX": -496.42, "warpZ": 519.51, "warpYaw": -0.029 },
+      "fix": { "bldgId": 2043, "wx": -506.0, "wz": 554.0, "nx": -1.0, "nz": 0.0, "warpX": -510.5, "warpZ": 554.0, "warpYaw": 1.5708 },
+      "reason": "ramendb: 三方観音寺東側の細い通りを南に入り左手 (west-facing on N-S lane x≈-508). b.id=619 facing north onto 金井通り is 鶴里青竹打ちラーメン 造元直売 あおやま (t05305.jpg)."
+    }
+  ],
+  "chunk_b_id_overrides": {
+    "715":  { "name": "佐野ラーメン 大師庵", "levels": 1, "wall_hex": "#e8e6de", "roof_hex": "#3d4248", "awning": "#f0b624", "note": "WEST of 物産会館; swap from old 815" },
+    "4624": { "name": "佐野ラーメン 大師庵（2F西妻壁）", "levels": 2, "wall_hex": "#ebe9e4", "roof_hex": "#3d4248", "note": "White gable wall mural facing WEST" },
+    "815":  { "name": "伝統和風2F黒瓦住宅（物産会館東隣）", "levels": 2, "wall_hex": "#ded8cd", "roof_shape": "hipped", "roof_hex": "#3b3f44", "note": "Remove 大師庵 label & signage" },
+    "2397": { "name": "麺家 らっかせい（旧店舗）", "levels": 1, "wall_hex": "#f0eee8", "roof_shape": "flat", "roof_hex": "#4a4b4d", "note": "Swap from old 1675; height ~3.8m white modern box (t05310.jpg)" },
+    "1675": { "name": "青瓦屋根2F住宅（観音寺北向かい）", "levels": 2, "wall_hex": "#dfd9cc", "roof_shape": "gabled", "roof_hex": "#1d5a8a", "note": "Blue glazed kawara roof visible in ortho18" },
+    "535":  { "name": "佐野名物 いもフライ（金井通り）", "levels": 2, "wall_hex": "#7f735d", "roof_shape": "gabled", "roof_hex": "#1d5a8a", "note": "Rebind imofry_daishidori here from 715" },
+    "484":  { "name": "水子地蔵尊堂", "levels": 2, "wall_hex": "#eeece7", "roof_shape": "temple", "roof_hex": "#8fb29d", "note": "Square copper-green pyramidal roof hall w/ gold finial (ortho18, t05313.jpg)" },
+    "2511": { "name": "佐野東照宮（拝殿・本殿）", "levels": 1, "wall_hex": "#8c221b", "roof_shape": "temple", "roof_hex": "#5f8578", "note": "NW precinct corner behind 向唐門 (t05316/t05317.jpg)" },
+    "503":  { "name": "惣宗寺 寺務所・祈祷控え棟", "levels": 2, "wall_hex": "#e8e5dd", "roof_shape": "temple", "roof_hex": "#6a8e80", "note": "Wide 30m E-W 入母屋 hall south of 本堂" },
+    "99":   { "name": "惣宗寺 寺務所（南翼）", "levels": 2, "wall_hex": "#e8e5dd", "roof_shape": "temple", "roof_hex": "#6a8e80" },
+    "619":  { "name": "鶴里青竹打ちラーメン 造元直売 あおやま", "levels": 2, "wall_hex": "#dedad0", "roof_shape": "hipped", "roof_hex": "#7a5b4a", "note": "t05305.jpg SE corner facing NORTH onto 金井通り" },
+    "1456": { "name": "おみやげとお食事処 手打ち さのラーメン", "levels": 2, "wall_hex": "#4c382c", "roof_shape": "hipped", "roof_hex": "#3c4044", "note": "Verified valid via t05401.jpg" }
+  },
+  "camera_verification_stops": [
+    { "id": "kanai_east_t05301", "x": -385.0, "z": 525.0, "yaw": -1.5708, "pitch": 0.04, "ref_photo": "t05301.jpg", "checks": "Looking west down 金井通り past No.12/13 Daishi signs & 秀吉 red sign", "collision_hits": [] },
+    { "id": "kanai_hideyoshi_t05303", "x": -410.0, "z": 518.5, "yaw": -1.5708, "pitch": 0.04, "ref_photo": "t05303.jpg", "checks": "秀吉 on north side, maroon tile b.id=2789 on south side", "collision_hits": [] },
+    { "id": "kanai_abe_t05304", "x": -450.0, "z": 518.0, "yaw": -1.5708, "pitch": 0.04, "ref_photo": "t05304.jpg", "checks": "炭専門店 & 阿部材木店 north side, カワソウ south side", "collision_hits": [] },
+    { "id": "kanai_champ_imofry_t05305", "x": -495.0, "z": 519.0, "yaw": -1.5708, "pitch": 0.04, "ref_photo": "t05305.jpg", "checks": "あおやま south left, チャンピオン north right, いもフライ beyond crosswalk", "collision_hits": [] },
+    { "id": "kanai_imofry_t05306", "x": -512.0, "z": 518.0, "yaw": -1.5708, "pitch": 0.04, "ref_photo": "t05306.jpg", "checks": "Blue-roofed stone-tile いもフライ (b.id=535) & white 2F b.id=2993", "collision_hits": [] },
+    { "id": "kanai_kannonji_t05308", "x": -566.0, "z": 520.0, "yaw": -1.5708, "pitch": 0.04, "ref_photo": "t05308.jpg", "checks": "観音寺 south left, white らっかせい box (b.id=2397) ahead north right", "collision_hits": [] },
+    { "id": "kanai_rakkasei_bussan_t05310", "x": -572.0, "z": 518.0, "yaw": -1.90, "pitch": 0.06, "ref_photo": "t05310.jpg", "checks": "Order right-to-left: らっかせい (2397) -> dark kawara house (815) -> 物産会館 (27)", "collision_hits": [] },
+    { "id": "kanai_bussan_front_t05311", "x": -615.0, "z": 519.0, "yaw": 2.85, "pitch": 0.12, "ref_photo": "t05311.jpg", "checks": "観光物産会館 (27) + evergreen tree + postbox (-625.3,509.0) + 大師庵 (715) left", "collision_hits": [] },
+    { "id": "kanai_sanmon_t05312", "x": -630.5, "z": 518.0, "yaw": 0.0, "pitch": 0.06, "ref_photo": "t05312.jpg", "checks": "Looking south into dark keyaki 山門 (b.id=3696)", "collision_hits": [] },
+    { "id": "kanai_daishian_east_t05318", "x": -667.9, "z": 519.5, "yaw": 1.35, "pitch": 0.06, "ref_photo": "t05318.jpg", "checks": "From 関東バス stop looking east: 大師庵 (715) west gable mural & yellow sign w/ 物産会館 (27) behind it", "collision_hits": [] },
+    { "id": "kanai_karamon_t05317", "x": -694.0, "z": 516.5, "yaw": -1.5708, "pitch": 0.04, "ref_photo": "t05317.jpg", "checks": "Vermilion 向唐門 left south edge, 済生堂接骨院 north conifers right, 大師通り signal ahead", "collision_hits": [] },
+    { "id": "temple_mizuko_approach_t05313", "x": -655.0, "z": 555.3, "yaw": -1.5708, "pitch": 0.08, "ref_photo": "t05313.jpg", "checks": "Looking west straight at 水子地蔵尊堂 (b.id=484) with 本堂 gold ridge visible left (south)", "collision_hits": [] },
+    { "id": "temple_hondo_front_t05314", "x": -656.0, "z": 589.7, "yaw": -1.5708, "pitch": 0.08, "ref_photo": "t05314.jpg", "checks": "Looking west straight at 本堂 (b.id=90) karahafu porch & white maku", "collision_hits": [] },
+    { "id": "temple_gold_bell_Soushuuji003", "x": -631.3, "z": 591.5, "yaw": 0.0, "pitch": 0.08, "ref_photo": "Soushuuji_003.jpg", "checks": "Looking south at 金銅大梵鐘（鐘楼堂） (b.id=4274)", "collision_hits": [] },
+    { "id": "temple_tanaka_shozo_grave", "x": -612.0, "z": 613.5, "yaw": 0.25, "pitch": 0.06, "ref_photo": "Grave_of_Tanaka_Shozo_at_Sano-Yakuyoke.jpg", "checks": "Looking south-southeast at 田中正造 boulder mound grave (-609.9, 619.2)", "collision_hits": [] },
+    { "id": "temple_kannonji_entry", "x": -566.5, "z": 521.5, "yaw": 0.0, "pitch": 0.04, "ref_photo": "kannonji.jpg", "checks": "Looking south into 観音寺 entrance (b.id=1066/425)", "collision_hits": [] }
+  ]
+}

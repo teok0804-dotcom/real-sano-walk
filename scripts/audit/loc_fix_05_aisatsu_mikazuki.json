@@ -1,0 +1,707 @@
+{
+  "corridor": "05_aisatsu_mikazuki",
+  "title": "あいさつ通り（例幣使街道 万町〜高砂町〜伊賀町区間）・三日月通り・仲町通り Forensic Shop-Location & Photo Audit",
+  "agent": "h11-loc-audit-aisatsu",
+  "source_page": "https://townphoto.net/tochigi/sano9.html",
+  "origin_latlon": {
+    "lat": 36.3162,
+    "lon": 139.57895,
+    "meters_per_lat": 110963.6,
+    "meters_per_lon": 89704.0
+  },
+  "newly_downloaded_photos": [
+    {
+      "file": "t05909.jpg",
+      "url": "https://townphoto.net/tochigi/t05/t05909.jpg",
+      "path": "/home/antigravity/sano-walk/scripts/.cache/townphoto/t05909.jpg",
+      "bytes": 300520,
+      "resolution": "1536x1152",
+      "inspected_via_view_file": true
+    },
+    {
+      "file": "t05910.jpg",
+      "url": "https://townphoto.net/tochigi/t05/t05910.jpg",
+      "path": "/home/antigravity/sano-walk/scripts/.cache/townphoto/t05910.jpg",
+      "bytes": 243379,
+      "resolution": "1536x1152",
+      "inspected_via_view_file": true
+    },
+    {
+      "file": "t05911.jpg",
+      "url": "https://townphoto.net/tochigi/t05/t05911.jpg",
+      "path": "/home/antigravity/sano-walk/scripts/.cache/townphoto/t05911.jpg",
+      "bytes": 273950,
+      "resolution": "1536x1152",
+      "inspected_via_view_file": true
+    },
+    {
+      "file": "t05912.jpg",
+      "url": "https://townphoto.net/tochigi/t05/t05912.jpg",
+      "path": "/home/antigravity/sano-walk/scripts/.cache/townphoto/t05912.jpg",
+      "bytes": 272710,
+      "resolution": "1536x1152",
+      "inspected_via_view_file": true
+    },
+    {
+      "file": "t05913.jpg",
+      "url": "https://townphoto.net/tochigi/t05/t05913.jpg",
+      "path": "/home/antigravity/sano-walk/scripts/.cache/townphoto/t05913.jpg",
+      "bytes": 266088,
+      "resolution": "1536x1152",
+      "inspected_via_view_file": true
+    },
+    {
+      "file": "t05914.jpg",
+      "url": "https://townphoto.net/tochigi/t05/t05914.jpg",
+      "path": "/home/antigravity/sano-walk/scripts/.cache/townphoto/t05914.jpg",
+      "bytes": 262835,
+      "resolution": "1536x1152",
+      "inspected_via_view_file": true
+    },
+    {
+      "file": "t05915.jpg",
+      "url": "https://townphoto.net/tochigi/t05/t05915.jpg",
+      "path": "/home/antigravity/sano-walk/scripts/.cache/townphoto/t05915.jpg",
+      "bytes": 293030,
+      "resolution": "1536x1152",
+      "inspected_via_view_file": true
+    },
+    {
+      "file": "t05916.jpg",
+      "url": "https://townphoto.net/tochigi/t05/t05916.jpg",
+      "path": "/home/antigravity/sano-walk/scripts/.cache/townphoto/t05916.jpg",
+      "bytes": 260126,
+      "resolution": "1536x1152",
+      "inspected_via_view_file": true
+    }
+  ],
+  "inspected_sano9_photos": {
+    "photo_index_entry_count": 19,
+    "unique_photo_count": 18,
+    "note": "t05903.jpg appears twice in photo_index.json (once as twitter:image meta, once in gallery).",
+    "photos": [
+      {
+        "file": "t05817.jpg",
+        "bytes": 291549,
+        "view": "W along 例幣使街道 / 高砂町中央通り near スーパーオバナ",
+        "key_visible_shops": [
+          "スーパーオバナ (right/N, pylon + red vending machine on E edge)",
+          "石井眼科 (green vertical pylon behind tree)",
+          "進学塾QUALIER (blue vertical corner blade + achievement banner)",
+          "ウォームハート / P-IN (left/S)",
+          "一橋ゼミナール (green vertical sign, S)",
+          "ABCパソコン教室 / 斎藤歯科医院 (S)"
+        ]
+      },
+      {
+        "file": "t05818.jpg",
+        "bytes": 292565,
+        "view": "N across 例幣使街道 directly facing スーパーオバナ",
+        "key_visible_shops": [
+          "佐野市役所 new building construction hoarding + crane (E neighbor)",
+          "スーパーオバナ (2F pale blue-grey S-facing gable, wide flat mint fascia overhang, pylon + red vending machine on E side of parking lot)",
+          "石井眼科 (2F cream/white w/ grey hipped tiled roof set back W of オバナ)",
+          "進学塾QUALIER (taupe boxy E blank wall on far left)"
+        ]
+      },
+      {
+        "file": "t05901.jpg",
+        "bytes": 270283,
+        "view": "W across 三日月通り T-junction toward 群馬銀行 佐野支店",
+        "key_visible_shops": [
+          "クリーニング & 洋服のリフォーム (right/N, 3F white tile w/ rounded balcony & pink fascia)",
+          "群馬銀行 佐野支店 (right/N, rosy-taupe fluted 2F piers, cream top parapet, emerald-teal GB pylon on E side)",
+          "ナカダのパン 本店 (left edge/SW corner, rounded cream showcase w/ ナカダパン flag)",
+          "double orange centerline + grey cobble shoulder apron"
+        ]
+      },
+      {
+        "file": "t05902.jpg",
+        "bytes": 251931,
+        "view": "W from in front of 群馬銀行 佐野支店",
+        "key_visible_shops": [
+          "群馬銀行 佐野支店 entrance & お話し bronze statue + retro green lamp + あいさつ通り banner",
+          "リオネットセンター佐野 (blue horizontal sign west of bank)",
+          "5F light-grey building further west",
+          "花きち (yellow/white pole sign on S side west of ナカダパン)",
+          "中央通り 万町商店会 sign"
+        ]
+      },
+      {
+        "file": "t05903.jpg",
+        "bytes": 288084,
+        "view": "E from in front of 群馬銀行 佐野支店 past お話し bronze statue",
+        "key_visible_shops": [
+          "ハンコ vertical red/white sign + 実印はんこ nobori (N, east of bank)",
+          "クリーニング & 洋服のリフォーム (N, pink sign)",
+          "QUALIER (N, blue vertical sign)",
+          "小島プロパン(株) / 小島プロパンガス(株) (S, white 2F kanban-kenchiku)",
+          "加嶋屋 Bldg (S, 5-6F terracotta-red brick building w/ white cursive rooftop logo)",
+          "アコム red sign further E"
+        ]
+      },
+      {
+        "file": "t05904.jpg",
+        "bytes": 289696,
+        "view": "Close-up of あいさつ通り Aisatsu-dori St. brushed stainless heritage plaque",
+        "key_visible_shops": [
+          "Double orange centerline directly SOUTH (behind) the plaque, proving the plaque faces NORTH toward pedestrians on the bank sidewalk"
+        ]
+      },
+      {
+        "file": "t05905.jpg",
+        "bytes": 265330,
+        "view": "E from 三日月通り T-junction down 例幣使街道",
+        "key_visible_shops": [
+          "実印はんこ nobori (left/N)",
+          "QUALIER west side wall w/ 3 upper horizontal dark-framed windows & front recessed brick 2F corner",
+          "石井眼科 green vertical pole sign + スーパーオバナ hoarding",
+          "小島プロパン(株) vertical blade & side wall (right/S)"
+        ]
+      },
+      {
+        "file": "t05906.jpg",
+        "bytes": 243631,
+        "view": "S from 例幣使街道 directly into 三日月通り entrance",
+        "key_visible_shops": [
+          "山田屋酒店 (left/E, grey textured stucco, black enamel 塩 sign at NORTH corner, 清酒松竹梅 blade sign, gravel parking lot E)",
+          "大橋商事 (left/E, south of 山田屋酒店, white vertical sign)",
+          "ナカダのパン 本店 (right/W, cream rounded NE showcase corner w/ artwork in window)",
+          "Alternating mint-green / ochre tiered ribbed jellyfish streetlamps"
+        ]
+      },
+      {
+        "file": "t05907.jpg",
+        "bytes": 288848,
+        "view": "S inside 三日月通り (north section)",
+        "key_visible_shops": [
+          "山田屋酒店 (left/E, 2F wrought-iron balcony railing, 清酒松竹梅 blade)",
+          "大橋商事 贈答品・一般食品 (left/E, flush on alley)",
+          "ナカダのパン 本店 (right/W, blue roller shutters, 桜あんぱん red banner, brown brick 2F upper wall behind glass ribbon)"
+        ]
+      },
+      {
+        "file": "t05908.jpg",
+        "bytes": 302852,
+        "view": "N looking back up 三日月通り from beside ヤシカア",
+        "key_visible_shops": [
+          "ヤシカア 男子服・婦人服 (left/W, immediately south of ナカダパン! 2F dark brown brick, flat parapet, 3 upper windows, separate crisp white 男子服 & 婦人服 signs, red-orange tiled 1F pilasters)",
+          "ナカダのパン 本店 (left/W, directly adjacent north of ヤシカア)",
+          "Barber / grey vertical siding 2F shop (right/E, opposite ヤシカア)",
+          "大橋商事 & 山田屋酒店 (right/E, north)"
+        ]
+      },
+      {
+        "file": "t05909.jpg",
+        "bytes": 300520,
+        "view": "S inside 三日月通り (middle section)",
+        "key_visible_shops": [
+          "Barber shop w/ red-white-blue barber pole (left/E)",
+          "小倉流いけばな教室 (right/W, old dark-timber house)",
+          "中田のパン工場 (right/W, weathered horizontal signboard + corrugated shed)",
+          "藍花 / らんか寿司 KIRIN sign visible further south on W side"
+        ]
+      },
+      {
+        "file": "t05910.jpg",
+        "bytes": 243379,
+        "view": "N looking back up 三日月通り from in front of らんか寿司",
+        "key_visible_shops": [
+          "藍花 / らんか寿司 (left/W, 2F cream stucco w/ dark vertical lattice window bars, TEL 2-1518, tanuki statue, KIRIN らんか寿司 illuminated floor sign)",
+          "中田のパン工場 (left/W, immediately north of らんか寿司, blue corrugated metal siding + weathered kanji board)"
+        ]
+      },
+      {
+        "file": "t05911.jpg",
+        "bytes": 273950,
+        "view": "N from south end of 三日月通り (仲町通り intersection)",
+        "key_visible_shops": [
+          "カトウ薬局 (right/E corner, 3F white building, teal-green awnings, 健康の森 yellow hanging sign, AED sticker, dark lettering カトウ薬局)",
+          "Carport parking lot + silver Mercedes + 2F traditional dark-timber gabled machiya (left/W, south of らんか寿司 — NO building at id=3350 in ~2013!)"
+        ]
+      },
+      {
+        "file": "t05912.jpg",
+        "bytes": 272710,
+        "view": "E down 仲町通り (亀井町) from 三日月通り south end",
+        "key_visible_shops": [
+          "カトウ薬局 (left/NE corner, green vertical sign on S wall, DyDo vending machine)",
+          "Blue painted bicycle lanes + black bollards on BOTH sides of 仲町通り",
+          "Double-white-globe retro streetlamps (ノアール vertical sign)",
+          "Light-grey 2F house + yellow vending machine + white kura (right/SE)",
+          "うなぎ うおとよ pole sign (far right)"
+        ]
+      },
+      {
+        "file": "t05913.jpg",
+        "bytes": 266088,
+        "view": "W down 仲町通り (大和町) from 三日月通り south end",
+        "key_visible_shops": [
+          "白重園/自重園 tea shop (left/S, gold calligraphy, ほうじ茶 banner, rooftop metal railing fence)",
+          "ヤマト医院 (left/S, 3F grey concrete clinic + blue vertical sign)",
+          "カトウ薬局専用 parking sign (right/NW corner!)",
+          "Blue painted bicycle lanes + double-white-globe 仲町通り lamps"
+        ]
+      },
+      {
+        "file": "t05914.jpg",
+        "bytes": 262835,
+        "view": "W down 仲町通り from near ヤマト医院 (大和町2600)",
+        "key_visible_shops": [
+          "ヤマト医院 (left/S, 3F concrete clinic + 2F box annex + dark blue vertical 内科 外科 ヤマト医院 sign)",
+          "東和銀行 佐野支店 (left/S, tall blue vertical TOWA 東和銀行 pylon sign)",
+          "荒居刺繍, 三日月神社 (dark blue sign), 大和珠算学校 (right/N)"
+        ]
+      },
+      {
+        "file": "t05915.jpg",
+        "bytes": 293030,
+        "view": "S straight across 仲町通り into narrow southern alley",
+        "key_visible_shops": [
+          "大和屋食料品店 (right/W, red/white striped awning, gold 大和屋 text, むぎや yellow lamp sign)",
+          "(有)落合電気商工社 (left/E, Panasonic blue sign + eco ideas white sign)",
+          "京染のかとう (left/E, maroon vertical sign)"
+        ]
+      },
+      {
+        "file": "t05916.jpg",
+        "bytes": 260126,
+        "view": "S telephoto zoom down narrow southern 仲町通り alley",
+        "key_visible_shops": [
+          "Panasonic (有)落合電気商工社 (left/E)",
+          "京染のかとう (left/E)",
+          "うなぎ banners (left/E, white vertical flags)",
+          "大和屋食料品店 striped awning + うおとよ pole sign (right/W)"
+        ]
+      }
+    ]
+  },
+  "corridor_reiheishi_js_bugs": [
+    {
+      "bug_id": "SIGN_DOUBLE_ROTATED_Z_FIGHTING",
+      "file": "src/world/corridorReiheishi.js",
+      "severity": "HIGH",
+      "description": "signDouble(w, h, x, y, z, uvEntry, ry) always offsets front/back planes by z ± 0.025 in local coordinates BEFORE rotating, NOT along the rotated face normal, and does not accept a thickness parameter. When ry = Math.PI * 0.5 (blade signs perpendicular to street wall), both faces sit at z ± 0.025 (parallel/intersecting along X) instead of x ± halfThick.",
+      "affected_heroes": [
+        "id=843 山田屋酒店 (line 1495: yamadayaBlade, ry=Math.PI/2)",
+        "id=491 ナカダのパン 本店 (line 1362: nakadaBanner, ry=Math.PI/2 — also buried inside b.box(0.16, 3.2, 0.92, ...))",
+        "id=1645 進学塾QUALIER (line 1560: qualierBlade, ry=Math.PI/2)",
+        "id=67 群馬銀行 佐野支店 (line 1271: gunmaPylon, ry=0 — buried inside 0.42m-deep teal box z ± 0.21!)"
+      ],
+      "recommended_fix": "Add a halfThick parameter (default 0.025) to signDouble and apply offset along (Math.sin(ry) * halfThick, 0, Math.cos(ry) * halfThick) with opposite normals."
+    }
+  ],
+  "misplaced_shops_fixed": [
+    {
+      "name": "ヤシカア（男子服・婦人服）",
+      "real_address": "栃木県佐野市万町（三日月通り西側、ナカダのパン本店南隣）",
+      "current_b_id": 602,
+      "current_pos": { "cx": -202.41, "cz": 346.92, "x_range": [-207.82, -196.99], "z_range": [336.67, 357.17] },
+      "issue": "MISPLACED ~11.8m WEST behind a parking lot in ortho18/chunks (rebuilt post-2013). In t05908.jpg, ヤシカア sits flush on the WEST curb of 三日月通り immediately SOUTH of ナカダのパン 本店 (id=491), opposite 大橋商事/理容室. Also has wrong burgundy cornice and merged sign text instead of separate crisp white '男子服' and '婦人服' boards over dark brown brick.",
+      "evidence": ["t05908.jpg", "map_mikazuki.png"],
+      "fix": {
+        "target_cx": -194.2,
+        "target_cz": 346.5,
+        "east_facade_x": -188.6,
+        "facing": "EAST (+X)",
+        "rotY": 1.5708,
+        "w": 10.8,
+        "d": 20.5,
+        "h": 7.2,
+        "visual_fixes": [
+          "Remove burgundy top cornice (#6c2420); use flat dark-brown brick parapet (#4f382b)",
+          "Use two separate white signs '男子服' (north/left) and '婦人服' (south/right) above striped awning reading 'ヤシカア LADIES & MENS'",
+          "Keep red-orange glazed brick 1F corner pilasters (#9b5038)"
+        ]
+      }
+    },
+    {
+      "name": "ナカダのパン 本店",
+      "real_address": "栃木県佐野市万町2785",
+      "current_b_id": 491,
+      "current_pos": { "cx": -189.95, "cz": 324.02, "x_range": [-194.46, -185.44], "z_range": [310.77, 337.27] },
+      "issue": "ROAD OVERLAP: East wall (-185.44) physically overlaps 三日月通り centerline (-185.89) and collides with 山田屋酒店 id=843 (-185.68) by 0.24m, completely closing the 4.1m alley entrance! Also 桜あんぱん red vertical banner (line 1362) is buried inside its own 0.16m box housing due to signDouble bug, and 2F wall behind glazed ribbon should be dark brown brick (t05907.jpg) instead of flat cream.",
+      "evidence": ["t05901.jpg", "t05906.jpg", "t05907.jpg", "map_aisatsu.png", "map_mikazuki_zoom_roads.png"],
+      "fix": {
+        "target_cx": -193.1,
+        "target_cz": 323.85,
+        "east_facade_x": -188.6,
+        "clear_alley_width_m": 5.0,
+        "facing": "EAST (+X) & NORTH (-Z) corner",
+        "visual_fixes": [
+          "Shift west / trim east edge to xMax = -188.6 (opening 三日月通り entrance cleanly between x=-188.6 and x=-183.6)",
+          "Fix 桜あんぱん signDouble offset outside 0.16m red blade box along ±X",
+          "Clad 2F wall behind glazed ribbon extension in brown brick (#6b4a3b) matching t05907.jpg",
+          "Add ナカダパン red horizontal lettering on silver fascia along east wall"
+        ]
+      }
+    },
+    {
+      "name": "山田屋酒店",
+      "real_address": "栃木県佐野市高砂町（三日月通り東側入口角）",
+      "current_b_id": 843,
+      "current_pos": { "cx": -180.93, "cz": 321.44, "x_range": [-185.68, -176.18], "z_range": [310.05, 332.83] },
+      "issue": "ROAD OVERLAP: West wall (-185.68) overlaps 三日月通り centerline (-185.99) and collides with ナカダパン id=491 (-185.44). SIGN MISPLACEMENT: Black enamel '塩' sign (line 1496) is at local x=-9.2 (SOUTH end) instead of +9.2 (NORTH corner at 例幣使街道, clearly shown in t05906.jpg!). Also yamadayaBlade (line 1495) suffers from signDouble(..., Math.PI/2) bug.",
+      "evidence": ["t05906.jpg", "t05907.jpg", "map_aisatsu.png"],
+      "fix": {
+        "target_cx": -178.85,
+        "target_cz": 321.44,
+        "west_facade_x": -183.6,
+        "facing": "WEST (-X)",
+        "rotY": -1.5708,
+        "visual_fixes": [
+          "Shift east / trim west edge to xMin = -183.6 so 三日月通り entrance has a clean 5.0m gap",
+          "Move black enamel '塩' sign from local x=-9.2 to x=+9.2 (north corner facing 三日月通り/例幣使街道)",
+          "Fix 清酒松竹梅 山田屋酒店 vertical blade signDouble offset along ±Z/±X",
+          "Add tall gable-end side wing visible behind grey facade on NE gravel lot side (t05906.jpg)"
+        ]
+      }
+    },
+    {
+      "name": "大橋商事（贈答品・一般食品）",
+      "real_address": "栃木県佐野市高砂町（三日月通り東側、山田屋酒店南隣）",
+      "current_b_id": 5054,
+      "current_pos": { "cx": -179.3, "cz": 330.17, "x_range": [-181.47, -177.14], "z_range": [327.08, 333.31] },
+      "issue": "RECESSED & MISSING HERO: Not hero-built in corridorReiheishi.js; its GIS polygon sits tucked inside/behind 山田屋酒店 id=843 (xMin=-181.47 vs id=843 xMin=-185.68, z overlaps 327..333!). In t05906..t05908.jpg, 大橋商事 sits immediately SOUTH of 山田屋酒店 flush on the EAST curb of 三日月通り.",
+      "evidence": ["t05906.jpg", "t05907.jpg", "t05908.jpg", "map_mikazuki.png"],
+      "fix": {
+        "target_cx": -180.5,
+        "target_cz": 336.4,
+        "west_facade_x": -183.6,
+        "facing": "WEST (-X)",
+        "hero_required": true
+      }
+    },
+    {
+      "name": "蘭花寿司（藍花 / らんか寿司）",
+      "real_address": "栃木県佐野市大和町2677",
+      "current_b_id": 3350,
+      "current_pos": { "cx": -189.32, "cz": 410.02, "x_range": [-192.54, -186.16], "z_range": [403.94, 416.05] },
+      "issue": "WRONG BLOCK POSITION & WRONG FACING: sano_pois.json links ranka_sushi to bldgId=3350 (z=410.02, right on the 仲町通り corner!) with storefront normal facing SOUTH (+Z, onto 仲町通り, wz=415.93). In t05910.jpg, t05911.jpg, and t05913.jpg, the NW corner of 三日月通り×仲町通り (where id=3350 sits in 2020s ortho18) is カトウ薬局専用 parking lot + carport + dark timber machiya! Real らんか寿司 (藍花, 2F cream stucco w/ dark vertical lattice windows, TEL 2-1518 / 2-1513, KIRIN sign) stands ~20–25m NORTH (z ≈ 382..394), immediately south of 中田のパン工場 and facing EAST (+X) onto 三日月通り!",
+      "evidence": ["t05910.jpg", "t05911.jpg", "t05913.jpg", "map_mikazuki.png"],
+      "fix": {
+        "target_cx": -192.2,
+        "target_cz": 388.0,
+        "east_facade_x": -186.5,
+        "facing": "EAST (+X)",
+        "sano_pois_update": {
+          "id": "ranka_sushi",
+          "name": "らんか寿司（藍花）",
+          "address": "栃木県佐野市大和町2677",
+          "wx": -186.5,
+          "wz": 388.0,
+          "nx": 1.0,
+          "nz": 0.0,
+          "note": "Move entrance marker off 仲町通り south edge onto 三日月通り east-facing wall north of the dark timber machiya & carport; keep id=3350 low/demoted to カトウ薬局専用 carport OR note as post-2013 infill."
+        }
+      }
+    },
+    {
+      "name": "カトウ薬局",
+      "real_address": "栃木県佐野市亀井町2670（カトウ薬局ビル）",
+      "current_b_id": 438,
+      "current_pos": { "cx": -175.65, "cz": 408.08, "x_range": [-181.83, -169.8], "z_range": [398.18, 417.25] },
+      "issue": "MISSING HERO & MISSING POI: Currently an unnamed generic 2F arch=0 building (h=6.8m). In t05911.jpg & t05912.jpg, カトウ薬局 is a prominent 3F WHITE corner building (h ≈ 10.5m) on the NE corner of 三日月通り×仲町通り with teal-green awnings on both west & south faces, 健康の森 yellow hanging sign, AED sticker, DyDo vending machine, and tall green vertical 'カトウ薬局' sign on 仲町通り.",
+      "evidence": ["t05911.jpg", "t05912.jpg", "map_mikazuki.png"],
+      "fix": {
+        "target_b_id": 438,
+        "levels": 3,
+        "h": 10.5,
+        "facing": "SOUTH (+Z) & WEST (-X) corner",
+        "add_to_sano_pois": true,
+        "hero_required": true
+      }
+    },
+    {
+      "name": "スーパーオバナ",
+      "real_address": "栃木県佐野市高砂町9",
+      "current_b_id": 106,
+      "current_pos": { "cx": -93.3, "cz": 270.06, "x_range": [-99.67, -86.92], "z_range": [252.25, 287.86] },
+      "issue": "WRONG PYLON SIDE, COLOR & ORIENTATION: In corridorReiheishi.js lines 1546-1547, the pylon sign sits on the WEST side (-w*0.5+0.8) with teal text (#1a6856) facing N/S (ry=0). In t05817.jpg & t05818.jpg, BOTH the freestanding 'スーパーオバナ' pylon (black steel frame, white face, orange/black vertical text, oriented perpendicular to 例幣使街道 so E/W traffic reads it!) AND the bright red vending machine stand right next to each other on the EAST edge of the parking lot bordering City Hall construction wall! Building gable & parking setback match t05818.jpg.",
+      "evidence": ["t05817.jpg", "t05818.jpg", "map_aisatsu.png"],
+      "fix": {
+        "pylon_local_x": 5.6,
+        "pylon_local_z": 15.5,
+        "pylon_ry": 1.5708,
+        "pylon_colors": { "frame": "#1f2326", "bg": "#f2f1ed", "text": "#c84624", "outline": "#1f2326" },
+        "vending_machine_local_x": 4.9,
+        "vending_machine_local_z": 14.9,
+        "wall_hex": "#d8e1e6",
+        "gable_trim_hex": "#6a584c",
+        "fascia_hex": "#d2e2da"
+      }
+    },
+    {
+      "name": "群馬銀行 佐野支店（田沼支店同居）",
+      "real_address": "栃木県佐野市高砂町5",
+      "current_b_id": 67,
+      "current_pos": { "cx": -153.24, "cz": 278.85, "x_range": [-163.31, -143.7], "z_range": [262.68, 293.38] },
+      "issue": "MATERIAL/COLOR & BURIED PYLON SIGN: Building placement matches gunma_bank_sano.jpg & t05901.jpg accurately (sits north of 例幣使街道 just W of 三日月通り T-junction). However: (1) wall color is rosy-taupe/warm beige fluted piers (#b59e91) with cream top parapet (#e8e5dc) and medium-grey east side concrete wall (#7d8084), NOT flat pale grey #e6e7e4; (2) gunmaPylon signDouble (line 1271) is buried inside its 0.42m teal housing (z ± 0.025 vs ± 0.21); (3) curved white bulletin/bike shelter should not block entrance view; (4) 'お話し' statue & 'あいさつ通り' plaque in propsAndLife.js sit at z=295.0 (bank apron) instead of curbside hedge strip z=298.4, and plaque faces SOUTH instead of NORTH (t05904.jpg!).",
+      "evidence": ["t05901.jpg", "t05902.jpg", "t05903.jpg", "t05904.jpg", "map_aisatsu.png"],
+      "fix": {
+        "pier_hex": "#b59e91",
+        "parapet_hex": "#e8e5dc",
+        "east_wall_hex": "#7d8084",
+        "pylon_face_offset_z": 0.23,
+        "pylon_ry": 0.0,
+        "keep_position": true
+      }
+    },
+    {
+      "name": "東和銀行 佐野支店",
+      "real_address": "栃木県佐野市大和町2598-1",
+      "current_b_id": 707,
+      "current_pos": { "cx": -246.21, "cz": 457.47 },
+      "issue": "RECESSED FROM 仲町通り: id=707 sits ~35m south of 仲町通り (z=422) behind id=563 and id=876, so its tall blue vertical 'TOWA 東和銀行' pylon sign visible along the south curb of 仲町通り in t05914.jpg is hidden behind residential buildings.",
+      "evidence": ["t05914.jpg", "map_mikazuki.png"],
+      "fix": {
+        "add_curb_pylon_at": { "x": -238.0, "z": 428.5, "h": 9.8, "bg_hex": "#1d58a8", "text": "TOWA 東和銀行" },
+        "note": "Check real lot frontage between id=563 and id=876; keep id=707 as main bank building with TOWA sign visible from 仲町通り."
+      }
+    },
+    {
+      "name": "佐野町道路元標 (sano_pois.json wrong bldgId)",
+      "real_address": "栃木県佐野市高砂町（佐野駅入口交差点付近）",
+      "current_b_id": 1674,
+      "current_pos": { "x": -53.73, "z": 296.38, "wx": -53.42, "wz": 317.18 },
+      "issue": "WRONG bldgId: sano_pois.json erroneously links sano_road_milestone to bldgId=1674, which is 相沢電機商会 (-53.72, 323.84) across the street on the south side! Real milestone is a standalone granite marker on the sidewalk (OSM node 10182281850 at -53.72, 296.38).",
+      "evidence": ["OSM node 10182281850", "chunks_core.json"],
+      "fix": {
+        "bldgId": null,
+        "wx": -53.72,
+        "wz": 296.38
+      }
+    },
+    {
+      "name": "精養軒 万店 (万町・殿町通り POI normal audit)",
+      "real_address": "栃木県佐野市万町50",
+      "current_b_id": 168,
+      "current_pos": { "cx": -210.64, "cz": 172.66, "frontEdge": 3, "frontEdge_dir": "EAST (+X)" },
+      "issue": "FACING MISMATCH IN sano_pois.json (building itself is on the right block!): map_iga_yorozu.png confirms id=168 sits cleanly at 万町50 with frontEdge=3 facing EAST (+X) onto 殿町通り, matching GSI (-198.59, 178.65). However, sano_pois.json sets wx/wz=(-215.15, 165.2) with normal (0.044, -0.999) = NORTH (-Z). Also lacks custom hero model (generic arch=2).",
+      "evidence": ["GSI Address API", "map_iga_yorozu.png", "sano_pois.json"],
+      "fix": {
+        "keep_b_id": 168,
+        "verify_entrance_edge": "EAST (+X) or NORTH (-Z) corner — confirm photo against street entrance before updating sano_pois wx/wz."
+      }
+    },
+    {
+      "name": "かまだや (伊賀町 POI normal audit)",
+      "real_address": "栃木県佐野市伊賀町21",
+      "current_b_id": 354,
+      "current_pos": { "cx": -161.01, "cz": 143.51, "frontEdge": 9, "frontEdge_dir": "WEST (-X)" },
+      "issue": "FACING MISMATCH IN sano_pois.json (building itself is on the right block!): id=354 is clean on ortho18 near GSI (-145.13, 139.26), frontEdge=9 faces WEST (-X) onto N-S road, while sano_pois.json sets normal (-0.036, +0.999) = SOUTH (+Z) at (-164.21, 148.53). Lacks custom hero model.",
+      "evidence": ["GSI Address API", "map_iga_yorozu.png", "sano_pois.json"],
+      "fix": {
+        "keep_b_id": 354,
+        "verify_entrance_edge": "Confirm WEST (-X) vs SOUTH (+Z) entrance."
+      }
+    },
+    {
+      "name": "満州園 (伊賀町704 POI normal audit)",
+      "real_address": "栃木県佐野市伊賀町704",
+      "current_b_id": 3311,
+      "current_pos": { "cx": -336.67, "cz": 45.73, "frontEdge": 0, "frontEdge_dir": "NORTH (-Z)" },
+      "issue": "FACING MISMATCH IN sano_pois.json: id=3311 is just west of id=433 (岩佐写真館), clean block match with GSI (-318.96, 59.7). frontEdge=0 faces NORTH (-Z), whereas sano_pois.json sets normal (-1.0, -0.017) = WEST (-X). Lacks custom hero model.",
+      "evidence": ["GSI Address API", "map_iga_yorozu.png", "sano_pois.json"],
+      "fix": {
+        "keep_b_id": 3311,
+        "verify_entrance_edge": "Confirm NORTH (-Z) vs WEST (-X) entrance."
+      }
+    },
+    {
+      "name": "いもフライ 飯島商店 (伊賀町705 POI normal audit)",
+      "real_address": "栃木県佐野市伊賀町705",
+      "current_b_id": 3358,
+      "current_pos": { "cx": -314.09, "cz": 123.34, "frontEdge": 4, "frontEdge_dir": "SOUTH (+Z)" },
+      "issue": "FACING MISMATCH IN sano_pois.json: id=3358 matches GSI (-320.4, 124.83) within 6m. frontEdge=4 faces SOUTH (+Z), whereas sano_pois.json sets normal (-0.998, -0.066) = WEST (-X) at (-318.25, 123.77). Lacks custom hero model.",
+      "evidence": ["GSI Address API", "map_iga_yorozu.png", "sano_pois.json"],
+      "fix": {
+        "keep_b_id": 3358,
+        "verify_entrance_edge": "Confirm SOUTH (+Z) vs WEST (-X) entrance."
+      }
+    }
+  ],
+  "street_furniture_and_road_fixes": [
+    {
+      "target": "お話し bronze statue (propsAndLife.js line 3875)",
+      "current": { "x": -156.5, "z": 295.0 },
+      "fix": { "x": -156.5, "z": 298.4 },
+      "reason": "t05902.jpg & t05903.jpg show the statue seated inside the curbside hedge bed right next to the retro lamp post, not 3.4m back on the bank forecourt."
+    },
+    {
+      "target": "あいさつ通り Aisatsu-dori St. stainless heritage board (propsAndLife.js line 3913)",
+      "current": { "x": -159.8, "z": 295.0, "rotY": 0.05 },
+      "fix": { "x": -159.8, "z": 298.4, "rotY": 3.1416 },
+      "reason": "t05904.jpg proves the double-orange centerline is directly BEHIND (south of) the plaque, so the tilted face MUST face NORTH (-Z, rotY=Math.PI) toward pedestrians, seated in the curbside hedge strip!"
+    },
+    {
+      "target": "あいさつ通り lamp post line (propsAndLife.js line 4175)",
+      "current": "const cz = 309.8 + (x + 41.6) * 0.05;",
+      "note": "Matches OSM way 787843544 within ~1.2m (at x=-156.5, OSM z=305.27 vs formula 304.06). Nudge north-side curb offset slightly south (+0.8m) if needed so retro lamps align flush with the concrete hedge bed curb."
+    },
+    {
+      "target": "三日月通り road geometry & clearance",
+      "current": "road w=4.1 centerline [(-186.5, 303.2), (-184.12, 384.39), (-184.36, 423.25)]",
+      "issue": "Buildings id=491 (xMax=-185.44), id=843 (xMin=-185.68), id=1902 (xMin=-186.64), id=4468 (xMin=-187.25), id=5062 (xMax=-184.48), id=3289 (xMin=-187.97), id=3350 (xMax=-186.16) ALL intrude into or overlap the 4.1m 三日月通り corridor!",
+      "fix": "Set hero/chunk facades cleanly outside x in [-188.6, -183.6] (north) tapering to [-186.6, -181.8] (south at 仲町通り) so players have an unobstructed 4.8–5.0m alley walk matching t05906..t05911.jpg."
+    },
+    {
+      "target": "仲町通り road markings & streetlamps (t05912..t05914.jpg)",
+      "current": "Standard asphalt yellow_solid/dashed road with no bike lanes",
+      "fix": "Add crisp BLUE painted bicycle lane strips (#2c7bb6, ~0.8m wide) along both shoulders separated from the sidewalk by dark-grey/black cylindrical bollards, plus double-white-globe retro streetlamps with '仲町通り' vertical banners!"
+    }
+  ],
+  "custom_hero_specs": [
+    {
+      "id": "ishii_ganka",
+      "b_id": 514,
+      "name": "石井眼科医院",
+      "address": "栃木県佐野市高砂町8",
+      "cx": -107.2,
+      "cz": 261.45,
+      "levels": 2,
+      "h": 7.4,
+      "facing": "SOUTH (+Z)",
+      "style": "Cream-white 2F clinic (#ece9e2) with dark-grey hipped kawara-style roof (#55595e), green '石井眼科' wall lettering, set back behind shared parking lot with スーパーオバナ, tall bright-green vertical pole sign (#2b9b4b) on あいさつ通り curb beside pruned street tree (t05818.jpg, t05905.jpg)."
+    },
+    {
+      "id": "cleaning_reform_3f",
+      "b_id": 3635,
+      "name": "クリーニング & 洋服のリフォーム",
+      "address": "栃木県佐野市高砂町（群馬銀行東2軒目）",
+      "cx": -128.3,
+      "cz": 290.56,
+      "levels": 3,
+      "h": 10.3,
+      "facing": "SOUTH (+Z)",
+      "style": "3F white ceramic-tile commercial building (#e8e8e6) with rounded SW/SE curved balcony wing and bright pink horizontal fascia sign 'クリーニング & 洋服のリフォーム' (t05901.jpg, t05903.jpg)."
+    },
+    {
+      "id": "hanko_shop",
+      "b_id": 2030,
+      "name": "印鑑・ハンコ店舗（群馬銀行東隣）",
+      "address": "栃木県佐野市高砂町（群馬銀行東隣）",
+      "cx": -135.23,
+      "cz": 288.14,
+      "levels": 2,
+      "h": 7.0,
+      "facing": "SOUTH (+Z)",
+      "style": "2F pale-beige stucco box (#dcdad4) with small canvas shop awning, vertical red/white 'ハンコ' blade sign, and red/white '実印 はんこ' nobori flag at curb (t05903.jpg, t05905.jpg)."
+    },
+    {
+      "id": "kojima_propane",
+      "b_id": 899,
+      "name": "小島プロパンガス(株)",
+      "address": "栃木県佐野市高砂町2789",
+      "cx": -118.87,
+      "cz": 320.6,
+      "levels": 2,
+      "h": 7.8,
+      "facing": "NORTH (-Z)",
+      "style": "Prominent white 2F kanban-kenchiku (#e6e4de) with stepped flat parapet, tall vertical blade '小島プロパン(株)', horizontal fascia '小島プロパンガス(株)', large recessed blind arch relief on west wall (t05903.jpg, t05905.jpg)."
+    },
+    {
+      "id": "ohashi_shoji",
+      "b_id": 5054,
+      "name": "大橋商事（贈答品・一般食品）",
+      "address": "栃木県佐野市高砂町（三日月通り東側、山田屋酒店南隣）",
+      "cx": -180.5,
+        "cz": 336.4,
+      "levels": 2,
+      "h": 7.0,
+      "facing": "WEST (-X)",
+      "style": "2F blue-grey corrugated upper facade (#6f7b89) over glazed 1F storefront flush along 三日月通り east curb, projecting white vertical blade '大橋商事 贈答品・一般食品' (t05906.jpg, t05907.jpg, t05908.jpg)."
+    },
+    {
+      "id": "nakada_factory",
+      "b_id": 1839,
+      "name": "中田のパン工場",
+      "address": "栃木県佐野市万町（三日月通り西側、らんか寿司北隣）",
+      "cx": -193.0,
+      "cz": 371.0,
+      "levels": 2,
+      "h": 6.8,
+      "facing": "EAST (+X)",
+      "style": "Retro corrugated blue-teal upper siding (#528395) with weathered cream horizontal kanji signboard '中田のパン工場', dark timber/glass sliding factory doors, green eave awning (t05909.jpg, t05910.jpg)."
+    },
+    {
+      "id": "ranka_sushi",
+      "b_id": null,
+      "name": "らんか寿司（藍花）",
+      "address": "栃木県佐野市大和町2677",
+      "cx": -192.2,
+      "cz": 388.0,
+      "levels": 2,
+      "h": 6.8,
+      "facing": "EAST (+X)",
+      "style": "2F cream textured stucco (#e8e3d8) with continuous row of dark vertical lattice window bars on 2F, dark calligraphic facade lettering '藍花 TEL2-1518', tanuki statue beside sliding entrance, small red/white KIRIN standing sign 'らんか寿司' (t05910.jpg). North of dark timber machiya & carport (t05911.jpg)."
+    },
+    {
+      "id": "kato_pharmacy",
+      "b_id": 438,
+      "name": "カトウ薬局",
+      "address": "栃木県佐野市亀井町2670（カトウ薬局ビル）",
+      "cx": -175.65,
+      "cz": 408.08,
+      "levels": 3,
+      "h": 10.5,
+      "facing": "SOUTH (+Z) & WEST (-X) corner",
+      "style": "3F white panel building (#eceee9) on NE corner of 三日月通り×仲町通り with teal-green awnings (#2a8d7e) on west & south faces, dark wall lettering 'カトウ薬局' on west, tall green vertical blade 'カトウ薬局' on south, yellow '健康の森' hanging sign, AED decal, DyDo vending machine (t05911.jpg, t05912.jpg)."
+    },
+    {
+      "id": "yamato_clinic",
+      "b_id": 198,
+      "name": "医療法人 ヤマト医院",
+      "address": "栃木県佐野市大和町2600",
+      "cx": -194.98,
+      "cz": 437.35,
+      "levels": 3,
+      "h": 10.5,
+      "facing": "NORTH (-Z)",
+      "style": "3F brutalist grey concrete clinic (#9a9b99) + 2F box annex on west end with tall navy-blue vertical sign '内科 外科 ヤマト医院', ground-level blue clinic directory board facing 仲町通り (t05913.jpg, t05914.jpg)."
+    },
+    {
+      "id": "nakacho_south_alley_pair",
+      "b_id": null,
+      "name": "大和屋食料品店 / (有)落合電気商工社（Panasonic）",
+      "address": "大和屋食料品店: 大和町（仲町通り南伸西側） / 落合電気商工社: 亀井町2604（仲町通り南伸東側; Mapion pin -131.5,451.2 is ~50m E of alley visual in t05915..16）",
+      "cx": -185.0,
+      "cz": 436.0,
+      "levels": 2,
+      "h": 6.8,
+      "facing": "West side faces EAST (+X); East side faces WEST (-X)",
+      "style": "West corner: 大和屋食料品店 (beige clapboard, gold lettering, red/white striped awning, yellow 'むぎや' sign). East corner: Panasonic blue fascia + white 'eco ideas (有)落合電気商工社' + maroon '京染のかとう' + white 'うなぎ' banners (t05915.jpg, t05916.jpg)."
+    }
+  ],
+  "chunk_b_id_overrides": [
+    { "id": 106, "name": "スーパーオバナ", "action": "hero_fix_pylon_east_side", "verified_address": "栃木県佐野市高砂町9" },
+    { "id": 514, "name": "石井眼科医院", "action": "upgrade_to_hero", "verified_address": "栃木県佐野市高砂町8" },
+    { "id": 1645, "name": "進学塾QUALIER 佐野校", "action": "fix_qualierBlade_signDouble", "verified_address": "栃木県佐野市高砂町" },
+    { "id": 3635, "name": "クリーニング & 洋服のリフォーム", "action": "upgrade_to_hero", "verified_address": "栃木県佐野市高砂町" },
+    { "id": 2030, "name": "印鑑・ハンコ店舗", "action": "upgrade_to_hero", "verified_address": "栃木県佐野市高砂町" },
+    { "id": 67, "name": "群馬銀行 佐野支店（田沼支店同居）", "action": "fix_colors_and_gunmaPylon_offset", "verified_address": "栃木県佐野市高砂町5" },
+    { "id": 899, "name": "小島プロパンガス(株)", "action": "upgrade_to_hero", "verified_address": "栃木県佐野市高砂町2789" },
+    { "id": 56, "name": "加嶋屋 Bldg（西翼）", "action": "verified_ok", "verified_address": "栃木県佐野市高砂町2791" },
+    { "id": 62, "name": "加嶋屋 Bldg（東棟・塔屋ロゴ）", "action": "verified_ok", "verified_address": "栃木県佐野市高砂町2791" },
+    { "id": 491, "name": "ナカダのパン 本店", "action": "shift_west_clear_alley_fix_banner", "new_east_x_max": -188.6, "verified_address": "栃木県佐野市万町2785" },
+    { "id": 843, "name": "山田屋酒店", "action": "shift_east_clear_alley_move_salt_sign_north", "new_west_x_min": -183.6, "verified_address": "栃木県佐野市高砂町" },
+    { "id": 5054, "name": "大橋商事", "action": "unhide_flush_east_curb_upgrade_to_hero", "new_cx": -180.5, "new_cz": 336.4, "new_west_x_min": -183.6 },
+    { "id": 602, "name": "ヤシカア（男子服・婦人服）", "action": "shift_east_11.8m_flush_mikazuki_fix_facade", "new_cx": -194.2, "new_cz": 346.5, "new_east_x_max": -188.6 },
+    { "id": 1839, "name": "中田のパン工場", "action": "upgrade_to_hero", "new_east_x_max": -186.8 },
+    { "id": 3350, "name": "カトウ薬局専用駐車場（2013年時点・現ortho18新規建物）", "action": "detach_ranka_sushi_poi_move_north_to_z388", "note": "Real らんか寿司 is ~22m north facing EAST onto 三日月通り (t05910..11.jpg), NOT on the 仲町通り corner!" },
+    { "id": 438, "name": "カトウ薬局", "action": "upgrade_to_3F_hero_add_poi", "levels": 3, "h": 10.5, "verified_address": "栃木県佐野市亀井町2670" },
+    { "id": 198, "name": "医療法人 ヤマト医院", "action": "upgrade_to_hero", "verified_address": "栃木県佐野市大和町2600" },
+    { "id": 707, "name": "東和銀行 佐野支店", "action": "add_nakacho_curb_pylon", "verified_address": "栃木県佐野市大和町2598-1" },
+    { "id": 1674, "name": "相沢電機商会", "action": "detach_sano_road_milestone_poi", "note": "sano_pois.json erroneously pointed sano_road_milestone to bldgId=1674!" },
+    { "id": 168, "name": "精養軒 万店", "action": "keep_b_id_audit_sano_pois_normal", "verified_address": "栃木県佐野市万町50", "frontEdge_dir": "EAST (+X)" },
+    { "id": 354, "name": "かまだや", "action": "keep_b_id_audit_sano_pois_normal", "verified_address": "栃木県佐野市伊賀町21", "frontEdge_dir": "WEST (-X)" },
+    { "id": 3311, "name": "満州園", "action": "keep_b_id_audit_sano_pois_normal", "verified_address": "栃木県佐野市伊賀町704", "frontEdge_dir": "NORTH (-Z)" },
+    { "id": 3358, "name": "いもフライ 飯島商店", "action": "keep_b_id_audit_sano_pois_normal", "verified_address": "栃木県佐野市伊賀町705", "frontEdge_dir": "SOUTH (+Z)" }
+  ],
+  "remaining_unverified_minor_signs": [
+    "t05817.jpg S side: ウォームハート/P-IN, 一橋ゼミナール, ABCパソコン教室, 斎藤歯科医院 (note: Google returned 斎藤歯科 in 堀米町 — may have closed/moved since ~2013 photo)",
+    "t05902.jpg S side: 花きち (yellow/white pole sign west of ナカダパン around id=511/1691)",
+    "t05909.jpg E side: barber shop w/ pole (id=1902/4468/5376)",
+    "t05913.jpg S side: 白重園/自重園 tea shop (between SW corner of 三日月通り and ヤマト医院)"
+  ]
+}

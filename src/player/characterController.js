@@ -8,7 +8,7 @@ function shortestAngleDiff(from, to) {
 }
 
 const THIRD_PERSON_LOOK_HEIGHT = 1.68;
-const FIRST_PERSON_EYE_HEIGHT = 1.65;
+const FIRST_PERSON_EYE_HEIGHT = 1.62;
 const THIRD_PERSON_DEFAULT_PITCH = 0.028;
 const FIRST_PERSON_DEFAULT_PITCH = 0.05;
 const THIRD_PERSON_SHOULDER_OFFSET = 0.62;
@@ -93,16 +93,17 @@ export class CharacterController {
   }
 
   setLeverInput(nx, ny) {
-    this.leverVector.x = THREE.MathUtils.clamp(nx, -1, 1);
-    this.leverVector.y = THREE.MathUtils.clamp(ny, -1, 1);
+    this.leverVector.x = Number.isFinite(nx) ? THREE.MathUtils.clamp(nx, -1, 1) : 0;
+    this.leverVector.y = Number.isFinite(ny) ? THREE.MathUtils.clamp(ny, -1, 1) : 0;
   }
 
   rotateCamera(deltaYaw, deltaPitch) {
+    if (!Number.isFinite(deltaYaw) || !Number.isFinite(deltaPitch)) return;
     this.cameraYaw -= deltaYaw;
     if (this.cameraMode === 'first') {
       // In 1st-person, positive pitch looks UP (up to +0.90 rad for tall gates/buildings)
       // and negative pitch looks DOWN (down to -0.65 rad). Dragging up (dy < 0) tilts view up.
-      this.cameraPitch = THREE.MathUtils.clamp(this.cameraPitch - deltaPitch, -0.65, 0.90);
+      this.cameraPitch = THREE.MathUtils.clamp(this.cameraPitch - deltaPitch, -0.65, 0.9);
     } else if (this.cameraMode === 'pose') {
       this.cameraPitch = THREE.MathUtils.clamp(this.cameraPitch + deltaPitch, -0.28, 0.55);
     } else {
@@ -142,7 +143,7 @@ export class CharacterController {
       this.cameraPitch = THREE.MathUtils.clamp(
         prev === 'third' ? -this.cameraPitch : FIRST_PERSON_DEFAULT_PITCH,
         -0.25,
-        0.35
+        0.35,
       );
       this._initializedCam = false;
     } else if (mode === 'pose') {
@@ -195,13 +196,9 @@ export class CharacterController {
     }
     if (this.cameraMode === 'first') {
       this.characterYaw = facingYaw;
-      this.cameraPitch = pitchOverride !== null
-        ? THREE.MathUtils.clamp(pitchOverride, -0.65, 0.90)
-        : 0.06;
+      this.cameraPitch = pitchOverride !== null ? THREE.MathUtils.clamp(pitchOverride, -0.65, 0.9) : 0.06;
     } else {
-      this.cameraPitch = pitchOverride !== null
-        ? THREE.MathUtils.clamp(pitchOverride, -0.42, 0.55)
-        : 0.02;
+      this.cameraPitch = pitchOverride !== null ? THREE.MathUtils.clamp(pitchOverride, -0.42, 0.55) : 0.02;
     }
   }
 
@@ -224,8 +221,8 @@ export class CharacterController {
           const pts = r.pts;
           if (!pts || pts.length < 2) continue;
           const fullW = r.width || 5.0;
-          const hasSw = r.hasSidewalk ?? (fullW >= 8.2);
-          const swW = hasSw ? (r.swWidth || (fullW >= 11.5 ? 2.35 : 1.85)) : 0.0;
+          const hasSw = r.hasSidewalk ?? fullW >= 8.2;
+          const swW = hasSw ? r.swWidth || (fullW >= 11.5 ? 2.35 : 1.85) : 0.0;
           const halfRoad = Math.max(1.5, (fullW - swW * 2) * 0.5);
           const totalHalf = halfRoad + swW;
           const yBias = 0.025 + Math.min(0.038, fullW * 0.002);
@@ -263,12 +260,16 @@ export class CharacterController {
   }
 
   teleportTo(x, z, yaw = 0, pitch = null) {
-    const gy = this._getWalkSurfaceY(x, z);
-    this.position.set(x, gy, z);
+    const safeX = Number.isFinite(x) ? x : this.position.x;
+    const safeZ = Number.isFinite(z) ? z : this.position.z;
+    const safeYaw = Number.isFinite(yaw) ? yaw : this.characterYaw;
+    const hasPitch = pitch !== null && Number.isFinite(pitch);
+    const gy = this._getWalkSurfaceY(safeX, safeZ);
+    this.position.set(safeX, gy, safeZ);
     this.velocity.set(0, 0, 0);
     this.verticalVel = 0;
     this.isGrounded = true;
-    this.characterYaw = yaw;
+    this.characterYaw = safeYaw;
 
     // Exit pose view on warp; preserve 1st-person Street-View if currently enabled
     if (this.cameraMode === 'pose') {
@@ -279,15 +280,11 @@ export class CharacterController {
     this.rig.root.visible = this.cameraMode !== 'first';
 
     // Camera look-forward is (-sin(cameraYaw), -cos(cameraYaw)), so yaw + PI looks along (sin(yaw), cos(yaw))
-    this.cameraYaw = yaw + Math.PI;
+    this.cameraYaw = safeYaw + Math.PI;
     if (this.cameraMode === 'first') {
-      this.cameraPitch = pitch !== null
-        ? THREE.MathUtils.clamp(pitch, -0.65, 0.90)
-        : FIRST_PERSON_DEFAULT_PITCH;
+      this.cameraPitch = hasPitch ? THREE.MathUtils.clamp(pitch, -0.65, 0.9) : FIRST_PERSON_DEFAULT_PITCH;
     } else {
-      this.cameraPitch = pitch !== null
-        ? THREE.MathUtils.clamp(pitch, -0.42, 0.55)
-        : THIRD_PERSON_DEFAULT_PITCH;
+      this.cameraPitch = hasPitch ? THREE.MathUtils.clamp(pitch, -0.42, 0.55) : THIRD_PERSON_DEFAULT_PITCH;
     }
 
     this._initializedCam = false;
@@ -335,6 +332,7 @@ export class CharacterController {
   }
 
   update(dt, aspect = 1.0) {
+    if (!Number.isFinite(dt) || dt <= 0) return;
     // 1. Combine Bottom-Left Analog Lever + Keyboard WASD
     let ix = this.leverVector.x;
     let iy = this.leverVector.y; // up/forward on lever is negative y
@@ -371,7 +369,8 @@ export class CharacterController {
 
     const maxWalkSpeed = 3.45;
     const maxRunSpeed = 6.6;
-    const targetSpeed = dirLen > 0.01 ? (isRunning ? maxRunSpeed : maxWalkSpeed * Math.max(0.35, inputMag)) : 0;
+    const targetSpeed =
+      dirLen > 0.01 ? (isRunning ? maxRunSpeed : maxWalkSpeed * Math.max(0.35, inputMag)) : 0;
 
     if (this.cameraMode === 'first') {
       // Keep body orientation synced to exact camera gaze in 1st-person
@@ -396,8 +395,16 @@ export class CharacterController {
     }
 
     const accel = this.isGrounded ? 13.0 : 5.0;
-    this.velocity.x = THREE.MathUtils.lerp(this.velocity.x, worldDirX * targetSpeed, 1 - Math.exp(-dt * accel));
-    this.velocity.z = THREE.MathUtils.lerp(this.velocity.z, worldDirZ * targetSpeed, 1 - Math.exp(-dt * accel));
+    this.velocity.x = THREE.MathUtils.lerp(
+      this.velocity.x,
+      worldDirX * targetSpeed,
+      1 - Math.exp(-dt * accel),
+    );
+    this.velocity.z = THREE.MathUtils.lerp(
+      this.velocity.z,
+      worldDirZ * targetSpeed,
+      1 - Math.exp(-dt * accel),
+    );
 
     // 3. Apply horizontal movement + building polygon collision slide
     const nextX = this.position.x + this.velocity.x * dt;
@@ -450,9 +457,7 @@ export class CharacterController {
 
     // 6. Responsive Camera Framing (GTA IV Horizon 3rd-Person / 1st-Person 目線 / Pose)
     const isPortrait = aspect < 0.95;
-    const targetFov = this.cameraMode === 'first'
-      ? (isPortrait ? 72 : 62)
-      : (isPortrait ? 66 : 54);
+    const targetFov = this.cameraMode === 'first' ? (isPortrait ? 72 : 62) : isPortrait ? 66 : 54;
     if (Math.abs(this.camera.fov - targetFov) > 0.15) {
       this.camera.fov = THREE.MathUtils.lerp(this.camera.fov, targetFov, 1 - Math.exp(-dt * 9.0));
       this.camera.updateProjectionMatrix();
@@ -460,9 +465,8 @@ export class CharacterController {
 
     if (this.cameraMode === 'first') {
       // Subtle realistic walk stride bob (±2.6cm walk, ±4.0cm run)
-      const targetBobAmp = this.isGrounded && horizSpeed > 0.25
-        ? Math.min(0.042, 0.024 * Math.min(1.75, speedRatio))
-        : 0;
+      const targetBobAmp =
+        this.isGrounded && horizSpeed > 0.25 ? Math.min(0.042, 0.024 * Math.min(1.75, speedRatio)) : 0;
       this._walkBobAmp = THREE.MathUtils.lerp(this._walkBobAmp, targetBobAmp, 1 - Math.exp(-dt * 10.0));
       if (this._walkBobAmp > 0.001) {
         this._walkBobPhase += dt * (isRunning ? 12.2 : 8.2) * Math.min(1.25, Math.max(0.55, speedRatio));
@@ -487,9 +491,7 @@ export class CharacterController {
     this._shoulderBlend = THREE.MathUtils.lerp(this._shoulderBlend, targetShoulder, 1 - Math.exp(-dt * 8.0));
     const latOffset = THIRD_PERSON_SHOULDER_OFFSET * this._shoulderBlend;
 
-    const baseDist = this.cameraMode === 'pose'
-      ? (isPortrait ? 3.15 : 2.65)
-      : (isPortrait ? 4.35 : 3.85);
+    const baseDist = this.cameraMode === 'pose' ? (isPortrait ? 3.15 : 2.65) : isPortrait ? 4.35 : 3.85;
     const lookHeight = this.cameraMode === 'pose' ? 1.32 : THIRD_PERSON_LOOK_HEIGHT;
 
     const shoulderX = rightX * latOffset;

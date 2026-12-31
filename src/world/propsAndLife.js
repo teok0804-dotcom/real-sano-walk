@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { SANO_SPECIES_IDS, buildSanoBotanicalsBatch } from './sanoBotanicals.js';
+import { createSanoYukaCrowd } from '../engine/yukaCrowd.js';
 
 const _tmpEuler = new THREE.Euler(0, 0, 0, 'YXZ');
 const _tmpDeltaQ = new THREE.Quaternion();
@@ -19,7 +21,10 @@ function makeRng(seed = 12345) {
   };
 }
 
-function prepForMerge(geom, { withUV = true, withColor = false, colorHex = null, withLensId = false, lensId = 0 } = {}) {
+function prepForMerge(
+  geom,
+  { withUV = true, withColor = false, colorHex = null, withLensId = false, lensId = 0 } = {},
+) {
   const g = geom.index ? geom.toNonIndexed() : geom.clone();
   if (!g.attributes.normal) {
     g.computeVertexNormals();
@@ -124,7 +129,7 @@ function createBotanicalLeafTexture(species = 'zelkova', seed = 409) {
         const by = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1;
         const side = i % 2 === 0 ? -1 : 1;
         const spread = side * (0.42 + rand() * 0.36);
-        drawTwig(bx, by, ang + spread, len * (0.50 + rand() * 0.18), width * 0.58, depth - 1);
+        drawTwig(bx, by, ang + spread, len * (0.5 + rand() * 0.18), width * 0.58, depth - 1);
       }
     }
     return { x1, y1 };
@@ -137,17 +142,18 @@ function createBotanicalLeafTexture(species = 'zelkova', seed = 409) {
   // Natural deep urban olive / forest / sunlit-moss greens (never cartoon neon green)
   const palettes = {
     zelkova: [
-      '#28361c', '#314222', '#3a4e28', '#44592f',
-      '#4f6435', '#5a6f3a', '#657a40', '#384723', '#6e8047',
+      '#28361c',
+      '#314222',
+      '#3a4e28',
+      '#44592f',
+      '#4f6435',
+      '#5a6f3a',
+      '#657a40',
+      '#384723',
+      '#6e8047',
     ],
-    sakura: [
-      '#2c3c22', '#364829', '#415530', '#4c6036',
-      '#586b3d', '#637544', '#465732', '#6f7f4b',
-    ],
-    conifer: [
-      '#1c2918', '#24341e', '#2c3e24', '#344929',
-      '#3c532e', '#465c34', '#273820', '#50643a',
-    ],
+    sakura: ['#2c3c22', '#364829', '#415530', '#4c6036', '#586b3d', '#637544', '#465732', '#6f7f4b'],
+    conifer: ['#1c2918', '#24341e', '#2c3e24', '#344929', '#3c532e', '#465c34', '#273820', '#50643a'],
   };
   const pal = palettes[species] || palettes.zelkova;
 
@@ -163,7 +169,7 @@ function createBotanicalLeafTexture(species = 'zelkova', seed = 409) {
       const t = i / (teeth + 1);
       const env = Math.sin(t * Math.PI) * (1.0 - t * 0.16);
       const rOut = wid * env * 1.06;
-      const rIn = wid * env * 0.80;
+      const rIn = wid * env * 0.8;
       ctx.lineTo(len * (t - 0.045), -rOut);
       ctx.lineTo(len * (t + 0.015), -rIn);
     }
@@ -172,7 +178,7 @@ function createBotanicalLeafTexture(species = 'zelkova', seed = 409) {
       const t = i / (teeth + 1);
       const env = Math.sin(t * Math.PI) * (1.0 - t * 0.16);
       const rOut = wid * env * 1.06;
-      const rIn = wid * env * 0.80;
+      const rIn = wid * env * 0.8;
       ctx.lineTo(len * (t + 0.015), rIn);
       ctx.lineTo(len * (t - 0.045), rOut);
     }
@@ -184,7 +190,7 @@ function createBotanicalLeafTexture(species = 'zelkova', seed = 409) {
     // Soft longitudinal shading across blade (darker base/underside, slightly sunlit edge)
     const grad = ctx.createLinearGradient(0, -wid, len, wid);
     grad.addColorStop(0.0, 'rgba(18, 26, 12, 0.28)');
-    grad.addColorStop(0.55, `rgba(185, 200, 125, ${0.06 + shadeMod * 0.10})`);
+    grad.addColorStop(0.55, `rgba(185, 200, 125, ${0.06 + shadeMod * 0.1})`);
     grad.addColorStop(1.0, 'rgba(205, 215, 145, 0.14)');
     ctx.fillStyle = grad;
     ctx.fill();
@@ -208,7 +214,7 @@ function createBotanicalLeafTexture(species = 'zelkova', seed = 409) {
     ctx.lineCap = 'round';
     const needles = 11;
     for (let i = 0; i < needles; i++) {
-      const f = (i / (needles - 1)) - 0.5;
+      const f = i / (needles - 1) - 0.5;
       const nAng = f * 1.35;
       const nLen = len * (0.65 + (1 - Math.abs(f * 1.6)) * 0.45);
       ctx.lineWidth = Math.max(2.2, wid * 0.18);
@@ -234,7 +240,7 @@ function createBotanicalLeafTexture(species = 'zelkova', seed = 409) {
     const outAng = Math.atan2(y - 310, x - 256) + (rand() - 0.5) * 1.15;
     const palIdx = Math.min(
       pal.length - 1,
-      Math.max(0, Math.floor(pass * (pal.length - 1) + (rand() - 0.35) * 2.2))
+      Math.max(0, Math.floor(pass * (pal.length - 1) + (rand() - 0.35) * 2.2)),
     );
     const col = pal[palIdx];
 
@@ -596,7 +602,11 @@ function createVendingDisplayTexture(theme = 'white') {
   ctx.font = 'bold 24px "Noto Sans JP", sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(theme === 'red' ? 'COLD / HOT' : theme === 'blue' ? 'DRINK 130円〜' : '天然水・お茶', w * 0.5, 344);
+  ctx.fillText(
+    theme === 'red' ? 'COLD / HOT' : theme === 'blue' ? 'DRINK 130円〜' : '天然水・お茶',
+    w * 0.5,
+    344,
+  );
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -1032,11 +1042,11 @@ function createVehicleDetailAtlas() {
     emissiveMap,
     uv: {
       whitePlate: [0.0 + pu, 0.5 + pv, 0.25 - pu, 1.0 - pv],
-      yellowPlate: [0.25 + pu, 0.5 + pv, 0.50 - pu, 1.0 - pv],
-      greenPlate: [0.50 + pu, 0.5 + pv, 0.75 - pu, 1.0 - pv],
+      yellowPlate: [0.25 + pu, 0.5 + pv, 0.5 - pu, 1.0 - pv],
+      greenPlate: [0.5 + pu, 0.5 + pv, 0.75 - pu, 1.0 - pv],
       lantern: [0.75 + pu, 0.5 + pv, 1.0 - pu, 1.0 - pv],
-      headlight: [0.0 + pu, 0.0 + pv, 0.50 - pu, 0.5 - pv],
-      taillight: [0.50 + pu, 0.0 + pv, 1.0 - pu, 0.5 - pv],
+      headlight: [0.0 + pu, 0.0 + pv, 0.5 - pu, 0.5 - pv],
+      taillight: [0.5 + pu, 0.0 + pv, 1.0 - pu, 0.5 - pv],
     },
   };
 }
@@ -1070,7 +1080,7 @@ function buildBotanicalCrownGeometry(cardCount = 12, seed = 91, crownCenterY = 4
       // Lush mid-crown body wrapping outward
       rHoriz = (0.64 + rand() * 0.86) * spreadScale;
       cy = crownCenterY + 0.06 + (rand() - 0.5) * 0.65;
-      cardSize = (2.28 + rand() * 0.50) * spreadScale * sizeBoost;
+      cardSize = (2.28 + rand() * 0.5) * spreadScale * sizeBoost;
     } else {
       // Sunlit upper dome
       rHoriz = (0.18 + rand() * 0.66) * spreadScale;
@@ -1100,7 +1110,7 @@ function buildBotanicalCrownGeometry(cardCount = 12, seed = 91, crownCenterY = 4
     const outDir = new THREE.Vector3(cx, (cy - crownCenterY) * 0.85 + 0.55, cz).normalize();
     quat.setFromUnitVectors(new THREE.Vector3(0, 0, 1), outDir);
     const tilt = new THREE.Quaternion().setFromEuler(
-      new THREE.Euler((rand() - 0.5) * 0.95, (rand() - 0.5) * 1.15, (rand() - 0.5) * 1.85)
+      new THREE.Euler((rand() - 0.5) * 0.95, (rand() - 0.5) * 1.15, (rand() - 0.5) * 1.85),
     );
     quat.multiply(tilt);
     card.applyQuaternion(quat);
@@ -1156,7 +1166,7 @@ function buildShrubClusterGeometry() {
     }
     g.rotateY((i / 8) * Math.PI + (rand() - 0.5) * 0.35);
     g.rotateX((rand() - 0.5) * 0.72 - 0.35);
-    g.translate((rand() - 0.5) * 0.55, 0.30 + (rand() - 0.5) * 0.14, (rand() - 0.5) * 0.25);
+    g.translate((rand() - 0.5) * 0.55, 0.3 + (rand() - 0.5) * 0.14, (rand() - 0.5) * 0.25);
 
     const pa = g.attributes.position;
     const na = g.attributes.normal;
@@ -1169,7 +1179,7 @@ function buildShrubClusterGeometry() {
       na.setXYZ(v, tmpNorm.x, tmpNorm.y, tmpNorm.z);
       const ao = THREE.MathUtils.lerp(0.55, 1.04, THREE.MathUtils.clamp(tmpPos.y / 0.68, 0, 1));
       cols[v * 3] = ao * 0.94;
-      cols[v * 3 + 1] = ao * 1.00;
+      cols[v * 3 + 1] = ao * 1.0;
       cols[v * 3 + 2] = ao * 0.88;
     }
     g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
@@ -1225,7 +1235,7 @@ function createStreetSignAtlas() {
     ctx.strokeStyle = '#252820';
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.ellipse(w * 0.5, h * 0.5, w * 0.40, h * 0.19, 0, 0, Math.PI * 2);
+    ctx.ellipse(w * 0.5, h * 0.5, w * 0.4, h * 0.19, 0, 0, Math.PI * 2);
     ctx.stroke();
     ctx.fillStyle = '#edd269';
     ctx.font = 'bold 46px "Noto Sans JP", sans-serif';
@@ -1679,7 +1689,7 @@ function createLightSpringZelkovaSprigTexture(seed = 733) {
         const side = i % 2 === 0 ? -1 : 1;
         const spread = side * (0.38 + rand() * 0.42);
         tips.push({ x: bx, y: by, ang: ang + spread, depth });
-        drawTwig(bx, by, ang + spread, len * (0.48 + rand() * 0.20), width * 0.58, depth - 1);
+        drawTwig(bx, by, ang + spread, len * (0.48 + rand() * 0.2), width * 0.58, depth - 1);
       }
     }
   };
@@ -1689,10 +1699,7 @@ function createLightSpringZelkovaSprigTexture(seed = 733) {
   drawTwig(256, 416, -Math.PI * 0.5 + 0.62, 175, 3.8, 1);
 
   // Airy light-spring-green zelkova leaf palette
-  const pal = [
-    '#526e37', '#5e7d3f', '#6b8c47', '#789b50',
-    '#86a85b', '#93b466', '#678443', '#7ea154',
-  ];
+  const pal = ['#526e37', '#5e7d3f', '#6b8c47', '#789b50', '#86a85b', '#93b466', '#678443', '#7ea154'];
 
   const drawLeaf = (cx, cy, ang, len, wid, col) => {
     ctx.save();
@@ -1706,7 +1713,7 @@ function createLightSpringZelkovaSprigTexture(seed = 733) {
     ctx.fillStyle = col;
     ctx.fill();
     ctx.strokeStyle = 'rgba(215, 232, 172, 0.30)';
-    ctx.lineWidth = Math.max(0.8, wid * 0.10);
+    ctx.lineWidth = Math.max(0.8, wid * 0.1);
     ctx.beginPath();
     ctx.moveTo(2, 0);
     ctx.lineTo(len * 0.85, 0);
@@ -1733,7 +1740,7 @@ function createLightSpringZelkovaSprigTexture(seed = 733) {
   ctx.globalCompositeOperation = 'destination-in';
   const mask = ctx.createRadialGradient(256, 240, 145, 256, 240, 246);
   mask.addColorStop(0.0, 'rgba(255,255,255,1)');
-  mask.addColorStop(0.80, 'rgba(255,255,255,1)');
+  mask.addColorStop(0.8, 'rgba(255,255,255,1)');
   mask.addColorStop(1.0, 'rgba(255,255,255,0)');
   ctx.fillStyle = mask;
   ctx.fillRect(0, 0, size, size);
@@ -1760,9 +1767,9 @@ function buildPrunedBoulevardCrownGeometry(seed = 739) {
     const isTop = i >= cardCount - 2;
     const isLow = i < 3;
     const ang = i * 2.399963 + (rand() - 0.5) * 0.35;
-    const rHoriz = isTop ? (0.08 + rand() * 0.24) : (isLow ? (0.58 + rand() * 0.28) : (0.46 + rand() * 0.38));
-    const cy = isTop ? (6.15 + rand() * 0.28) : (isLow ? (4.88 + rand() * 0.30) : (5.45 + rand() * 0.42));
-    const cardSize = isTop ? (1.05 + rand() * 0.16) : (1.12 + rand() * 0.20);
+    const rHoriz = isTop ? 0.08 + rand() * 0.24 : isLow ? 0.58 + rand() * 0.28 : 0.46 + rand() * 0.38;
+    const cy = isTop ? 6.15 + rand() * 0.28 : isLow ? 4.88 + rand() * 0.3 : 5.45 + rand() * 0.42;
+    const cardSize = isTop ? 1.05 + rand() * 0.16 : 1.12 + rand() * 0.2;
     // Guarantee compact outer envelope <= 1.45m radius and bottom >= 4.3m
     const cx = Math.cos(ang) * rHoriz;
     const cz = Math.sin(ang) * rHoriz;
@@ -1780,9 +1787,11 @@ function buildPrunedBoulevardCrownGeometry(seed = 739) {
 
     const outDir = new THREE.Vector3(cx, (cy - center.y) * 0.8 + 0.65, cz).normalize();
     const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), outDir);
-    quat.multiply(new THREE.Quaternion().setFromEuler(
-      new THREE.Euler((rand() - 0.5) * 0.72, (rand() - 0.5) * 0.95, (rand() - 0.5) * 1.35)
-    ));
+    quat.multiply(
+      new THREE.Quaternion().setFromEuler(
+        new THREE.Euler((rand() - 0.5) * 0.72, (rand() - 0.5) * 0.95, (rand() - 0.5) * 1.35),
+      ),
+    );
     card.applyQuaternion(quat);
     card.translate(cx, cy, cz);
 
@@ -1792,7 +1801,7 @@ function buildPrunedBoulevardCrownGeometry(seed = 739) {
     for (let v = 0; v < pAttr.count; v++) {
       tmpPos.fromBufferAttribute(pAttr, v);
       if (tmpPos.y < 4.32) tmpPos.y = 4.32;
-      if (tmpPos.y > 6.80) tmpPos.y = 6.80;
+      if (tmpPos.y > 6.8) tmpPos.y = 6.8;
       const hr = Math.hypot(tmpPos.x, tmpPos.z);
       if (hr > 1.42) {
         const s = 1.42 / hr;
@@ -1802,7 +1811,7 @@ function buildPrunedBoulevardCrownGeometry(seed = 739) {
       pAttr.setXYZ(v, tmpPos.x, tmpPos.y, tmpPos.z);
 
       tmpNorm.subVectors(tmpPos, center).normalize();
-      tmpNorm.y += 0.30;
+      tmpNorm.y += 0.3;
       tmpNorm.normalize();
       nAttr.setXYZ(v, tmpNorm.x, tmpNorm.y, tmpNorm.z);
 
@@ -1810,7 +1819,7 @@ function buildPrunedBoulevardCrownGeometry(seed = 739) {
       const ao = THREE.MathUtils.lerp(0.76, 1.06, vAO);
       colArr[v * 3] = ao * 0.98;
       colArr[v * 3 + 1] = ao * 1.03;
-      colArr[v * 3 + 2] = ao * 0.90;
+      colArr[v * 3 + 2] = ao * 0.9;
     }
     card.setAttribute('color', new THREE.BufferAttribute(colArr, 3));
     parts.push(prepForMerge(card, { withUV: true, withColor: true }));
@@ -1865,13 +1874,13 @@ function buildPrunedBoulevardTreeGeometry() {
 
   // Steep upright zelkova vase scaffolds + finer tapered secondary & tertiary upper twigs
   const scaffolds = [
-    [[0.02, 2.35, 0.02], [0.56, 5.05, 0.38], 0.080, 0.028],
-    [[-0.03, 2.42, 0.03], [-0.54, 5.18, 0.40], 0.078, 0.026],
-    [[0.03, 2.48, -0.04], [0.44, 5.32, -0.50], 0.076, 0.026],
+    [[0.02, 2.35, 0.02], [0.56, 5.05, 0.38], 0.08, 0.028],
+    [[-0.03, 2.42, 0.03], [-0.54, 5.18, 0.4], 0.078, 0.026],
+    [[0.03, 2.48, -0.04], [0.44, 5.32, -0.5], 0.076, 0.026],
     [[-0.02, 2.52, -0.03], [-0.46, 5.02, -0.48], 0.074, 0.026],
     [[0.0, 2.55, 0.0], [0.08, 5.95, 0.06], 0.084, 0.024],
     [[0.04, 2.58, -0.01], [0.72, 4.78, -0.08], 0.066, 0.022],
-    [[-0.04, 2.56, 0.01], [-0.70, 4.72, 0.06], 0.064, 0.022],
+    [[-0.04, 2.56, 0.01], [-0.7, 4.72, 0.06], 0.064, 0.022],
   ];
   scaffolds.forEach(([p0, p1, r0, r1], idx) => {
     addLimb(p0, p1, r0, r1, 6);
@@ -1883,17 +1892,29 @@ function buildPrunedBoulevardTreeGeometry() {
     // Secondary tapered upright forks
     const f1 = [p1[0] * 1.24, Math.min(6.42, p1[1] + 0.72), p1[2] * 1.18 + sideSign * 0.14];
     const f2 = [p1[0] * 0.78 - sideSign * 0.16, Math.min(6.58, p1[1] + 0.88), p1[2] * 0.82 - sideSign * 0.18];
-    const f3 = [p1[0] * 1.05 + sideSign * 0.10, Math.min(6.20, p1[1] + 0.56), p1[2] * 1.28];
+    const f3 = [p1[0] * 1.05 + sideSign * 0.1, Math.min(6.2, p1[1] + 0.56), p1[2] * 1.28];
     addLimb([mx, my, mz], f1, r1 * 1.18, 0.012, 4);
-    addLimb([mx * 0.90, my - 0.14, mz * 0.90], f2, r1 * 1.10, 0.011, 4);
-    addLimb(p1, f3, r1 * 0.92, 0.010, 4);
+    addLimb([mx * 0.9, my - 0.14, mz * 0.9], f2, r1 * 1.1, 0.011, 4);
+    addLimb(p1, f3, r1 * 0.92, 0.01, 4);
 
     // Tertiary delicate twig tips in upper crown (y = 5.0..6.7m)
     const tx = THREE.MathUtils.lerp(mx, f1[0], 0.58);
     const ty = THREE.MathUtils.lerp(my, f1[1], 0.58);
     const tz = THREE.MathUtils.lerp(mz, f1[2], 0.58);
-    addLimb([tx, ty, tz], [f1[0] * 1.12, Math.min(6.72, f1[1] + 0.42), f1[2] * 1.10 - sideSign * 0.12], 0.013, 0.007, 4);
-    addLimb([p1[0], p1[1], p1[2]], [p1[0] * 0.92 + sideSign * 0.22, Math.min(6.65, p1[1] + 0.95), p1[2] * 0.94 + 0.12], 0.014, 0.007, 4);
+    addLimb(
+      [tx, ty, tz],
+      [f1[0] * 1.12, Math.min(6.72, f1[1] + 0.42), f1[2] * 1.1 - sideSign * 0.12],
+      0.013,
+      0.007,
+      4,
+    );
+    addLimb(
+      [p1[0], p1[1], p1[2]],
+      [p1[0] * 0.92 + sideSign * 0.22, Math.min(6.65, p1[1] + 0.95), p1[2] * 0.94 + 0.12],
+      0.014,
+      0.007,
+      4,
+    );
   });
   const merged = mergeGeometries(parts, false);
   parts.forEach((g) => g.dispose());
@@ -1922,12 +1943,26 @@ function isInsideSouthExitPlaza(x, z) {
  */
 function isUndergroundCabledBoulevard(x, z) {
   if (isInsideSouthExitPlaza(x, z)) return true;
-  if (z >= 0 && z <= 305 && Math.abs(x - (-8)) < 22) return true; // Exact prompt-mandated Ekimae-dori corridor
+  if (z >= 0 && z <= 305 && Math.abs(x - -8) < 22) return true; // Exact prompt-mandated Ekimae-dori corridor
   if (z >= 26.5 && z <= 305) {
     const cx = ekimaeCenterX(z);
     if (Math.abs(x - cx) < 19.0) return true;
   }
   return false;
+}
+
+/**
+ * Sightline exclusion zones keeping hero shopfront signboards clear of obstructing tree trunks/canopies.
+ * - `tokyodo_1314`: TOKYODO（東京堂 宝石・メガネ・時計）fascia at x=-23.44, z=123.77, w=8.8 (z=119.37..128.17), facing +X.
+ */
+const EKIMAE_SIGN_TREE_EXCLUSIONS = [
+  { id: 'tokyodo_1314', xMin: -25.0, xMax: -14.5, zMin: 114.0, zMax: 130.5 },
+];
+
+function isInsideSignboardExclusion(x, z) {
+  return EKIMAE_SIGN_TREE_EXCLUSIONS.some(
+    (ex) => x >= ex.xMin && x <= ex.xMax && z >= ex.zMin && z <= ex.zMax,
+  );
 }
 
 /**
@@ -1972,7 +2007,7 @@ function pointInPoly2D(px, pz, pts) {
     const zi = pts[i][1];
     const xj = pts[j][0];
     const zj = pts[j][1];
-    if ((zi > pz) !== (zj > pz) && px < ((xj - xi) * (pz - zi)) / (zj - zi + 1e-12) + xi) {
+    if (zi > pz !== zj > pz && px < ((xj - xi) * (pz - zi)) / (zj - zi + 1e-12) + xi) {
       inside = !inside;
     }
   }
@@ -2094,6 +2129,9 @@ export class StreetPropsAndLife {
     this.lifeGroup.name = 'SanoAmbientLife';
     this.group.add(this.lifeGroup);
 
+    this._botanicalsBatch = null;
+    this.yukaCrowd = null;
+
     // Shared car resources so both moving traffic and dynamic parking lots reuse them cleanly
     this._sharedCarAssets = this._createSharedCarAssets();
 
@@ -2104,6 +2142,7 @@ export class StreetPropsAndLife {
     this._buildTreesShrubsAndBoulevardLamps();
     this._finalizeStaticBatches();
     this._buildAmbientLifePool();
+    this._initYukaCrowd();
     this._loadGnmPedestriansAsync();
 
     // Populate any top-level parking[] if meta already provides them
@@ -2112,6 +2151,23 @@ export class StreetPropsAndLife {
     }
 
     this.setCrowdLevel('low');
+  }
+
+  _initYukaCrowd() {
+    try {
+      this.yukaCrowd = createSanoYukaCrowd({
+        terrain: this.terrain,
+        meta: this.meta,
+        crowdLevel: this.crowdLevel,
+        maxPedestrians: this.npcWalkers.length,
+        maxVehicles: this.vehicles.length,
+      });
+      this.yukaCrowd.bindPedestrianMeshes(this.npcWalkers.map((p) => p.mesh));
+      this.yukaCrowd.bindVehicleMeshes(this.vehicles.map((v) => v.mesh));
+    } catch (err) {
+      console.warn('Yuka crowd steering unavailable, using deterministic fallback:', err);
+      this.yukaCrowd = null;
+    }
   }
 
   init() {
@@ -2145,12 +2201,12 @@ export class StreetPropsAndLife {
           '#include <common>',
           `#include <common>
            attribute float aLensId;
-           varying float vLensId;`
+           varying float vLensId;`,
         )
         .replace(
           '#include <begin_vertex>',
           `#include <begin_vertex>
-           vLensId = aLensId;`
+           vLensId = aLensId;`,
         );
       shader.fragmentShader = shader.fragmentShader
         .replace(
@@ -2170,19 +2226,19 @@ export class StreetPropsAndLife {
              if (idx == 7) return uSigEm[7];
              if (idx == 8) return uSigEm[8];
              return uSigEm[9];
-           }`
+           }`,
         )
         .replace(
           '#include <color_fragment>',
           `#include <color_fragment>
            float sigEmAmt = readSigEm(vLensId);
            vec3 baseSigCol = diffuseColor.rgb;
-           diffuseColor.rgb *= mix(0.20, 1.0, clamp(sigEmAmt, 0.0, 1.0));`
+           diffuseColor.rgb *= mix(0.52, 1.0, clamp(sigEmAmt, 0.0, 1.0));`,
         )
         .replace(
           '#include <emissivemap_fragment>',
           `#include <emissivemap_fragment>
-           totalEmissiveRadiance += baseSigCol * sigEmAmt;`
+           totalEmissiveRadiance += baseSigCol * sigEmAmt;`,
         );
     };
     mat.customProgramCacheKey = () => 'unified-traffic-signal-lens-v1';
@@ -2206,13 +2262,13 @@ export class StreetPropsAndLife {
       this._staticMetalGeoms,
       new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.38, metalness: 0.48 }),
       true,
-      true
+      true,
     );
     flush(
       this._staticMatteGeoms,
       new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.84, metalness: 0.08 }),
       true,
-      true
+      true,
     );
     flush(
       this._staticDoubleMatteGeoms,
@@ -2222,8 +2278,8 @@ export class StreetPropsAndLife {
         metalness: 0.28,
         side: THREE.DoubleSide,
       }),
+      false,
       true,
-      true
     );
     flush(this._lampBulbGeoms, this.lampBulbMat, false, false);
     flush(
@@ -2236,7 +2292,7 @@ export class StreetPropsAndLife {
         metalness: 0.14,
       }),
       false,
-      true
+      true,
     );
     flush(
       this._hazardGeoms,
@@ -2245,8 +2301,8 @@ export class StreetPropsAndLife {
         roughness: 0.52,
         metalness: 0.14,
       }),
+      false,
       true,
-      true
     );
     flush(this._crossingRedLGeoms, this._crossingRedLMat, false, false);
     flush(this._crossingRedRGeoms, this._crossingRedRMat, false, false);
@@ -2262,7 +2318,7 @@ export class StreetPropsAndLife {
           metalness: 0.72,
         }),
         true,
-        true
+        true,
       );
     }
   }
@@ -2274,7 +2330,7 @@ export class StreetPropsAndLife {
         .replace(
           '#include <common>',
           `#include <common>
-           uniform float uWindTime;`
+           uniform float uWindTime;`,
         )
         .replace(
           '#include <begin_vertex>',
@@ -2288,7 +2344,7 @@ export class StreetPropsAndLife {
            float swayX = sin(uWindTime * 1.15 + wPhase + transformed.y * 0.45) * ${amp.toFixed(4)};
            float swayZ = cos(uWindTime * 0.92 + wPhase * 1.3 + transformed.x * 0.55) * ${(amp * 0.72).toFixed(4)};
            transformed.x += swayX * windMask;
-           transformed.z += swayZ * windMask;`
+           transformed.z += swayZ * windMask;`,
         );
     };
     mat.customProgramCacheKey = () => `botanical-wind-${amp}`;
@@ -2381,7 +2437,7 @@ export class StreetPropsAndLife {
       }
 
       const distStation = Math.hypot(it.x, it.z - 160);
-      const distDaishi = Math.hypot(it.x - (-588), it.z - 532);
+      const distDaishi = Math.hypot(it.x - -588, it.z - 532);
       const label = findIntersectionLabel(it.x, it.z);
       if (distStation < 560 || distDaishi < 170 || label) {
         for (let dir = 0; dir < 2; dir++) {
@@ -2391,7 +2447,7 @@ export class StreetPropsAndLife {
           const pz = it.z + Math.sin(ang) * (rOffset + 1.85) + Math.sin(ang + Math.PI * 0.5) * (cwW * 0.54);
           if (isInsideSouthExitPlaza(px, pz)) continue;
           // Skip redundant cantilevered pole right at Ekimae-dori north entrance (handled by authentic span-wire gantry below)
-          if (Math.abs(it.x - (-8.09)) < 3 && Math.abs(it.z - 25.34) < 3) continue;
+          if (Math.abs(it.x - -8.09) < 3 && Math.abs(it.z - 25.34) < 3) continue;
           const py = this.terrain.getHeightAt(px, pz);
           const yaw = -ang + Math.PI * 0.5;
           sigTransforms.push({ x: px, y: py, z: pz, yaw, isEW });
@@ -2454,7 +2510,7 @@ export class StreetPropsAndLife {
 
       const markMesh = new THREE.Mesh(
         mergeGeometries(markParts, false),
-        new THREE.MeshBasicMaterial({ map: markTex, transparent: true, depthWrite: false })
+        new THREE.MeshBasicMaterial({ map: markTex, transparent: true, depthWrite: false }),
       );
       markParts.forEach((g) => g.dispose());
       markMesh.userData.skipGtao = true;
@@ -2474,7 +2530,7 @@ export class StreetPropsAndLife {
       poleParts.push(createColoredGeomClone(baseCollar, '#78808a'));
       baseCollar.dispose();
 
-      const cap = new THREE.SphereGeometry(0.10, 6, 4);
+      const cap = new THREE.SphereGeometry(0.1, 6, 4);
       cap.translate(0, 5.78, 0);
       poleParts.push(createColoredGeomClone(cap, '#78808a'));
       cap.dispose();
@@ -2482,7 +2538,7 @@ export class StreetPropsAndLife {
       const armCurve = new THREE.QuadraticBezierCurve3(
         new THREE.Vector3(0, 4.95, 0),
         new THREE.Vector3(-0.65, 5.38, 0),
-        new THREE.Vector3(-2.65, 5.26, 0)
+        new THREE.Vector3(-2.65, 5.26, 0),
       );
       const armGeo = new THREE.TubeGeometry(armCurve, 7, 0.056, 6, false);
       poleParts.push(createColoredGeomClone(armGeo, '#78808a'));
@@ -2514,7 +2570,7 @@ export class StreetPropsAndLife {
       poleParts.push(createColoredGeomClone(plateBackGeom, '#d7dde3'));
       plateBackGeom.dispose();
 
-      const pushBoxGeom = new THREE.BoxGeometry(0.13, 0.24, 0.10);
+      const pushBoxGeom = new THREE.BoxGeometry(0.13, 0.24, 0.1);
       pushBoxGeom.translate(0.0, 1.15, 0.15);
       poleParts.push(createColoredGeomClone(pushBoxGeom, '#e6b822'));
       pushBoxGeom.dispose();
@@ -2524,13 +2580,22 @@ export class StreetPropsAndLife {
 
       // Dark signal head housings + deep curved sun visors (庇)
       const hoodParts = [];
-      const mainBox = new THREE.BoxGeometry(1.28, 0.40, 0.32);
+      const mainBox = new THREE.BoxGeometry(1.28, 0.4, 0.32);
       mainBox.translate(-1.95, 5.26, 0);
       hoodParts.push(createColoredGeomClone(mainBox, '#20242a'));
       mainBox.dispose();
 
       for (const lx of [-2.32, -1.95, -1.58]) {
-        const visor = new THREE.CylinderGeometry(0.135, 0.135, 0.28, 6, 1, true, -Math.PI * 0.62, Math.PI * 1.24);
+        const visor = new THREE.CylinderGeometry(
+          0.135,
+          0.135,
+          0.28,
+          6,
+          1,
+          true,
+          -Math.PI * 0.62,
+          Math.PI * 1.24,
+        );
         visor.rotateX(Math.PI * 0.5);
         visor.rotateZ(Math.PI);
         visor.translate(lx, 5.27, 0.22);
@@ -2543,8 +2608,8 @@ export class StreetPropsAndLife {
       hoodParts.push(createColoredGeomClone(pedBox, '#20242a'));
       pedBox.dispose();
 
-      for (const ly of [3.20, 2.88]) {
-        const pVisor = new THREE.BoxGeometry(0.26, 0.03, 0.20);
+      for (const ly of [3.2, 2.88]) {
+        const pVisor = new THREE.BoxGeometry(0.26, 0.03, 0.2);
         pVisor.translate(0.32, ly + 0.12, 0.22);
         hoodParts.push(createColoredGeomClone(pVisor, '#20242a'));
         pVisor.dispose();
@@ -2563,7 +2628,13 @@ export class StreetPropsAndLife {
 
       const lensParts = [];
       const pushLens = (tpl, colHex, lensId, ox, oy, oz, mat4) => {
-        const g = prepForMerge(tpl, { withUV: true, withColor: true, colorHex: colHex, withLensId: true, lensId });
+        const g = prepForMerge(tpl, {
+          withUV: true,
+          withColor: true,
+          colorHex: colHex,
+          withLensId: true,
+          lensId,
+        });
         g.translate(ox, oy, oz);
         g.applyMatrix4(mat4);
         lensParts.push(g);
@@ -2581,7 +2652,7 @@ export class StreetPropsAndLife {
         pushLens(bulbBase, '#26f59b', baseId + 0, -2.32, 5.26, 0.16, dummy.matrix);
         pushLens(bulbBase, '#ffc82e', baseId + 1, -1.95, 5.26, 0.16, dummy.matrix);
         pushLens(bulbBase, '#ff3b30', baseId + 2, -1.58, 5.26, 0.16, dummy.matrix);
-        pushLens(pedStopBase, '#ff3b30', baseId + 3, 0.32, 3.20, 0.175, dummy.matrix);
+        pushLens(pedStopBase, '#ff3b30', baseId + 3, 0.32, 3.2, 0.175, dummy.matrix);
         pushLens(pedGoBase, '#22f295', baseId + 4, 0.32, 2.88, 0.175, dummy.matrix);
       });
 
@@ -2592,10 +2663,19 @@ export class StreetPropsAndLife {
       ];
       const spPoleGeo = new THREE.CylinderGeometry(0.11, 0.16, 6.75, 8);
       spPoleGeo.translate(0, 3.375, 0);
-      const spHeadGeo = new THREE.BoxGeometry(1.24, 0.38, 0.30);
+      const spHeadGeo = new THREE.BoxGeometry(1.24, 0.38, 0.3);
       const spRibGeo = new THREE.BoxGeometry(0.06, 0.34, 0.08);
       const spBracketGeo = new THREE.CylinderGeometry(0.032, 0.032, 0.42, 6);
-      const spVisorGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.24, 6, 1, true, -Math.PI * 0.62, Math.PI * 1.24);
+      const spVisorGeo = new THREE.CylinderGeometry(
+        0.13,
+        0.13,
+        0.24,
+        6,
+        1,
+        true,
+        -Math.PI * 0.62,
+        Math.PI * 1.24,
+      );
       spVisorGeo.rotateX(Math.PI * 0.5);
       spVisorGeo.rotateZ(Math.PI);
 
@@ -2609,7 +2689,10 @@ export class StreetPropsAndLife {
         const midWireY = Math.max(wy, ey) + 5.75;
 
         // Flanking dark-grey steel poles
-        for (const [px, py] of [[wx, wy], [ex, ey]]) {
+        for (const [px, py] of [
+          [wx, wy],
+          [ex, ey],
+        ]) {
           dummy.position.set(px, py, sg.z);
           dummy.rotation.set(0, 0, 0);
           dummy.scale.set(1, 1, 1);
@@ -2637,7 +2720,7 @@ export class StreetPropsAndLife {
 
           // Upper tapered truss brace on the cantilevered arm
           const braceLen = ex - (armEndX + 0.85);
-          const braceGeo = new THREE.CylinderGeometry(0.040, 0.052, braceLen, 6);
+          const braceGeo = new THREE.CylinderGeometry(0.04, 0.052, braceLen, 6);
           braceGeo.rotateZ(Math.PI * 0.5);
           dummy.position.set((ex + armEndX + 0.85) * 0.5, armY + 0.34, sg.z);
           dummy.rotation.set(0, 0, 0);
@@ -2646,17 +2729,68 @@ export class StreetPropsAndLife {
           this._staticMetalGeoms.push(createColoredGeomClone(braceGeo, '#585f68', dummy.matrix));
           braceGeo.dispose();
 
-          // Diagonal guy-wire span cables anchored to the right (west) pole (matching t05701.jpg)
+          // Tension stays & ground-anchored guy-wires (every endpoint meets a real steel arm, pole, or ground cleat!)
+          const addGroundAnchor = (ax, az) => {
+            const ay = this.terrain.getHeightAt(ax, az);
+            const ag = new THREE.CylinderGeometry(0.05, 0.072, 0.22, 6);
+            ag.translate(ax, ay + 0.11, az);
+            this._staticMetalGeoms.push(createColoredGeomClone(ag, '#464d56'));
+            ag.dispose();
+            return ay + 0.18;
+          };
+          const aW1Y = addGroundAnchor(wx - 1.9, sg.z + 3.1);
+          const aW2Y = addGroundAnchor(wx - 2.3, sg.z - 2.6);
+          const aE1Y = addGroundAnchor(ex + 1.6, sg.z + 2.8);
           this._extraWireVerts.push(
-            wx, topY, sg.z, armEndX, armY + 0.02, sg.z,
-            wx, topY - 0.08, sg.z, cx - 1.15, armY + 0.16, sg.z,
-            wx, midWireY - 0.10, sg.z, cx - 0.40, armY + 0.02, sg.z,
-            wx, topY - 0.18, sg.z, wx - 1.9, wy + 5.75, sg.z + 3.1,
-            wx, midWireY + 0.18, sg.z, wx - 2.3, wy + 4.95, sg.z - 2.6,
-            ex, topY - 0.12, sg.z, ex + 1.6, ey + 5.85, sg.z + 2.8,
+            wx,
+            topY,
+            sg.z,
+            armEndX,
+            armY + 0.04,
+            sg.z,
+            wx,
+            topY - 0.08,
+            sg.z,
+            headX,
+            armY + 0.34,
+            sg.z,
+            wx,
+            midWireY - 0.1,
+            sg.z,
+            armEndX + 0.85,
+            armY + 0.04,
+            sg.z,
+            wx,
+            topY - 0.18,
+            sg.z,
+            wx - 1.9,
+            aW1Y,
+            sg.z + 3.1,
+            wx,
+            midWireY + 0.18,
+            sg.z,
+            wx - 2.3,
+            aW2Y,
+            sg.z - 2.6,
+            ex,
+            topY - 0.12,
+            sg.z,
+            ex + 1.6,
+            aE1Y,
+            sg.z + 2.8,
             // Vertical arm-to-head mounting stays
-            headX - 0.34, armY + 0.34, sg.z, headX - 0.34, midWireY - 0.18, sg.z,
-            headX + 0.34, armY + 0.34, sg.z, headX + 0.34, midWireY - 0.18, sg.z
+            headX - 0.34,
+            armY + 0.34,
+            sg.z,
+            headX - 0.34,
+            midWireY - 0.18,
+            sg.z,
+            headX + 0.34,
+            armY + 0.34,
+            sg.z,
+            headX + 0.34,
+            midWireY - 0.18,
+            sg.z,
           );
 
           // Single horizontal 3-light LED head facing north (-Z) toward Station Plaza
@@ -2675,7 +2809,7 @@ export class StreetPropsAndLife {
           }
           for (const bx of [-0.34, 0.34]) {
             const br = createColoredGeomClone(spBracketGeo, '#4d545d');
-            br.translate(bx, 0.30, 0);
+            br.translate(bx, 0.3, 0);
             br.applyMatrix4(m4);
             this._staticMetalGeoms.push(br);
           }
@@ -2693,14 +2827,54 @@ export class StreetPropsAndLife {
             pushLens(bulbBase, ln.col, ln.id, ln.lx, 0, 0.155, m4);
           }
         } else {
-          // Horizontal steel span wires & angled tension stays (merged into wireLines draw call)
+          // Horizontal steel span wires & ground-anchored down-guys (merged into wireLines draw call)
+          const addSpanAnchor = (ax, az) => {
+            const ay = this.terrain.getHeightAt(ax, az);
+            const ag = new THREE.CylinderGeometry(0.05, 0.072, 0.22, 6);
+            ag.translate(ax, ay + 0.11, az);
+            this._staticMetalGeoms.push(createColoredGeomClone(ag, '#464d56'));
+            ag.dispose();
+            return ay + 0.18;
+          };
+          const aSWY = addSpanAnchor(wx - 1.6, sg.z + 2.8);
+          const aSEY = addSpanAnchor(ex + 1.6, sg.z + 2.8);
           this._extraWireVerts.push(
-            wx, topY, sg.z, ex, topY, sg.z,
-            wx, midWireY, sg.z, ex, midWireY, sg.z,
-            wx, topY - 0.15, sg.z, wx + sg.halfSpan * 0.45, midWireY + 0.05, sg.z,
-            ex, topY - 0.15, sg.z, ex - sg.halfSpan * 0.45, midWireY + 0.05, sg.z,
-            wx, midWireY + 0.5, sg.z, wx - 1.6, wy + 5.9, sg.z + 2.8,
-            ex, midWireY + 0.5, sg.z, ex + 1.6, ey + 5.9, sg.z + 2.8
+            wx,
+            topY,
+            sg.z,
+            ex,
+            topY,
+            sg.z,
+            wx,
+            midWireY,
+            sg.z,
+            ex,
+            midWireY,
+            sg.z,
+            wx,
+            topY - 0.15,
+            sg.z,
+            wx + sg.halfSpan * 0.45,
+            midWireY + 0.05,
+            sg.z,
+            ex,
+            topY - 0.15,
+            sg.z,
+            ex - sg.halfSpan * 0.45,
+            midWireY + 0.05,
+            sg.z,
+            wx,
+            midWireY + 0.5,
+            sg.z,
+            wx - 1.6,
+            aSWY,
+            sg.z + 2.8,
+            ex,
+            midWireY + 0.5,
+            sg.z,
+            ex + 1.6,
+            aSEY,
+            sg.z + 2.8,
           );
 
           // Dual 3-light LED heads facing north (from Station Plaza) and south (approaching station)
@@ -2710,8 +2884,18 @@ export class StreetPropsAndLife {
           ];
           for (const hd of headOffsets) {
             this._extraWireVerts.push(
-              hd.x - 0.35, topY, sg.z, hd.x - 0.35, midWireY - 0.18, sg.z,
-              hd.x + 0.35, topY, sg.z, hd.x + 0.35, midWireY - 0.18, sg.z
+              hd.x - 0.35,
+              topY,
+              sg.z,
+              hd.x - 0.35,
+              midWireY - 0.18,
+              sg.z,
+              hd.x + 0.35,
+              topY,
+              sg.z,
+              hd.x + 0.35,
+              midWireY - 0.18,
+              sg.z,
             );
             dummy.position.set(hd.x, midWireY - 0.32, sg.z);
             dummy.rotation.set(0, hd.yaw, 0);
@@ -2825,24 +3009,45 @@ export class StreetPropsAndLife {
     // Authentic MLIT blue Japanese highway direction signs (青看・道路案内標識) -> 1 atlas Mesh!
     const blueSigns = [
       {
-        x: -22.5, z: 174.5, yaw: 0.0,
-        ahead: '佐野駅', left: '城山公園', right: '厄除け大師',
-        shieldCenter: '215', shieldRight: '67',
+        x: -22.5,
+        z: 174.5,
+        yaw: 0.0,
+        ahead: '佐野駅',
+        left: '城山公園',
+        right: '厄除け大師',
+        shieldCenter: '215',
+        shieldRight: '67',
       },
       {
-        x: -31.0, z: 294.5, yaw: -0.22,
-        ahead: '佐野駅', left: '厄除け大師', right: '国道50号',
-        shieldCenter: '215', shieldLeft: '67', shieldRight: '50',
+        x: -31.0,
+        z: 294.5,
+        yaw: -0.22,
+        ahead: '佐野駅',
+        left: '厄除け大師',
+        right: '国道50号',
+        shieldCenter: '215',
+        shieldLeft: '67',
+        shieldRight: '50',
       },
       {
-        x: -226.5, z: 291.5, yaw: -1.54,
-        ahead: '足利', left: '佐野厄除け大師', right: '佐野駅',
-        shieldLeft: '67', shieldRight: '215',
+        x: -226.5,
+        z: 291.5,
+        yaw: -1.54,
+        ahead: '足利',
+        left: '佐野厄除け大師',
+        right: '佐野駅',
+        shieldLeft: '67',
+        shieldRight: '215',
       },
       {
-        x: -588.0, z: 527.5, yaw: -0.78,
-        ahead: '佐野厄除け大師', left: '国道50号', right: '佐野駅',
-        shieldLeft: '50', shieldRight: '67',
+        x: -588.0,
+        z: 527.5,
+        yaw: -0.78,
+        ahead: '佐野厄除け大師',
+        left: '国道50号',
+        right: '佐野駅',
+        shieldLeft: '50',
+        shieldRight: '67',
       },
     ];
 
@@ -2943,7 +3148,7 @@ export class StreetPropsAndLife {
       }
       // Small white regulatory auxiliary plate between signs
       const ap = createColoredGeomClone(auxPlateGeo, '#e8ecf0');
-      ap.translate(0, 2.90, 0.035);
+      ap.translate(0, 2.9, 0.035);
       ap.applyMatrix4(m4);
       this._staticMetalGeoms.push(ap);
 
@@ -2951,7 +3156,7 @@ export class StreetPropsAndLife {
       if (ss.includeRoute215) {
         const sideM = m4.clone().multiply(new THREE.Matrix4().makeTranslation(-0.92, 0, 0.25));
         const sp2 = createColoredGeomClone(rPoleGeo, '#6f767e');
-        sp2.scale(1, 0.80, 1);
+        sp2.scale(1, 0.8, 1);
         sp2.applyMatrix4(sideM);
         this._staticMetalGeoms.push(sp2);
         this._addSignQuad(9, 0.56, 0.62, sideM, 0, 2.75, 0.045);
@@ -2974,28 +3179,125 @@ export class StreetPropsAndLife {
   // --------------------------------------------------------------------------
   _buildRailwayCrossings(stopLineSpecs) {
     const fallbackCrossings = [
-      { id: 'rc_02', x: -267.87, z: -310.50, road_width_m: 6.5, rail_yaw_rad: -1.6389, road_yaw_rad: -3.1084, gate_type: 'standard_bar' },
-      { id: 'rc_03', x: -226.99, z: -180.86, road_width_m: 6.5, rail_yaw_rad: -2.1939, road_yaw_rad: -1.5743, gate_type: 'standard_bar' },
-      { id: 'rc_04', x: -114.94, z: -82.30, road_width_m: 6.5, rail_yaw_rad: -2.7437, road_yaw_rad: 2.0647, gate_type: 'standard_bar' },
-      { id: 'rc_05', x: -714.68, z: -17.28, road_width_m: 12.8, rail_yaw_rad: -0.0367, road_yaw_rad: -1.5656, gate_type: 'wide_double_bar' },
-      { id: 'rc_06', x: -484.33, z: -25.88, road_width_m: 6.5, rail_yaw_rad: -0.0367, road_yaw_rad: 1.6266, gate_type: 'standard_bar' },
-      { id: 'rc_07', x: -345.34, z: -31.85, road_width_m: 12.8, rail_yaw_rad: -0.0436, road_yaw_rad: -1.5272, gate_type: 'wide_double_bar' },
-      { id: 'rc_08', x: -230.66, z: -38.15, road_width_m: 6.5, rail_yaw_rad: -0.0698, road_yaw_rad: 1.5830, gate_type: 'standard_bar' },
-      { id: 'rc_09', x: 251.93, z: -54.48, road_width_m: 6.5, rail_yaw_rad: -0.0297, road_yaw_rad: -1.5289, gate_type: 'standard_bar' },
-      { id: 'rc_10', x: 253.45, z: -90.10, road_width_m: 6.5, rail_yaw_rad: 2.8554, road_yaw_rad: -1.5289, gate_type: 'standard_bar' },
-      { id: 'rc_11', x: 415.80, z: -60.39, road_width_m: 6.5, rail_yaw_rad: -0.0349, road_yaw_rad: 1.5167, gate_type: 'standard_bar' },
-      { id: 'rc_12', x: 410.79, z: -165.41, road_width_m: 6.5, rail_yaw_rad: 2.8972, road_yaw_rad: 1.5237, gate_type: 'standard_bar' },
-      { id: 'rc_13', x: 318.99, z: 749.56, road_width_m: 12.8, rail_yaw_rad: -0.3456, road_yaw_rad: 1.1781, gate_type: 'wide_double_bar' },
+      {
+        id: 'rc_02',
+        x: -267.87,
+        z: -310.5,
+        road_width_m: 6.5,
+        rail_yaw_rad: -1.6389,
+        road_yaw_rad: -3.1084,
+        gate_type: 'standard_bar',
+      },
+      {
+        id: 'rc_03',
+        x: -226.99,
+        z: -180.86,
+        road_width_m: 6.5,
+        rail_yaw_rad: -2.1939,
+        road_yaw_rad: -1.5743,
+        gate_type: 'standard_bar',
+      },
+      {
+        id: 'rc_04',
+        x: -114.94,
+        z: -82.3,
+        road_width_m: 6.5,
+        rail_yaw_rad: -2.7437,
+        road_yaw_rad: 2.0647,
+        gate_type: 'standard_bar',
+      },
+      {
+        id: 'rc_05',
+        x: -714.68,
+        z: -17.28,
+        road_width_m: 12.8,
+        rail_yaw_rad: -0.0367,
+        road_yaw_rad: -1.5656,
+        gate_type: 'wide_double_bar',
+      },
+      {
+        id: 'rc_06',
+        x: -484.33,
+        z: -25.88,
+        road_width_m: 6.5,
+        rail_yaw_rad: -0.0367,
+        road_yaw_rad: 1.6266,
+        gate_type: 'standard_bar',
+      },
+      {
+        id: 'rc_07',
+        x: -345.34,
+        z: -31.85,
+        road_width_m: 12.8,
+        rail_yaw_rad: -0.0436,
+        road_yaw_rad: -1.5272,
+        gate_type: 'wide_double_bar',
+      },
+      {
+        id: 'rc_08',
+        x: -230.66,
+        z: -38.15,
+        road_width_m: 6.5,
+        rail_yaw_rad: -0.0698,
+        road_yaw_rad: 1.583,
+        gate_type: 'standard_bar',
+      },
+      {
+        id: 'rc_09',
+        x: 251.93,
+        z: -54.48,
+        road_width_m: 6.5,
+        rail_yaw_rad: -0.0297,
+        road_yaw_rad: -1.5289,
+        gate_type: 'standard_bar',
+      },
+      {
+        id: 'rc_10',
+        x: 253.45,
+        z: -90.1,
+        road_width_m: 6.5,
+        rail_yaw_rad: 2.8554,
+        road_yaw_rad: -1.5289,
+        gate_type: 'standard_bar',
+      },
+      {
+        id: 'rc_11',
+        x: 415.8,
+        z: -60.39,
+        road_width_m: 6.5,
+        rail_yaw_rad: -0.0349,
+        road_yaw_rad: 1.5167,
+        gate_type: 'standard_bar',
+      },
+      {
+        id: 'rc_12',
+        x: 410.79,
+        z: -165.41,
+        road_width_m: 6.5,
+        rail_yaw_rad: 2.8972,
+        road_yaw_rad: 1.5237,
+        gate_type: 'standard_bar',
+      },
+      {
+        id: 'rc_13',
+        x: 318.99,
+        z: 749.56,
+        road_width_m: 12.8,
+        rail_yaw_rad: -0.3456,
+        road_yaw_rad: 1.1781,
+        gate_type: 'wide_double_bar',
+      },
     ];
 
-    const crossings = (Array.isArray(this.meta.railwayCrossings) && this.meta.railwayCrossings.length > 0
-      ? this.meta.railwayCrossings.filter((c) => c.inside_bounds !== false)
-      : fallbackCrossings);
+    const crossings =
+      Array.isArray(this.meta.railwayCrossings) && this.meta.railwayCrossings.length > 0
+        ? this.meta.railwayCrossings.filter((c) => c.inside_bounds !== false)
+        : fallbackCrossings;
 
     const dummy = new THREE.Object3D();
     const mastGeo = new THREE.CylinderGeometry(0.072, 0.088, 4.2, 8);
     mastGeo.translate(0, 2.1, 0);
-    const baseBoxGeo = new THREE.BoxGeometry(0.42, 0.90, 0.36);
+    const baseBoxGeo = new THREE.BoxGeometry(0.42, 0.9, 0.36);
     baseBoxGeo.translate(0, 0.45, 0);
     const crossBladeGeo = new THREE.BoxGeometry(1.02, 0.14, 0.036);
     const crossBorderGeo = new THREE.BoxGeometry(1.06, 0.18, 0.022);
@@ -3014,7 +3316,7 @@ export class StreetPropsAndLife {
       const roadW = rc.road_width_m || rc.roadWidth || 6.5;
       const roadYaw = rc.road_yaw_rad ?? rc.roadYaw ?? 0;
       const railYaw = rc.rail_yaw_rad ?? rc.railYaw ?? 0;
-      const isWide = (rc.gate_type === 'wide_double_bar') || roadW >= 11.0;
+      const isWide = rc.gate_type === 'wide_double_bar' || roadW >= 11.0;
 
       const rtx = Math.cos(roadYaw);
       const rtz = Math.sin(roadYaw);
@@ -3115,11 +3417,32 @@ export class StreetPropsAndLife {
             else this._crossingRedRGeoms.push(lg);
           }
 
-          // Directional arrow LED box + bright yellow emergency button box (非常ボタン)
+          // Directional arrow LED box (列車進行方向指示器) with twin alternating red LED chevron lenses + bright yellow emergency button box
           const arb = createColoredGeomClone(arrowBoxGeo, '#22262b');
-          arb.translate(0, 2.15, 0.10);
+          arb.translate(0, 2.15, 0.1);
           arb.applyMatrix4(m4);
           this._staticMetalGeoms.push(arb);
+
+          // Left '<' and Right '>' emissive red LED indicator lenses (zero extra draw calls via _crossingRedL/R!)
+          const mkArrowTri = (dir) => {
+            const shp = new THREE.Shape();
+            shp.moveTo(dir * 0.085, 0);
+            shp.lineTo(-dir * 0.045, 0.068);
+            shp.lineTo(-dir * 0.045, -0.068);
+            shp.closePath();
+            return new THREE.ShapeGeometry(shp);
+          };
+          const leftArrow = mkArrowTri(-1);
+          leftArrow.translate(-0.115, 2.15, 0.168);
+          leftArrow.applyMatrix4(m4);
+          this._crossingRedLGeoms.push(prepForMerge(leftArrow, { withUV: false }));
+          leftArrow.dispose();
+
+          const rightArrow = mkArrowTri(1);
+          rightArrow.translate(0.115, 2.15, 0.168);
+          rightArrow.applyMatrix4(m4);
+          this._crossingRedRGeoms.push(prepForMerge(rightArrow, { withUV: false }));
+          rightArrow.dispose();
 
           const emb = createColoredGeomClone(emBoxGeo, '#f0c419');
           emb.translate(0, 1.25, 0.14);
@@ -3165,8 +3488,16 @@ export class StreetPropsAndLife {
       // 例幣使街道 / 大町・本町・高砂町中央通り (dense BOTH sides matching t05813, t051101, t051202!)
       {
         pts: [
-          [-755, 276.4], [-625, 279.0], [-505, 286.0], [-385, 294.2], [-354, 295.1],
-          [-282, 298.9], [-238.6, 300.7], [-170.5, 303.1], [-137.8, 304.5], [-41.6, 309.8],
+          [-755, 276.4],
+          [-625, 279.0],
+          [-505, 286.0],
+          [-385, 294.2],
+          [-354, 295.1],
+          [-282, 298.9],
+          [-238.6, 300.7],
+          [-170.5, 303.1],
+          [-137.8, 304.5],
+          [-41.6, 309.8],
         ],
         side: -1,
         offset: 6.2,
@@ -3174,8 +3505,15 @@ export class StreetPropsAndLife {
       },
       {
         pts: [
-          [-755, 276.4], [-625, 279.0], [-505, 286.0], [-385, 294.2], [-354, 295.1],
-          [-282, 298.9], [-238.6, 300.7], [-170.5, 303.1], [-137.8, 304.5],
+          [-755, 276.4],
+          [-625, 279.0],
+          [-505, 286.0],
+          [-385, 294.2],
+          [-354, 295.1],
+          [-282, 298.9],
+          [-238.6, 300.7],
+          [-170.5, 303.1],
+          [-137.8, 304.5],
         ],
         side: 1,
         offset: 6.4,
@@ -3183,76 +3521,133 @@ export class StreetPropsAndLife {
       },
       // 高砂町中央通り east of Sanoeki Iriguchi (dense north & south poles, t05813.jpg)
       {
-        pts: [[-20, 311.0], [71.7, 315.8], [182, 321.8], [283.7, 325.6]],
+        pts: [
+          [-20, 311.0],
+          [71.7, 315.8],
+          [182, 321.8],
+          [283.7, 325.6],
+        ],
         side: -1,
         offset: 6.2,
         spacing: 27,
       },
       {
-        pts: [[-20, 311.0], [71.7, 315.8], [182, 321.8], [283.7, 325.6]],
+        pts: [
+          [-20, 311.0],
+          [71.7, 315.8],
+          [182, 321.8],
+          [283.7, 325.6],
+        ],
         side: 1,
         offset: 6.3,
         spacing: 30,
       },
       // ギオン通り (east of Ekimae-dori — stark contrast with undergrounded Ekimae-dori!)
       {
-        pts: [[20, 165.3], [95, 168.0], [180, 171.5]],
+        pts: [
+          [20, 165.3],
+          [95, 168.0],
+          [180, 171.5],
+        ],
         side: -1,
         offset: 4.1,
         spacing: 25,
       },
       // ギオン小路
       {
-        pts: [[-164.0, 200.0], [-167.0, 248.0], [-170.5, 292.0]],
+        pts: [
+          [-164.0, 200.0],
+          [-167.0, 248.0],
+          [-170.5, 292.0],
+        ],
         side: 1,
         offset: 3.3,
         spacing: 24,
       },
       // 殿町通り (Tonomachi-dori)
       {
-        pts: [[-230.4, -52], [-230.7, -21.5], [-231.6, 31.6], [-233.0, 82.3], [-237.7, 246.1], [-238.6, 294]],
+        pts: [
+          [-230.4, -52],
+          [-230.7, -21.5],
+          [-231.6, 31.6],
+          [-233.0, 82.3],
+          [-237.7, 246.1],
+          [-238.6, 294],
+        ],
         side: 1,
         offset: 5.5,
         spacing: 29,
       },
       // 三日月通り (narrow shopping alley with service drops)
       {
-        pts: [[-188.5, 312.0], [-185.5, 368.0], [-184.4, 422.0]],
+        pts: [
+          [-188.5, 312.0],
+          [-185.5, 368.0],
+          [-184.4, 422.0],
+        ],
         side: 1,
         offset: 2.8,
         spacing: 26,
       },
       // 大正通り (east of South Exit Plaza, dense Showa wires, t05603.jpg)
       {
-        pts: [[56, 25.0], [115, 23.5], [175, 22.8], [235, 22.5]],
+        pts: [
+          [56, 25.0],
+          [115, 23.5],
+          [175, 22.8],
+          [235, 22.5],
+        ],
         side: -1,
         offset: 3.1,
         spacing: 24,
       },
       // 大町・金井上町 / 万町 south axis
       {
-        pts: [[-44.0, 322.6], [-50.2, 428.2], [-56.5, 544.3], [-61.5, 628]],
+        pts: [
+          [-44.0, 322.6],
+          [-50.2, 428.2],
+          [-56.5, 544.3],
+          [-61.5, 628],
+        ],
         side: 1,
         offset: 6.0,
         spacing: 30,
       },
       // 昭和通り & 大祝町通り（江戸街道） (north-south major corridor, t05210.jpg)
       {
-        pts: [[-339.4, -144], [-346, 80], [-352.7, 290], [-358.0, 413], [-363.9, 529], [-369.7, 641.5], [-379, 800]],
+        pts: [
+          [-339.4, -144],
+          [-346, 80],
+          [-352.7, 290],
+          [-358.0, 413],
+          [-363.9, 529],
+          [-369.7, 641.5],
+          [-379, 800],
+        ],
         side: -1,
         offset: 5.6,
         spacing: 30,
       },
       // 金井通り / 大師通り (east-west Daishi corridor)
       {
-        pts: [[-780, 513.0], [-630.5, 521.0], [-518.8, 524.5], [-372, 529.0]],
+        pts: [
+          [-780, 513.0],
+          [-630.5, 521.0],
+          [-518.8, 524.5],
+          [-372, 529.0],
+        ],
         side: -1,
         offset: 5.4,
         spacing: 28,
       },
       // Local side street approaching Yakuyoke Daishi (north-east side)
       {
-        pts: [[-485, 430], [-530, 470], [-576, 498], [-625, 545]],
+        pts: [
+          [-485, 430],
+          [-530, 470],
+          [-576, 498],
+          [-625, 545],
+        ],
         side: -1,
         offset: 5.6,
         spacing: 30,
@@ -3272,7 +3667,7 @@ export class StreetPropsAndLife {
         if (isUndergroundCabledBoulevard(px, pz)) continue;
         // Skip directly on top of main road intersection centers
         let skipIntersection = false;
-        for (const it of (this.meta.intersections || [])) {
+        for (const it of this.meta.intersections || []) {
           if (Math.hypot(px - it.x, pz - it.z) < 9.5) {
             skipIntersection = true;
             break;
@@ -3382,9 +3777,10 @@ export class StreetPropsAndLife {
     const guardPoles = poles.filter((p) => p.hasGuard);
     const guardGeom = new THREE.CylinderGeometry(0.036, 0.036, 2.35, 6);
     guardGeom.rotateZ(0.28);
-    guardGeom.translate(-0.52, 1.10, 0);
-    const guardInst = guardPoles.length > 0 ? new THREE.InstancedMesh(guardGeom, guardMat, guardPoles.length) : null;
-    if (guardInst) guardInst.castShadow = true;
+    guardGeom.translate(-0.52, 1.1, 0);
+    const guardInst =
+      guardPoles.length > 0 ? new THREE.InstancedMesh(guardGeom, guardMat, guardPoles.length) : null;
+    if (guardInst) guardInst.castShadow = false;
 
     poles.forEach((p) => {
       dummy.position.set(p.x, p.y - 0.1, p.z);
@@ -3552,8 +3948,7 @@ export class StreetPropsAndLife {
     const ekimaeHalfRoad = 6.96;
     const ekimaeGrOff = ekimaeHalfRoad + 0.26;
     const ekimaeSideJunctions = [28.0, 81.3, 165.3, 198.0, 232.6, 250.2, 309.8];
-    const isClearEkimaeJunction = (z) =>
-      ekimaeSideJunctions.every((jz) => Math.abs(z - jz) >= 6.8);
+    const isClearEkimaeJunction = (z) => ekimaeSideJunctions.every((jz) => Math.abs(z - jz) >= 6.8);
 
     for (let z = 34; z <= 243; z += 19) {
       const spanMidZ = z + 9.5;
@@ -3605,7 +4000,7 @@ export class StreetPropsAndLife {
       3,
       1,
       256,
-      384
+      384,
     );
     const vmDispMat = new THREE.MeshStandardMaterial({
       map: vmAtlas.texture,
@@ -3646,7 +4041,7 @@ export class StreetPropsAndLife {
       this._staticMetalGeoms.push(createColoredGeomClone(vmBodyGeo, vmThemeColors[vm.theme], m4));
 
       const sg = createColoredGeomClone(vmSlotGeo, '#1b1e23');
-      sg.translate(0, 0.30, 0.355);
+      sg.translate(0, 0.3, 0.355);
       sg.applyMatrix4(m4);
       this._staticMatteGeoms.push(sg);
 
@@ -3705,7 +4100,7 @@ export class StreetPropsAndLife {
       }
 
       const fg = prepForMerge(pbFaceGeo, { withUV: true });
-      fg.translate(0, 0.80, 0.175);
+      fg.translate(0, 0.8, 0.175);
       fg.applyMatrix4(m4);
       postFaceParts.push(fg);
     });
@@ -3723,11 +4118,11 @@ export class StreetPropsAndLife {
     const bikeCoords = [];
     for (let i = 0; i < 10; i++) {
       const bz = 44.0 + i * 0.98;
-      const bx = -18.55 + (i % 2 === 0 ? 0.0 : 0.10);
+      const bx = -18.55 + (i % 2 === 0 ? 0.0 : 0.1);
       bikeCoords.push({ x: bx, z: bz, yaw: 1.38 + ((i % 3) - 1) * 0.06 });
     }
-    const rackBarGeo = new THREE.BoxGeometry(0.10, 0.08, 9.8);
-    rackBarGeo.translate(-18.10, this.terrain.getHeightAt(-18.1, 48.5) + 0.24, 48.5);
+    const rackBarGeo = new THREE.BoxGeometry(0.1, 0.08, 9.8);
+    rackBarGeo.translate(-18.1, this.terrain.getHeightAt(-18.1, 48.5) + 0.24, 48.5);
     this._staticMetalGeoms.push(createColoredGeomClone(rackBarGeo, '#707882'));
     rackBarGeo.dispose();
 
@@ -3747,9 +4142,9 @@ export class StreetPropsAndLife {
     };
 
     addTube([0, 0.34, -0.54], [0, 0.72, -0.18], 0.017);
-    addTube([0, 0.34, -0.54], [0, 0.30, -0.10], 0.016);
-    addTube([0, 0.30, -0.10], [0, 0.80, -0.20], 0.020);
-    addTube([0, 0.32, -0.09], [0, 0.58, 0.36], 0.020);
+    addTube([0, 0.34, -0.54], [0, 0.3, -0.1], 0.016);
+    addTube([0, 0.3, -0.1], [0, 0.8, -0.2], 0.02);
+    addTube([0, 0.32, -0.09], [0, 0.58, 0.36], 0.02);
     addTube([0, 0.62, -0.17], [0, 0.72, 0.33], 0.017);
     addTube([0, 0.34, 0.54], [0, 0.82, 0.33], 0.019);
     const rearFender = new THREE.TorusGeometry(0.36, 0.025, 4, 8, Math.PI * 1.05);
@@ -3790,7 +4185,7 @@ export class StreetPropsAndLife {
       metalParts.push(prepForMerge(rim, { withUV: false }));
       rim.dispose();
     }
-    addTube([0, 0.82, 0.33], [0, 1.02, 0.30], 0.015, metalParts);
+    addTube([0, 0.82, 0.33], [0, 1.02, 0.3], 0.015, metalParts);
     addTube([-0.24, 1.03, 0.22], [0.24, 1.03, 0.22], 0.013, metalParts);
     const basket = new THREE.BoxGeometry(0.32, 0.22, 0.24);
     basket.translate(0, 0.83, 0.48);
@@ -3800,13 +4195,21 @@ export class StreetPropsAndLife {
     rearRack.translate(0, 0.72, -0.54);
     metalParts.push(prepForMerge(rearRack, { withUV: false }));
     rearRack.dispose();
-    addTube([-0.06, 0.30, -0.10], [-0.19, 0.02, -0.12], 0.010, metalParts);
+    addTube([-0.06, 0.3, -0.1], [-0.19, 0.02, -0.12], 0.01, metalParts);
     const metalTemplate = mergeGeometries(metalParts, false);
     metalParts.forEach((g) => g.dispose());
 
     const bikeColors = [
-      '#24364a', '#cfd5db', '#7d2f2f', '#3c5442', '#d7ceb8',
-      '#26292e', '#4c6580', '#b8b2a6', '#334d5c', '#8c5a3c',
+      '#24364a',
+      '#cfd5db',
+      '#7d2f2f',
+      '#3c5442',
+      '#d7ceb8',
+      '#26292e',
+      '#4c6580',
+      '#b8b2a6',
+      '#334d5c',
+      '#8c5a3c',
     ];
 
     bikeCoords.forEach((b, i) => {
@@ -3815,7 +4218,9 @@ export class StreetPropsAndLife {
       dummy.rotation.set(0, b.yaw, 0);
       dummy.scale.set(1, 1, 1);
       dummy.updateMatrix();
-      this._staticMetalGeoms.push(createColoredGeomClone(frameTemplate, bikeColors[i % bikeColors.length], dummy.matrix));
+      this._staticMetalGeoms.push(
+        createColoredGeomClone(frameTemplate, bikeColors[i % bikeColors.length], dummy.matrix),
+      );
       this._staticMatteGeoms.push(createColoredGeomClone(darkTemplate, '#212428', dummy.matrix));
       this._staticMetalGeoms.push(createColoredGeomClone(metalTemplate, '#adb6bf', dummy.matrix));
     });
@@ -3900,13 +4305,30 @@ export class StreetPropsAndLife {
       // Crouching boy talking to two standing rabbits
       pushBronze(new THREE.BoxGeometry(0.28, 0.38, 0.24), -0.26, 1.06, 0.0, 0.28, 0);
       pushBronze(new THREE.SphereGeometry(0.115, 7, 6), -0.26, 1.36, 0.08);
-      pushBronze(new THREE.BoxGeometry(0.18, 0.22, 0.20), -0.26, 0.94, 0.12);
+      pushBronze(new THREE.BoxGeometry(0.18, 0.22, 0.2), -0.26, 0.94, 0.12);
       // Two rabbits facing boy
-      for (const [rx, rz, hScale] of [[0.18, 0.04, 1.0], [0.38, -0.06, 0.86]]) {
+      for (const [rx, rz, hScale] of [
+        [0.18, 0.04, 1.0],
+        [0.38, -0.06, 0.86],
+      ]) {
         pushBronze(new THREE.SphereGeometry(0.095 * hScale, 6, 5), rx, 0.95 * hScale + 0.04, rz);
         pushBronze(new THREE.SphereGeometry(0.068 * hScale, 6, 5), rx, 1.08 * hScale + 0.04, rz);
-        pushBronze(new THREE.CylinderGeometry(0.016, 0.02, 0.16 * hScale, 5), rx - 0.025, 1.18 * hScale + 0.04, rz, 0, 0.18);
-        pushBronze(new THREE.CylinderGeometry(0.016, 0.02, 0.16 * hScale, 5), rx + 0.025, 1.18 * hScale + 0.04, rz, 0, -0.18);
+        pushBronze(
+          new THREE.CylinderGeometry(0.016, 0.02, 0.16 * hScale, 5),
+          rx - 0.025,
+          1.18 * hScale + 0.04,
+          rz,
+          0,
+          0.18,
+        );
+        pushBronze(
+          new THREE.CylinderGeometry(0.016, 0.02, 0.16 * hScale, 5),
+          rx + 0.025,
+          1.18 * hScale + 0.04,
+          rz,
+          0,
+          -0.18,
+        );
       }
     }
 
@@ -3970,7 +4392,7 @@ export class StreetPropsAndLife {
       body.dispose();
       const roof = new THREE.BoxGeometry(2.65, 0.14, 2.35);
       roof.rotateX(0.08);
-      roof.translate(0, 2.48, 0.10);
+      roof.translate(0, 2.48, 0.1);
       this._staticMetalGeoms.push(createColoredGeomClone(roof, '#585e64', m4));
       roof.dispose();
       const winBand = new THREE.BoxGeometry(1.96, 0.88, 1.84);
@@ -4011,8 +4433,8 @@ export class StreetPropsAndLife {
 
     // 5. 高砂町中央通り Overhead Safety Banner Arch 'シートベルトをしめよう' (t05813.jpg)
     {
-      const ax = 88.0;
-      const az = 316.8;
+      const ax = 225.0;
+      const az = 323.5;
       const ay = this.terrain.getHeightAt(ax, az);
       dummy.position.set(ax, ay, az);
       dummy.rotation.set(0, -Math.PI * 0.5 + 0.05, 0);
@@ -4037,42 +4459,8 @@ export class StreetPropsAndLife {
       this._addSignQuad(14, 10.6, 1.35, m4, 0, 5.42, -0.06, Math.PI);
     }
 
-    // 6. 岬広場 (Misaki Hiroba) Low Curved Concrete Seat Walls & Grid Bollard Lights (t05801.jpg)
-    {
-      const seatWallGeo = new THREE.BoxGeometry(0.62, 0.58, 3.6);
-      const bolGeo = new THREE.BoxGeometry(0.36, 0.52, 0.36);
-      const bolLightGeo = new THREE.BoxGeometry(0.16, 0.16, 0.38);
-      for (let i = 0; i < 4; i++) {
-        const t = i / 3;
-        const z = THREE.MathUtils.lerp(256, 286, t);
-        const cx = ekimaeCenterX(z);
-        const wx = cx - 9.4 - t * 1.4;
-        const wy = this.terrain.getHeightAt(wx, z) + 0.18;
-        const nextCx = ekimaeCenterX(z + 4);
-        const yaw = Math.atan2(nextCx - cx, 4);
-        dummy.position.set(wx, wy, z);
-        dummy.rotation.set(0, yaw, 0);
-        dummy.scale.set(1, 1, 1);
-        dummy.updateMatrix();
-        const m4 = dummy.matrix.clone();
-        const sw = createColoredGeomClone(seatWallGeo, '#9e9d97');
-        sw.translate(0, 0.29, 0);
-        sw.applyMatrix4(m4);
-        this._staticMatteGeoms.push(sw);
-
-        const bg = createColoredGeomClone(bolGeo, '#26292c');
-        bg.translate(0, 0.26, 2.0);
-        bg.applyMatrix4(m4);
-        this._staticMetalGeoms.push(bg);
-        const bl = prepForMerge(bolLightGeo, { withUV: false });
-        bl.translate(0, 0.36, 2.0);
-        bl.applyMatrix4(m4);
-        this._lampBulbGeoms.push(bl);
-      }
-      seatWallGeo.dispose();
-      bolGeo.dispose();
-      bolLightGeo.dispose();
-    }
+    // 6. 岬広場 (Misaki Hiroba) east-apron stone fin-screen & bollards are owned exclusively by
+    //    `corridorEkimae.js` `_buildMisakiHiroba()` — duplicate west-side seat walls removed.
   }
 
   // --------------------------------------------------------------------------
@@ -4086,7 +4474,7 @@ export class StreetPropsAndLife {
     const lollipopTrees = [];
     const planterCoords = [];
     const camelliaPlanters = []; // Low 0.55m tall × 2.4m long dark-stone/brick planters (t05701, t05801)
-    const shrubCoords = [];      // Generic/outer low shrub planters
+    const shrubCoords = []; // Generic/outer low shrub planters
 
     const ekimaeLamps = [];
     const takasagoLamps = [];
@@ -4125,9 +4513,21 @@ export class StreetPropsAndLife {
       const wx = cx - 8.15;
       const ex = cx + 8.15;
       if (isClearEkimae(z, 8.5)) {
-        prunedTrees.push([wx, z, 0.94 + ((z * 3) % 7) * 0.03]);
+        const treeScaleW = 0.94 + ((z * 3) % 7) * 0.03;
+        if (isInsideSignboardExclusion(wx, z)) {
+          // Shift west pruned tree clear of TOKYODO (東京堂, b_id 1314, z=119.37..128.17)
+          // north to the open gap at z=105.5 (13.87m north of sign edge, 4.5m clear of lamp at z=110)
+          const shiftZ = 105.5;
+          const shiftWx = ekimaeCenterX(shiftZ) - 8.15;
+          if (!isInsideSignboardExclusion(shiftWx, shiftZ)) {
+            prunedTrees.push([shiftWx, shiftZ, treeScaleW]);
+          }
+          camelliaPlanters.push([wx, z, Math.PI * 0.5, false]);
+        } else {
+          prunedTrees.push([wx, z, treeScaleW]);
+          camelliaPlanters.push([wx, z, Math.PI * 0.5, true]);
+        }
         prunedTrees.push([ex, z, 0.92 + ((z * 5) % 6) * 0.03]);
-        camelliaPlanters.push([wx, z, Math.PI * 0.5, true]);
         camelliaPlanters.push([ex, z, Math.PI * 0.5, true]);
       }
 
@@ -4137,7 +4537,17 @@ export class StreetPropsAndLife {
         camelliaPlanters.push([wx, midZ, Math.PI * 0.5, false]);
         camelliaPlanters.push([ex, midZ, Math.PI * 0.5, false]);
         if ((z - 39) % 38 === 0) {
-          lollipopTrees.push([wx, midZ]);
+          if (isInsideSignboardExclusion(wx, midZ)) {
+            // Shift obstructing lollipop tree dead-center in front of TOKYODO (z=124.5)
+            // south to the open camellia planter slot at z=143.5 (15.33m south of sign edge)
+            const shiftLoliZ = 143.5;
+            const shiftLoliWx = ekimaeCenterX(shiftLoliZ) - 8.15;
+            if (!isInsideSignboardExclusion(shiftLoliWx, shiftLoliZ)) {
+              lollipopTrees.push([shiftLoliWx, shiftLoliZ]);
+            }
+          } else {
+            lollipopTrees.push([wx, midZ]);
+          }
           lollipopTrees.push([ex, midZ]);
         }
       }
@@ -4147,8 +4557,8 @@ export class StreetPropsAndLife {
     for (let z = 44; z <= 258; z += 22) {
       if (!isClearEkimae(z, 7.2)) continue;
       const cx = ekimaeCenterX(z);
-      ekimaeLamps.push([cx - 7.75, z, 0]);           // +X arm reaches over roadway
-      ekimaeLamps.push([cx + 7.75, z, Math.PI]);     // +X rotated PI -> -X reaches over roadway
+      ekimaeLamps.push([cx - 7.75, z, 0]); // +X arm reaches over roadway
+      ekimaeLamps.push([cx + 7.75, z, Math.PI]); // +X rotated PI -> -X reaches over roadway
     }
 
     // 市役所前 / 岬広場 slim pruned upright trees matching t05801.jpg (never block Sano City Hall!)
@@ -4192,7 +4602,12 @@ export class StreetPropsAndLife {
       const mx = THREE.MathUtils.lerp(-188.5, -184.4, t);
       const idx = Math.round((z - 316) / 12);
       const side = idx % 2 === 0 ? -1 : 1;
-      mikazukiLamps.push([mx + side * 2.55, z, side < 0 ? 0 : Math.PI, idx % 2 === 0 ? '#88b5a6' : '#cbb364']);
+      mikazukiLamps.push([
+        mx + side * 2.55,
+        z,
+        side < 0 ? 0 : Math.PI,
+        idx % 2 === 0 ? '#88b5a6' : '#cbb364',
+      ]);
     }
     // 2e. 本町（日光例幣使街道）retro curved-neck poles w/ round pale-green ribbed shades + さのまる banners (t051101.jpg)
     for (let x = -498; x <= -248; x += 24) {
@@ -4223,11 +4638,11 @@ export class StreetPropsAndLife {
 
     // Outer 例幣使街道 canopy trees (strictly clear of Ekimae-dori & storefronts!)
     for (let x = -350; x <= 110; x += 38) {
-      if (Math.abs(x - (-40)) < 36) continue;
+      if (Math.abs(x - -40) < 36) continue;
       const cz = 309.8 + (x + 41.6) * 0.05;
       const rSlot = resolveTreeAlongAxis(x, cz - 7.1, 1, 0);
       if (rSlot && !isUndergroundCabledBoulevard(rSlot[0], rSlot[1])) {
-        zelkovaTrees.push([rSlot[0], rSlot[1], 0.80 + (Math.abs(x) % 5) * 0.04]);
+        zelkovaTrees.push([rSlot[0], rSlot[1], 0.8 + (Math.abs(x) % 5) * 0.04]);
         planterCoords.push([rSlot[0], rSlot[1]]);
       }
     }
@@ -4254,7 +4669,7 @@ export class StreetPropsAndLife {
       const rad = 12 + Math.sqrt(i / 78) * 80;
       const tx = -4 + Math.cos(ang) * rad * 0.95;
       const tz = -275 + Math.sin(ang) * rad * 0.85;
-      if (Math.hypot(tx - (-2), tz - (-275)) < 11) continue;
+      if (Math.hypot(tx - -2, tz - -275) < 11) continue;
       const sc = 0.88 + (i % 6) * 0.11;
       if (i % 4 === 0) coniferTrees.push([tx, tz, sc * 1.06]);
       else if (i % 4 === 1) sakuraTrees.push([tx, tz, sc * 0.95]);
@@ -4276,7 +4691,18 @@ export class StreetPropsAndLife {
       }
     }
 
-    const allTrees = [...zelkovaTrees, ...sakuraTrees, ...coniferTrees];
+    const filterClearTrees = (list) => list.filter(([tx, tz]) => !isInsideSignboardExclusion(tx, tz));
+    const safeZelkova = filterClearTrees(zelkovaTrees);
+    const safeSakura = filterClearTrees(sakuraTrees);
+    const safeConifer = filterClearTrees(coniferTrees);
+    const safePruned = filterClearTrees(prunedTrees);
+    const allTrees = [...safeZelkova, ...safeSakura, ...safeConifer];
+    zelkovaTrees.length = 0;
+    zelkovaTrees.push(...safeZelkova);
+    sakuraTrees.length = 0;
+    sakuraTrees.push(...safeSakura);
+    coniferTrees.length = 0;
+    coniferTrees.push(...safeConifer);
 
     // Load real MapSynth bark textures (relative URLs for portability)
     const texLoader = new THREE.TextureLoader();
@@ -4320,9 +4746,65 @@ export class StreetPropsAndLife {
     });
     const dummy = new THREE.Object3D();
 
-    // 5a. Slim Pruned Upright Zelkova Boulevard Trees (駅前通り & 市役所前 — t05701, t05705, t05801!)
-    if (prunedTrees.length > 0) {
-      // Neutralize barkDiff's warm tan [153,132,111] to natural cool weathered grey-brown zelkova bark (~#4e4a45)
+    // 5a. Hero Botanicals via sanoBotanicals.js (exact 2 draw calls: 1 bark + 1 foliage alpha-card mesh)
+    //     Replaces primitive pruned Ekimae-dori / City Hall zelkova + adds sculpted Daishi niwaki black pines.
+    let heroBotanicalsBuilt = false;
+    if (safePruned.length > 0 && typeof buildSanoBotanicalsBatch === 'function') {
+      try {
+        const heroPlacements = [];
+        safePruned.forEach(([tx, tz, sc], i) => {
+          const ty = this.terrain.getHeightAt(tx, tz);
+          const sx = Math.max(0.1, sc * (0.92 + (i % 3) * 0.05));
+          const sy = Math.max(0.1, sc * (0.9 + (i % 4) * 0.06));
+          heroPlacements.push({
+            species: SANO_SPECIES_IDS.BOULEVARD_PRUNED_ZELKOVA,
+            x: tx,
+            y: ty + 0.16,
+            z: tz,
+            yaw: (i * 2.39996) % (Math.PI * 2),
+            scaleX: sx,
+            scaleY: sy,
+            scaleZ: sx,
+            seed: 101 + (i % 3) * 17,
+          });
+        });
+
+        // Sculpted black pines (仕立松) framing the Yakuyoke Daishi sanctuary approach (Soshu-ji_Temple.JPG)
+        const daishiPines = [
+          [-528.0, 478.0, 1.04, 202],
+          [-512.0, 464.0, 0.98, 219],
+          [-618.0, 550.0, 1.08, 236],
+          [-602.0, 536.0, 0.96, 253],
+        ];
+        daishiPines.forEach(([px, pz, sc, seed], i) => {
+          if (isInsideSignboardExclusion(px, pz)) return;
+          const py = this.terrain.getHeightAt(px, pz);
+          heroPlacements.push({
+            species: SANO_SPECIES_IDS.NIWAKI_BLACK_PINE,
+            x: px,
+            y: py - 0.04,
+            z: pz,
+            yaw: (i * 1.9 + 0.4) % (Math.PI * 2),
+            scale: sc,
+            seed,
+          });
+        });
+
+        this._botanicalsBatch = buildSanoBotanicalsBatch(heroPlacements, {
+          name: 'SanoHeroBotanicals',
+          castShadow: true,
+          receiveShadow: true,
+        });
+        this.group.add(this._botanicalsBatch.group);
+        heroBotanicalsBuilt = true;
+      } catch (err) {
+        console.warn('sanoBotanicals batch failed, falling back to primitive pruned trees:', err);
+        this._botanicalsBatch = null;
+      }
+    }
+
+    if (!heroBotanicalsBuilt && safePruned.length > 0) {
+      // Fallback: slim pruned upright zelkova boulevard trees
       const prunedBarkMat = new THREE.MeshStandardMaterial({
         color: '#88919a',
         map: barkDiff,
@@ -4332,11 +4814,10 @@ export class StreetPropsAndLife {
         metalness: 0.01,
       });
       const prunedGeom = buildPrunedBoulevardTreeGeometry();
-      const prunedInst = new THREE.InstancedMesh(prunedGeom, prunedBarkMat, prunedTrees.length);
+      const prunedInst = new THREE.InstancedMesh(prunedGeom, prunedBarkMat, safePruned.length);
       prunedInst.castShadow = true;
       prunedInst.receiveShadow = true;
 
-      // Sparse, airy light-spring-green botanical leaf-sprig alpha-cards HIGH in the upper crown (y=4.3..6.8m, r<=1.45m)
       const sprigTex = createLightSpringZelkovaSprigTexture(733);
       const sprigGeom = buildPrunedBoulevardCrownGeometry(739);
       const sprigMat = new THREE.MeshStandardMaterial({
@@ -4348,7 +4829,7 @@ export class StreetPropsAndLife {
         metalness: 0.0,
       });
       this._injectWindSwayShader(sprigMat, 0.048);
-      const prunedCrownInst = new THREE.InstancedMesh(sprigGeom, sprigMat, prunedTrees.length);
+      const prunedCrownInst = new THREE.InstancedMesh(sprigGeom, sprigMat, safePruned.length);
       prunedCrownInst.castShadow = true;
       prunedCrownInst.receiveShadow = true;
       prunedCrownInst.userData.skipGtao = true;
@@ -4359,18 +4840,18 @@ export class StreetPropsAndLife {
       });
 
       const spCol = new THREE.Color();
-      prunedTrees.forEach(([tx, tz, sc], i) => {
+      safePruned.forEach(([tx, tz, sc], i) => {
         const ty = this.terrain.getHeightAt(tx, tz);
         dummy.position.set(tx, ty + 0.16, tz);
         dummy.rotation.set(0, (i * 2.39996) % (Math.PI * 2), 0);
         const sx = sc * (0.92 + (i % 3) * 0.05);
-        const sy = sc * (0.90 + (i % 4) * 0.06);
+        const sy = sc * (0.9 + (i % 4) * 0.06);
         dummy.scale.set(sx, sy, sx);
         dummy.updateMatrix();
         prunedInst.setMatrixAt(i, dummy.matrix);
         prunedCrownInst.setMatrixAt(i, dummy.matrix);
 
-        spCol.setHSL(0.24 + (i % 4) * 0.008, 0.16 + (i % 3) * 0.03, 0.90 + (i % 3) * 0.04);
+        spCol.setHSL(0.24 + (i % 4) * 0.008, 0.16 + (i % 3) * 0.03, 0.9 + (i % 3) * 0.04);
         prunedCrownInst.setColorAt(i, spCol);
       });
       prunedInst.instanceMatrix.needsUpdate = true;
@@ -4407,7 +4888,7 @@ export class StreetPropsAndLife {
 
       const limbSpecs = [
         { p0: [0.05, 2.55, 0.02], p1: [0.85, 3.95, 0.42], r0: 0.105, r1: 0.046 },
-        { p0: [-0.04, 2.68, 0.04], p1: [-0.88, 4.10, 0.48], r0: 0.098, r1: 0.044 },
+        { p0: [-0.04, 2.68, 0.04], p1: [-0.88, 4.1, 0.48], r0: 0.098, r1: 0.044 },
         { p0: [0.02, 2.74, -0.05], p1: [0.18, 4.18, -0.92], r0: 0.096, r1: 0.042 },
         { p0: [-0.02, 2.86, -0.02], p1: [-0.52, 4.65, -0.58], r0: 0.078, r1: 0.036 },
         { p0: [0.04, 2.92, 0.03], p1: [0.46, 4.82, 0.24], r0: 0.074, r1: 0.034 },
@@ -4425,7 +4906,11 @@ export class StreetPropsAndLife {
         trunkParts.push(prepForMerge(cyl, { withUV: true }));
         cyl.dispose();
       }
-      const trunkInst = new THREE.InstancedMesh(mergeGeometries(trunkParts, false), trunkMat, allTrees.length);
+      const trunkInst = new THREE.InstancedMesh(
+        mergeGeometries(trunkParts, false),
+        trunkMat,
+        allTrees.length,
+      );
       trunkParts.forEach((g) => g.dispose());
       trunkInst.castShadow = true;
       trunkInst.receiveShadow = true;
@@ -4489,14 +4974,22 @@ export class StreetPropsAndLife {
 
     buildSpeciesCrowns(zelkovaTrees, 'zelkova', 409, 1.0, 0, 0.24, 0.012);
     buildSpeciesCrowns(sakuraTrees, 'sakura', 517, 0.96, zelkovaTrees.length, 0.23, 0.015);
-    buildSpeciesCrowns(coniferTrees, 'conifer', 631, 0.92, zelkovaTrees.length + sakuraTrees.length, 0.28, 0.010);
+    buildSpeciesCrowns(
+      coniferTrees,
+      'conifer',
+      631,
+      0.92,
+      zelkovaTrees.length + sakuraTrees.length,
+      0.28,
+      0.01,
+    );
 
     // Outer sidewalk cast-iron tree grates (街路樹グレーチング)
     if (planterCoords.length > 0) {
       const curbParts = [];
       const railH = 0.034;
       const railT = 0.12;
-      const railL = 1.50;
+      const railL = 1.5;
       const nRail = new THREE.BoxGeometry(railL, railH, railT);
       nRail.translate(0, railH * 0.5, -0.69);
       const sRail = new THREE.BoxGeometry(railL, railH, railT);
@@ -4509,9 +5002,12 @@ export class StreetPropsAndLife {
         createColoredGeomClone(nRail, '#9c9a94'),
         createColoredGeomClone(sRail, '#9c9a94'),
         createColoredGeomClone(wRail, '#9c9a94'),
-        createColoredGeomClone(eRail, '#9c9a94')
+        createColoredGeomClone(eRail, '#9c9a94'),
       );
-      nRail.dispose(); sRail.dispose(); wRail.dispose(); eRail.dispose();
+      nRail.dispose();
+      sRail.dispose();
+      wRail.dispose();
+      eRail.dispose();
       const curbTemplate = mergeGeometries(curbParts, false);
       curbParts.forEach((g) => g.dispose());
       const soilGeom = new THREE.PlaneGeometry(1.26, 1.26);
@@ -4522,7 +5018,7 @@ export class StreetPropsAndLife {
       const grateInst = new THREE.InstancedMesh(
         grateGeom,
         new THREE.MeshStandardMaterial({ map: grateTex, alphaTest: 0.35, roughness: 0.62, metalness: 0.64 }),
-        planterCoords.length
+        planterCoords.length,
       );
       grateInst.receiveShadow = true;
       grateInst.userData.skipGtao = true;
@@ -4530,7 +5026,7 @@ export class StreetPropsAndLife {
       planterCoords.forEach(([px, pz], i) => {
         const py = this.terrain.getHeightAt(px, pz);
         const swY = py + 0.1905;
-        dummy.position.set(px, swY - 0.020, pz);
+        dummy.position.set(px, swY - 0.02, pz);
         dummy.rotation.set(0, 0, 0);
         dummy.scale.set(1, 1, 1);
         dummy.updateMatrix();
@@ -4549,7 +5045,8 @@ export class StreetPropsAndLife {
     }
 
     // Shared alpha-cutout shrub foliage InstancedMesh for BOTH カンツバキ hedges, lollipop camellias, & outer shrub beds (1 draw call!)
-    const totalShrubInstances = shrubCoords.length * 2 + camelliaPlanters.length * 2 + lollipopTrees.length * 2;
+    const totalShrubInstances =
+      shrubCoords.length * 2 + camelliaPlanters.length * 2 + lollipopTrees.length * 2;
     if (totalShrubInstances > 0) {
       const shTex = createBotanicalLeafTexture('zelkova', 881);
       const shMat = new THREE.MeshStandardMaterial({
@@ -4574,22 +5071,24 @@ export class StreetPropsAndLife {
 
       // Low 0.55m tall × 2.4m long dark-stone/brick カンツバキ shrub planters on 駅前通り (t05701.jpg, t05801.jpg)
       const camBoxParts = [];
-      const cpBody = new THREE.BoxGeometry(2.40, 0.50, 0.84);
+      const cpBody = new THREE.BoxGeometry(2.4, 0.5, 0.84);
       cpBody.translate(0, 0.25, 0);
-      const cpRim = new THREE.BoxGeometry(2.50, 0.06, 0.92);
+      const cpRim = new THREE.BoxGeometry(2.5, 0.06, 0.92);
       cpRim.translate(0, 0.52, 0);
-      const cpSoil = new THREE.BoxGeometry(2.20, 0.04, 0.68);
+      const cpSoil = new THREE.BoxGeometry(2.2, 0.04, 0.68);
       cpSoil.translate(0, 0.54, 0);
       camBoxParts.push(
         createColoredGeomClone(cpBody, '#4a4540'),
         createColoredGeomClone(cpRim, '#6d6962'),
-        createColoredGeomClone(cpSoil, '#2e251d')
+        createColoredGeomClone(cpSoil, '#2e251d'),
       );
-      cpBody.dispose(); cpRim.dispose(); cpSoil.dispose();
+      cpBody.dispose();
+      cpRim.dispose();
+      cpSoil.dispose();
       const camBoxTpl = mergeGeometries(camBoxParts, false);
       camBoxParts.forEach((g) => g.dispose());
       const blossomGeo = new THREE.SphereGeometry(0.045, 4, 3);
-      const loliTrunkGeo = new THREE.CylinderGeometry(0.052, 0.070, 1.32, 6);
+      const loliTrunkGeo = new THREE.CylinderGeometry(0.052, 0.07, 1.32, 6);
       loliTrunkGeo.translate(0, 0.66, 0);
 
       camelliaPlanters.forEach(([sx, sz, yaw, hasTree], idx) => {
@@ -4622,7 +5121,9 @@ export class StreetPropsAndLife {
           dummy.rotation.set(0, 0, 0);
           dummy.scale.set(1, 1, 1);
           dummy.updateMatrix();
-          this._staticMatteGeoms.push(createColoredGeomClone(blossomGeo, bi % 2 === 0 ? '#c93a5b' : '#df6280', dummy.matrix));
+          this._staticMatteGeoms.push(
+            createColoredGeomClone(blossomGeo, bi % 2 === 0 ? '#c93a5b' : '#df6280', dummy.matrix),
+          );
         }
       });
       camBoxTpl.dispose();
@@ -4652,24 +5153,28 @@ export class StreetPropsAndLife {
 
       // Outer corridor low shrub planters
       const boxParts = [];
-      const edgeL = new THREE.BoxGeometry(2.6, 0.24, 0.10);
+      const edgeL = new THREE.BoxGeometry(2.6, 0.24, 0.1);
       edgeL.translate(0, 0.12, -0.44);
       const edgeR = edgeL.clone();
       edgeR.translate(0, 0, 0.88);
-      const edgeW = new THREE.BoxGeometry(0.10, 0.24, 0.78);
+      const edgeW = new THREE.BoxGeometry(0.1, 0.24, 0.78);
       edgeW.translate(-1.25, 0.12, 0);
       const edgeE = edgeW.clone();
-      edgeE.translate(2.50, 0, 0);
-      const bed = new THREE.BoxGeometry(2.40, 0.16, 0.78);
+      edgeE.translate(2.5, 0, 0);
+      const bed = new THREE.BoxGeometry(2.4, 0.16, 0.78);
       bed.translate(0, 0.08, 0);
       boxParts.push(
         createColoredGeomClone(edgeL, '#77736b'),
         createColoredGeomClone(edgeR, '#77736b'),
         createColoredGeomClone(edgeW, '#77736b'),
         createColoredGeomClone(edgeE, '#77736b'),
-        createColoredGeomClone(bed, '#3c3125')
+        createColoredGeomClone(bed, '#3c3125'),
       );
-      edgeL.dispose(); edgeR.dispose(); edgeW.dispose(); edgeE.dispose(); bed.dispose();
+      edgeL.dispose();
+      edgeR.dispose();
+      edgeW.dispose();
+      edgeE.dispose();
+      bed.dispose();
       const boxTemplate = mergeGeometries(boxParts, false);
       boxParts.forEach((g) => g.dispose());
 
@@ -4682,7 +5187,7 @@ export class StreetPropsAndLife {
         dummy.updateMatrix();
         this._staticMatteGeoms.push(createColoredGeomClone(boxTemplate, '#ffffff', dummy.matrix));
         for (const off of [-0.62, 0.62]) {
-          dummy.position.set(sx + Math.cos(yaw) * off, swY + 0.10, sz - Math.sin(yaw) * off);
+          dummy.position.set(sx + Math.cos(yaw) * off, swY + 0.1, sz - Math.sin(yaw) * off);
           dummy.rotation.set(0, yaw + off * 0.4, 0);
           dummy.scale.set(1.0, 0.92, 0.92);
           dummy.updateMatrix();
@@ -4721,20 +5226,29 @@ export class StreetPropsAndLife {
         createColoredGeomClone(base, poleHex),
         createColoredGeomClone(shaft, poleHex),
         createColoredGeomClone(collar, poleHex),
-        createColoredGeomClone(finial, poleHex)
+        createColoredGeomClone(finial, poleHex),
       );
-      base.dispose(); shaft.dispose(); collar.dispose(); finial.dispose();
+      base.dispose();
+      shaft.dispose();
+      collar.dispose();
+      finial.dispose();
 
       const bellPts = [];
       const armList = asymmetric
-        ? [{ x: 0.88, y: 5.58 }, { x: -0.76, y: 4.68 }]
-        : [{ x: 0.74, y: 5.26 }, { x: -0.74, y: 5.26 }];
+        ? [
+            { x: 0.88, y: 5.58 },
+            { x: -0.76, y: 4.68 },
+          ]
+        : [
+            { x: 0.74, y: 5.26 },
+            { x: -0.74, y: 5.26 },
+          ];
 
       for (const a of armList) {
         const dir = a.x > 0 ? 1 : -1;
         const armBar = new THREE.BoxGeometry(Math.abs(a.x), 0.048, 0.048);
         armBar.translate(a.x * 0.5, a.y, 0);
-        const scroll = new THREE.TorusGeometry(0.19, 0.020, 4, 9, Math.PI * 1.15);
+        const scroll = new THREE.TorusGeometry(0.19, 0.02, 4, 9, Math.PI * 1.15);
         scroll.rotateZ(dir > 0 ? Math.PI * 0.45 : -Math.PI * 0.45);
         scroll.translate(dir * 0.32, a.y - 0.19, 0);
         // Saucer hood cap
@@ -4746,10 +5260,13 @@ export class StreetPropsAndLife {
           createColoredGeomClone(armBar, poleHex),
           createColoredGeomClone(scroll, poleHex),
           createColoredGeomClone(saucer, poleHex),
-          createColoredGeomClone(neck, poleHex)
+          createColoredGeomClone(neck, poleHex),
         );
-        armBar.dispose(); scroll.dispose(); saucer.dispose(); neck.dispose();
-        bellPts.push([a.x, a.y - 0.30]);
+        armBar.dispose();
+        scroll.dispose();
+        saucer.dispose();
+        neck.dispose();
+        bellPts.push([a.x, a.y - 0.3]);
       }
       const mTpl = mergeGeometries(mParts, false);
       mParts.forEach((g) => g.dispose());
@@ -4782,16 +5299,16 @@ export class StreetPropsAndLife {
 
         if (plaqueTile === 0) {
           // Gold-on-green 駅前通り oval plaque (t05716.jpg) facing road/pedestrians
-          this._addSignQuad(0, 0.92, 0.44, m4, 0.50, 4.92, 0.04);
-          this._addSignQuad(0, 0.92, 0.44, m4, 0.50, 4.92, -0.04, Math.PI);
+          this._addSignQuad(0, 0.92, 0.44, m4, 0.5, 4.92, 0.04);
+          this._addSignQuad(0, 0.92, 0.44, m4, 0.5, 4.92, -0.04, Math.PI);
         } else if (plaqueTile === 2 || plaqueTile === 3) {
           // Vertical street plaque hanging under arm
-          this._addSignQuad(plaqueTile, 0.30, 0.88, m4, 0.42, 4.35, 0.04);
-          this._addSignQuad(plaqueTile, 0.30, 0.88, m4, 0.42, 4.35, -0.04, Math.PI);
+          this._addSignQuad(plaqueTile, 0.3, 0.88, m4, 0.42, 4.35, 0.04);
+          this._addSignQuad(plaqueTile, 0.3, 0.88, m4, 0.42, 4.35, -0.04, Math.PI);
         }
         if (hasSanomaruBanner && i % 2 === 0) {
           // Short banner support rod + vertical さのまる banner
-          for (const by of [4.25, 3.30]) {
+          for (const by of [4.25, 3.3]) {
             const ba = createColoredGeomClone(bannerArmGeo, poleHex);
             ba.translate(-0.36, by, 0);
             ba.applyMatrix4(m4);
@@ -4822,12 +5339,12 @@ export class StreetPropsAndLife {
       const armCurve = new THREE.QuadraticBezierCurve3(
         new THREE.Vector3(0, 4.15, 0),
         new THREE.Vector3(0.35, 4.82, 0),
-        new THREE.Vector3(0.95, 4.78, 0)
+        new THREE.Vector3(0.95, 4.78, 0),
       );
-      const armGeo = new THREE.TubeGeometry(armCurve, 8, 0.030, 6, false);
+      const armGeo = new THREE.TubeGeometry(armCurve, 8, 0.03, 6, false);
       const tier1 = new THREE.CylinderGeometry(0.28, 0.34, 0.12, 10);
       tier1.translate(0.95, 4.58, 0);
-      const tier2 = new THREE.CylinderGeometry(0.20, 0.25, 0.14, 10);
+      const tier2 = new THREE.CylinderGeometry(0.2, 0.25, 0.14, 10);
       tier2.translate(0.95, 4.42, 0);
       const bulbGeo = new THREE.CylinderGeometry(0.11, 0.15, 0.18, 8);
       bulbGeo.translate(0.95, 4.32, 0);
@@ -4848,32 +5365,36 @@ export class StreetPropsAndLife {
         this._lampBulbGeoms.push(bg);
         this._addSignQuad(4, 0.26, 0.72, m4, 0.22, 3.88, 0.03);
       });
-      poleGeo.dispose(); armGeo.dispose(); tier1.dispose(); tier2.dispose(); bulbGeo.dispose();
+      poleGeo.dispose();
+      armGeo.dispose();
+      tier1.dispose();
+      tier2.dispose();
+      bulbGeo.dispose();
     }
 
     // C. 本町（日光例幣使街道, t051101.jpg）retro curved-neck poles (h≈5.1m) w/ pale-mint ribbed saucer/bell shades (#9ec7b5) + vertical さのまる banners
     if (honchoLamps.length > 0) {
-      const poleGeo = new THREE.CylinderGeometry(0.062, 0.098, 5.10, 8);
+      const poleGeo = new THREE.CylinderGeometry(0.062, 0.098, 5.1, 8);
       poleGeo.translate(0, 2.55, 0);
       const armCurve = new THREE.QuadraticBezierCurve3(
         new THREE.Vector3(0, 4.92, 0),
         new THREE.Vector3(0.48, 5.76, 0),
-        new THREE.Vector3(1.22, 5.48, 0)
+        new THREE.Vector3(1.22, 5.48, 0),
       );
       const armGeo = new THREE.TubeGeometry(armCurve, 10, 0.036, 6, false);
       const capGeo = new THREE.CylinderGeometry(0.38, 0.43, 0.16, 12);
       capGeo.translate(1.22, 5.36, 0);
       const capRimGeo = new THREE.CylinderGeometry(0.45, 0.45, 0.05, 12);
-      capRimGeo.translate(1.22, 5.30, 0);
+      capRimGeo.translate(1.22, 5.3, 0);
       const ribGeo = new THREE.CylinderGeometry(0.28, 0.21, 0.26, 12);
       ribGeo.translate(1.22, 5.16, 0);
-      const ribCollarGeo = new THREE.CylinderGeometry(0.30, 0.30, 0.04, 12);
-      ribCollarGeo.translate(1.22, 5.20, 0);
+      const ribCollarGeo = new THREE.CylinderGeometry(0.3, 0.3, 0.04, 12);
+      ribCollarGeo.translate(1.22, 5.2, 0);
       const ctrlBoxGeo = new THREE.BoxGeometry(0.16, 0.48, 0.18);
       ctrlBoxGeo.translate(0.14, 4.42, 0);
-      const bannerRodGeo = new THREE.BoxGeometry(0.60, 0.032, 0.032);
-      bannerRodGeo.translate(0.32, 4.30, 0);
-      const bannerRodBotGeo = new THREE.BoxGeometry(0.60, 0.032, 0.032);
+      const bannerRodGeo = new THREE.BoxGeometry(0.6, 0.032, 0.032);
+      bannerRodGeo.translate(0.32, 4.3, 0);
+      const bannerRodBotGeo = new THREE.BoxGeometry(0.6, 0.032, 0.032);
       bannerRodBotGeo.translate(0.32, 3.22, 0);
 
       honchoLamps.forEach(([lx, lz, lyaw]) => {
@@ -4897,9 +5418,15 @@ export class StreetPropsAndLife {
         this._addSignQuad(1, 0.54, 1.04, m4, 0.34, 3.76, 0.032);
         this._addSignQuad(1, 0.54, 1.04, m4, 0.34, 3.76, -0.032, Math.PI);
       });
-      poleGeo.dispose(); armGeo.dispose(); capGeo.dispose(); capRimGeo.dispose();
-      ribGeo.dispose(); ribCollarGeo.dispose(); ctrlBoxGeo.dispose();
-      bannerRodGeo.dispose(); bannerRodBotGeo.dispose();
+      poleGeo.dispose();
+      armGeo.dispose();
+      capGeo.dispose();
+      capRimGeo.dispose();
+      ribGeo.dispose();
+      ribCollarGeo.dispose();
+      ctrlBoxGeo.dispose();
+      bannerRodGeo.dispose();
+      bannerRodBotGeo.dispose();
     }
 
     // D. 大町 (t051202.jpg) mint-green tiered UFO/bell lamps w/ red top finial & white ribbed diffuser
@@ -4930,11 +5457,15 @@ export class StreetPropsAndLife {
         bg.applyMatrix4(m4);
         this._lampBulbGeoms.push(bg);
         if (i % 2 === 0) {
-          this._addSignQuad(5, 0.30, 0.86, m4, 0.34, 3.85, 0.03);
-          this._addSignQuad(5, 0.30, 0.86, m4, 0.34, 3.85, -0.03, Math.PI);
+          this._addSignQuad(5, 0.3, 0.86, m4, 0.34, 3.85, 0.03);
+          this._addSignQuad(5, 0.3, 0.86, m4, 0.34, 3.85, -0.03, Math.PI);
         }
       });
-      poleGeo.dispose(); armBar.dispose(); saucer.dispose(); finial.dispose(); diff.dispose();
+      poleGeo.dispose();
+      armBar.dispose();
+      saucer.dispose();
+      finial.dispose();
+      diff.dispose();
     }
 
     // E. 大正通り (t05603.jpg) white curved gooseneck poles w/ hanging translucent cube-box lanterns
@@ -4944,14 +5475,14 @@ export class StreetPropsAndLife {
       const armCurve = new THREE.QuadraticBezierCurve3(
         new THREE.Vector3(0, 4.25, 0),
         new THREE.Vector3(0.45, 5.05, 0),
-        new THREE.Vector3(0.95, 4.65, 0)
+        new THREE.Vector3(0.95, 4.65, 0),
       );
       const armGeo = new THREE.TubeGeometry(armCurve, 8, 0.028, 6, false);
       const cubeCap = new THREE.BoxGeometry(0.46, 0.06, 0.46);
       cubeCap.translate(0.95, 4.58, 0);
       const cubeBot = new THREE.BoxGeometry(0.46, 0.05, 0.46);
       cubeBot.translate(0.95, 4.16, 0);
-      const cubeBulb = new THREE.BoxGeometry(0.40, 0.38, 0.40);
+      const cubeBulb = new THREE.BoxGeometry(0.4, 0.38, 0.4);
       cubeBulb.translate(0.95, 4.37, 0);
 
       taishoLamps.forEach(([lx, lz, lyaw]) => {
@@ -4969,7 +5500,11 @@ export class StreetPropsAndLife {
         bg.applyMatrix4(m4);
         this._lampBulbGeoms.push(bg);
       });
-      poleGeo.dispose(); armGeo.dispose(); cubeCap.dispose(); cubeBot.dispose(); cubeBulb.dispose();
+      poleGeo.dispose();
+      armGeo.dispose();
+      cubeCap.dispose();
+      cubeBot.dispose();
+      cubeBulb.dispose();
     }
 
     // F. Twin-globe frosted ball lamps for 江戸街道 / 大祝町通り & 金井通り
@@ -4977,21 +5512,22 @@ export class StreetPropsAndLife {
       if (coords.length === 0) return;
       const bBase = new THREE.CylinderGeometry(0.15, 0.22, 0.62, 8);
       bBase.translate(0, 0.31, 0);
-      const bShaft = new THREE.CylinderGeometry(0.060, 0.110, 4.95, 8);
+      const bShaft = new THREE.CylinderGeometry(0.06, 0.11, 4.95, 8);
       bShaft.translate(0, 2.85, 0);
       const archCurve = new THREE.QuadraticBezierCurve3(
         new THREE.Vector3(-0.72, 5.25, 0),
         new THREE.Vector3(0, 5.95, 0),
-        new THREE.Vector3(0.72, 5.25, 0)
+        new THREE.Vector3(0.72, 5.25, 0),
       );
-      const bArch = new THREE.TubeGeometry(archCurve, 9, 0.030, 6, false);
+      const bArch = new THREE.TubeGeometry(archCurve, 9, 0.03, 6, false);
       const gParts = [];
-      const gL = new THREE.SphereGeometry(0.20, 7, 5);
+      const gL = new THREE.SphereGeometry(0.2, 7, 5);
       gL.translate(-0.72, 5.15, 0);
-      const gR = new THREE.SphereGeometry(0.20, 7, 5);
+      const gR = new THREE.SphereGeometry(0.2, 7, 5);
       gR.translate(0.72, 5.15, 0);
       gParts.push(prepForMerge(gL, { withUV: false }), prepForMerge(gR, { withUV: false }));
-      gL.dispose(); gR.dispose();
+      gL.dispose();
+      gR.dispose();
       const globeTpl = mergeGeometries(gParts, false);
       gParts.forEach((g) => g.dispose());
 
@@ -5010,7 +5546,10 @@ export class StreetPropsAndLife {
         gg.applyMatrix4(m4);
         this._lampBulbGeoms.push(gg);
       });
-      bBase.dispose(); bShaft.dispose(); bArch.dispose(); globeTpl.dispose();
+      bBase.dispose();
+      bShaft.dispose();
+      bArch.dispose();
+      globeTpl.dispose();
     };
 
     buildTwinGlobeLamp(edoLamps, '#7f483a');
@@ -5055,21 +5594,21 @@ export class StreetPropsAndLife {
     });
 
     return {
-      wheelGeom: new THREE.CylinderGeometry(0.30, 0.30, 0.21, 10),
+      wheelGeom: new THREE.CylinderGeometry(0.3, 0.3, 0.21, 10),
       hubGeom: new THREE.CylinderGeometry(0.18, 0.18, 0.035, 8),
       wellGeom: new THREE.CylinderGeometry(0.36, 0.36, 0.24, 8, 1, false, 0, Math.PI),
-      hlGeom: new THREE.BoxGeometry(0.30, 0.13, 0.06),
+      hlGeom: new THREE.BoxGeometry(0.3, 0.13, 0.06),
       tlGeom: new THREE.BoxGeometry(0.32, 0.12, 0.06),
       plateGeom: new THREE.BoxGeometry(0.34, 0.16, 0.025),
       carGlossMat: new THREE.MeshStandardMaterial({
         vertexColors: true,
-        roughness: 0.20,
+        roughness: 0.2,
         metalness: 0.44,
         envMapIntensity: 1.15,
       }),
       carMatteMat: new THREE.MeshStandardMaterial({
         vertexColors: true,
-        roughness: 0.80,
+        roughness: 0.8,
         metalness: 0.12,
       }),
       glassMat: new THREE.MeshStandardMaterial({
@@ -5110,11 +5649,30 @@ export class StreetPropsAndLife {
     const glassParts = [];
     const detailParts = [];
 
-    const pushGloss = (g, colHex, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1, disposeSrc = true) => {
+    const pushGloss = (
+      g,
+      colHex,
+      x = 0,
+      y = 0,
+      z = 0,
+      rx = 0,
+      ry = 0,
+      rz = 0,
+      sx = 1,
+      sy = 1,
+      sz = 1,
+      disposeSrc = true,
+    ) => {
       const c = createColoredGeomClone(g, colHex);
       if (rx || ry || rz) {
         _tmpEuler.set(rx, ry, rz, 'XYZ');
-        c.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(_tmpEuler), new THREE.Vector3(sx, sy, sz)));
+        c.applyMatrix4(
+          new THREE.Matrix4().compose(
+            new THREE.Vector3(x, y, z),
+            new THREE.Quaternion().setFromEuler(_tmpEuler),
+            new THREE.Vector3(sx, sy, sz),
+          ),
+        );
       } else if (sx !== 1 || sy !== 1 || sz !== 1 || x || y || z) {
         c.scale(sx, sy, sz);
         c.translate(x, y, z);
@@ -5123,11 +5681,30 @@ export class StreetPropsAndLife {
       if (disposeSrc) g.dispose();
     };
 
-    const pushMatte = (g, colHex, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1, disposeSrc = true) => {
+    const pushMatte = (
+      g,
+      colHex,
+      x = 0,
+      y = 0,
+      z = 0,
+      rx = 0,
+      ry = 0,
+      rz = 0,
+      sx = 1,
+      sy = 1,
+      sz = 1,
+      disposeSrc = true,
+    ) => {
       const c = createColoredGeomClone(g, colHex);
       if (rx || ry || rz) {
         _tmpEuler.set(rx, ry, rz, 'XYZ');
-        c.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(_tmpEuler), new THREE.Vector3(sx, sy, sz)));
+        c.applyMatrix4(
+          new THREE.Matrix4().compose(
+            new THREE.Vector3(x, y, z),
+            new THREE.Quaternion().setFromEuler(_tmpEuler),
+            new THREE.Vector3(sx, sy, sz),
+          ),
+        );
       } else if (sx !== 1 || sy !== 1 || sz !== 1 || x || y || z) {
         c.scale(sx, sy, sz);
         c.translate(x, y, z);
@@ -5159,16 +5736,56 @@ export class StreetPropsAndLife {
     const addWheels = (wx, wOffZ, scale = 1.0) => {
       for (const x of [-wx, wx]) {
         for (const z of [-wOffZ, wOffZ]) {
-          pushMatte(shared.wellGeom, wellCol, x * 0.94, 0.30 * scale, z, -Math.PI * 0.5, 0, Math.PI * 0.5, scale, scale, scale, false);
-          pushMatte(shared.wheelGeom, wheelCol, x, 0.29 * scale, z, 0, 0, Math.PI * 0.5, scale, scale, scale, false);
-          pushGloss(shared.hubGeom, chromeCol, x + (x > 0 ? 0.10 * scale : -0.10 * scale), 0.29 * scale, z, 0, 0, Math.PI * 0.5, scale, scale, scale, false);
+          pushMatte(
+            shared.wellGeom,
+            wellCol,
+            x * 0.94,
+            0.3 * scale,
+            z,
+            -Math.PI * 0.5,
+            0,
+            Math.PI * 0.5,
+            scale,
+            scale,
+            scale,
+            false,
+          );
+          pushMatte(
+            shared.wheelGeom,
+            wheelCol,
+            x,
+            0.29 * scale,
+            z,
+            0,
+            0,
+            Math.PI * 0.5,
+            scale,
+            scale,
+            scale,
+            false,
+          );
+          pushGloss(
+            shared.hubGeom,
+            chromeCol,
+            x + (x > 0 ? 0.1 * scale : -0.1 * scale),
+            0.29 * scale,
+            z,
+            0,
+            0,
+            Math.PI * 0.5,
+            scale,
+            scale,
+            scale,
+            false,
+          );
         }
       }
     };
 
     const addLightsAndPlates = (halfL, halfW, hlY, tlY, plateKind) => {
       const uv = shared.detailAtlas.uv;
-      const plateUv = plateKind === 'yellow' ? uv.yellowPlate : plateKind === 'green' ? uv.greenPlate : uv.whitePlate;
+      const plateUv =
+        plateKind === 'yellow' ? uv.yellowPlate : plateKind === 'green' ? uv.greenPlate : uv.whitePlate;
       pushDetail(shared.plateGeom, plateUv, 0, 0.42, halfL + 0.072, false);
       pushDetail(shared.plateGeom, plateUv, 0, 0.42, -halfL - 0.072, false);
       for (const sx of [-1, 1]) {
@@ -5183,88 +5800,131 @@ export class StreetPropsAndLife {
     if (kind === 'kei_wagon') {
       pushGloss(
         buildExtrudedCarBody(
-          [[-1.64, 0.26], [1.66, 0.26], [1.68, 0.72], [1.56, 0.90], [1.20, 0.98], [0.96, 1.72], [-1.42, 1.74], [-1.62, 1.62]],
+          [
+            [-1.64, 0.26],
+            [1.66, 0.26],
+            [1.68, 0.72],
+            [1.56, 0.9],
+            [1.2, 0.98],
+            [0.96, 1.72],
+            [-1.42, 1.74],
+            [-1.62, 1.62],
+          ],
           1.48,
-          0.07
+          0.07,
         ),
-        bodyCol
+        bodyCol,
       );
-      pushGlass(new THREE.BoxGeometry(1.42, 0.56, 2.30), 0, 1.33, -0.18);
-      pushGlass(new THREE.BoxGeometry(1.36, 0.58, 0.14), 0, 1.32, 1.04, -0.30);
+      pushGlass(new THREE.BoxGeometry(1.42, 0.56, 2.3), 0, 1.33, -0.18);
+      pushGlass(new THREE.BoxGeometry(1.36, 0.58, 0.14), 0, 1.32, 1.04, -0.3);
       pushGlass(new THREE.BoxGeometry(1.32, 0.52, 0.08), 0, 1.34, -1.56);
-      pushMatte(new THREE.BoxGeometry(1.45, 0.58, 0.10), trimCol, 0, 1.33, 0.04);
+      pushMatte(new THREE.BoxGeometry(1.45, 0.58, 0.1), trimCol, 0, 1.33, 0.04);
       pushGloss(new THREE.BoxGeometry(1.45, 0.58, 0.12), bodyCol, 0, 1.33, -0.82);
-      pushGloss(new THREE.BoxGeometry(0.14, 0.10, 0.09), bodyCol, -0.78, 1.02, 0.82);
-      pushGloss(new THREE.BoxGeometry(0.14, 0.10, 0.09), bodyCol, 0.78, 1.02, 0.82);
-      addWheels(0.70, 1.08, 0.86);
+      pushGloss(new THREE.BoxGeometry(0.14, 0.1, 0.09), bodyCol, -0.78, 1.02, 0.82);
+      pushGloss(new THREE.BoxGeometry(0.14, 0.1, 0.09), bodyCol, 0.78, 1.02, 0.82);
+      addWheels(0.7, 1.08, 0.86);
       addLightsAndPlates(1.68, 0.74, 0.68, 0.84, 'yellow');
-      shadowScale = [0.84, 0.80];
-      beamBaseZ = 1.70;
+      shadowScale = [0.84, 0.8];
+      beamBaseZ = 1.7;
     } else if (kind === 'kei_truck') {
       pushGloss(
         buildExtrudedCarBody(
-          [[-0.08, 0.28], [1.62, 0.28], [1.65, 0.78], [1.48, 0.96], [1.18, 1.66], [-0.06, 1.68]],
+          [
+            [-0.08, 0.28],
+            [1.62, 0.28],
+            [1.65, 0.78],
+            [1.48, 0.96],
+            [1.18, 1.66],
+            [-0.06, 1.68],
+          ],
           1.48,
-          0.06
+          0.06,
         ),
-        bodyCol
+        bodyCol,
       );
-      pushMatte(new THREE.BoxGeometry(1.48, 0.14, 1.88), bedCol, 0, 0.60, -0.96);
+      pushMatte(new THREE.BoxGeometry(1.48, 0.14, 1.88), bedCol, 0, 0.6, -0.96);
       pushGloss(new THREE.BoxGeometry(0.06, 0.34, 1.88), bodyCol, -0.71, 0.82, -0.96);
       pushGloss(new THREE.BoxGeometry(0.06, 0.34, 1.88), bodyCol, 0.71, 0.82, -0.96);
       pushGloss(new THREE.BoxGeometry(1.48, 0.34, 0.06), bodyCol, 0, 0.82, -1.87);
       pushGlass(new THREE.BoxGeometry(1.36, 0.56, 0.12), 0, 1.29, 1.32, -0.34);
-      pushGlass(new THREE.BoxGeometry(1.42, 0.50, 0.72), 0, 1.30, 0.62);
+      pushGlass(new THREE.BoxGeometry(1.42, 0.5, 0.72), 0, 1.3, 0.62);
       pushMatte(new THREE.BoxGeometry(1.52, 0.18, 0.12), trimCol, 0, 0.34, 1.62);
       pushMatte(new THREE.BoxGeometry(0.72, 0.42, 0.68), '#9c7850', -0.24, 0.88, -0.78);
-      addWheels(0.70, 1.02, 0.84);
+      addWheels(0.7, 1.02, 0.84);
       addLightsAndPlates(1.66, 0.74, 0.62, 0.58, 'yellow');
       shadowScale = [0.84, 0.82];
       beamBaseZ = 1.68;
     } else if (kind === 'hatchback') {
       pushGloss(
         buildExtrudedCarBody(
-          [[-1.92, 0.25], [1.96, 0.25], [1.98, 0.64], [1.74, 0.80], [0.98, 0.90], [0.35, 1.44], [-1.18, 1.44], [-1.82, 0.96], [-1.96, 0.64]],
-          1.70,
-          0.09
+          [
+            [-1.92, 0.25],
+            [1.96, 0.25],
+            [1.98, 0.64],
+            [1.74, 0.8],
+            [0.98, 0.9],
+            [0.35, 1.44],
+            [-1.18, 1.44],
+            [-1.82, 0.96],
+            [-1.96, 0.64],
+          ],
+          1.7,
+          0.09,
         ),
-        bodyCol
+        bodyCol,
       );
       pushGlass(new THREE.BoxGeometry(1.56, 0.44, 1.78), 0, 1.15, -0.35);
-      pushGlass(new THREE.BoxGeometry(1.48, 0.58, 0.10), 0, 1.14, 0.64, -0.82);
-      pushGlass(new THREE.BoxGeometry(1.42, 0.54, 0.10), 0, 1.16, -1.46, 0.72);
-      pushMatte(new THREE.BoxGeometry(1.60, 0.46, 0.09), trimCol, 0, 1.15, -0.22);
-      pushGloss(new THREE.BoxGeometry(0.16, 0.09, 0.10), bodyCol, -0.88, 0.94, 0.52);
-      pushGloss(new THREE.BoxGeometry(0.16, 0.09, 0.10), bodyCol, 0.88, 0.94, 0.52);
+      pushGlass(new THREE.BoxGeometry(1.48, 0.58, 0.1), 0, 1.14, 0.64, -0.82);
+      pushGlass(new THREE.BoxGeometry(1.42, 0.54, 0.1), 0, 1.16, -1.46, 0.72);
+      pushMatte(new THREE.BoxGeometry(1.6, 0.46, 0.09), trimCol, 0, 1.15, -0.22);
+      pushGloss(new THREE.BoxGeometry(0.16, 0.09, 0.1), bodyCol, -0.88, 0.94, 0.52);
+      pushGloss(new THREE.BoxGeometry(0.16, 0.09, 0.1), bodyCol, 0.88, 0.94, 0.52);
       addWheels(0.79, 1.24, 0.95);
       addLightsAndPlates(1.98, 0.84, 0.58, 0.78, 'white');
       shadowScale = [0.95, 0.88];
-      beamBaseZ = 2.00;
+      beamBaseZ = 2.0;
     } else {
       pushGloss(
         buildExtrudedCarBody(
-          [[-2.20, 0.26], [2.22, 0.26], [2.24, 0.64], [1.96, 0.84], [1.05, 0.92], [0.42, 1.44], [-0.95, 1.44], [-1.52, 0.92], [-2.12, 0.86], [-2.22, 0.62]],
+          [
+            [-2.2, 0.26],
+            [2.22, 0.26],
+            [2.24, 0.64],
+            [1.96, 0.84],
+            [1.05, 0.92],
+            [0.42, 1.44],
+            [-0.95, 1.44],
+            [-1.52, 0.92],
+            [-2.12, 0.86],
+            [-2.22, 0.62],
+          ],
           1.74,
-          0.09
+          0.09,
         ),
-        bodyCol
+        bodyCol,
       );
-      pushGlass(new THREE.BoxGeometry(1.60, 0.44, 1.88), 0, 1.16, -0.26);
-      pushGlass(new THREE.BoxGeometry(1.52, 0.58, 0.10), 0, 1.14, 0.74, -0.82);
-      pushGlass(new THREE.BoxGeometry(1.48, 0.56, 0.10), 0, 1.14, -1.24, 0.76);
-      pushMatte(new THREE.BoxGeometry(1.63, 0.46, 0.09), trimCol, 0, 1.16, -0.20);
-      pushGloss(new THREE.BoxGeometry(0.84, 0.20, 0.06), chromeCol, 0, 0.56, 2.23);
-      pushGloss(new THREE.BoxGeometry(0.16, 0.09, 0.11), bodyCol, -0.90, 0.96, 0.58);
-      pushGloss(new THREE.BoxGeometry(0.16, 0.09, 0.11), bodyCol, 0.90, 0.96, 0.58);
+      pushGlass(new THREE.BoxGeometry(1.6, 0.44, 1.88), 0, 1.16, -0.26);
+      pushGlass(new THREE.BoxGeometry(1.52, 0.58, 0.1), 0, 1.14, 0.74, -0.82);
+      pushGlass(new THREE.BoxGeometry(1.48, 0.56, 0.1), 0, 1.14, -1.24, 0.76);
+      pushMatte(new THREE.BoxGeometry(1.63, 0.46, 0.09), trimCol, 0, 1.16, -0.2);
+      pushGloss(new THREE.BoxGeometry(0.84, 0.2, 0.06), chromeCol, 0, 0.56, 2.23);
+      pushGloss(new THREE.BoxGeometry(0.16, 0.09, 0.11), bodyCol, -0.9, 0.96, 0.58);
+      pushGloss(new THREE.BoxGeometry(0.16, 0.09, 0.11), bodyCol, 0.9, 0.96, 0.58);
 
       if (isTaxi) {
-        pushDetail(new THREE.BoxGeometry(0.46, 0.18, 0.22), shared.detailAtlas.uv.lantern, 0, 1.56, -0.10);
+        pushDetail(new THREE.BoxGeometry(0.46, 0.18, 0.22), shared.detailAtlas.uv.lantern, 0, 1.56, -0.1);
         pushGloss(new THREE.BoxGeometry(1.78, 0.065, 4.18), chromeCol, 0, 0.62, 0);
-        pushDetail(new THREE.BoxGeometry(0.18, 0.08, 0.04), shared.detailAtlas.uv.taillight, 0.38, 1.01, 0.95);
+        pushDetail(
+          new THREE.BoxGeometry(0.18, 0.08, 0.04),
+          shared.detailAtlas.uv.taillight,
+          0.38,
+          1.01,
+          0.95,
+        );
       }
 
       addWheels(0.82, 1.38, 1.0);
-      addLightsAndPlates(2.24, 0.87, 0.60, 0.72, isTaxi ? 'green' : 'white');
+      addLightsAndPlates(2.24, 0.87, 0.6, 0.72, isTaxi ? 'green' : 'white');
       shadowScale = [1.0, 1.0];
       beamBaseZ = 2.26;
     }
@@ -5306,9 +5966,7 @@ export class StreetPropsAndLife {
     if (!Array.isArray(parkingList) || parkingList.length === 0) return;
     if (this.parkedChunkGroups.has(chunkKey)) return;
 
-    const rand = makeRng(
-      Array.from(String(chunkKey)).reduce((acc, ch) => acc * 31 + ch.charCodeAt(0), 17)
-    );
+    const rand = makeRng(Array.from(String(chunkKey)).reduce((acc, ch) => acc * 31 + ch.charCodeAt(0), 17));
     const parkedPalette = [
       { kind: 'kei_wagon', color: '#f0f2f4' },
       { kind: 'kei_wagon', color: '#c4ccd4' },
@@ -5334,7 +5992,10 @@ export class StreetPropsAndLife {
     for (const lot of parkingList) {
       const pts = lot?.pts;
       if (!Array.isArray(pts) || pts.length < 3) continue;
-      let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+      let minX = Infinity,
+        maxX = -Infinity,
+        minZ = Infinity,
+        maxZ = -Infinity;
       for (const [px, pz] of pts) {
         if (px < minX) minX = px;
         if (px > maxX) maxX = px;
@@ -5368,10 +6029,22 @@ export class StreetPropsAndLife {
           const m4 = dummy.matrix;
 
           const parts = this._collectVehicleParts(spec, this._sharedCarAssets, { separateGlass: true });
-          parts.glossyParts.forEach((g) => { g.applyMatrix4(m4); chunkGloss.push(g); });
-          parts.matteParts.forEach((g) => { g.applyMatrix4(m4); chunkMatte.push(g); });
-          parts.glassParts.forEach((g) => { g.applyMatrix4(m4); chunkGlass.push(g); });
-          parts.detailParts.forEach((g) => { g.applyMatrix4(m4); chunkDetail.push(g); });
+          parts.glossyParts.forEach((g) => {
+            g.applyMatrix4(m4);
+            chunkGloss.push(g);
+          });
+          parts.matteParts.forEach((g) => {
+            g.applyMatrix4(m4);
+            chunkMatte.push(g);
+          });
+          parts.glassParts.forEach((g) => {
+            g.applyMatrix4(m4);
+            chunkGlass.push(g);
+          });
+          parts.detailParts.forEach((g) => {
+            g.applyMatrix4(m4);
+            chunkDetail.push(g);
+          });
 
           const sq = prepForMerge(this._sharedCarAssets.shadowGeom, { withUV: true });
           sq.scale(parts.shadowScale[0], 1, parts.shadowScale[1]);
@@ -5434,6 +6107,9 @@ export class StreetPropsAndLife {
 
   onChunkLoaded(chunkKey, chunkData) {
     this.registerChunkParking(chunkKey, chunkData?.parking);
+    if (this.yukaCrowd && Array.isArray(chunkData?.buildings)) {
+      this.yukaCrowd.addBuildingObstacles(chunkData.buildings);
+    }
   }
 
   onChunkUnloaded(chunkKey) {
@@ -5443,13 +6119,83 @@ export class StreetPropsAndLife {
   _buildAmbientLifePool() {
     // Rich mix of Japanese vehicles: dark-navy station taxi, yellow taxi, kei tall wagon, hatchback, sedan, kei truck
     const carSpecs = [
-      { kind: 'taxi', color: '#1a2434', taxi: true, laneX: -11.4, zStart: 35, zEnd: 252, dir: 1, speed: 7.4, axis: 'z' },
-      { kind: 'kei_wagon', color: '#f1f3f5', taxi: false, laneX: -6.0, zStart: 252, zEnd: 32, dir: -1, speed: 7.8, axis: 'z' },
-      { kind: 'kei_truck', color: '#f0f1ed', taxi: false, laneZ: 307.6, xStart: -195, xEnd: 85, dir: 1, speed: 7.0, axis: 'x' },
-      { kind: 'taxi', color: '#e6b822', taxi: true, laneX: -11.4, zStart: 135, zEnd: 258, dir: 1, speed: 7.2, axis: 'z' },
-      { kind: 'hatchback', color: '#b9362b', taxi: false, laneZ: 311.8, xStart: 85, xEnd: -195, dir: -1, speed: 8.1, axis: 'x' },
-      { kind: 'sedan', color: '#c4ccd6', taxi: false, laneX: -6.0, zStart: 220, zEnd: 34, dir: -1, speed: 8.4, axis: 'z' },
-      { kind: 'kei_wagon', color: '#c8d0d8', taxi: false, laneZ: 307.6, xStart: -280, xEnd: -50, dir: 1, speed: 6.9, axis: 'x' },
+      {
+        kind: 'taxi',
+        color: '#1a2434',
+        taxi: true,
+        laneX: -11.4,
+        zStart: 35,
+        zEnd: 252,
+        dir: 1,
+        speed: 7.4,
+        axis: 'z',
+      },
+      {
+        kind: 'kei_wagon',
+        color: '#f1f3f5',
+        taxi: false,
+        laneX: -6.0,
+        zStart: 252,
+        zEnd: 32,
+        dir: -1,
+        speed: 7.8,
+        axis: 'z',
+      },
+      {
+        kind: 'kei_truck',
+        color: '#f0f1ed',
+        taxi: false,
+        laneZ: 307.6,
+        xStart: -195,
+        xEnd: 85,
+        dir: 1,
+        speed: 7.0,
+        axis: 'x',
+      },
+      {
+        kind: 'taxi',
+        color: '#e6b822',
+        taxi: true,
+        laneX: -11.4,
+        zStart: 135,
+        zEnd: 258,
+        dir: 1,
+        speed: 7.2,
+        axis: 'z',
+      },
+      {
+        kind: 'hatchback',
+        color: '#b9362b',
+        taxi: false,
+        laneZ: 311.8,
+        xStart: 85,
+        xEnd: -195,
+        dir: -1,
+        speed: 8.1,
+        axis: 'x',
+      },
+      {
+        kind: 'sedan',
+        color: '#c4ccd6',
+        taxi: false,
+        laneX: -6.0,
+        zStart: 220,
+        zEnd: 34,
+        dir: -1,
+        speed: 8.4,
+        axis: 'z',
+      },
+      {
+        kind: 'kei_wagon',
+        color: '#c8d0d8',
+        taxi: false,
+        laneZ: 307.6,
+        xStart: -280,
+        xEnd: -50,
+        dir: 1,
+        speed: 6.9,
+        axis: 'x',
+      },
     ];
 
     carSpecs.forEach((sp, i) => {
@@ -5467,7 +6213,7 @@ export class StreetPropsAndLife {
     this._carShadowInst = new THREE.InstancedMesh(
       this._sharedCarAssets.shadowGeom,
       this._sharedCarAssets.shadowMat,
-      this.vehicles.length
+      this.vehicles.length,
     );
     this._carShadowInst.userData.skipGtao = true;
     this._carShadowInst.frustumCulled = false;
@@ -5476,7 +6222,7 @@ export class StreetPropsAndLife {
     this._carBeamInst = new THREE.InstancedMesh(
       this._sharedCarAssets.beamGeom,
       this._sharedCarAssets.beamMat,
-      this.vehicles.length * 2
+      this.vehicles.length * 2,
     );
     this._carBeamInst.userData.skipGtao = true;
     this._carBeamInst.frustumCulled = false;
@@ -5486,13 +6232,90 @@ export class StreetPropsAndLife {
 
     // Background pedestrians (1 merged vertex-colored fallback mesh swapped seamlessly once GNM GLB loads)
     const walkerSpecs = [
-      { jacket: '#c4b8a3', tint: '#ffffff', pants: '#22252a', x0: -16.8, z0: 38, x1: -19.2, z1: 185, speed: 1.22, model: 'ped', swLift: 0.203 },
-      { jacket: '#313d4f', tint: '#ccd8e6', pants: '#1f2126', x0: -2.4, z0: 190, x1: 0.4, z1: 38, speed: 1.31, model: 'pro', swLift: 0.203 },
-      { jacket: '#594a3c', tint: '#aec0d4', pants: '#2b2d33', x0: -32, z0: 315.4, x1: -115, z1: 311.2, speed: 1.18, model: 'ped', swLift: 0.1905 },
-      { jacket: '#8c4336', tint: '#d4a39a', pants: '#23262b', x0: -592, z0: 536, x1: -644, z1: 576, speed: 1.08, model: 'ped', swLift: 0.04 },
-      { jacket: '#4d5c4e', tint: '#becab4', pants: '#25282e', x0: -6, z0: -268, x1: -12, z1: -298, speed: 1.05, model: 'pro', swLift: 0.04 },
-      { jacket: '#d4cab8', tint: '#ede2d0', pants: '#20242c', x0: -20.6, z0: 210, x1: -22.2, z1: 256, speed: 1.26, model: 'ped', swLift: 0.203 },
-      { jacket: '#38383d', tint: '#a4aeb8', pants: '#1b1d22', x0: -4.2, z0: 248, x1: -2.8, z1: 205, speed: 1.20, model: 'ped', swLift: 0.203 },
+      {
+        jacket: '#c4b8a3',
+        tint: '#ffffff',
+        pants: '#22252a',
+        x0: -16.8,
+        z0: 38,
+        x1: -19.2,
+        z1: 185,
+        speed: 1.22,
+        model: 'ped',
+        swLift: 0.203,
+      },
+      {
+        jacket: '#313d4f',
+        tint: '#ccd8e6',
+        pants: '#1f2126',
+        x0: -2.4,
+        z0: 190,
+        x1: 0.4,
+        z1: 38,
+        speed: 1.31,
+        model: 'pro',
+        swLift: 0.203,
+      },
+      {
+        jacket: '#594a3c',
+        tint: '#aec0d4',
+        pants: '#2b2d33',
+        x0: -32,
+        z0: 315.4,
+        x1: -115,
+        z1: 311.2,
+        speed: 1.18,
+        model: 'ped',
+        swLift: 0.1905,
+      },
+      {
+        jacket: '#8c4336',
+        tint: '#d4a39a',
+        pants: '#23262b',
+        x0: -592,
+        z0: 536,
+        x1: -644,
+        z1: 576,
+        speed: 1.08,
+        model: 'ped',
+        swLift: 0.04,
+      },
+      {
+        jacket: '#4d5c4e',
+        tint: '#becab4',
+        pants: '#25282e',
+        x0: -6,
+        z0: -268,
+        x1: -12,
+        z1: -298,
+        speed: 1.05,
+        model: 'pro',
+        swLift: 0.04,
+      },
+      {
+        jacket: '#d4cab8',
+        tint: '#ede2d0',
+        pants: '#20242c',
+        x0: -20.6,
+        z0: 210,
+        x1: -22.2,
+        z1: 256,
+        speed: 1.26,
+        model: 'ped',
+        swLift: 0.203,
+      },
+      {
+        jacket: '#38383d',
+        tint: '#a4aeb8',
+        pants: '#1b1d22',
+        x0: -4.2,
+        z0: 248,
+        x1: -2.8,
+        z1: 205,
+        speed: 1.2,
+        model: 'ped',
+        swLift: 0.203,
+      },
     ];
 
     // Single shared InstancedMesh for subtle pedestrian ground contact shadow ovals
@@ -5572,12 +6395,19 @@ export class StreetPropsAndLife {
     model.updateMatrixWorld(true);
     const bones = {};
     const tint = new THREE.Color(tintHex || '#ffffff');
-    const isNeutralTint = Math.abs(tint.r - 1) < 0.01 && Math.abs(tint.g - 1) < 0.01 && Math.abs(tint.b - 1) < 0.01;
+    const isNeutralTint =
+      Math.abs(tint.r - 1) < 0.01 && Math.abs(tint.g - 1) < 0.01 && Math.abs(tint.b - 1) < 0.01;
     const worldQ = new THREE.Quaternion();
     const jacketBoneNames = new Set([
-      'spine_1', 'spine_2', 'spine_3',
-      'left_shoulder', 'left_arm', 'left_elbow',
-      'right_shoulder', 'right_arm', 'right_elbow',
+      'spine_1',
+      'spine_2',
+      'spine_3',
+      'left_shoulder',
+      'left_arm',
+      'left_elbow',
+      'right_shoulder',
+      'right_arm',
+      'right_elbow',
     ]);
     const skinGuardBoneNames = new Set(['head', 'neck', 'left_hand', 'right_hand']);
 
@@ -5623,8 +6453,14 @@ export class StreetPropsAndLife {
           for (let i = 0; i < colAttr.count; i++) {
             let cw = 0;
             let gw = 0;
-            const i0 = si.getX(i), i1 = si.getY(i), i2 = si.getZ(i), i3 = si.getW(i);
-            const w0 = sw.getX(i), w1 = sw.getY(i), w2 = sw.getZ(i), w3 = sw.getW(i);
+            const i0 = si.getX(i),
+              i1 = si.getY(i),
+              i2 = si.getZ(i),
+              i3 = si.getW(i);
+            const w0 = sw.getX(i),
+              w1 = sw.getY(i),
+              w2 = sw.getZ(i),
+              w3 = sw.getW(i);
             if (coatIdx.has(i0)) cw += w0;
             if (coatIdx.has(i1)) cw += w1;
             if (coatIdx.has(i2)) cw += w2;
@@ -5634,7 +6470,9 @@ export class StreetPropsAndLife {
             if (guardIdx.has(i2)) gw += w2;
             if (guardIdx.has(i3)) gw += w3;
             const vy = posAttr.getY(i);
-            const r = colAttr.getX(i), gr = colAttr.getY(i), bl = colAttr.getZ(i);
+            const r = colAttr.getX(i),
+              gr = colAttr.getY(i),
+              bl = colAttr.getZ(i);
             const lum = r * 0.2126 + gr * 0.7152 + bl * 0.0722;
             if (cw > 0.65 && gw < 0.04 && vy > 0.78 && vy < 1.44 && lum > 0.08) {
               const mix = THREE.MathUtils.clamp((cw - 0.65) / 0.3, 0, 1);
@@ -5642,7 +6480,7 @@ export class StreetPropsAndLife {
                 i,
                 r * THREE.MathUtils.lerp(1, tint.r, mix),
                 gr * THREE.MathUtils.lerp(1, tint.g, mix),
-                bl * THREE.MathUtils.lerp(1, tint.b, mix)
+                bl * THREE.MathUtils.lerp(1, tint.b, mix),
               );
             }
           }
@@ -5701,7 +6539,7 @@ export class StreetPropsAndLife {
         this._pedGltf = gltf;
       },
       undefined,
-      () => {}
+      () => {},
     );
 
     loader.load(
@@ -5712,7 +6550,7 @@ export class StreetPropsAndLife {
       undefined,
       () => {
         if (this._pedGltf) attachModel(this._pedGltf, 'any');
-      }
+      },
     );
   }
 
@@ -5720,6 +6558,10 @@ export class StreetPropsAndLife {
     this.crowdLevel = level;
     const carLimit = level === 'off' ? 0 : level === 'low' ? 4 : this.vehicles.length;
     const pedLimit = level === 'off' ? 0 : level === 'low' ? 4 : this.npcWalkers.length;
+
+    if (this.yukaCrowd) {
+      this.yukaCrowd.setCrowdLevel(level);
+    }
 
     this.vehicles.forEach((v, i) => {
       v.active = i < carLimit;
@@ -5738,9 +6580,12 @@ export class StreetPropsAndLife {
     if (!this.materials?.sharedUniforms?.uTime) {
       this._windUniform.value += dt;
     }
+    if (this._botanicalsBatch?.update) {
+      this._botanicalsBatch.update(this._windUniform.value);
+    }
 
     // 1. Streetlamp, vending display, moving car lights/taxi lanterns & headlight beams night glow
-    this.lampBulbMat.emissiveIntensity = THREE.MathUtils.lerp(0.10, 2.45, nightMix);
+    this.lampBulbMat.emissiveIntensity = THREE.MathUtils.lerp(0.1, 2.45, nightMix);
     const vmGlow = THREE.MathUtils.lerp(0.32, 1.38, nightMix);
     for (const vm of this.vendingDisplayMats) {
       vm.emissiveIntensity = vmGlow;
@@ -5766,7 +6611,7 @@ export class StreetPropsAndLife {
     const ewRed = p < 12.0 || p >= 23.5;
 
     const hiEm = THREE.MathUtils.lerp(1.45, 2.35, nightMix);
-    const loEm = 0.02;
+    const loEm = 0.1;
     const blinkOn = Math.floor(p * 4) % 2 === 0;
     const pedNsGo = this.nsIsGreen || (nsYellow && blinkOn);
     const pedEwGo = this.ewIsGreen || (ewYellow && blinkOn);
@@ -5818,6 +6663,16 @@ export class StreetPropsAndLife {
 
     // 4. Update active moving vehicles + instanced shadows & headlight beams
     const dummy = this._tmpDummy || (this._tmpDummy = new THREE.Object3D());
+    const useYuka = Boolean(this.yukaCrowd);
+    if (useYuka) {
+      this.yukaCrowd.update(dt, playerPos, {
+        nsIsGreen: this.nsIsGreen,
+        ewIsGreen: this.ewIsGreen,
+      });
+    }
+    const yukaVehStates = useYuka ? this.yukaCrowd.getVehicleStates() : null;
+    const yukaPedStates = useYuka ? this.yukaCrowd.getPedestrianStates() : null;
+
     let shadowDirty = false;
     let beamDirty = false;
 
@@ -5843,49 +6698,59 @@ export class StreetPropsAndLife {
       }
 
       let cx = 0;
+      let cy = 0;
       let cz = 0;
-      let span = 1;
-      if (v.axis === 'z') {
-        span = Math.abs(v.zEnd - v.zStart);
-        cz = THREE.MathUtils.lerp(v.zStart, v.zEnd, v.t);
-        cx = ekimaeCenterX(cz) + (v.dir > 0 ? 2.35 : -2.35);
-      } else {
-        span = Math.abs(v.xEnd - v.xStart);
-        cx = THREE.MathUtils.lerp(v.xStart, v.xEnd, v.t);
-        cz = 309.8 + (cx + 41.6) * 0.05 + (v.dir > 0 ? -2.0 : 2.0);
-      }
-
-      let canMove = true;
-      if (playerPos && Math.hypot(playerPos.x - cx, playerPos.z - cz) < 8.5) {
-        canMove = false;
-      }
-      if (v.axis === 'z' && !this.nsIsGreen && Math.abs(cz - 190) < 9.5) {
-        canMove = false;
-      }
-      if (v.axis === 'x' && !this.ewIsGreen && Math.abs(cx - (-42)) < 10.5) {
-        canMove = false;
-      }
-
-      if (canMove) {
-        v.t = (v.t + (v.speed * dt) / span) % 1.0;
-      }
-
       let yaw = 0;
-      if (v.axis === 'z') {
-        cz = THREE.MathUtils.lerp(v.zStart, v.zEnd, v.t);
-        cx = ekimaeCenterX(cz) + (v.dir > 0 ? 2.35 : -2.35);
-        yaw = v.dir > 0 ? 0 : Math.PI;
+
+      if (yukaVehStates && yukaVehStates[i]) {
+        const st = yukaVehStates[i];
+        cx = st.x;
+        cy = st.y;
+        cz = st.z;
+        yaw = st.yaw;
       } else {
-        cx = THREE.MathUtils.lerp(v.xStart, v.xEnd, v.t);
-        cz = 309.8 + (cx + 41.6) * 0.05 + (v.dir > 0 ? -2.0 : 2.0);
-        yaw = v.dir > 0 ? Math.PI * 0.5 + 0.05 : -Math.PI * 0.5 + 0.05;
+        let span = 1;
+        if (v.axis === 'z') {
+          span = Math.abs(v.zEnd - v.zStart);
+          cz = THREE.MathUtils.lerp(v.zStart, v.zEnd, v.t);
+          cx = ekimaeCenterX(cz) + (v.dir > 0 ? 2.35 : -2.35);
+        } else {
+          span = Math.abs(v.xEnd - v.xStart);
+          cx = THREE.MathUtils.lerp(v.xStart, v.xEnd, v.t);
+          cz = 309.8 + (cx + 41.6) * 0.05 + (v.dir > 0 ? -2.0 : 2.0);
+        }
+
+        let canMove = true;
+        if (playerPos && Math.hypot(playerPos.x - cx, playerPos.z - cz) < 8.5) {
+          canMove = false;
+        }
+        if (v.axis === 'z' && !this.nsIsGreen && Math.abs(cz - 190) < 9.5) {
+          canMove = false;
+        }
+        if (v.axis === 'x' && !this.ewIsGreen && Math.abs(cx - -42) < 10.5) {
+          canMove = false;
+        }
+
+        if (canMove) {
+          v.t = (v.t + (v.speed * dt) / span) % 1.0;
+        }
+
+        if (v.axis === 'z') {
+          cz = THREE.MathUtils.lerp(v.zStart, v.zEnd, v.t);
+          cx = ekimaeCenterX(cz) + (v.dir > 0 ? 2.35 : -2.35);
+          yaw = v.dir > 0 ? 0 : Math.PI;
+        } else {
+          cx = THREE.MathUtils.lerp(v.xStart, v.xEnd, v.t);
+          cz = 309.8 + (cx + 41.6) * 0.05 + (v.dir > 0 ? -2.0 : 2.0);
+          yaw = v.dir > 0 ? Math.PI * 0.5 + 0.05 : -Math.PI * 0.5 + 0.05;
+        }
+        cy = this.terrain.getHeightAt(cx, cz) + 0.05;
+        v.mesh.position.set(cx, cy, cz);
+        v.mesh.rotation.y = yaw;
       }
 
       const inRange = !playerPos || Math.hypot(playerPos.x - cx, playerPos.z - cz) < 420;
       v.mesh.visible = inRange;
-      const cy = this.terrain.getHeightAt(cx, cz) + 0.05;
-      v.mesh.position.set(cx, cy, cz);
-      v.mesh.rotation.y = yaw;
 
       if (this._carShadowInst) {
         if (inRange) {
@@ -5942,17 +6807,40 @@ export class StreetPropsAndLife {
         }
         continue;
       }
-      const dist = Math.hypot(ped.x1 - ped.x0, ped.z1 - ped.z0) || 1;
-      ped.phase += (ped.dir * ped.speed * dt) / dist;
-      if (ped.phase >= 1.0) {
-        ped.phase = 1.0;
-        ped.dir = -1;
-      } else if (ped.phase <= 0.0) {
-        ped.phase = 0.0;
-        ped.dir = 1;
+
+      let px = 0;
+      let py = 0;
+      let pz = 0;
+      let pedYaw = 0;
+      let moveSpeed = ped.speed;
+
+      if (yukaPedStates && yukaPedStates[pi]) {
+        const st = yukaPedStates[pi];
+        px = st.x;
+        py = st.y;
+        pz = st.z;
+        pedYaw = st.yaw;
+        moveSpeed = st.speed ?? ped.speed;
+      } else {
+        const dist = Math.hypot(ped.x1 - ped.x0, ped.z1 - ped.z0) || 1;
+        ped.phase += (ped.dir * ped.speed * dt) / dist;
+        if (ped.phase >= 1.0) {
+          ped.phase = 1.0;
+          ped.dir = -1;
+        } else if (ped.phase <= 0.0) {
+          ped.phase = 0.0;
+          ped.dir = 1;
+        }
+        px = THREE.MathUtils.lerp(ped.x0, ped.x1, ped.phase);
+        pz = THREE.MathUtils.lerp(ped.z0, ped.z1, ped.phase);
+        py = this.terrain.getHeightAt(px, pz) + (ped.swLift ?? 0.04);
+        const dx = (ped.x1 - ped.x0) * ped.dir;
+        const dz = (ped.z1 - ped.z0) * ped.dir;
+        pedYaw = Math.atan2(dx, dz);
+        ped.mesh.position.set(px, py, pz);
+        ped.mesh.rotation.y = pedYaw;
       }
-      const px = THREE.MathUtils.lerp(ped.x0, ped.x1, ped.phase);
-      const pz = THREE.MathUtils.lerp(ped.z0, ped.z1, ped.phase);
+
       const inRange = !playerPos || Math.hypot(playerPos.x - px, playerPos.z - pz) < 220;
       ped.mesh.visible = inRange;
       if (!inRange) {
@@ -5966,14 +6854,6 @@ export class StreetPropsAndLife {
         continue;
       }
 
-      const py = this.terrain.getHeightAt(px, pz) + (ped.swLift ?? 0.04);
-      ped.mesh.position.set(px, py, pz);
-
-      const dx = (ped.x1 - ped.x0) * ped.dir;
-      const dz = (ped.z1 - ped.z0) * ped.dir;
-      const pedYaw = Math.atan2(dx, dz);
-      ped.mesh.rotation.y = pedYaw;
-
       if (this._pedShadowInst) {
         dummy.position.set(px, py + 0.016, pz);
         dummy.rotation.set(0, pedYaw, 0);
@@ -5983,7 +6863,8 @@ export class StreetPropsAndLife {
         pedShadowDirty = true;
       }
 
-      ped.strideTime += dt * ped.speed * 4.9;
+      const strideScale = Math.min(1.3, Math.max(0.15, moveSpeed));
+      ped.strideTime += dt * strideScale * 4.9;
       const s = Math.sin(ped.strideTime);
       const c = Math.cos(ped.strideTime);
 
@@ -6000,8 +6881,18 @@ export class StreetPropsAndLife {
         this._applyCharBoneRot(b.right_leg, s * 0.36, 0, 0);
         this._applyCharBoneRot(b.left_knee, Math.max(0, c) * 0.44 + 0.05, 0, 0);
         this._applyCharBoneRot(b.right_knee, Math.max(0, -c) * 0.44 + 0.05, 0, 0);
-        this._applyCharBoneRot(b.left_foot, -Math.max(0, Math.sin(ped.strideTime + 0.45)) * 0.14 + Math.max(0, -s) * 0.12, 0, 0);
-        this._applyCharBoneRot(b.right_foot, -Math.max(0, Math.sin(ped.strideTime + Math.PI + 0.45)) * 0.14 + Math.max(0, s) * 0.12, 0, 0);
+        this._applyCharBoneRot(
+          b.left_foot,
+          -Math.max(0, Math.sin(ped.strideTime + 0.45)) * 0.14 + Math.max(0, -s) * 0.12,
+          0,
+          0,
+        );
+        this._applyCharBoneRot(
+          b.right_foot,
+          -Math.max(0, Math.sin(ped.strideTime + Math.PI + 0.45)) * 0.14 + Math.max(0, s) * 0.12,
+          0,
+          0,
+        );
         this._applyCharBoneRot(b.left_shoulder, 0, 0, -0.09);
         this._applyCharBoneRot(b.right_shoulder, 0, 0, 0.09);
         this._applyCharBoneRot(b.left_arm, s * 0.26 - 0.04, 0, -0.06 + Math.max(0, s) * 0.04);
@@ -6014,6 +6905,16 @@ export class StreetPropsAndLife {
       }
     }
     if (pedShadowDirty && this._pedShadowInst) this._pedShadowInst.instanceMatrix.needsUpdate = true;
+  }
+
+  dispose() {
+    if (this._botanicalsBatch?.dispose) {
+      this._botanicalsBatch.dispose();
+      this._botanicalsBatch = null;
+    }
+    if (this.group?.parent) {
+      this.group.parent.remove(this.group);
+    }
   }
 }
 

@@ -1,0 +1,710 @@
+{
+  "corridor": "04_cityhall_takasago_cho_chuo_dori",
+  "auditor": "h10-loc-audit-cityhall",
+  "date": "2026-12-31",
+  "scope": "佐野市役所周辺・佐野駅入口交差点・高砂町中央通り（高砂町・亀井町・相生町、sano8.html）",
+  "coordinate_system": {
+    "origin_lat": 36.3162,
+    "origin_lon": 139.57895,
+    "earth_radius_m": 6378137.0,
+    "notes": "+X = East, +Z = South, -Z = North, -X = West"
+  },
+  "sources_inspected": {
+    "townphoto_sano8_html_local": [
+      "t05801.jpg", "t05803.jpg", "t05804.jpg", "t05805.jpg", "t05806.jpg",
+      "t05807.jpg", "t05808.jpg", "t05809.jpg", "t05810.jpg", "t05811.jpg",
+      "t05812.jpg", "t05813.jpg", "t05814.jpg", "t05815.jpg", "t05816.jpg"
+    ],
+    "townphoto_sano8_note": "sano8.html contains 15 local street photos (taken March 2014 during City Hall construction) plus 5 Sano SA/IC bus photos (t05720-t05724, outside town center). Also inspected extra local cached photos t05802.jpg, t05817.jpg, t05818.jpg.",
+    "wikimedia_photos": [
+      "gunma_bank_sano.jpg",
+      "Sano_City_Hall_1.jpg",
+      "SanoCityHall2.jpg",
+      "SanoCItyHall3.jpg",
+      "_2016_1_Sano_City_Hall_on_Jan_1_2016.jpg",
+      "sano_cityhall_sw_2014.jpg"
+    ],
+    "aerial_imagery": "scripts/.cache/ortho18 (z18 tiles x[232708..232713], y[102656..102658], 0 missing)",
+    "gis_and_search": [
+      "GSI AddressSearch API (msearch.gsi.go.jp)",
+      "scripts/.cache/osm_sano_full.json",
+      "public/data/chunks_core.json",
+      "public/data/chunks_rest.json",
+      "public/data/sano_pois.json",
+      "public/data/meta.json"
+    ]
+  },
+  "critical_bugs_summary": [
+    {
+      "id": "BUG-01",
+      "severity": "CRITICAL",
+      "title": "SWAPPED building IDs & labels: 小菅薬局 (real b.id=1605) vs 鈴木〇〇店 (real b.id=336)",
+      "files": ["public/data/chunks_core.json", "public/data/sano_pois.json"],
+      "evidence": "t05801.jpg + t05811.jpg prove that along the South side of 例幣使街道 east of 佐野未来館 (b.id=166, x=-29.0), order West->East is: b.id=336 (x=-17.8, white 2F kanban-kenchiku 鈴木〇〇店, grey shutters, tiled gable behind) -> b.id=1605 (x=-7.9, くすり 小菅薬局) -> b.id=3764 (x=-1.4, narrow 2F shop currently wrongly 1F h=3.89m) -> b.id=552 (x=6.2, 2F white scored shop). chunks_core.json has 336 and 1605 swapped!"
+    },
+    {
+      "id": "BUG-02",
+      "severity": "CRITICAL",
+      "title": "COMPLETELY MISSING 足利銀行 佐野支店（高砂町2808）building polygon & custom hero",
+      "files": ["public/data/chunks_core.json", "public/data/sano_pois.json", "src/world/corridorReiheishi.js"],
+      "evidence": "Verified address: 〒327-8678 栃木県佐野市高砂町2808 (36.312935, 139.580639 -> xz=(151.50, 363.46)). Both 佐野支店 and 高砂町出張所 (moved into 佐野支店 2018-05-14) occupy this site. ortho18 clearly shows the large 4-5F modern bank building set back behind a parking lot between b.id=97 (x=116.8) and b.id=1088 (x=174.9), and t05813.jpg right edge shows its tall blue vertical 足利銀行 pylon sign. Only tiny canopy b.id=4077 exists in chunks_core.json (chunk 0_1, NOT chunks_rest.json)! Meanwhile sano_pois.json already binds ekimae_ashikaga_bank (addr='栃木県佐野市高砂町2808') to bldgId=45 (wx=-336.89, wz=268.62, the historic Honcho/Yorozucho former branch seen in t051101.jpg)."
+    },
+    {
+      "id": "BUG-03",
+      "severity": "CRITICAL",
+      "title": "Ghost/non-existent building polygon b.id=3305 sitting on open 岬広場 sidewalk",
+      "files": ["public/data/chunks_core.json", "src/world/cityManager.js", "src/world/corridorEkimae.js"],
+      "evidence": "ortho18 + t05801.jpg + t05805.jpg + t05806.jpg + t05816.jpg confirm the triangular corner SW of MARUMIYA Build (b.id=174) at (3.4, 297.8) is 100% open paved Misaki Hiroba plaza. b.id=3305 (h=7.0m) is neither suppressed nor a hero, spawning a phantom 2F building directly on the plaza in front of Axis/MARUMIYA Build!"
+    },
+    {
+      "id": "BUG-04",
+      "severity": "CRITICAL",
+      "title": "スーパーホテル佐野藤岡 (b.id=2900) polygon covers only west entrance annex, missing main 9F white hotel tower",
+      "files": ["public/data/chunks_rest.json", "public/data/sano_pois.json"],
+      "evidence": "Real address: 〒327-0023 栃木県佐野市相生町2826 (36.313116, 139.582828 -> xz=(347.84, 343.31)). ortho18 shows b.id=2900 (cx=336.8, cz=339.4, 8.4x10.6m) is only a small west-side block. The real ~18m x 41.5m white 9F hotel tower sits directly east at x=[340.5, 358.5], z=[327.0, 368.5] with NO polygon in chunks_rest.json. sano_pois.json POI center (347.8, 342.2) is right, but wx/wz=(337.1, 334.4) snapped to the wrong annex."
+    },
+    {
+      "id": "BUG-05",
+      "severity": "HIGH",
+      "title": "Duplicate 岬広場 concrete bench walls & grid bollard lights on WRONG (WEST) side of 駅前通り in propsAndLife.js",
+      "files": ["src/world/propsAndLife.js"],
+      "evidence": "propsAndLife.js lines 4040-4055 place 4 Misaki Hiroba bench walls/bollards at wx = ekimaeCenterX(z) - 9.4 - t*1.4 (WEST/City Hall side!), duplicating corridorEkimae.js _buildMisakiHiroba() which correctly places them on the EAST side (x=-22.2..-8.8, z=263.5..293.0)."
+    },
+    {
+      "id": "BUG-06",
+      "severity": "HIGH",
+      "title": "まちなか活性化ビル 佐野未来館 (b.id=166) missing entire 4th floor (height wrongly reduced 15.0m -> 12.2m) & wrong address noted in prompt",
+      "files": ["src/world/corridorEkimae.js", "public/data/chunks_core.json"],
+      "evidence": "t05801.jpg + t05803.jpg unambiguously show 4 floors: 1F tall glass lobby + dark fascia ('まちなか活性化ビル 佐野未来館'), 2F continuous wide band window (citizens gallery), 3F continuous dark ribbon window on north/chamfer face (discrete square windows on east face), 4F discrete square windows. corridorEkimae.js dropped it from 15.0m to 12.2m (3F) and omitted the vertical dark-brown red-lettered sign on the north/west upper wall. Verified real address: 高砂町2794-1 (NOT 高砂町306)."
+    },
+    {
+      "id": "BUG-07",
+      "severity": "HIGH",
+      "title": "スーパーオバナ (b.id=106) pylon sign on WRONG side (West instead of East) & building depth shrunk 11.6m",
+      "files": ["src/world/corridorReiheishi.js", "src/world/corridorYorozuTono.js"],
+      "evidence": "t05818.jpg looking North shows the tall スーパーオバナ pylon sign + bright red vending machine on the RIGHT (EAST) side next to City Hall construction fence, and 石井眼科 green pylon on the LEFT (WEST). Prior corridorReiheishi.js lines 1516-1532 (line 1529) put obanaPylon at -w*0.5+0.8 (WEST) and shrunk depth d from 35.6m to 24.0m (ownership migrated to corridorYorozuTono.js)."
+    },
+    {
+      "id": "BUG-08",
+      "severity": "HIGH",
+      "title": "高砂町中央通り 'シートベルトをしめよう' overhead safety banner arch placed ~140m too far WEST",
+      "files": ["src/world/propsAndLife.js"],
+      "evidence": "propsAndLife.js line 4014 places the arch at (88.0, 316.8), west of 朝日生命 (x=138.1). t05813.jpg clearly shows the arch far EAST of 朝日生命, konoike, 足利銀行 (x=151.5), and the 佐野ラーメン banners (~x=215..245, z≈324)."
+    },
+    {
+      "id": "BUG-09",
+      "severity": "MEDIUM",
+      "title": "sano_pois.json facing/anchor errors for 佐野市役所 (b.id=1) & 佐野町道路元標 (wrongly linked to b.id=1674)",
+      "files": ["public/data/sano_pois.json"],
+      "evidence": "ekimae_sano_city_hall faces West (-1.00, -0.03) instead of main entrance South (+Z, z≈231). sano_road_milestone sits at (-53.7, 296.4) on the north/City Hall sidewalk, NOT attached to SW-corner 相沢電機商会 b.id=1674 (z=317..331)."
+    },
+    {
+      "id": "BUG-10",
+      "severity": "MEDIUM",
+      "title": "群馬銀行 佐野支店 real address confirmed 高砂町5 (NOT 万町); corridorReiheishi.js missing east side driveway & GB side bracket sign",
+      "files": ["src/world/corridorReiheishi.js"],
+      "evidence": "Verified via MapFan/HelloWork: 栃木県佐野市高砂町5 (36.3136389, 139.5772531 -> xz=(-152.21, 285.10)). b.id=67 matches polygon & gunma_bank_sano.jpg, but lacks the east one-way white-striped driveway, small projecting teal GB bracket sign over east side door, and notice board under the white corrugated shelter."
+    },
+    {
+      "id": "BUG-11",
+      "severity": "MEDIUM",
+      "title": "b.id=3764 (east of 小菅薬局) wrongly 1F (h=3.89m) & b.id=2318 (アコム/佐野プラザ) wrong dark-brown generic box",
+      "files": ["public/data/chunks_core.json"],
+      "evidence": "t05811.jpg shows b.id=3764 is ~1.5-2F (h≈6.8m) cream/grey shuttered shop. t05816.jpg (crop_t05816_east_shops.png) shows b.id=2318 west of 加嶋屋 Bldg is a prominent light-blue 2-3F commercial building (#6d9bc3) carrying red アコム pylon/sign, 佐野プラザ, and 中国気功整体院 vertical sign."
+    },
+    {
+      "id": "BUG-12",
+      "severity": "MEDIUM",
+      "title": "ライフケアマンション / サン・クリニック (b.id=4, 高砂町2800-1) lacks custom hero facade & signs visible in t05811/t05812/t05813",
+      "files": ["public/data/chunks_core.json", "public/data/sano_pois.json"],
+      "evidence": "Massive 5F building (x=[14.9, 58.6], z=[324.7, 379.1]). West/NW faces (t05811.jpg): grey concrete with coral/salmon vertical corner columns, open recessed 2F-4F exterior corridor balconies, 5F wide blue-grey ribbon window. North face (t05812.jpg): stone-clad 1F arcade with 'Sun Clinic' script sign + dark-green steel carport, vertical grey ribbed metal 2F-5F cladding with green- and pink-framed recessed windows."
+    }
+  ],
+  "verified_buildings": [
+    {
+      "name": "佐野市役所（2015年新庁舎）",
+      "b_id": 1,
+      "address": "〒327-8501 栃木県佐野市高砂町1番地",
+      "gsi_latlon": [36.314354, 139.578369],
+      "gsi_xz": [-52.11, 205.50],
+      "chunk_cx_cz": [-52.56, 204.48],
+      "footprint_wh_m": [51.5, 54.6],
+      "real_floors": 7,
+      "height_m": 31.0,
+      "side_of_street": "West of 駅前通り / North of 例幣使街道 parking lot",
+      "facing": "South (+Z, main portico & sky-atrium void at z≈231)",
+      "status": "OK_WITH_MINOR_NOTES",
+      "code_owner": "src/world/landmarks.js (_buildSanoCityHallAndSanomaru)",
+      "photos": ["Sano_City_Hall_1.jpg", "SanoCityHall2.jpg", "_2016_1_Sano_City_Hall_on_Jan_1_2016.jpg", "sano_cityhall_sw_2014.jpg", "t05804.jpg", "t05807.jpg", "t05810.jpg", "t05815.jpg"],
+      "issues": [
+        "sano_pois.json ekimae_sano_city_hall has wx=-77.4, wz=203.7, nx=-1.00 (West wall); update to South portico entrance (~-50.5, 232.0, nx=0.03, nz=1.00).",
+        "chunks_core.json height is 28.5m (suppressed by landmarks.js 31.0m hero which matches 7F + parapet).",
+        "t05804/t05807/t05815 depict March 2014 construction hoardings & temporary barracks; post-2015 ortho18 confirms south lot (z=245..288) is open surface visitor parking — keep open (do not spawn buildings)."
+      ]
+    },
+    {
+      "name": "佐野町道路元標",
+      "b_id": null,
+      "address": "栃木県佐野市高砂町（市役所南・例幣使街道北歩道）",
+      "chunk_cx_cz": [-53.73, 296.38],
+      "side_of_street": "North sidewalk of 例幣使街道 (west of 佐野駅入口)",
+      "facing": "South (+Z)",
+      "status": "WRONG_BLDG_LINK_IN_POIS",
+      "code_owner": "src/world/landmarks.js (lines 3407-3419)",
+      "issues": [
+        "sano_pois.json links sano_road_milestone to bldgId=1674 (相沢電機商会, SW corner z=317..331) with wx=-53.4, wz=317.2, nz=-1.00 — 21m south across 例幣使街道 from actual stone monument at (-53.73, 296.38). Set bldgId=null and wx=-53.73, wz=296.38, nx=0, nz=1."
+      ]
+    },
+    {
+      "name": "まちなか活性化ビル 佐野未来館（1F 人間国宝 田村耕一陶芸館）",
+      "b_id": 166,
+      "address": "〒327-0022 栃木県佐野市高砂町2794-1 (NOT 高砂町306)",
+      "osm_ref": "way/448900958 (-28.6, 331.9)",
+      "chunk_cx_cz": [-29.01, 335.25],
+      "footprint_wh_m": [14.6, 25.7],
+      "real_floors": 4,
+      "current_height_m": 12.2,
+      "recommended_height_m": 14.8,
+      "side_of_street": "SE corner of 佐野駅入口 intersection",
+      "facing": "North/NW (-Z/-X chamfered corner toward intersection)",
+      "status": "HEIGHT_AND_DETAIL_BUG",
+      "code_owner": "src/world/corridorEkimae.js (_buildSanoMiraikan, lines 2070-2094)",
+      "photos": ["t05801.jpg", "t05803.jpg", "t05811.jpg", "t05816.jpg"],
+      "issues": [
+        "Counted 4 stories in t05801.jpg & t05803.jpg (1F glass lobby + 2F wide gallery ribbon window + 3F continuous dark ribbon window on north/chamfer face & discrete square windows on east face + 4F square windows). corridorEkimae.js erroneously lowered height to 12.2m (3F); restore to 14.8m and add 4F square window row on N/NW/E faces.",
+        "Add missing dark-brown vertical wall sign with red/orange lettering mounted on upper north/west facade (clearly visible in t05801_left_verify.png and crop_t05811_south_shops.png).",
+        "Keep 1F dark charcoal stone band + white fascia 'まちなか活性化ビル 佐野未来館' wrapping NW corner."
+      ]
+    },
+    {
+      "name": "鈴木〇〇店（Suzuki shop; verify 3rd-4th kanji on-site, likely 鈴木寝具店 or 鈴木楽器店）",
+      "b_id": 336,
+      "address": "栃木県佐野市高砂町2794付近（未来館すぐ東隣）",
+      "chunk_cx_cz": [-17.79, 331.89],
+      "footprint_x_z": {"x": [-22.6, -12.5], "z": [318.1, 348.3]},
+      "real_floors": 2,
+      "recommended_height_m": 7.4,
+      "side_of_street": "South side of 例幣使街道, immediately east of 佐野未来館 (b.id=166)",
+      "facing": "North (-Z) onto 例幣使街道",
+      "status": "SWAPPED_ID_IN_CHUNKS",
+      "code_owner": "public/data/chunks_core.json",
+      "photos": ["t05801.jpg", "t05811.jpg"],
+      "issues": [
+        "CRITICAL: chunks_core.json currently names b.id=336 'くすり 小菅薬局' — WRONG! Photos t05801.jpg & t05811.jpg prove b.id=336 is the white flat-parapet 2F kanban-kenchiku ('鈴木〇〇店', dark rectangular 2F signboard/shutter panel, white fascia with dark brown kanji, grey 1F shutters, tiled gabled roof behind). Swap label with b.id=1605!",
+        "Note: exact 3rd-4th kanji slightly blurred in 900px photo crop (suzuki_sign_4x.png shows 5 chars '鈴・木・寝/楽・具/器・店'). Keep accurate visual facade and confirm exact text via Street View if desired."
+      ]
+    },
+    {
+      "name": "くすり 小菅薬局",
+      "b_id": 1605,
+      "address": "栃木県佐野市高砂町（佐野駅入口交差点南東・岬広場正面）",
+      "chunk_cx_cz": [-7.90, 326.57],
+      "footprint_x_z": {"x": [-12.7, -3.9], "z": [318.7, 338.2]},
+      "real_floors": 2,
+      "recommended_height_m": 7.2,
+      "side_of_street": "South side of 例幣使街道, directly facing 岬広場 (east of b.id=336)",
+      "facing": "North (-Z) onto 例幣使街道 / 岬広場",
+      "status": "SWAPPED_ID_IN_CHUNKS_AND_MISSING_HERO",
+      "code_owner": "public/data/chunks_core.json, public/data/sano_pois.json, src/world/corridorEkimae.js",
+      "photos": ["t05801.jpg", "t05811.jpg"],
+      "issues": [
+        "CRITICAL: chunks_core.json currently names b.id=1605 '鈴木楽器店風 看板建築（白灰）' — WRONG! Photos t05801.jpg & t05811.jpg prove b.id=1605 is 'くすり 小菅薬局' (exact sightline south from 岬広場 past the obelisk trees toward NTT b.id=10!).",
+        "Add custom hero or photo override for b.id=1605: cream/white 2F facade, wide prominent signboard 'くすり / 小菅薬局', wooden sliding doors & dark brown lower eaves.",
+        "Add missing POI entry for 小菅薬局 to sano_pois.json on bldgId=1605 facing North (nz≈-1.0)."
+      ]
+    },
+    {
+      "name": "小菅薬局東隣 2F店舗（シャッター）",
+      "b_id": 3764,
+      "chunk_cx_cz": [-1.4, 325.6],
+      "footprint_x_z": {"x": [-4.0, 1.1], "z": [319.2, 332.1]},
+      "current_height_m": 3.89,
+      "recommended_height_m": 6.8,
+      "side_of_street": "South side of 例幣使街道 between b.id=1605 and b.id=552",
+      "facing": "North (-Z)",
+      "status": "WRONG_HEIGHT",
+      "photos": ["t05801.jpg", "t05811.jpg"],
+      "issues": ["Raise height from 3.89m (1F) to ~6.8m (2F) cream/grey shuttered facade matching t05811.jpg."]
+    },
+    {
+      "name": "南側2F商業店舗（ライフケアマンション西隣）",
+      "b_id": 552,
+      "chunk_cx_cz": [6.2, 328.1],
+      "footprint_x_z": {"x": [0.9, 12.0], "z": [319.2, 340.0]},
+      "recommended_height_m": 7.4,
+      "side_of_street": "South side of 例幣使街道, immediately west of ライフケアマンション (b.id=4)",
+      "facing": "North (-Z)",
+      "status": "OK_MINOR_FACADE_DETAIL",
+      "photos": ["t05801.jpg", "t05811.jpg"],
+      "issues": ["Light-grey horizontal-scored 2F flat-parapet facade with wide dark 2F ribbon window and dark closed 1F bay (visible far-left of t05801_left_verify.png)."]
+    },
+    {
+      "name": "ライフケアマンション / サン・クリニック (Sun Clinic)",
+      "b_id": 4,
+      "address": "栃木県佐野市高砂町2800-1（サン・クリニック）",
+      "chunk_cx_cz": [34.1, 352.2],
+      "footprint_x_z": {"x": [14.9, 58.6], "z": [324.7, 379.1]},
+      "real_floors": 5,
+      "height_m": 20.5,
+      "side_of_street": "South side of 高砂町中央通り",
+      "facing": "North (+-Z toward 高砂町中央通り) & West (-X visible from 佐野駅入口)",
+      "status": "MISSING_HERO_FACADE_AND_POI",
+      "code_owner": "public/data/chunks_core.json, public/data/sano_pois.json",
+      "photos": ["t05811.jpg", "t05812.jpg", "t05813.jpg"],
+      "issues": [
+        "Currently generic archId=8 box. Upgrade facade: grey concrete west/NW side with coral/salmon vertical corner columns, open recessed 2F-4F exterior corridor balconies, 5F wide blue-grey ribbon window (t05811.jpg); North side stacked stone 1F base with white script sign 'Sun Clinic' + dark-green steel carport overhang + vertical grey ribbed metal 2F-5F cladding with green- and pink-framed windows (t05812.jpg).",
+        "Include roadside pole sign 'ライフケアマンション / ホームヘルパーステーション ゆうゆう / 居宅介護支援事業所 ゆうゆう' on NE edge (t05813.jpg right).",
+        "Add missing POI entry in sano_pois.json."
+      ]
+    },
+    {
+      "name": "加嶋屋 Bldg（西翼・東棟）",
+      "b_id": [56, 62],
+      "address": "栃木県佐野市高砂町2791",
+      "real_latlon": [36.31313093, 139.57822846],
+      "real_xz": [-64.72, 341.65],
+      "chunk_cx_cz": {"56": [-81.4, 337.0], "62": [-65.7, 345.1]},
+      "real_floors": "5F (west wing 56) / 6F + elevator tower (east wing 62)",
+      "height_m": {"56": 16.0, "62": 18.2, "tower": 21.2},
+      "side_of_street": "SW of 佐野駅入口 behind 相沢電機商会 (b.id=1674) and 2F streetfront shops",
+      "facing": "North (+-Z) and East (+X)",
+      "status": "OK_MISSING_POI",
+      "code_owner": "src/world/corridorEkimae.js (_buildKashimayaBldg, lines 2037-2065)",
+      "photos": ["t05801.jpg", "t05803.jpg", "t05816.jpg"],
+      "issues": [
+        "Hero geometry, reddish-brown tile color, open corridor balconies, and NE tower white cursive '加嶋屋 Bldg' logo match t05801.jpg & t05816.jpg closely.",
+        "Note: OSM way/448900960 at (-82.2, 333.2) carries legacy name 'さのまるの家' (historic ground-floor shop tenant — do NOT rename b.id=56 away from 加嶋屋 Bldg).",
+        "Add missing POI entry in sano_pois.json."
+      ]
+    },
+    {
+      "name": "相沢電機商会",
+      "b_id": 1674,
+      "address": "栃木県佐野市高砂町2791北角（佐野駅入口南西角）",
+      "chunk_cx_cz": [-53.72, 323.84],
+      "footprint_x_z": {"x": [-58.2, -49.3], "z": [317.0, 330.7]},
+      "real_floors": 2,
+      "height_m": 7.6,
+      "side_of_street": "SW corner of 佐野駅入口 intersection",
+      "facing": "North (-Z) and East (+X) with rounded cylindrical NE corner drum",
+      "status": "OK_MISSING_POI",
+      "code_owner": "src/world/corridorEkimae.js (_buildAizawaDenki, lines 2122-2139)",
+      "photos": ["t05801.jpg", "t05803.jpg", "t05816.jpg"],
+      "issues": [
+        "Hero placement, Art Deco rounded NE drum, cobalt-blue fascia '相沢電機商会 TEL 22-0707', 'たばこ' sign, and vending machine match photos accurately.",
+        "Optional polish: add small projecting white/blue 'Panasonic' sign on east corner pole (seen in t05803.jpg).",
+        "Add missing POI entry in sano_pois.json (and detach sano_road_milestone from b.id=1674!)."
+      ]
+    },
+    {
+      "name": "相沢電機南隣 2F町家 & 2F白ブティック",
+      "b_id": [2272, 2278],
+      "chunk_cx_cz": {"2272": [-54.1, 336.1], "2278": [-54.8, 350.1]},
+      "side_of_street": "West side of N-S street south of 佐野駅入口 (in front of 加嶋屋 Bldg east wing)",
+      "facing": "East (+X)",
+      "status": "DETAIL_POLISH",
+      "photos": ["t05803.jpg", "t05816.jpg"],
+      "issues": [
+        "b.id=2272 (immediately south of 相沢電機商会): dark timber/slate 2F traditional machiya with kawara tile pitched roof (matches archId=4).",
+        "b.id=2278 (south of b.id=2272): crisp white 2F flat-parapet boutique with dark brown 1F fascia, black awning, and TWO distinctive angled grey upper-floor window sunshade hoods (t05816.jpg crop_t05816_west_corner.png). Pole sign nearby reads 'NOAH ノア外国語学院'."
+      ]
+    },
+    {
+      "name": "アコム / 佐野プラザ / 中国気功整体院（ブルー商業ビル）",
+      "b_id": 2318,
+      "chunk_cx_cz": [-94.7, 323.3],
+      "footprint_x_z": {"x": [-97.5, -91.8], "z": [314.1, 332.5]},
+      "real_floors": 3,
+      "height_m": 10.2,
+      "side_of_street": "South side of 例幣使街道, west of 加嶋屋 Bldg (b.id=56)",
+      "facing": "North (-Z) onto 例幣使街道",
+      "status": "WRONG_WALL_COLOR_AND_MISSING_SIGNS",
+      "code_owner": "public/data/chunks_core.json",
+      "photos": ["t05816.jpg", "t05801.jpg"],
+      "issues": [
+        "Currently unnamed archId=0 dark brown (#6e5c4d) box. t05816.jpg (crop_t05816_east_shops.png) proves it is a light-blue (#6d9bc3) flat-roofed 2-3F commercial building (archId=5) with freestanding red 'アコム' pole sign, blue '佐野プラザ' vertical sign, and '中国気功整体院' vertical sign facing 例幣使街道."
+      ]
+    },
+    {
+      "name": "SHAREMU ブティック（未来館南隣）",
+      "b_id": 3820,
+      "address": "栃木県佐野市高砂町（未来館すぐ南隣）",
+      "chunk_cx_cz": [-35.14, 351.6],
+      "side_of_street": "East side of N-S street south of 佐野未来館 (b.id=166)",
+      "facing": "West (-X)",
+      "status": "OK_DETAIL_POLISH",
+      "photos": ["t05804.jpg"],
+      "issues": ["1-2F light-grey modern boutique with curved black canvas awning reading 'SHAREMU' and tall dark-framed glass display windows."]
+    },
+    {
+      "name": "栃木銀行 佐野支店",
+      "b_id": 69,
+      "address": "〒327-0024 栃木県佐野市亀井町2665",
+      "navitime_latlon": [36.312705, 139.578126],
+      "navitime_xz": [-73.91, 389.06],
+      "chunk_cx_cz": [-72.25, 385.46],
+      "footprint_wh_m": [24.4, 26.0],
+      "real_floors": 4,
+      "height_m": 15.5,
+      "side_of_street": "West side of N-S street south of 加嶋屋 Bldg",
+      "facing": "North (-Z) and East (+X)",
+      "status": "OK_MINOR_COMMENT_FIX",
+      "code_owner": "src/world/corridorEkimae.js (_buildTochigiBank, lines 2097-2117)",
+      "issues": [
+        "Real address, polygon b.id=69, height (15.5m), ribbon windows, red band, and NE vertical red sign match ortho18 & OSM way/448900949.",
+        "Minor comment bug: line 2097 says 'preserving sweeping curved SW corner!' — actual curved corner in polygon pts is the SE corner ([-61.66, 399.74] -> [-74.41, 394.83] -> [-84.4, 394.35])."
+      ]
+    },
+    {
+      "name": "NTT東日本 佐野ビル",
+      "b_id": 10,
+      "address": "〒327-0024 栃木県佐野市亀井町2658-1",
+      "osm_ref": "way/448900974 (-24.0, 392.2)",
+      "chunk_cx_cz": [-23.1, 397.1],
+      "footprint_wh_m": [31.6, 56.1],
+      "real_floors": 4,
+      "height_m": 17.2,
+      "side_of_street": "East side of N-S street, south of SHAREMU / 佐野未来館",
+      "facing": "West (-X) and North (-Z)",
+      "status": "OK",
+      "code_owner": "src/world/landmarks.js (_buildNttSanoBuilding, lines 3425-3550)",
+      "photos": ["t05801.jpg", "t05804.jpg"],
+      "issues": [
+        "Position, 31.6x56.1m footprint, and iconic 7-band red-white microwave lattice tower match ortho18 and background sightline in t05801.jpg."
+      ]
+    },
+    {
+      "name": "MARUMIYA Build（能開の個別指導 Axis 佐野校）",
+      "b_id": 174,
+      "address": "〒327-0022 栃木県佐野市高砂町43",
+      "chunk_cx_cz": [16.56, 290.17],
+      "footprint_wh_m": [15.0, 22.5],
+      "real_floors": 3,
+      "height_m": 13.4,
+      "side_of_street": "NE corner of 佐野駅入口 / 岬広場 east backdrop",
+      "facing": "South (+Z) onto 高砂町中央通り & West (-X) onto 岬広場",
+      "status": "OK_BUT_BLOCKED_BY_GHOST_3305",
+      "code_owner": "src/world/corridorEkimae.js (_buildMarumiyaAxis, lines 2144-2165)",
+      "photos": ["t05801.jpg", "t05805.jpg", "t05806.jpg", "t05811.jpg"],
+      "issues": [
+        "CRITICAL NEIGHBOR BUG: ghost polygon b.id=3305 (3.4, 297.8) blocks the view/plaza right SW of MARUMIYA Build — suppress b.id=3305 immediately!",
+        "MARUMIYA Build itself matches photos accurately: warm grey 3F, standing-seam light-grey mansard roof crown, West circular porthole + 'MARUMIYA Build' plaque facing obelisk, South 4x2 blue-trimmed square windows + '能開の個別指導 Axis' blue-white 1F fascia.",
+        "Add missing POI entry in sano_pois.json (高砂町43)."
+      ]
+    },
+    {
+      "name": "GHOST POLYGON（削除・非表示必須）",
+      "b_id": 3305,
+      "chunk_cx_cz": [3.4, 297.8],
+      "side_of_street": "Open paved 岬広場 plaza SW of MARUMIYA Build",
+      "status": "SUPPRESS_NON_EXISTENT",
+      "code_owner": "public/data/chunks_core.json / src/world/cityManager.js",
+      "photos": ["t05801.jpg", "t05805.jpg", "t05806.jpg", "t05816.jpg"],
+      "issues": [
+        "NO building exists at (3.4, 297.8) on ortho18 or in any photo. Remove from chunks_core.json or add to suppressed polygon IDs."
+      ]
+    },
+    {
+      "name": "高砂町北 2F白切妻住宅（MARUMIYA東隣）",
+      "b_id": 338,
+      "chunk_cx_cz": [31.89, 290.76],
+      "height_m": 7.6,
+      "side_of_street": "North side of 高砂町中央通り, between MARUMIYA Build (174) and ストウカナモノ (339)",
+      "facing": "South (+Z)",
+      "status": "OK",
+      "photos": ["t05812.jpg"]
+    },
+    {
+      "name": "ストウカナモノ",
+      "b_id": 339,
+      "address": "〒327-0022 栃木県佐野市高砂町42",
+      "mapion_latlon": [36.3135865, 139.57933115],
+      "mapion_xz": [34.19, 290.93],
+      "chunk_cx_cz": [51.81, 287.81],
+      "footprint_wh_m": [9.9, 25.4],
+      "real_floors": 2,
+      "height_m": 7.8,
+      "side_of_street": "North side of 高砂町中央通り",
+      "facing": "South (+Z)",
+      "status": "OK_MISSING_CUSTOM_SIGN_AND_POI",
+      "code_owner": "public/data/chunks_core.json, public/data/sano_pois.json",
+      "photos": ["t05812.jpg"],
+      "issues": [
+        "Note: Mapion geocoder point (34.2, 290.9) is ~17m west on b.id=338; photo t05812.jpg (crop_t05812_suto_yaoshige.png) proves ストウカナモノ is b.id=339 (cx=51.8, set back behind its concrete-block front wall with rounded beige sign 'ストウカナモノ TEL (23) 8826', yellow '合カギ' banner, and '秋山耳鼻科医院 駐車場月極' sign!).",
+        "Render front low block fence + sign + pale blue-grey 2F house with rooftop railing, and add POI to sano_pois.json."
+      ]
+    },
+    {
+      "name": "高砂町北 2F商業店舗（ガラス三角軒・おかもと/おおも系）",
+      "b_id": 2001,
+      "chunk_cx_cz": [59.3, 296.6],
+      "height_m": 7.4,
+      "side_of_street": "North side of 高砂町中央通り, immediately east of ストウカナモノ",
+      "facing": "South (+Z)",
+      "status": "DETAIL_POLISH",
+      "photos": ["t05812.jpg"],
+      "issues": ["White modern 2F storefront with glass-block horizontal parapet band, glazed triangular pitched awning, and green lettering fascia."]
+    },
+    {
+      "name": "八百茂商店",
+      "b_id": 2392,
+      "address": "栃木県佐野市高砂町34",
+      "chunk_cx_cz": [77.84, 303.19],
+      "footprint_wh_m": [7.9, 13.7],
+      "real_floors": 2,
+      "height_m": 7.6,
+      "side_of_street": "North side of 高砂町中央通り",
+      "facing": "South (+Z)",
+      "status": "OK_MISSING_CUSTOM_SIGN_AND_POI",
+      "code_owner": "public/data/chunks_core.json, public/data/sano_pois.json",
+      "photos": ["t05812.jpg"],
+      "issues": [
+        "Matches t05812.jpg accurately: white flat-roof 2F with brown horizontal ribbon window, tall dark-green vertical blade sign '八百茂商店' on front curb, orange vertical 'アプリール' sign, 2 vending machines (red & white) on west corner.",
+        "Add custom hero signage & POI in sano_pois.json."
+      ]
+    },
+    {
+      "name": "八百茂商店東 2F白店舗（赤提灯居酒屋）",
+      "b_id": 3209,
+      "chunk_cx_cz": [85.0, 304.4],
+      "height_m": 7.2,
+      "side_of_street": "North side of 高砂町中央通り, east of 八百茂商店",
+      "facing": "South (+Z)",
+      "status": "DETAIL_POLISH",
+      "photos": ["t05812.jpg"],
+      "issues": ["2F white/cream storefront with row of red paper lanterns along 1F eaves and upper balcony."]
+    },
+    {
+      "name": "高砂町北 2F白ブティック（臙脂ストライプ日よけ）",
+      "b_id": 2079,
+      "chunk_cx_cz": [106.3, 303.2],
+      "height_m": 7.5,
+      "side_of_street": "North side of 高砂町中央通り",
+      "facing": "South (+Z)",
+      "status": "OK",
+      "photos": ["t05813.jpg"],
+      "issues": ["Matches t05813.jpg crop_t05813_center.png: 2F white boutique with twin maroon scalloped window awnings, wrought-iron flower boxes, pink illuminated sign, and pale blue-grey annex."]
+    },
+    {
+      "name": "高砂町 7Fグレー曲面オフィスビル",
+      "b_id": 517,
+      "chunk_cx_cz": [117.1, 298.2],
+      "height_m": 24.0,
+      "real_floors": 7,
+      "side_of_street": "North side of 高砂町中央通り",
+      "facing": "South (+Z)",
+      "status": "OK",
+      "photos": ["t05813.jpg"],
+      "issues": ["Tallest building in mid-block (7F grey smooth precast curved-corner tower with grid curtain glass)."]
+    },
+    {
+      "name": "高砂町 6Fブルーガラスオフィスビル",
+      "b_id": 705,
+      "chunk_cx_cz": [129.0, 297.1],
+      "height_m": 21.0,
+      "real_floors": 6,
+      "side_of_street": "North side of 高砂町中央通り",
+      "facing": "South (+Z)",
+      "status": "OK",
+      "photos": ["t05813.jpg"],
+      "issues": ["Light-blue reflective curtain-wall 6F office tower between b.id=517 and 朝日生命 b.id=990."]
+    },
+    {
+      "name": "朝日生命佐野ビル",
+      "b_id": 990,
+      "chunk_cx_cz": [138.09, 302.07],
+      "footprint_wh_m": [10.2, 15.9],
+      "real_floors": 5,
+      "height_m": 17.5,
+      "side_of_street": "North side of 高砂町中央通り",
+      "facing": "South (+Z) / West (-X rooftop sign)",
+      "status": "MISSING_ROOFTOP_SIGN_AND_POI",
+      "photos": ["t05813.jpg"],
+      "issues": [
+        "t05813.jpg prominently features the tall white vertical rooftop sign reading '朝日生命' in bold red kanji facing West/South down 高砂町中央通り. Add custom rooftop sign + POI entry in sano_pois.json.",
+        "Also add street-level vertical signs visible in t05813.jpg: green-white 'konoike' pole sign & yellow '野村屋本店' arrow sign."
+      ]
+    },
+    {
+      "name": "高砂町北 3F商業角ビル（konoike・KONICA MINOLTA付近）",
+      "b_id": 1290,
+      "chunk_cx_cz": [148.78, 298.36],
+      "height_m": 10.8,
+      "side_of_street": "North side of 高砂町中央通り, east of 朝日生命",
+      "facing": "South (+Z)",
+      "status": "DETAIL_POLISH",
+      "photos": ["t05813.jpg"],
+      "issues": ["Pale blue/mint commercial facade with red scalloped awning and green '佐野...' fascia sign seen beneath '朝日生命' rooftop sign in t05813.jpg."]
+    },
+    {
+      "name": "足利銀行西隣 5F商業ビル（日本政策金融公庫 佐野支店 付近）",
+      "b_id": 97,
+      "address": "参考: 〒327-0022 栃木県佐野市高砂町2806-1（日本政策金融公庫 佐野支店 近隣）",
+      "chunk_cx_cz": [116.79, 341.75],
+      "footprint_wh_m": [18.2, 25.6],
+      "real_floors": 5,
+      "height_m": 17.8,
+      "side_of_street": "South side of 高砂町中央通り, west of 足利銀行 佐野支店 parking lot",
+      "facing": "North (-Z)",
+      "status": "OK",
+      "photos": ["t05813.jpg"]
+    },
+    {
+      "name": "足利銀行 佐野支店（高砂町出張所 同居）",
+      "b_id": null,
+      "address": "〒327-8678 栃木県佐野市高砂町2808（高砂町出張所は2018-05-14より佐野支店内）",
+      "navitime_latlon": [36.312935, 139.580639],
+      "navitime_xz": [151.50, 363.46],
+      "real_footprint_estimate_x_z": {"x": [132.0, 168.0], "z": [345.0, 376.0]},
+      "real_floors": 4,
+      "recommended_height_m": 16.0,
+      "side_of_street": "South side of 高砂町中央通り (set back behind customer parking lot z=325..345)",
+      "facing": "North (-Z) onto 高砂町中央通り",
+      "status": "CRITICAL_MISSING_BUILDING",
+      "code_owner": "public/data/chunks_core.json, public/data/sano_pois.json, src/world/corridorReiheishi.js",
+      "photos": ["t05813.jpg"],
+      "issues": [
+        "CRITICAL: Entire 4F bank headquarters building is completely absent from chunks_core.json chunk 0_1 (only tiny canopy b.id=4077 at 156.0, 374.7 exists in chunks_core.json chunk 0_1, NOT chunks_rest.json!).",
+        "CRITICAL POI MISLINK: sano_pois.json already has ekimae_ashikaga_bank (addr='栃木県佐野市高砂町2808') erroneously bound to bldgId=45 (wx=-336.89, wz=268.62, the historic Honcho former branch).",
+        "Add custom hero building centered at (150.0, 360.5), width ~34m, depth ~28m, height ~15.5-16.5m, pale off-white/grey modern bank facade, plus tall royal-blue vertical '足利銀行' pylon sign at street edge (x≈152, z≈326) clearly visible on the far right of t05813.jpg (crop_t05813_ashikaga_right.png).",
+        "Distinguish clearly from corridorHoncho.js b.id=45 (-325.99, 269.46, t051101.jpg), which is the historic former Ashikaga Bank Honcho branch ('足利銀行 旧佐野支店 / 旧本町店舗')."
+      ]
+    },
+    {
+      "name": "野村屋本店（佐野名物 耳うどん）",
+      "b_id": 1721,
+      "address": "〒327-0023 栃木県佐野市相生町2819",
+      "chunk_cx_cz": [244.7, 355.6],
+      "side_of_street": "South side of 高砂町中央通り / 例幣使街道",
+      "facing": "North (-Z)",
+      "status": "VERIFY_FRONT_ANNEX_2220",
+      "code_owner": "public/data/sano_pois.json, public/data/chunks_rest.json",
+      "issues": [
+        "b.id=1721 sits behind street-front b.id=2220 (cx=245.2, cz=338.4). Ensure street-facing signage / noren attaches cleanly to north edge of b.id=2220 (z≈329.8) so it is not hidden behind an unlabeled building."
+      ]
+    },
+    {
+      "name": "天然温泉 秀郷の湯 スーパーホテル佐野藤岡",
+      "b_id": 2900,
+      "address": "〒327-0023 栃木県佐野市相生町2826",
+      "navitime_latlon": [36.313116, 139.582828],
+      "navitime_xz": [347.84, 343.31],
+      "current_chunk_cx_cz": [336.8, 339.4],
+      "current_footprint_wh_m": [8.4, 10.6],
+      "real_hotel_cx_cz": [349.5, 347.8],
+      "real_hotel_footprint_x_z": {"x": [340.5, 358.5], "z": [327.0, 368.5]},
+      "real_floors": 9,
+      "recommended_height_m": 29.0,
+      "side_of_street": "South side of 例幣使街道 / 高砂町中央通り",
+      "facing": "North (-Z) onto 例幣使街道",
+      "status": "CRITICAL_WRONG_FOOTPRINT",
+      "code_owner": "public/data/chunks_rest.json, public/data/sano_pois.json, src/world/corridorSouthAndTaisho.js",
+      "issues": [
+        "CRITICAL: b.id=2900 (cx=336.8, cz=339.4, 8.4x10.6m) is only a tiny west side annex! The actual huge 9F white hotel tower on ortho18 (zoom_superhotel.png) is centered at (349.5, 347.8) (~18m x 41.5m) and is completely missing from chunks_rest.json (chunk 1_1).",
+        "Ownership note: src/world/corridorSouthAndTaisho.js already restores b.id=2900 to a 2F shophouse and renders synthetic hero b.id=9001 at (347.0, 354.5, 7F h=23.0m) — reconcile height (23.0m vs 29.0m) & north edge z=327.0 there rather than duplicating in corridorEkimae.js.",
+        "Update sano_pois.json ekimae_super_hotel wx=349.5, wz=327.0, nx=0.03, nz=-1.00 (and bldgId=9001 if added to build_sano_data.py)."
+      ]
+    },
+    {
+      "name": "群馬銀行 佐野支店",
+      "b_id": 67,
+      "address": "栃木県佐野市高砂町5 (CONFIRMED 高砂町, NOT 万町!)",
+      "mapfan_latlon": [36.3136389, 139.5772531],
+      "mapfan_xz": [-152.21, 285.10],
+      "chunk_cx_cz": [-153.2, 278.9],
+      "footprint_wh_m": [19.6, 30.7],
+      "real_floors": 2,
+      "height_m": 9.2,
+      "side_of_street": "North side of 例幣使街道, NW of 佐野駅入口",
+      "facing": "South (+Z) onto 例幣使街道",
+      "status": "OK_MINOR_FACADE_POLISH",
+      "code_owner": "src/world/corridorReiheishi.js (lines 1249-1277)",
+      "photos": ["gunma_bank_sano.jpg"],
+      "issues": [
+        "Verified address is 高砂町5 (NOT 万町). Polygon b.id=67 and 4-pier 3-bay concrete facade match gunma_bank_sano.jpg.",
+        "Polish: add white-striped one-way driveway along East wall, square projecting teal 'GB' bracket sign above east side door, and notice board beneath white corrugated curved shelter."
+      ]
+    },
+    {
+      "name": "進学塾QUALIER 佐野校",
+      "b_id": 1645,
+      "address": "〒327-0022 栃木県佐野市高砂町22",
+      "osm_ref": "way/540103717 (-113.5, 293.2)",
+      "chunk_cx_cz": [-112.12, 290.56],
+      "real_floors": 2,
+      "height_m": 7.4,
+      "side_of_street": "North side of 例幣使街道, west of スーパーオバナ parking",
+      "facing": "South (+Z)",
+      "status": "OK_UPDATE_ADDR",
+      "code_owner": "src/world/corridorReiheishi.js (lines 1552-1564), public/data/sano_pois.json",
+      "photos": ["t05817.jpg"],
+      "issues": ["Exact address confirmed 高砂町22; update sano_pois.json address from generic '高砂町（市役所南側）'. Blue vertical 'QUALIER' blade sign on east corner matches t05817.jpg."]
+    },
+    {
+      "name": "石井眼科医院",
+      "b_id": 514,
+      "address": "栃木県佐野市高砂町8",
+      "chunk_cx_cz": [-107.2, 261.4],
+      "real_floors": 2,
+      "height_m": 7.4,
+      "side_of_street": "North side of 例幣使街道 (set back west of スーパーオバナ)",
+      "facing": "South (+Z)",
+      "status": "OK_MISSING_POLE_SIGN_AND_POI",
+      "photos": ["t05817.jpg", "t05818.jpg"],
+      "issues": ["Add bright green vertical freestanding '石井眼科' pylon sign at street edge (west of スーパーオバナ parking, x≈-103, z≈296) + carport canopy, and add POI to sano_pois.json."]
+    },
+    {
+      "name": "スーパーオバナ",
+      "b_id": 106,
+      "address": "栃木県佐野市高砂町9",
+      "chunk_cx_cz": [-93.30, 270.06],
+      "footprint_wh_m": [12.8, 35.6],
+      "real_floors": 2,
+      "height_m": 7.6,
+      "side_of_street": "North side of 例幣使街道 (immediately west of City Hall parking lot)",
+      "facing": "South (+Z)",
+      "status": "PYLON_WRONG_SIDE_AND_DEPTH_SHORT",
+      "code_owner": "src/world/corridorYorozuTono.js (migrated from corridorReiheishi.js lines 1516-1532)",
+      "photos": ["t05817.jpg", "t05818.jpg"],
+      "issues": [
+        "BUG: Prior corridorReiheishi.js line 1529 placed obanaPylon on the WEST (-w*0.5+0.8) side — t05818.jpg proves BOTH the tall 'スーパーオバナ' pylon sign AND the bright red vending machine stand on the EAST side (next to City Hall construction fence)! Move obanaPylon to +w*0.5-0.8 (east edge) — migrated to corridorYorozuTono.js.",
+        "Extend depth d from 24.0m to 35.6m to match OSM footprint z=[252.2, 287.9].",
+        "Add missing POI entry to sano_pois.json (高砂町9)."
+      ]
+    }
+  ],
+  "file_action_plan": {
+    "public/data/chunks_core.json": [
+      "SWAP names/types of b.id=336 (鈴木〇〇店 white 2F kanban-kenchiku) and b.id=1605 (くすり 小菅薬局).",
+      "REMOVE/SUPPRESS ghost polygon b.id=3305 at (3.4, 297.8) on open 岬広場.",
+      "UPDATE b.id=166 (佐野未来館) height 12.2m -> 14.8m (4F).",
+      "UPDATE b.id=3764 height 3.89m -> 6.8m (2F).",
+      "UPDATE b.id=2318 (west of 加嶋屋) to archId=5, wallHex='#6d9bc3', name='アコム / 佐野プラザ'.",
+      "ADD missing building 足利銀行 佐野支店（高砂町2808）in chunk 0_1 at (150.0, 360.5), ~34x28m, h=16.0m, archId=6 (north-facing onto 高砂町中央通り) with blue vertical pylon sign at (152.0, 326.0)."
+    ],
+    "public/data/chunks_rest.json": [
+      "EXPAND/MOVE b.id=2900 (or add synthetic b.id=9001 matching corridorSouthAndTaisho.js) for スーパーホテル佐野藤岡（相生町2826）in chunk 1_1 covering (349.5, 347.8) ~18x41.5m, h=29.0m (currently b.id=2900 is only 8.4x10.6m annex at 336.8, 339.4)."
+    ],
+    "public/data/sano_pois.json": [
+      "FIX ekimae_sano_city_hall (b=1) wx/wz to South portico (-50.5, 232.0, nx=0.03, nz=1.00).",
+      "FIX sano_road_milestone: detach from bldgId=1674, set wx=-53.73, wz=296.38, nx=0, nz=1.",
+      "FIX ekimae_ashikaga_bank: currently erroneously bound to bldgId=45 (-336.89, 268.62, Honcho former branch) with addr='栃木県佐野市高砂町2808' — re-anchor to new 高砂町2808 building (150.0, 360.5) and create separate POI for historic former Honcho branch (bldgId=45).",
+      "FIX ekimae_super_hotel (b=2900/9001) wx=349.5, wz=327.0.",
+      "FIX ekimae_qualier address to '栃木県佐野市高砂町22'.",
+      "ADD missing POIs: 足利銀行 旧佐野支店/本町旧店舗 (b=45), くすり 小菅薬局 (b=1605), MARUMIYA Build / Axis (b=174, 高砂町43), ストウカナモノ (b=339, 高砂町42), 八百茂商店 (b=2392, 高砂町34), スーパーオバナ (b=106, 高砂町9), 石井眼科医院 (b=514, 高砂町8), ライフケアマンション / サン・クリニック (b=4, 高砂町2800-1), 加嶋屋 Bldg (b=62, 高砂町2791), 相沢電機商会 (b=1674), 朝日生命佐野ビル (b=990)."
+    ],
+    "src/world/corridorEkimae.js": [
+      "In _buildSanoMiraikan (b.id=166): raise 12.2m -> 14.8m, add 4th floor window row on N/NW/E faces (3F north/chamfer ribbon window per t05803.jpg), add dark-brown vertical red-lettered sign on north/west upper wall.",
+      "Fix comment in _buildTochigiBank: curved corner is SE, not SW.",
+      "Consider adding custom hero methods for b.id=1605 (くすり 小菅薬局), b.id=336 (鈴木〇〇店), b.id=4 (ライフケアマンション / Sun Clinic), and suppressing b.id=3305."
+    ],
+    "src/world/corridorReiheishi.js": [
+      "Ownership migrated: id=106 スーパーオバナ, id=67 群馬銀行, id=1645 QUALIER, id=514 石井眼科 moved to corridorYorozuTono.js; id=45 足利銀行 旧佐野支店 moved to corridorHoncho.js.",
+      "Add new hero for current '足利銀行 佐野支店（高砂町2808）' at (150.0, 360.5) (or assign to corridorSouthAndTaisho.js)."
+    ],
+    "src/world/propsAndLife.js": [
+      "REMOVE duplicate Misaki Hiroba seat walls & bollard lights at lines 4040-4055 (wrongly placed on WEST side of 駅前通り using ekimaeCenterX(z) - 9.4; corridorEkimae.js already builds them on the correct EAST side).",
+      "MOVE 高砂町中央通り 'シートベルトをしめよう' overhead safety banner arch (line 4014) east from (88.0, 316.8) to ~(225.0, 323.5) past 朝日生命 and 足利銀行."
+    ]
+  }
+}

@@ -1,15 +1,17 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { getSharedMapSynthTexture } from './materials.js';
 
 /**
  * Packs multiple non-repeating CanvasTextures into a single power-of-two GPU atlas
  * with extruded padding gutters to prevent bilinear/mipmap bleeding.
  */
 class CanvasAtlas {
-  constructor(maxWidth = 2048, pad = 8, isColor = true) {
+  constructor(maxWidth = 2048, pad = 8, isColor = true, transparentBg = false) {
     this.maxWidth = maxWidth;
     this.pad = pad;
     this.isColor = isColor;
+    this.transparentBg = transparentBg;
     this.entries = [];
     this.texture = null;
     this.material = null;
@@ -70,10 +72,14 @@ class CanvasAtlas {
     canvas.height = atlasH;
     const ctx = canvas.getContext('2d');
     if (ctx) {
-      ctx.fillStyle = '#202226';
-      ctx.fillRect(0, 0, atlasW, atlasH);
+      if (this.transparentBg) {
+        ctx.clearRect(0, 0, atlasW, atlasH);
+      } else {
+        ctx.fillStyle = '#202226';
+        ctx.fillRect(0, 0, atlasW, atlasH);
+      }
       for (const e of this.entries) {
-        if (e.fallbackBg) {
+        if (e.fallbackBg && !this.transparentBg) {
           ctx.fillStyle = e.fallbackBg;
           ctx.fillRect(e.px - pad * 0.5, e.py - pad * 0.5, e.drawW + pad, e.drawH + pad);
         }
@@ -124,13 +130,7 @@ function remapUvToRect(geom, entry) {
 }
 
 function loadTiledTexture(relPath, repeatX = 1, repeatY = 1, isColor = false) {
-  const tex = new THREE.TextureLoader().load(relPath);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(repeatX, repeatY);
-  tex.anisotropy = 4;
-  tex.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-  return tex;
+  return getSharedMapSynthTexture(relPath, repeatX, repeatY, isColor);
 }
 
 function createSignCanvasTexture(bg, fg, borderCol, title, subtitle, w = 512, h = 160, noBorder = false) {
@@ -293,7 +293,7 @@ function createNorenTexture(bg, fg, text, panels = 4, w = 512, h = 160) {
   ctx.font = `900 ${Math.round(h * 0.42)}px "Noto Sans JP", serif`;
   if (chars.length <= panels) {
     chars.forEach((ch, idx) => {
-      const pIdx = Math.floor((idx + (panels - chars.length) * 0.5));
+      const pIdx = Math.floor(idx + (panels - chars.length) * 0.5);
       ctx.fillText(ch, (pIdx + 0.5) * pw, h * 0.56);
     });
   } else {
@@ -448,7 +448,12 @@ function createSanomaruWelcomeTexture(w = 256, h = 384) {
   ctx.stroke();
 
   ctx.fillStyle = '#d48b35';
-  for (const [sx, sy] of [[-62, -68], [-66, -50], [62, -68], [66, -50]]) {
+  for (const [sx, sy] of [
+    [-62, -68],
+    [-66, -50],
+    [62, -68],
+    [66, -50],
+  ]) {
     ctx.beginPath();
     ctx.ellipse(cx + sx, cy + sy, 10, 9, 0, 0, Math.PI * 2);
     ctx.fill();
@@ -581,9 +586,12 @@ function makeWorldTiledBox(w, h, d, tileSpanU = 2.2, tileSpanV = 2.2) {
   const uv = geom.attributes.uv;
   // BoxGeometry face vertex order (4 verts per face): 0:+X, 1:-X, 2:+Y, 3:-Y, 4:+Z, 5:-Z
   const faceDims = [
-    [d, h], [d, h],
-    [w, d], [w, d],
-    [w, h], [w, h],
+    [d, h],
+    [d, h],
+    [w, d],
+    [w, d],
+    [w, h],
+    [w, h],
   ];
   for (let f = 0; f < 6; f++) {
     const [fw, fh] = faceDims[f];
@@ -828,9 +836,9 @@ function createKaramonCarvingTexture(w = 512, h = 192) {
   for (const [fx, fy, rx, ry, rot] of [
     [w * 0.28, h * 0.52, 68, 28, -0.35],
     [w * 0.72, h * 0.52, 68, 28, 0.35],
-    [w * 0.40, h * 0.42, 48, 22, -0.55],
-    [w * 0.60, h * 0.42, 48, 22, 0.55],
-    [w * 0.50, h * 0.35, 36, 20, 0],
+    [w * 0.4, h * 0.42, 48, 22, -0.55],
+    [w * 0.6, h * 0.42, 48, 22, 0.55],
+    [w * 0.5, h * 0.35, 36, 20, 0],
   ]) {
     ctx.save();
     ctx.translate(fx, fy);
@@ -1179,7 +1187,7 @@ function createBrickTileTexture(baseHex, mortarHex, vertical = true, repeatX = 4
       const offY = (c % 2) * (vertical ? ch * 0.5 : 0);
       const x = (c * cw + off) % size;
       const y = (r * ch + offY) % size;
-      const v = ((Math.sin(r * 19.3 + c * 37.7) * 0.5 + 0.5) - 0.5) * 0.12;
+      const v = (Math.sin(r * 19.3 + c * 37.7) * 0.5 + 0.5 - 0.5) * 0.12;
       const col = base.clone().offsetHSL(0, v * 0.25, v);
       ctx.fillStyle = `#${col.getHexString()}`;
       ctx.fillRect(x + gap * 0.5, y + gap * 0.5, cw - gap, ch - gap);
@@ -1226,7 +1234,13 @@ function createClapboardTexture(baseHex = '#dfb8b4', lineHex = '#b58e8a', repeat
   return tex;
 }
 
-function createRibbedRoofTexture(baseHex = '#3d4347', seamHex = '#1e2226', ribs = 16, repeatX = 3, repeatY = 2) {
+function createRibbedRoofTexture(
+  baseHex = '#3d4347',
+  seamHex = '#1e2226',
+  ribs = 16,
+  repeatX = 3,
+  repeatY = 2,
+) {
   const size = 256;
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -1263,6 +1277,7 @@ function createRibbedRoofTexture(baseHex = '#3d4347', seamHex = '#1e2226', ribs 
   tex.repeat.set(repeatX, repeatY);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
+  tex.userData.ribbedRoofMeta = { baseHex, repeatX, repeatY };
   return tex;
 }
 
@@ -1424,7 +1439,17 @@ function createCorrugatedSteelNormal(w = 64, h = 128) {
  * Generates an authentic concave curved Japanese kawara/copper hipped roof (寄棟/入母屋 silhouette)
  * with upturned eaves corners (反り) and a flat central ridge line.
  */
-function createCurvedJapaneseRoofGeometry(width, depth, height, flair = 0.28, segU = 10, segV = 6, curvePow = 1.48, uScaleOverride = null, ridgeHalfXOverride = null) {
+function createCurvedJapaneseRoofGeometry(
+  width,
+  depth,
+  height,
+  flair = 0.28,
+  segU = 10,
+  segV = 6,
+  curvePow = 1.48,
+  uScaleOverride = null,
+  ridgeHalfXOverride = null,
+) {
   const halfW = width * 0.5;
   const halfD = depth * 0.5;
   const ridgeHalfX = ridgeHalfXOverride !== null ? ridgeHalfXOverride : Math.max(0.18, halfW - halfD * 0.72);
@@ -1472,10 +1497,15 @@ function createCurvedJapaneseRoofGeometry(width, depth, height, flair = 0.28, se
         const u = iu / uSteps;
         const [x, y, z] = evalPoint(side, u, v);
         positions.push(x, y, z);
-        const uMul = uScaleOverride !== null
-          ? (side < 2 ? uScaleOverride : uScaleOverride * (depth / width))
-          : (side < 2 ? width * 0.25 : depth * 0.25);
-        const vMul = uScaleOverride !== null ? (depth * 0.14) : (depth * 0.25);
+        const uMul =
+          uScaleOverride !== null
+            ? side < 2
+              ? uScaleOverride
+              : uScaleOverride * (depth / width)
+            : side < 2
+              ? width * 0.25
+              : depth * 0.25;
+        const vMul = uScaleOverride !== null ? depth * 0.14 : depth * 0.25;
         uvs.push(u * uMul, v * vMul);
       }
     }
@@ -1497,6 +1527,21 @@ function createCurvedJapaneseRoofGeometry(width, depth, height, flair = 0.28, se
   geom.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
   geom.setIndex(indices);
   geom.computeVertexNormals();
+  const normAttr = geom.attributes.normal;
+  for (let i = 0; i < normAttr.count; i++) {
+    const nx = normAttr.getX(i);
+    const ny = normAttr.getY(i);
+    const nz = normAttr.getZ(i);
+    if (
+      !Number.isFinite(nx) ||
+      !Number.isFinite(ny) ||
+      !Number.isFinite(nz) ||
+      nx * nx + ny * ny + nz * nz < 1e-4
+    ) {
+      normAttr.setXYZ(i, 0, 1, 0);
+    }
+  }
+  normAttr.needsUpdate = true;
   return geom;
 }
 
@@ -1550,6 +1595,7 @@ function addRafterEaves(parent, width, depth, yPos, mat, spacing = 0.72, rafterH
       const r = new THREE.Mesh(geomFB, mat);
       r.position.set(x, yPos, s * (halfD - 0.35));
       r.rotation.x = s * 0.22;
+      r.userData.noShadowCast = true;
       parent.add(r);
     }
   }
@@ -1559,12 +1605,28 @@ function addRafterEaves(parent, width, depth, yPos, mat, spacing = 0.72, rafterH
       const r = new THREE.Mesh(geomLR, mat);
       r.position.set(s * (halfW - 0.35), yPos, z);
       r.rotation.z = -s * 0.22;
+      r.userData.noShadowCast = true;
       parent.add(r);
     }
   }
 }
 
-function addNoboriFlag(parent, x, y, z, yaw, bg, fg, accent, text, poleMat, flagMeshes, phaseSeed = 0, noboriAtlas = null, noboriEntries = null) {
+function addNoboriFlag(
+  parent,
+  x,
+  y,
+  z,
+  yaw,
+  bg,
+  fg,
+  accent,
+  text,
+  poleMat,
+  flagMeshes,
+  phaseSeed = 0,
+  noboriAtlas = null,
+  noboriEntries = null,
+) {
   const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.032, 2.55, 6), poleMat);
   pole.position.set(x, y + 1.27, z);
   pole.userData.noShadowCast = true;
@@ -1638,6 +1700,7 @@ export class SanoLandmarks {
     this.signAtlas = new CanvasAtlas(2048, 8, true);
     this.decalAtlas = new CanvasAtlas(1024, 8, true);
     this.noboriAtlas = new CanvasAtlas(1024, 8, true);
+    this.cutoutAtlas = new CanvasAtlas(1024, 8, true, true);
     this._noboriEntries = [];
     this._noboriBatches = [];
     this._lanternInstances = null;
@@ -1661,6 +1724,7 @@ export class SanoLandmarks {
     this.texAsphaltNor = loadTiledTexture('textures/mapsynth/asphalt_nor.webp', 2, 12);
 
     // Procedural architectural surface textures
+    this.texRoofRibbed = createRibbedRoofTexture('#ffffff', '#686868', 16, 1, 1);
     this.texKawaraDark = createRibbedRoofTexture('#343940', '#181b1f', 18, 4, 2);
     this.texKawaraCharcoal = createRibbedRoofTexture('#2d3136', '#15181c', 20, 4, 2);
     this.texHondoKawara = createRibbedRoofTexture('#4f565f', '#191c22', 12, 1, 1);
@@ -1676,8 +1740,8 @@ export class SanoLandmarks {
     this.texLattice = createLatticeTexture('#3d2f24', '#8e7864', 4, 3);
 
     this.cityManager?.registerCustomHeroIds?.(
-      [1, 10, 27, 53, 90, 99, 466, 484, 503, 1582, 2141, 3080, 3696, 4274, 4488, 4621],
-      { keepFootprintCollider: false }
+      [1, 10, 27, 53, 90, 99, 223, 466, 484, 503, 1582, 2141, 2511, 3080, 3696, 4274, 4488, 4621],
+      { keepFootprintCollider: false },
     );
 
     this._buildAll();
@@ -1732,6 +1796,12 @@ export class SanoLandmarks {
       roughness: 0.62,
       metalness: 0.16,
       side: THREE.FrontSide,
+    });
+
+    this.cutoutAtlas.build({
+      alphaTest: 0.5,
+      roughness: 0.6,
+      side: THREE.DoubleSide,
     });
 
     const noboriMat = this.noboriAtlas.build({
@@ -1887,6 +1957,7 @@ export class SanoLandmarks {
       let atlasEntry = null;
       let isSignAtlas = false;
       let isDecalAtlas = false;
+      let isCutoutAtlas = false;
       if (mat.userData && mat.userData.atlasRef) {
         const ref = mat.userData.atlasRef;
         proxyDisposables.add(mat);
@@ -1894,43 +1965,79 @@ export class SanoLandmarks {
         atlasEntry = ref.entry;
         isSignAtlas = ref.atlas === this.signAtlas;
         isDecalAtlas = ref.atlas === this.decalAtlas;
+        isCutoutAtlas = ref.atlas === this.cutoutAtlas;
       }
 
-      // Thin mounted signs/plaques/decals never need to cast separate shadow-pass draw calls
-      const castShadow = (isSignAtlas || isDecalAtlas) ? false : Boolean(mesh.castShadow);
+      // Thin mounted signs/plaques/decals/cutouts never need to cast separate shadow-pass draw calls
+      const castShadow = isSignAtlas || isDecalAtlas || isCutoutAtlas ? false : Boolean(mesh.castShadow);
       const receiveShadow = Boolean(mesh.receiveShadow);
-      const skipGtao = Boolean(mesh.userData.skipGtao);
-      const flagKey = `${castShadow ? 1 : 0}|${receiveShadow ? 1 : 0}|${skipGtao ? 1 : 0}`;
+      const skipGtao = isDecalAtlas || isCutoutAtlas ? false : Boolean(mesh.userData.skipGtao);
+      let shadowZone = '';
+      if (castShadow) {
+        let cur = mesh;
+        while (cur && cur !== subgroup) {
+          if (cur.userData && cur.userData.shadowZone) {
+            shadowZone = String(cur.userData.shadowZone);
+            break;
+          }
+          cur = cur.parent;
+        }
+      }
+      const flagKey = `${castShadow ? 1 : 0}|${receiveShadow ? 1 : 0}|${skipGtao ? 1 : 0}|${shadowZone}`;
 
       let key;
+      let baseKey = '';
       let useVertexColor = false;
       let sharedMat = mat;
       let vcMeta = null;
+      let ribbedMeta = null;
 
-      if (isSignAtlas || isDecalAtlas) {
-        key = `ATLAS|${mat.uuid}|${flagKey}`;
+      if (isSignAtlas || isDecalAtlas || isCutoutAtlas) {
+        baseKey = `ATLAS|${mat.uuid}`;
+        key = `${baseKey}|${flagKey}`;
       } else if (
         mat.isMeshStandardMaterial &&
         !animatedMatSet.has(mat.uuid) &&
-        !mat.map && !mat.emissiveMap && !mat.transparent &&
+        mat.map &&
+        mat.map.userData &&
+        mat.map.userData.ribbedRoofMeta &&
+        !mat.emissiveMap &&
+        !mat.transparent
+      ) {
+        ribbedMeta = mat.map.userData.ribbedRoofMeta;
+        useVertexColor = true;
+        baseKey = `RIBBED|${mat.side}`;
+        key = `${baseKey}|${flagKey}`;
+        vcMeta = { isMetal: false, side: mat.side, isRibbedRoof: true };
+        sharedMat = null;
+      } else if (
+        mat.isMeshStandardMaterial &&
+        !animatedMatSet.has(mat.uuid) &&
+        !mat.map &&
+        !mat.emissiveMap &&
+        !mat.transparent &&
         (!mat.emissive || mat.emissive.getHex() === 0)
       ) {
         const isMetal = mat.metalness >= 0.45;
         useVertexColor = true;
-        key = `VC|${isMetal ? 'M' : 'D'}|${mat.side}|${flagKey}`;
+        baseKey = `VC|${isMetal ? 'M' : 'D'}|${mat.side}`;
+        key = `${baseKey}|${flagKey}`;
         vcMeta = { isMetal, side: mat.side };
         sharedMat = null;
       } else if (
         mat.isMeshStandardMaterial &&
         animatedMatSet.has(mat.uuid) &&
-        !mat.map && !mat.emissiveMap && !mat.transparent
+        !mat.map &&
+        !mat.emissiveMap &&
+        !mat.transparent
       ) {
         const isMetal = mat.metalness >= 0.45;
         const emBright = mat.emissive && mat.emissive.getHex() > 0xaaaaaa ? 'B' : 'W';
         const emEntry = this.emissiveMaterials.find((e) => e.mat === mat);
         if (emEntry && !this.beaconMaterials.includes(mat)) {
           useVertexColor = true;
-          key = `VC_EM|${isMetal ? 'M' : 'D'}|${emBright}|${flagKey}`;
+          baseKey = `VC_EM|${isMetal ? 'M' : 'D'}|${emBright}`;
+          key = `${baseKey}|${flagKey}`;
           vcMeta = {
             isMetal,
             side: mat.side,
@@ -1942,14 +2049,17 @@ export class SanoLandmarks {
           };
           sharedMat = null;
         } else {
-          key = `MAT|${mat.uuid}|${flagKey}`;
+          baseKey = `MAT|${mat.uuid}`;
+          key = `${baseKey}|${flagKey}`;
         }
       } else {
-        key = `MAT|${mat.uuid}|${flagKey}`;
+        baseKey = `MAT|${mat.uuid}`;
+        key = `${baseKey}|${flagKey}`;
       }
 
       if (!buckets.has(key)) {
         buckets.set(key, {
+          baseKey,
           items: [],
           mat: sharedMat,
           useVertexColor,
@@ -1957,14 +2067,96 @@ export class SanoLandmarks {
           castShadow,
           receiveShadow,
           skipGtao,
+          shadowZone,
         });
       }
-      buckets.get(key).items.push({ mesh, rawMat: mesh.material, atlasEntry });
+      buckets
+        .get(key)
+        .items.push({ mesh, rawMat: mesh.material, atlasEntry, ribbedMeta, flipDoubleSide: false });
+    }
+
+    // Coalesce unzoned castShadow=0 buckets into matching castShadow=1 buckets to cut draw calls
+    for (const [k, b] of Array.from(buckets.entries())) {
+      if (b.castShadow || b.shadowZone !== '') continue;
+      if (!b.useVertexColor) continue;
+      const targetKey = `${b.baseKey}|1|${b.receiveShadow ? 1 : 0}|${b.skipGtao ? 1 : 0}|`;
+      if (buckets.has(targetKey)) {
+        buckets.get(targetKey).items.push(...b.items);
+        buckets.delete(k);
+        continue;
+      }
+      // For Daishi tiny unzoned non-shadow ribbed roof pieces, fold each item into the nearest
+      // zoned ribbed roof bucket whose combined bounding-box radius stays <= 38m.
+      if (b.vcMeta && b.vcMeta.isRibbedRoof) {
+        const zonedCandidates = Array.from(buckets.values()).filter(
+          (t) =>
+            t !== b &&
+            t.vcMeta &&
+            t.vcMeta.isRibbedRoof &&
+            t.vcMeta.side === b.vcMeta.side &&
+            t.receiveShadow === b.receiveShadow &&
+            t.skipGtao === b.skipGtao &&
+            t.shadowZone !== '',
+        );
+        if (zonedCandidates.length > 0) {
+          const tmpBox = new THREE.Box3();
+          const remaining = [];
+          const zoneBoxes = new Map();
+          for (const z of zonedCandidates) {
+            const zb = new THREE.Box3();
+            for (const zit of z.items) {
+              tmpBox.setFromObject(zit.mesh);
+              zb.union(tmpBox);
+            }
+            zoneBoxes.set(z, zb);
+          }
+          for (const it of b.items) {
+            tmpBox.setFromObject(it.mesh);
+            let bestZone = null;
+            let bestRad = Infinity;
+            for (const z of zonedCandidates) {
+              const zb = zoneBoxes.get(z);
+              const union = zb.clone().union(tmpBox);
+              const rad = Math.hypot(union.max.x - union.min.x, union.max.z - union.min.z) * 0.5;
+              if (rad <= 37.5 && rad < bestRad) {
+                bestRad = rad;
+                bestZone = z;
+              }
+            }
+            if (bestZone) {
+              bestZone.items.push(it);
+              zoneBoxes.get(bestZone).union(tmpBox);
+            } else {
+              remaining.push(it);
+            }
+          }
+          if (remaining.length === 0) {
+            buckets.delete(k);
+          } else {
+            b.items = remaining;
+          }
+        }
+      }
+    }
+
+    // Fold DoubleSide VC buckets into matching FrontSide VC buckets with outward-wound backfaces
+    for (const [k, b] of Array.from(buckets.entries())) {
+      if (!b.useVertexColor || !b.vcMeta || b.vcMeta.isRibbedRoof || b.vcMeta.emissive) continue;
+      if (b.vcMeta.side !== THREE.DoubleSide) continue;
+      const fsBase = b.baseKey.replace(/\|2$/, '|0');
+      const fsKey = `${fsBase}|${b.castShadow ? 1 : 0}|${b.receiveShadow ? 1 : 0}|${b.skipGtao ? 1 : 0}|${b.shadowZone}`;
+      if (buckets.has(fsKey)) {
+        const target = buckets.get(fsKey);
+        for (const it of b.items) {
+          target.items.push({ ...it, flipDoubleSide: true });
+        }
+        buckets.delete(k);
+      }
     }
 
     const toRemove = [];
     for (const bucket of buckets.values()) {
-      const { items, useVertexColor, vcMeta, castShadow, receiveShadow, skipGtao } = bucket;
+      const { items, useVertexColor, vcMeta, castShadow, receiveShadow, skipGtao, shadowZone } = bucket;
       if (items.length < 2 && !items[0].atlasEntry && !useVertexColor) continue;
 
       const geoms = [];
@@ -1976,10 +2168,17 @@ export class SanoLandmarks {
       let metalSum = 0;
       let weightSum = 0;
 
-      for (const { mesh, rawMat, atlasEntry } of items) {
+      for (const { mesh, rawMat, atlasEntry, ribbedMeta, flipDoubleSide } of items) {
         const src = mesh.geometry;
         const g = src.index ? src.toNonIndexed() : src.clone();
         if (atlasEntry) remapUvToRect(g, atlasEntry);
+        if (ribbedMeta && g.attributes.uv) {
+          const uv = g.attributes.uv;
+          for (let i = 0; i < uv.count; i++) {
+            uv.setXY(i, uv.getX(i) * ribbedMeta.repeatX, uv.getY(i) * ribbedMeta.repeatY);
+          }
+          uv.needsUpdate = true;
+        }
         relMat.multiplyMatrices(invSubgroupWorld, mesh.matrixWorld);
         g.applyMatrix4(relMat);
         if (!g.attributes.normal) g.computeVertexNormals();
@@ -1991,7 +2190,9 @@ export class SanoLandmarks {
           roughSum += (rawMat.roughness ?? 0.7) * vCount;
           metalSum += (rawMat.metalness ?? 0.0) * vCount;
           weightSum += vCount;
-          const col = rawMat.color || new THREE.Color('#ffffff');
+          const col = ribbedMeta
+            ? new THREE.Color(ribbedMeta.baseHex)
+            : rawMat.color || new THREE.Color('#ffffff');
           const colors = new Float32Array(vCount * 3);
           for (let i = 0; i < vCount; i++) {
             const o = i * 3;
@@ -2003,6 +2204,46 @@ export class SanoLandmarks {
         }
 
         geoms.push(g);
+        if (flipDoubleSide) {
+          const back = g.clone();
+          const bPos = back.attributes.position;
+          const bNor = back.attributes.normal;
+          const bUv = back.attributes.uv;
+          const bCol = back.attributes.color;
+          for (let i = 0; i < bPos.count; i += 3) {
+            const i1 = i + 1;
+            const i2 = i + 2;
+            const px = bPos.getX(i1),
+              py = bPos.getY(i1),
+              pz = bPos.getZ(i1);
+            bPos.setXYZ(i1, bPos.getX(i2), bPos.getY(i2), bPos.getZ(i2));
+            bPos.setXYZ(i2, px, py, pz);
+            if (bNor) {
+              const nx = bNor.getX(i1),
+                ny = bNor.getY(i1),
+                nz = bNor.getZ(i1);
+              bNor.setXYZ(i1, bNor.getX(i2), bNor.getY(i2), bNor.getZ(i2));
+              bNor.setXYZ(i2, nx, ny, nz);
+              for (let k = i; k < i + 3; k++) {
+                bNor.setXYZ(k, -bNor.getX(k), -bNor.getY(k), -bNor.getZ(k));
+              }
+            }
+            if (bUv) {
+              const ux = bUv.getX(i1),
+                uy = bUv.getY(i1);
+              bUv.setXY(i1, bUv.getX(i2), bUv.getY(i2));
+              bUv.setXY(i2, ux, uy);
+            }
+            if (bCol) {
+              const r = bCol.getX(i1),
+                gg = bCol.getY(i1),
+                b = bCol.getZ(i1);
+              bCol.setXYZ(i1, bCol.getX(i2), bCol.getY(i2), bCol.getZ(i2));
+              bCol.setXYZ(i2, r, gg, b);
+            }
+          }
+          geoms.push(back);
+        }
       }
 
       // Normalize attributes strictly across every geometry in the bucket
@@ -2030,9 +2271,18 @@ export class SanoLandmarks {
 
       let finalMat = bucket.mat;
       if (useVertexColor) {
-        const avgRough = weightSum > 0 ? roughSum / weightSum : (vcMeta.isMetal ? 0.34 : 0.74);
-        const avgMetal = weightSum > 0 ? metalSum / weightSum : (vcMeta.isMetal ? 0.72 : 0.06);
-        if (vcMeta.emissive) {
+        const avgRough = weightSum > 0 ? roughSum / weightSum : vcMeta.isMetal ? 0.34 : 0.74;
+        const avgMetal = weightSum > 0 ? metalSum / weightSum : vcMeta.isMetal ? 0.72 : 0.06;
+        if (vcMeta.isRibbedRoof) {
+          finalMat = new THREE.MeshStandardMaterial({
+            color: '#ffffff',
+            map: this.texRoofRibbed,
+            vertexColors: true,
+            roughness: avgRough,
+            metalness: avgMetal,
+            side: vcMeta.side,
+          });
+        } else if (vcMeta.emissive) {
           finalMat = new THREE.MeshStandardMaterial({
             color: '#ffffff',
             vertexColors: true,
@@ -2067,6 +2317,7 @@ export class SanoLandmarks {
       mergedMesh.castShadow = castShadow;
       mergedMesh.receiveShadow = receiveShadow;
       if (skipGtao) mergedMesh.userData.skipGtao = true;
+      if (shadowZone) mergedMesh.userData.shadowZone = shadowZone;
       subgroup.add(mergedMesh);
 
       for (const { mesh } of items) toRemove.push(mesh);
@@ -2094,27 +2345,38 @@ export class SanoLandmarks {
   _initCullingEntries() {
     // [subgroupName, centerX, centerZ, cullDist, shadowDist]
     const specs = [
-      ['NttSanoBuildingAndTower', -23.1, 397.1, 900, 140],
-      ['SanoCityHall', -52.5, 204.5, 900, 140],
-      ['ShiroyamaParkLandmarks', 0, -290, 900, 140],
-      ['RailwaysAndTrain', 0, -58, 480, 140],
-      ['ReiheishiHeritageAndRamen', -437.3, 280.0, 480, 140],
-      ['OhashiBridge', -817.6, 267.8, 900, 140],
-      ['SanoChurchHeritage', -105.36, 573.04, 480, 140],
-      ['SanoYakuyokeDaishiAndBussankan', -650, 565, 480, 140],
+      ['NttSanoBuildingAndTower', -23.1, 397.1, 900, 38],
+      ['SanoCityHall', -52.5, 204.5, 900, 38],
+      ['ShiroyamaParkLandmarks', 0, -290, 900, 38],
+      ['RailwaysAndTrain', 0, -58, 480, 38],
+      ['ReiheishiHeritageAndRamen', -437.3, 280.0, 480, 38],
+      ['OhashiBridge', -817.6, 267.8, 900, 38],
+      ['SanoChurchHeritage', -102.56, 559.77, 480, 38],
+      ['SanoYakuyokeDaishiAndBussankan', -650, 565, 480, 38],
     ];
 
     const byName = new Map();
     for (const sg of this.group.children) byName.set(sg.name, sg);
 
     const box = new THREE.Box3();
+    const casterBox = new THREE.Box3();
     for (const [name, cx, cz, cullDist, shadowDist] of specs) {
       const sg = byName.get(name);
       if (!sg) continue;
+      sg.updateWorldMatrix(true, true);
       const shadowCasters = [];
+      const shadowCasterItems = [];
       sg.traverse((obj) => {
         if ((obj.isMesh || obj.isInstancedMesh) && obj.castShadow) {
           shadowCasters.push(obj);
+          casterBox.setFromObject(obj);
+          shadowCasterItems.push({
+            mesh: obj,
+            minX: Number.isFinite(casterBox.min.x) ? casterBox.min.x : cx,
+            maxX: Number.isFinite(casterBox.max.x) ? casterBox.max.x : cx,
+            minZ: Number.isFinite(casterBox.min.z) ? casterBox.min.z : cz,
+            maxZ: Number.isFinite(casterBox.max.z) ? casterBox.max.z : cz,
+          });
         }
       });
       box.setFromObject(sg);
@@ -2133,6 +2395,8 @@ export class SanoLandmarks {
         minZ,
         maxZ,
         shadowCasters,
+        shadowCasterItems,
+        usePerCasterShadowCull: name === 'SanoYakuyokeDaishiAndBussankan',
         shadowsOn: true,
       });
     }
@@ -2252,7 +2516,11 @@ export class SanoLandmarks {
       normalMap: corrugatedNor,
       normalScale: new THREE.Vector2(0.35, 0.35),
     });
-    const darkMetalMat = new THREE.MeshStandardMaterial({ color: '#2b3138', metalness: 0.55, roughness: 0.42 });
+    const darkMetalMat = new THREE.MeshStandardMaterial({
+      color: '#2b3138',
+      metalness: 0.55,
+      roughness: 0.42,
+    });
     const greenBand = new THREE.MeshStandardMaterial({ color: '#1b6b42', roughness: 0.34, metalness: 0.18 });
     const orangeBand = new THREE.MeshStandardMaterial({ color: '#e66a17', roughness: 0.34, metalness: 0.18 });
     const roofAcMat = new THREE.MeshStandardMaterial({ color: '#aeb5bc', metalness: 0.35, roughness: 0.52 });
@@ -2280,7 +2548,15 @@ export class SanoLandmarks {
     this.emissiveMaterials.push({ mat: headLightMat, day: 0.55, night: 1.8 });
     this.emissiveMaterials.push({ mat: tailLightMat, day: 0.25, night: 1.35 });
 
-    const destSignMat = this._makeLitSignMat('#11161c', '#ffe28a', '#303942', '小 山  OYAMA', 'JR両毛線', 256, 72);
+    const destSignMat = this._makeLitSignMat(
+      '#11161c',
+      '#ffe28a',
+      '#303942',
+      '小 山  OYAMA',
+      'JR両毛線',
+      256,
+      72,
+    );
 
     for (let c = 0; c < 2; c++) {
       const carX = (c - 0.5) * 19.2;
@@ -2315,7 +2591,7 @@ export class SanoLandmarks {
       stripeG.position.set(0, 1.58, 0);
       const stripeO = new THREE.Mesh(new THREE.BoxGeometry(18.48, 0.24, 2.93), orangeBand);
       stripeO.position.set(0, 1.88, 0);
-      const topStripeG = new THREE.Mesh(new THREE.BoxGeometry(18.44, 0.14, 2.90), greenBand);
+      const topStripeG = new THREE.Mesh(new THREE.BoxGeometry(18.44, 0.14, 2.9), greenBand);
       topStripeG.position.set(0, 3.36, 0);
       carGroup.add(stripeG, stripeO, topStripeG);
 
@@ -2422,9 +2698,21 @@ export class SanoLandmarks {
       normalMap: this.texPaverNorFine,
       normalScale: new THREE.Vector2(0.45, 0.45),
     });
-    const darkTrimMat = new THREE.MeshStandardMaterial({ color: '#2b3a42', metalness: 0.56, roughness: 0.34 });
-    const brushedSteelMat = new THREE.MeshStandardMaterial({ color: '#cdd6da', metalness: 0.78, roughness: 0.26 });
-    const stationRoofMat = new THREE.MeshStandardMaterial({ color: '#d5e2dd', metalness: 0.42, roughness: 0.38 });
+    const darkTrimMat = new THREE.MeshStandardMaterial({
+      color: '#2b3a42',
+      metalness: 0.56,
+      roughness: 0.34,
+    });
+    const brushedSteelMat = new THREE.MeshStandardMaterial({
+      color: '#cdd6da',
+      metalness: 0.78,
+      roughness: 0.26,
+    });
+    const stationRoofMat = new THREE.MeshStandardMaterial({
+      color: '#d5e2dd',
+      metalness: 0.42,
+      roughness: 0.38,
+    });
     const silverBridgeMat = new THREE.MeshStandardMaterial({
       color: '#dde0e2',
       metalness: 0.48,
@@ -2466,7 +2754,10 @@ export class SanoLandmarks {
     tactStrip.userData.noShadowCast = true;
     st.add(platform, tactStrip);
 
-    const platCanopyRoof = new THREE.Mesh(new THREE.BoxGeometry(58, 0.28, 4.9), new THREE.MeshStandardMaterial({ color: '#a8acaa', roughness: 0.52, metalness: 0.32 }));
+    const platCanopyRoof = new THREE.Mesh(
+      new THREE.BoxGeometry(58, 0.28, 4.9),
+      new THREE.MeshStandardMaterial({ color: '#a8acaa', roughness: 0.52, metalness: 0.32 }),
+    );
     platCanopyRoof.position.set(-2, platY + 4.35, -53.2);
     st.add(platCanopyRoof);
     for (let px = -28; px <= 24; px += 8.6) {
@@ -2617,7 +2908,13 @@ export class SanoLandmarks {
     // Station Name Signboard ("佐野駅 SANO STATION / JR両毛線・東武佐野線")
     const signFrame = new THREE.Mesh(new THREE.BoxGeometry(12.6, 3.55, 0.32), darkTrimMat);
     signFrame.position.set(-2, baseY + 9.45, -23.58);
-    const signMat = this._makeLitSignMat('#243442', '#ffffff', '#8bbbe0', '佐野駅  SANO STATION', 'JR両毛線 ・ 東武佐野線');
+    const signMat = this._makeLitSignMat(
+      '#243442',
+      '#ffffff',
+      '#8bbbe0',
+      '佐野駅  SANO STATION',
+      'JR両毛線 ・ 東武佐野線',
+    );
     const signBoard = new THREE.Mesh(new THREE.PlaneGeometry(12.1, 3.1), signMat);
     signBoard.position.set(-2, baseY + 9.45, -23.4);
     signBoard.userData.noShadowCast = true;
@@ -2642,7 +2939,10 @@ export class SanoLandmarks {
     pp1F.position.y = 2.6;
     const pp2F = new THREE.Mesh(new THREE.BoxGeometry(22.2, 4.3, 14.2), ppBrickMat);
     pp2F.position.y = 6.8;
-    const ppRoof = new THREE.Mesh(new THREE.BoxGeometry(22.8, 0.52, 14.8), new THREE.MeshStandardMaterial({ color: '#c9cbc6', roughness: 0.65 }));
+    const ppRoof = new THREE.Mesh(
+      new THREE.BoxGeometry(22.8, 0.52, 14.8),
+      new THREE.MeshStandardMaterial({ color: '#c9cbc6', roughness: 0.65 }),
+    );
     ppRoof.position.y = 9.2;
     pp.add(ppBase, pp1F, pp2F, ppRoof);
 
@@ -2661,7 +2961,15 @@ export class SanoLandmarks {
     // Welcoming projecting canopy + blue-teal Palport fascia sign
     const ppCanopy = new THREE.Mesh(new THREE.BoxGeometry(18.8, 0.28, 3.1), brushedSteelMat);
     ppCanopy.position.set(0, 4.35, 8.3);
-    const ppFasciaMat = this._makeLitSignMat('#2f6b8a', '#ffffff', '#b8dfee', '佐野駅前交流プラザ ぱるぽーと', '観光案内所・らーめんミニ博物館', 512, 128);
+    const ppFasciaMat = this._makeLitSignMat(
+      '#2f6b8a',
+      '#ffffff',
+      '#b8dfee',
+      '佐野駅前交流プラザ ぱるぽーと',
+      '観光案内所・らーめんミニ博物館',
+      512,
+      128,
+    );
     const ppFascia = new THREE.Mesh(new THREE.BoxGeometry(11.8, 1.18, 0.22), ppFasciaMat);
     ppFascia.position.set(0, 4.95, 9.75);
     pp.add(ppCanopy, ppFascia);
@@ -2697,7 +3005,15 @@ export class SanoLandmarks {
     evTower.position.set(6.2, nbY + 5.1, -101.6);
     const evGlass = new THREE.Mesh(new THREE.BoxGeometry(2.6, 8.4, 0.25), glassMat);
     evGlass.position.set(6.2, nbY + 5.3, -103.85);
-    const northSignMat = this._makeLitSignMat('#2b4a66', '#ffffff', '#b8d7f2', '佐野駅 北口', '城山公園口（佐野城跡）', 384, 128);
+    const northSignMat = this._makeLitSignMat(
+      '#2b4a66',
+      '#ffffff',
+      '#b8d7f2',
+      '佐野駅 北口',
+      '城山公園口（佐野城跡）',
+      384,
+      128,
+    );
     const northSign = new THREE.Mesh(new THREE.BoxGeometry(5.8, 1.25, 0.22), northSignMat);
     northSign.position.set(4.5, nbY + 9.5, -102.6);
     nb.add(evTower, evGlass, northSign);
@@ -2745,7 +3061,15 @@ export class SanoLandmarks {
     backWind.position.set(1.12, 1.45, 0);
     shelter.add(backWind);
 
-    const stopSignMat = this._makeLitSignMat('#1d4b82', '#ffffff', '#7cc4ff', 'タクシー・バス乗場', 'TAXI / BUS STOP', 384, 112);
+    const stopSignMat = this._makeLitSignMat(
+      '#1d4b82',
+      '#ffffff',
+      '#7cc4ff',
+      'タクシー・バス乗場',
+      'TAXI / BUS STOP',
+      384,
+      112,
+    );
     const stopSign = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.72, 2.6), stopSignMat);
     stopSign.position.set(-1.55, 3.05, 0);
     shelter.add(stopSign);
@@ -2817,14 +3141,28 @@ export class SanoLandmarks {
         new THREE.Quaternion(),
         new THREE.Vector3(0.08, 0.46, 0.02),
       );
-      handEntries.push({ px: 8.5, py: clockHeadY, pz: faceZ + faceDir * 0.025, faceDir, isHour: true, localOffsetMat: hOffset });
+      handEntries.push({
+        px: 8.5,
+        py: clockHeadY,
+        pz: faceZ + faceDir * 0.025,
+        faceDir,
+        isHour: true,
+        localOffsetMat: hOffset,
+      });
 
       const mOffset = new THREE.Matrix4().compose(
         new THREE.Vector3(0, 0.28, 0),
         new THREE.Quaternion(),
         new THREE.Vector3(0.055, 0.64, 0.02),
       );
-      handEntries.push({ px: 8.5, py: clockHeadY, pz: faceZ + faceDir * 0.04, faceDir, isHour: false, localOffsetMat: mOffset });
+      handEntries.push({
+        px: 8.5,
+        py: clockHeadY,
+        pz: faceZ + faceDir * 0.04,
+        faceDir,
+        isHour: false,
+        localOffsetMat: mOffset,
+      });
 
       const capPin = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 10), pinMat);
       capPin.rotation.x = Math.PI * 0.5;
@@ -2846,7 +3184,15 @@ export class SanoLandmarks {
     st.add(handMesh);
     this._clockHandInstances = { mesh: handMesh, entries: handEntries };
 
-    const welMat = this._makeLitSignMat('#19334d', '#fff8e8', '#c89d46', 'ようこそ佐野市へ', 'WELCOME TO SANO', 320, 96);
+    const welMat = this._makeLitSignMat(
+      '#19334d',
+      '#fff8e8',
+      '#c89d46',
+      'ようこそ佐野市へ',
+      'WELCOME TO SANO',
+      320,
+      96,
+    );
     const welBox = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.62, 0.16), welMat);
     welBox.position.set(8.5, plazaY + 5.15, 4);
     st.add(welBox);
@@ -2905,13 +3251,25 @@ export class SanoLandmarks {
       normalMap: this.texAsphaltNor,
       normalScale: new THREE.Vector2(0.35, 0.35),
     });
-    const darkBronzeMat = new THREE.MeshStandardMaterial({ color: '#38322e', roughness: 0.42, metalness: 0.45 });
+    const darkBronzeMat = new THREE.MeshStandardMaterial({
+      color: '#38322e',
+      roughness: 0.42,
+      metalness: 0.45,
+    });
     const silverMat = new THREE.MeshStandardMaterial({ color: '#cdd1d6', roughness: 0.28, metalness: 0.72 });
-    const whiteMullionMat = new THREE.MeshStandardMaterial({ color: '#eceae4', roughness: 0.34, metalness: 0.18 });
+    const whiteMullionMat = new THREE.MeshStandardMaterial({
+      color: '#eceae4',
+      roughness: 0.34,
+      metalness: 0.18,
+    });
     const louverMat = new THREE.MeshStandardMaterial({ color: '#a89270', roughness: 0.64 });
     const blindMat = new THREE.MeshStandardMaterial({ color: '#be9a58', roughness: 0.58 });
     const blindLowerMat = new THREE.MeshStandardMaterial({ color: '#a88a50', roughness: 0.66 });
-    const whiteSpandrelMat = new THREE.MeshStandardMaterial({ color: '#e6e8ec', roughness: 0.36, metalness: 0.15 });
+    const whiteSpandrelMat = new THREE.MeshStandardMaterial({
+      color: '#e6e8ec',
+      roughness: 0.36,
+      metalness: 0.15,
+    });
     const glassMat = new THREE.MeshStandardMaterial({
       color: '#466178',
       emissive: new THREE.Color('#ffdca3'),
@@ -2935,7 +3293,11 @@ export class SanoLandmarks {
     });
     const solarMat = new THREE.MeshStandardMaterial({ color: '#1b2d42', metalness: 0.7, roughness: 0.22 });
     const hedgeMat = new THREE.MeshStandardMaterial({ color: '#3c5630', roughness: 0.88 });
-    const goldFinialMat = new THREE.MeshStandardMaterial({ color: '#e5b842', metalness: 0.86, roughness: 0.2 });
+    const goldFinialMat = new THREE.MeshStandardMaterial({
+      color: '#e5b842',
+      metalness: 0.86,
+      roughness: 0.2,
+    });
 
     this.emissiveMaterials.push({ mat: glassMat, day: 0.07, night: 0.86 });
     this.emissiveMaterials.push({ mat: atriumGlassMat, day: 0.12, night: 1.25 });
@@ -2957,7 +3319,7 @@ export class SanoLandmarks {
     const rearD = D - voidDepth; // 42.0
     const rearBlock = new THREE.Mesh(makeWorldTiledBox(W, H, rearD, 2.0, 2.0), terracottaMat);
     rearBlock.position.set(0, H * 0.5, -halfD + rearD * 0.5);
-    const leftW = voidX0 - (-halfW); // 20.75
+    const leftW = voidX0 - -halfW; // 20.75
     const leftWing = new THREE.Mesh(makeWorldTiledBox(leftW, H, voidDepth, 2.0, 2.0), terracottaMat);
     leftWing.position.set(-halfW + leftW * 0.5, H * 0.5, halfD - voidDepth * 0.5);
     const rightW = halfW - voidX1; // 16.60
@@ -2966,7 +3328,10 @@ export class SanoLandmarks {
     const lowerInfill = new THREE.Mesh(makeWorldTiledBox(voidW, 8.4, voidDepth, 2.0, 2.0), terracottaMat);
     lowerInfill.position.set(voidCenterX, 4.2, halfD - voidDepth * 0.5);
     const upperBridgeH = H - 23.6; // 7.4 (7F + parapet)
-    const upperBridge = new THREE.Mesh(makeWorldTiledBox(voidW, upperBridgeH, voidDepth, 2.0, 2.0), terracottaMat);
+    const upperBridge = new THREE.Mesh(
+      makeWorldTiledBox(voidW, upperBridgeH, voidDepth, 2.0, 2.0),
+      terracottaMat,
+    );
     upperBridge.position.set(voidCenterX, 23.6 + upperBridgeH * 0.5, halfD - voidDepth * 0.5);
     bldg.add(rearBlock, leftWing, rightWing, lowerInfill, upperBridge);
 
@@ -2976,7 +3341,10 @@ export class SanoLandmarks {
     bldg.add(roofDeck);
 
     // === Inside hollow atrium void: cedar soffit, glass curtain walls, oval skylight opening, 5F skybridge ===
-    const atriumCeiling = new THREE.Mesh(new THREE.BoxGeometry(voidW + 0.1, 0.24, voidDepth + 0.1), cedarSoffitMat);
+    const atriumCeiling = new THREE.Mesh(
+      new THREE.BoxGeometry(voidW + 0.1, 0.24, voidDepth + 0.1),
+      cedarSoffitMat,
+    );
     atriumCeiling.position.set(voidCenterX, 23.5, halfD - voidDepth * 0.5);
     bldg.add(atriumCeiling);
 
@@ -3029,7 +3397,10 @@ export class SanoLandmarks {
       bldg.add(sMull);
     }
     const skyBannerTex = createCityHallSkybannerTexture(1024, 128);
-    const skyBannerMat = this._registerAtlasMat(this.signAtlas, skyBannerTex, '#fafaf6', { color: '#ffffff', roughness: 0.34 });
+    const skyBannerMat = this._registerAtlasMat(this.signAtlas, skyBannerTex, '#fafaf6', {
+      color: '#ffffff',
+      roughness: 0.34,
+    });
     const skyBanner = new THREE.Mesh(new THREE.PlaneGeometry(10.6, 1.18), skyBannerMat);
     skyBanner.position.set(voidCenterX, skybridgeY - 0.42, halfD - 2.96);
     skyBanner.userData.noShadowCast = true;
@@ -3081,7 +3452,7 @@ export class SanoLandmarks {
         const wy = fy + fh * 0.5;
         const winH = fh - 0.72;
         if (isNarrow) {
-          const edgeSign = (b === 0 || b === 11) ? (b === 0 ? -1 : 1) : (b === 1 || b === 2 ? 1 : -1);
+          const edgeSign = b === 0 || b === 11 ? (b === 0 ? -1 : 1) : b === 1 || b === 2 ? 1 : -1;
           const wx = bx + edgeSign * (bayW * 0.31);
           const nw = 0.88;
           const frame = new THREE.Mesh(new THREE.BoxGeometry(nw + 0.14, winH + 0.08, 0.18), whiteMullionMat);
@@ -3096,7 +3467,10 @@ export class SanoLandmarks {
         } else {
           const winW = bayW - 0.76;
           // Crisp dark reveal backing + off-white aluminum outer frame
-          const darkBacking = new THREE.Mesh(new THREE.BoxGeometry(winW + 0.14, winH + 0.1, 0.14), darkBronzeMat);
+          const darkBacking = new THREE.Mesh(
+            new THREE.BoxGeometry(winW + 0.14, winH + 0.1, 0.14),
+            darkBronzeMat,
+          );
           darkBacking.position.set(bx, wy, halfD + 0.02);
           const frameTop = new THREE.Mesh(new THREE.BoxGeometry(winW + 0.1, 0.12, 0.24), whiteMullionMat);
           frameTop.position.set(bx, wy + winH * 0.5 - 0.04, halfD + 0.09);
@@ -3108,7 +3482,7 @@ export class SanoLandmarks {
           frameR.position.set(bx + winW * 0.5 - 0.04, wy, halfD + 0.09);
           // Upper sky-reflecting glass & lower warm-tan blind/spandrel panel
           const upperH = winH * 0.64;
-          const lowerH = winH * 0.30;
+          const lowerH = winH * 0.3;
           const transomY = wy - winH * 0.5 + lowerH + 0.06;
           const pane = new THREE.Mesh(new THREE.BoxGeometry(winW - 0.06, upperH, 0.18), glassMat);
           pane.position.set(bx, wy + winH * 0.5 - upperH * 0.5 - 0.06, halfD + 0.06);
@@ -3135,7 +3509,10 @@ export class SanoLandmarks {
     const pFascia = new THREE.Mesh(new THREE.BoxGeometry(pW, 0.92, 0.75), concreteMat);
     pFascia.position.set(pCenterX, 4.18, pZFront - 0.36);
     const pFasciaTex = createCityHallFasciaTexture(1024, 128);
-    const pFasciaSignMat = this._registerAtlasMat(this.signAtlas, pFasciaTex, '#d2cec7', { color: '#ffffff', roughness: 0.52 });
+    const pFasciaSignMat = this._registerAtlasMat(this.signAtlas, pFasciaTex, '#d2cec7', {
+      color: '#ffffff',
+      roughness: 0.52,
+    });
     const pFasciaSign = new THREE.Mesh(new THREE.PlaneGeometry(pW - 0.6, 0.88), pFasciaSignMat);
     pFasciaSign.position.set(pCenterX, 4.18, pZFront + 0.03);
     pFasciaSign.userData.noShadowCast = true;
@@ -3212,7 +3589,7 @@ export class SanoLandmarks {
         const t = -span * 0.5 + i * step;
         const pier = new THREE.Mesh(
           makeWorldTiledBox(isXFace ? 0.52 : 0.46, H, isXFace ? 0.46 : 0.52, 2.0, 2.0),
-          terracottaMat
+          terracottaMat,
         );
         pier.position.set(isXFace ? facePos + sign * 0.18 : t, H * 0.5, isXFace ? t : facePos + sign * 0.18);
         bldg.add(pier);
@@ -3222,9 +3599,13 @@ export class SanoLandmarks {
         const bh = fl === 8 ? 0.62 : 0.5;
         const beam = new THREE.Mesh(
           makeWorldTiledBox(isXFace ? 0.52 : span, bh, isXFace ? span : 0.52, 2.0, 2.0),
-          terracottaMat
+          terracottaMat,
         );
-        beam.position.set(isXFace ? facePos + sign * 0.18 : 0, fl === 8 ? fy - 0.3 : fy, isXFace ? 0 : facePos + sign * 0.18);
+        beam.position.set(
+          isXFace ? facePos + sign * 0.18 : 0,
+          fl === 8 ? fy - 0.3 : fy,
+          isXFace ? 0 : facePos + sign * 0.18,
+        );
         bldg.add(beam);
       }
       for (let b = 0; b < bays; b++) {
@@ -3238,7 +3619,7 @@ export class SanoLandmarks {
           const winH = fh - 0.82;
           const win = new THREE.Mesh(
             new THREE.BoxGeometry(isXFace ? 0.2 : winW, winH, isXFace ? winW : 0.2),
-            glassMat
+            glassMat,
           );
           win.position.set(isXFace ? facePos + sign * 0.05 : t, wy, isXFace ? t : facePos + sign * 0.05);
           bldg.add(win);
@@ -3246,12 +3627,16 @@ export class SanoLandmarks {
             // Crisp off-white aluminum horizontal transom & vertical center mullion
             const hMull = new THREE.Mesh(
               new THREE.BoxGeometry(isXFace ? 0.24 : winW + 0.04, 0.13, isXFace ? winW + 0.04 : 0.24),
-              whiteMullionMat
+              whiteMullionMat,
             );
-            hMull.position.set(isXFace ? facePos + sign * 0.08 : t, wy - winH * 0.22, isXFace ? t : facePos + sign * 0.08);
+            hMull.position.set(
+              isXFace ? facePos + sign * 0.08 : t,
+              wy - winH * 0.22,
+              isXFace ? t : facePos + sign * 0.08,
+            );
             const vMull = new THREE.Mesh(
               new THREE.BoxGeometry(isXFace ? 0.24 : 0.11, winH, isXFace ? 0.11 : 0.24),
-              whiteMullionMat
+              whiteMullionMat,
             );
             vMull.position.set(isXFace ? facePos + sign * 0.08 : t, wy, isXFace ? t : facePos + sign * 0.08);
             bldg.add(hMull, vMull);
@@ -3259,16 +3644,20 @@ export class SanoLandmarks {
           if (isCore && fl <= 2) {
             const louv = new THREE.Mesh(
               new THREE.BoxGeometry(isXFace ? 0.22 : winW, 0.72, isXFace ? winW : 0.22),
-              louverMat
+              louverMat,
             );
-            louv.position.set(isXFace ? facePos + sign * 0.06 : t, fy + 0.78, isXFace ? t : facePos + sign * 0.06);
+            louv.position.set(
+              isXFace ? facePos + sign * 0.06 : t,
+              fy + 0.78,
+              isXFace ? t : facePos + sign * 0.06,
+            );
             bldg.add(louv);
           }
         }
       }
     };
-    addSideGrid(true, 1);   // East (+X) facing 駅前通り
-    addSideGrid(true, -1);  // West (-X)
+    addSideGrid(true, 1); // East (+X) facing 駅前通り
+    addSideGrid(true, -1); // West (-X)
     addSideGrid(false, -1); // North (-Z)
 
     // East side low flat grey entrance canopy walkway facing 駅前通り
@@ -3343,7 +3732,10 @@ export class SanoLandmarks {
       }
     }
     const clkFaceTex = createClockFaceTexture(128);
-    const clkFaceMat = this._registerAtlasMat(this.signAtlas, clkFaceTex, '#f1ecde', { color: '#ffffff', roughness: 0.3 });
+    const clkFaceMat = this._registerAtlasMat(this.signAtlas, clkFaceTex, '#f1ecde', {
+      color: '#ffffff',
+      roughness: 0.3,
+    });
     const clkDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.24, 18), darkBronzeMat);
     clkDrum.rotation.x = Math.PI * 0.5;
     clkDrum.position.set(clkX, clkY + 3.85, clkZ);
@@ -3356,7 +3748,11 @@ export class SanoLandmarks {
 
     // Three ceremonial tall silver flagpoles along WEST forecourt edge (sano_cityhall_sw_2014.jpg)
     const flagCols = ['#1b5e43', '#1c4f91', '#c82b2e'];
-    const cityFlagMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.72, side: THREE.DoubleSide });
+    const cityFlagMat = new THREE.MeshStandardMaterial({
+      color: '#ffffff',
+      roughness: 0.72,
+      side: THREE.DoubleSide,
+    });
     const cityFlagGeom = new THREE.PlaneGeometry(1.75, 1.05, 4, 1);
     const cityFlagMesh = new THREE.InstancedMesh(cityFlagGeom, cityFlagMat, flagCols.length);
     cityFlagMesh.userData.skipGtao = true;
@@ -3412,7 +3808,10 @@ export class SanoLandmarks {
     const msPillar = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.92, 0.32), apronMat);
     msPillar.position.set(msX, msY + 0.66, msZ);
     const msTex = createVerticalSignTexture('#c8c5bc', '#262420', '#7c786e', ['佐野町道路元標'], 96, 256);
-    const msMat = this._registerAtlasMat(this.decalAtlas, msTex, '#c8c5bc', { color: '#ffffff', roughness: 0.78 });
+    const msMat = this._registerAtlasMat(this.decalAtlas, msTex, '#c8c5bc', {
+      color: '#ffffff',
+      roughness: 0.78,
+    });
     const msFace = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.74), msMat);
     msFace.position.set(msX, msY + 0.68, msZ + 0.17);
     msFace.userData.noShadowCast = true;
@@ -3436,10 +3835,22 @@ export class SanoLandmarks {
       normalMap: this.texFacadeNor,
       normalScale: new THREE.Vector2(0.32, 0.32),
     });
-    const darkMetalMat = new THREE.MeshStandardMaterial({ color: '#454c54', metalness: 0.48, roughness: 0.42 });
+    const darkMetalMat = new THREE.MeshStandardMaterial({
+      color: '#454c54',
+      metalness: 0.48,
+      roughness: 0.42,
+    });
     const glassMat = new THREE.MeshStandardMaterial({ color: '#2b4358', roughness: 0.18, metalness: 0.52 });
-    const redTowerMat = new THREE.MeshStandardMaterial({ color: '#c9241e', roughness: 0.44, metalness: 0.32 });
-    const whiteTowerMat = new THREE.MeshStandardMaterial({ color: '#f2f3f5', roughness: 0.44, metalness: 0.28 });
+    const redTowerMat = new THREE.MeshStandardMaterial({
+      color: '#c9241e',
+      roughness: 0.44,
+      metalness: 0.32,
+    });
+    const whiteTowerMat = new THREE.MeshStandardMaterial({
+      color: '#f2f3f5',
+      roughness: 0.44,
+      metalness: 0.28,
+    });
     const dishMat = new THREE.MeshStandardMaterial({ color: '#e6e8eb', roughness: 0.36, metalness: 0.25 });
     const beaconMat = new THREE.MeshStandardMaterial({
       color: '#ff2b1c',
@@ -3496,7 +3907,15 @@ export class SanoLandmarks {
     }
 
     // Crisp NTT blue corporate fascia sign facing West (-X) and North (-Z)
-    const nttSignMat = this._makeLitSignMat('#0072bc', '#ffffff', '#7bc4ff', 'NTT東日本 佐野ビル', 'NTT EAST', 512, 140);
+    const nttSignMat = this._makeLitSignMat(
+      '#0072bc',
+      '#ffffff',
+      '#7bc4ff',
+      'NTT東日本 佐野ビル',
+      'NTT EAST',
+      512,
+      140,
+    );
     const nttSignW = new THREE.Mesh(new THREE.BoxGeometry(0.32, 2.2, 11.2), nttSignMat);
     nttSignW.position.set(nx - 16.2, y0 + 15.8, nz - 8.0);
     const nttSignN = new THREE.Mesh(new THREE.BoxGeometry(11.2, 2.2, 0.32), nttSignMat);
@@ -3523,7 +3942,12 @@ export class SanoLandmarks {
       const legLen = Math.hypot(bandH, rBot - rTop);
       const tilt = Math.atan2(rBot - rTop, bandH);
 
-      const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+      const corners = [
+        [-1, -1],
+        [1, -1],
+        [1, 1],
+        [-1, 1],
+      ];
       for (const [sx, sz] of corners) {
         const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, legLen + 0.12, 8), mat);
         leg.position.set(sx * rMid, 0.5 * (yBot + yTop), sz * rMid);
@@ -3555,16 +3979,22 @@ export class SanoLandmarks {
     }
 
     const totalH = bands * bandH;
-    for (const [py, pRad, dishCount] of [[totalH * 0.62, 3.6, 3], [totalH * 0.90, 2.75, 3]]) {
+    for (const [py, pRad, dishCount] of [
+      [totalH * 0.62, 3.6, 3],
+      [totalH * 0.9, 2.75, 3],
+    ]) {
       const plat = new THREE.Mesh(new THREE.CylinderGeometry(pRad, pRad, 0.24, 8), darkMetalMat);
       plat.position.y = py;
-      const rail = new THREE.Mesh(new THREE.CylinderGeometry(pRad + 0.05, pRad + 0.05, 0.95, 8, 1, true), darkMetalMat);
+      const rail = new THREE.Mesh(
+        new THREE.CylinderGeometry(pRad + 0.05, pRad + 0.05, 0.95, 8, 1, true),
+        darkMetalMat,
+      );
       rail.position.y = py + 0.58;
       rail.userData.noShadowCast = true;
       tower.add(plat, rail);
 
       for (let d = 0; d < dishCount; d++) {
-        const a = (d / dishCount) * Math.PI * 2 + (py * 0.1);
+        const a = (d / dishCount) * Math.PI * 2 + py * 0.1;
         const dGroup = new THREE.Group();
         dGroup.position.set(Math.cos(a) * (pRad * 0.85), py + 1.15, Math.sin(a) * (pRad * 0.85));
         dGroup.rotation.y = -a + Math.PI * 0.5;
@@ -3626,7 +4056,11 @@ export class SanoLandmarks {
       roughness: 0.48,
       side: THREE.DoubleSide,
     });
-    const onigawaraMat = new THREE.MeshStandardMaterial({ color: '#6b6f75', roughness: 0.55, metalness: 0.18 });
+    const onigawaraMat = new THREE.MeshStandardMaterial({
+      color: '#6b6f75',
+      roughness: 0.55,
+      metalness: 0.18,
+    });
     const shojiMat = new THREE.MeshStandardMaterial({
       color: '#fff2d8',
       emissive: new THREE.Color('#ffbe6b'),
@@ -3636,16 +4070,20 @@ export class SanoLandmarks {
     const redBenchMat = new THREE.MeshStandardMaterial({ color: '#b82824', roughness: 0.72 });
     const hakamaMat = new THREE.MeshStandardMaterial({ color: '#6e5849', roughness: 0.78 });
     const bowlRedMat = new THREE.MeshStandardMaterial({ color: '#cf2d24', roughness: 0.42 });
-    const darkIronMat = new THREE.MeshStandardMaterial({ color: '#242628', roughness: 0.48, metalness: 0.55 });
+    const darkIronMat = new THREE.MeshStandardMaterial({
+      color: '#242628',
+      roughness: 0.48,
+      metalness: 0.55,
+    });
     const solarMat = new THREE.MeshStandardMaterial({ color: '#203246', roughness: 0.22, metalness: 0.65 });
     const poleMat = new THREE.MeshStandardMaterial({ color: '#d0d5db', metalness: 0.65, roughness: 0.35 });
     this.emissiveMaterials.push({ mat: shojiMat, day: 0.16, night: 1.25 });
 
-    // === 味噌まんじゅう 新井屋 佐野本町店 (EXACT corner parcel b.id=3080, cx=-437.26, cz=282.60, roofYaw=0.0115) ===
+    // === 味噌まんじゅう 新井屋 佐野本町店 (EXACT corner parcel b.id=3080, cx=-437.26, cz=282.60, roofYaw=-0.024) ===
     const ax = -437.26;
-    const az = 282.60;
+    const az = 282.6;
     const ay = this.terrain.getHeightAt(ax, az);
-    const araiyaYaw = 0.0115;
+    const araiyaYaw = -0.024;
     const araiya = new THREE.Group();
     araiya.position.set(ax, ay, az);
     araiya.rotation.y = araiyaYaw;
@@ -3699,7 +4137,10 @@ export class SanoLandmarks {
 
     // Leaning dark espresso roof signboard ('心楽し 新井屋の (林) 味噌まんじゅう') + LED uplights
     const signTex = createAraiyaSignTexture(1024, 256);
-    const signMat = this._registerAtlasMat(this.signAtlas, signTex, '#2f1f18', { color: '#ffffff', roughness: 0.42 });
+    const signMat = this._registerAtlasMat(this.signAtlas, signTex, '#2f1f18', {
+      color: '#ffffff',
+      roughness: 0.42,
+    });
     const signGroup = new THREE.Group();
     signGroup.position.set(0.2, 4.32, d * 0.5 + 0.35);
     signGroup.rotation.x = -0.14;
@@ -3727,7 +4168,11 @@ export class SanoLandmarks {
 
     // Crisp WHITE/OFF-WHITE cotton noren (#f0eee8) with repeating black circular (林) crests (7 split panels)
     const wNorenTex = createWhiteNorenCrestTexture(7, 700, 128);
-    const wNorenMat = this._registerAtlasMat(this.decalAtlas, wNorenTex, '#f0eee8', { color: '#ffffff', roughness: 0.78, side: THREE.FrontSide });
+    const wNorenMat = this._registerAtlasMat(this.decalAtlas, wNorenTex, '#f0eee8', {
+      color: '#ffffff',
+      roughness: 0.78,
+      side: THREE.FrontSide,
+    });
     const wNorenF = new THREE.Mesh(new THREE.PlaneGeometry(7.8, 0.58), wNorenMat);
     wNorenF.position.set(0.3, 2.66, d * 0.5 + 1.15);
     wNorenF.userData.skipGtao = true;
@@ -3740,8 +4185,18 @@ export class SanoLandmarks {
     araiya.add(wNorenF, wNorenB);
 
     // West black vertical wood signboard + 'P ←' sign
-    const wSignTex = createVerticalSignTexture('#1f1916', '#f4f2ec', '#4a3a2e', ['味噌まんじゅう', '新井屋', 'P←'], 144, 512);
-    const wSignMat = this._registerAtlasMat(this.decalAtlas, wSignTex, '#1f1916', { color: '#ffffff', roughness: 0.55 });
+    const wSignTex = createVerticalSignTexture(
+      '#1f1916',
+      '#f4f2ec',
+      '#4a3a2e',
+      ['味噌まんじゅう', '新井屋', 'P←'],
+      144,
+      512,
+    );
+    const wSignMat = this._registerAtlasMat(this.decalAtlas, wSignTex, '#1f1916', {
+      color: '#ffffff',
+      roughness: 0.55,
+    });
     const wSignPost = new THREE.Mesh(new THREE.BoxGeometry(0.62, 2.45, 0.14), woodDarkMat);
     wSignPost.position.set(-w * 0.5 + 0.5, 1.48, d * 0.5 + 1.05);
     const wSignFace = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 2.34), wSignMat);
@@ -3750,8 +4205,18 @@ export class SanoLandmarks {
     araiya.add(wSignPost, wSignFace);
 
     // East full-height white cotton hanging shade banner (日よけ幕)
-    const eBannerTex = createVerticalSignTexture('#f4f2ec', '#1d1b18', '#d2cdc2', ['味噌まんじゅう', '心楽し 新井屋の'], 192, 512);
-    const eBannerMat = this._registerAtlasMat(this.decalAtlas, eBannerTex, '#f4f2ec', { color: '#ffffff', roughness: 0.82 });
+    const eBannerTex = createVerticalSignTexture(
+      '#f4f2ec',
+      '#1d1b18',
+      '#d2cdc2',
+      ['味噌まんじゅう', '心楽し 新井屋の'],
+      192,
+      512,
+    );
+    const eBannerMat = this._registerAtlasMat(this.decalAtlas, eBannerTex, '#f4f2ec', {
+      color: '#ffffff',
+      roughness: 0.82,
+    });
     const eBanner = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 2.8), eBannerMat);
     eBanner.position.set(w * 0.5 - 0.85, 1.62, d * 0.5 + 1.05);
     eBanner.userData.noShadowCast = true;
@@ -3793,9 +4258,24 @@ export class SanoLandmarks {
     araiya.add(smBody, smHead, smHat, smRim);
 
     // Dark crimson vertical のぼり flag ('味噌まんじゅう')
-    addNoboriFlag(rg, ax + 5.9, ay, az + 5.1, 0, '#7e2226', '#fff6e8', '#d8b343', '味噌まんじゅう', poleMat, this.flagMeshes, 0.4, this.noboriAtlas, this._noboriEntries);
+    addNoboriFlag(
+      rg,
+      ax + 5.9,
+      ay,
+      az + 5.1,
+      0,
+      '#7e2226',
+      '#fff6e8',
+      '#d8b343',
+      '味噌まんじゅう',
+      poleMat,
+      this.flagMeshes,
+      0.4,
+      this.noboriAtlas,
+      this._noboriEntries,
+    );
 
-    // Carved grey granite pillar reading '星宮神社 参道' at SE corner sidewalk (t051115.jpg)
+    // Carved grey granite pillar reading '星宮神社 表参道' at SE corner sidewalk (t051115.jpg)
     const stX = ax + 6.15;
     const stZ = az + 4.35;
     const stY = this.terrain.getHeightAt(stX, stZ);
@@ -3803,8 +4283,11 @@ export class SanoLandmarks {
     hoshiBase.position.set(stX, stY + 0.12, stZ);
     const hoshiPillar = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.72, 0.28), stoneBaseMat);
     hoshiPillar.position.set(stX, stY + 1.08, stZ);
-    const hoshiTex = createVerticalSignTexture('#9a9892', '#262420', '#66645e', ['星宮神社 参道'], 96, 384);
-    const hoshiMat = this._registerAtlasMat(this.decalAtlas, hoshiTex, '#9a9892', { color: '#ffffff', roughness: 0.8 });
+    const hoshiTex = createVerticalSignTexture('#9a9892', '#262420', '#66645e', ['星宮神社 表参道'], 96, 384);
+    const hoshiMat = this._registerAtlasMat(this.decalAtlas, hoshiTex, '#9a9892', {
+      color: '#ffffff',
+      roughness: 0.8,
+    });
     const hoshiFace = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 1.48), hoshiMat);
     hoshiFace.position.set(stX, stY + 1.1, stZ + 0.145);
     hoshiFace.userData.noShadowCast = true;
@@ -3816,7 +4299,7 @@ export class SanoLandmarks {
     const ry = this.terrain.getHeightAt(rx, rz);
     const annex = new THREE.Group();
     annex.position.set(rx, ry, rz);
-    annex.rotation.y = 0.0115;
+    annex.rotation.y = araiyaYaw;
     const annBody = new THREE.Mesh(new THREE.BoxGeometry(11.6, 5.4, 8.6), darkAgedWallMat);
     annBody.position.y = 2.7;
     const annRoof = createGabledRoofMesh(12.2, 9.4, 2.25, kawaraMat, gablePlasterMat);
@@ -3825,7 +4308,7 @@ export class SanoLandmarks {
     rg.add(annex);
 
     this.cityManager.addCustomBoxCollider(ax, az, 5.9, 3.6, araiyaYaw);
-    this.cityManager.addCustomBoxCollider(rx, rz, 5.8, 4.3, 0.0115);
+    this.cityManager.addCustomBoxCollider(rx, rz, 5.8, 4.3, araiyaYaw);
     rg.add(araiya);
     this.group.add(rg);
   }
@@ -3838,7 +4321,7 @@ export class SanoLandmarks {
     const wx = -838.63;
     const wz = 264.96;
     const ex = -796.65;
-    const ez = 270.60;
+    const ez = 270.6;
     const cx = 0.5 * (wx + ex);
     const cz = 0.5 * (wz + ez);
     const span = Math.hypot(ex - wx, ez - wz); // ~42.36m
@@ -3856,9 +4339,21 @@ export class SanoLandmarks {
       normalScale: new THREE.Vector2(0.42, 0.42),
     });
     const pierDarkMat = new THREE.MeshStandardMaterial({ color: '#82817c', roughness: 0.88 });
-    const tealSteelMat = new THREE.MeshStandardMaterial({ color: '#4b7c84', roughness: 0.48, metalness: 0.42 });
-    const verdigrisLanternMat = new THREE.MeshStandardMaterial({ color: '#6d8e92', roughness: 0.45, metalness: 0.38 });
-    const rustTrimMat = new THREE.MeshStandardMaterial({ color: '#9e4a38', roughness: 0.65, metalness: 0.25 });
+    const tealSteelMat = new THREE.MeshStandardMaterial({
+      color: '#4b7c84',
+      roughness: 0.48,
+      metalness: 0.42,
+    });
+    const verdigrisLanternMat = new THREE.MeshStandardMaterial({
+      color: '#6d8e92',
+      roughness: 0.45,
+      metalness: 0.38,
+    });
+    const rustTrimMat = new THREE.MeshStandardMaterial({
+      color: '#9e4a38',
+      roughness: 0.65,
+      metalness: 0.25,
+    });
     const pedDeckMat = new THREE.MeshStandardMaterial({
       color: '#8c423c',
       roughness: 0.86,
@@ -3891,7 +4386,11 @@ export class SanoLandmarks {
 
       // 4 heavy fluted concrete end piers (親柱) with bronze '秋山川' plaque & verdigris cylindrical steel lantern caps
       const plaqueTex = createVerticalSignTexture('#383129', '#d2bc88', '#685940', ['秋山川'], 64, 192);
-      const plaqueMat = this._registerAtlasMat(this.decalAtlas, plaqueTex, '#383129', { color: '#ffffff', roughness: 0.42, metalness: 0.55 });
+      const plaqueMat = this._registerAtlasMat(this.decalAtlas, plaqueTex, '#383129', {
+        color: '#ffffff',
+        roughness: 0.42,
+        metalness: 0.55,
+      });
       for (const sx of [-1, 1]) {
         const px = sx * (span * 0.5 - 0.7);
         const pylon = new THREE.Mesh(new THREE.BoxGeometry(1.15, 2.15, 1.15), concreteMat);
@@ -3977,20 +4476,26 @@ export class SanoLandmarks {
   }
 
   _buildSanoChurch() {
-    // 国登録有形文化財『日本キリスト教団 佐野教会』(1934, OSM w738971601: -105.36, 573.04)
+    // 国登録有形文化財『日本キリスト教団 佐野教会』(1934, main nave b.id=466: -102.56, 559.77; rear bell-tower annex b.id=4621: -105.57, 574.28)
     const ch = new THREE.Group();
     ch.name = 'SanoChurchHeritage';
-    const cx = -105.36;
-    const cz = 573.04;
+    const cx = -102.56;
+    const cz = 559.77;
+    const churchYaw = -0.0526;
     const y0 = this.terrain.getHeightAt(cx, cz);
     ch.position.set(cx, y0, cz);
+    ch.rotation.y = churchYaw;
     // Align entrance northward (-Z) facing 金屋仲町通り
     const wallMat = new THREE.MeshStandardMaterial({
       map: this.texChurchClapboard,
       roughness: 0.78,
     });
     const trimMat = new THREE.MeshStandardMaterial({ color: '#f4efe8', roughness: 0.72 });
-    const slateMat = new THREE.MeshStandardMaterial({ map: this.texKawaraDark, roughness: 0.52, side: THREE.DoubleSide });
+    const slateMat = new THREE.MeshStandardMaterial({
+      map: this.texKawaraDark,
+      roughness: 0.52,
+      side: THREE.DoubleSide,
+    });
     const stoneMat = new THREE.MeshStandardMaterial({ color: '#8a867e', roughness: 0.88 });
     const winMat = new THREE.MeshStandardMaterial({
       color: '#465e78',
@@ -4014,6 +4519,7 @@ export class SanoLandmarks {
       for (const sz of [-4.58, 4.58]) {
         const pil = new THREE.Mesh(new THREE.BoxGeometry(0.24, 6.6, 0.24), trimMat);
         pil.position.set(sx, 3.75, sz);
+        pil.userData.noShadowCast = true;
         ch.add(pil);
       }
     }
@@ -4029,12 +4535,15 @@ export class SanoLandmarks {
       for (const wz of [-2.4, 0, 2.4]) {
         const wFrame = new THREE.Mesh(new THREE.BoxGeometry(0.2, 2.35, 1.08), trimMat);
         wFrame.position.set(side * 3.42, 3.55, wz);
+        wFrame.userData.noShadowCast = true;
         const wPane = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.1, 0.8), winMat);
         wPane.position.set(side * 3.44, 3.55, wz);
+        wPane.userData.noShadowCast = true;
         const arch = new THREE.Mesh(new THREE.ConeGeometry(0.54, 0.72, 4), trimMat);
         arch.rotation.y = Math.PI * 0.25;
         arch.scale.set(0.26, 1.0, 1.0);
         arch.position.set(side * 3.42, 4.92, wz);
+        arch.userData.noShadowCast = true;
         ch.add(wFrame, wPane, arch);
       }
     }
@@ -4044,6 +4553,7 @@ export class SanoLandmarks {
     tower.position.set(-2.05, 4.9, -4.7);
     const towerBelt = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.24, 2.8), trimMat);
     towerBelt.position.set(-2.05, 6.9, -4.7);
+    towerBelt.userData.noShadowCast = true;
     const towerRoof = new THREE.Mesh(new THREE.ConeGeometry(2.15, 3.4, 4), slateMat);
     towerRoof.rotation.y = Math.PI * 0.25;
     towerRoof.position.set(-2.05, 11.35, -4.7);
@@ -4052,19 +4562,34 @@ export class SanoLandmarks {
     // Gleaming white steeple cross
     const crossV = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.65, 0.14), crossMat);
     crossV.position.set(-2.05, 13.6, -4.7);
+    crossV.userData.noShadowCast = true;
     const crossH = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.14, 0.14), crossMat);
     crossH.position.set(-2.05, 13.95, -4.7);
+    crossH.userData.noShadowCast = true;
     ch.add(crossV, crossH);
 
     // Entrance door & heritage plaque facing North (-Z)
-    const door = new THREE.Mesh(new THREE.BoxGeometry(1.3, 2.35, 0.2), new THREE.MeshStandardMaterial({ color: '#4d352a', roughness: 0.72 }));
+    const door = new THREE.Mesh(
+      new THREE.BoxGeometry(1.3, 2.35, 0.2),
+      new THREE.MeshStandardMaterial({ color: '#4d352a', roughness: 0.72 }),
+    );
     door.position.set(1.0, 1.65, -4.52);
-    const signMat = this._makeLitSignMat('#40312b', '#f7f3eb', '#dfb8b4', '日本キリスト教団 佐野教会', '登録有形文化財（昭和9年建築）', 384, 112);
+    door.userData.noShadowCast = true;
+    const signMat = this._makeLitSignMat(
+      '#40312b',
+      '#f7f3eb',
+      '#dfb8b4',
+      '日本キリスト教団 佐野教会',
+      '登録有形文化財（昭和9年建築）',
+      384,
+      112,
+    );
     const sign = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.72, 0.12), signMat);
     sign.position.set(1.0, 3.35, -4.58);
+    sign.userData.noShadowCast = true;
     ch.add(door, sign);
 
-    this.cityManager.addCustomBoxCollider(cx, cz, 3.6, 5.0);
+    this.cityManager.addCustomBoxCollider(cx, cz, 3.6, 5.0, churchYaw);
     this.group.add(ch);
   }
 
@@ -4147,9 +4672,17 @@ export class SanoLandmarks {
       emissive: new THREE.Color('#7a5206'),
       emissiveIntensity: 0.16,
     });
-    const darkIronMat = new THREE.MeshStandardMaterial({ color: '#2b2d30', metalness: 0.65, roughness: 0.38 });
+    const darkIronMat = new THREE.MeshStandardMaterial({
+      color: '#2b2d30',
+      metalness: 0.65,
+      roughness: 0.38,
+    });
     const poleMat = new THREE.MeshStandardMaterial({ color: '#d8dde2', metalness: 0.68, roughness: 0.32 });
-    const yellowBarrierMat = new THREE.MeshStandardMaterial({ color: '#e2b82a', roughness: 0.48, metalness: 0.22 });
+    const yellowBarrierMat = new THREE.MeshStandardMaterial({
+      color: '#e2b82a',
+      roughness: 0.48,
+      metalness: 0.22,
+    });
     const polyCanopyMat = new THREE.MeshStandardMaterial({
       color: '#e4e8ea',
       roughness: 0.36,
@@ -4188,19 +4721,32 @@ export class SanoLandmarks {
     this.emissiveMaterials.push({ mat: altarGlowMat, day: 0.65, night: 1.85 });
     const bambooMat = new THREE.MeshStandardMaterial({ color: '#b79a5e', roughness: 0.82 });
     const hempRopeMat = new THREE.MeshStandardMaterial({ color: '#c4b18a', roughness: 0.9 });
-    const postboxRedMat = new THREE.MeshStandardMaterial({ color: '#cc2922', roughness: 0.4, metalness: 0.25 });
+    const postboxRedMat = new THREE.MeshStandardMaterial({
+      color: '#cc2922',
+      roughness: 0.4,
+      metalness: 0.25,
+    });
 
     const aoiMedallionTex = createAoiMonMedallionTexture(256);
-    const aoiMedallionMat = this._registerAtlasMat(this.decalAtlas, aoiMedallionTex, '#2d3136', { color: '#ffffff', roughness: 0.32, metalness: 0.55 });
+    const aoiMedallionMat = this._registerAtlasMat(this.decalAtlas, aoiMedallionTex, '#2d3136', {
+      color: '#ffffff',
+      roughness: 0.32,
+      metalness: 0.55,
+    });
     const partedMakuTex = createPartedMakuTexture(1024, 256);
-    const partedMakuMat = new THREE.MeshStandardMaterial({
-      map: partedMakuTex,
-      alphaTest: 0.5,
+    const partedMakuMat = this._registerAtlasMat(this.cutoutAtlas, partedMakuTex, null, {
+      color: '#ffffff',
       roughness: 0.78,
-      side: THREE.DoubleSide,
     });
     this.emissiveMaterials.push({ mat: goldMat, day: 0.12, night: 0.5 });
     this.emissiveMaterials.push({ mat: bellGoldMat, day: 0.14, night: 0.65 });
+
+    const markNoShadow = (obj) => {
+      obj.traverse((child) => {
+        if (child.isMesh || child.isInstancedMesh) child.userData.noShadowCast = true;
+      });
+      return obj;
+    };
 
     // Helper: gold-tipped circular 軒丸瓦 eave tiles & rectangular 垂木鼻 rafter ends along eaves
     const addGoldEaveTips = (parent, width, depth, yPos, spacing = 0.52, includeSides = false) => {
@@ -4213,8 +4759,10 @@ export class SanoLandmarks {
         for (const s of [-1, 1]) {
           const t = new THREE.Mesh(tileG, goldMat);
           t.position.set(x, yPos + 0.14, s * (depth * 0.5 + 0.02));
+          t.userData.noShadowCast = true;
           const r = new THREE.Mesh(rafterG, goldMat);
           r.position.set(x, yPos - 0.16, s * (depth * 0.5 - 0.12));
+          r.userData.noShadowCast = true;
           parent.add(t, r);
         }
       }
@@ -4227,6 +4775,7 @@ export class SanoLandmarks {
           for (const s of [-1, 1]) {
             const t = new THREE.Mesh(tileGS, goldMat);
             t.position.set(s * (width * 0.5 + 0.02), yPos + 0.14, z);
+            t.userData.noShadowCast = true;
             parent.add(t);
           }
         }
@@ -4246,7 +4795,10 @@ export class SanoLandmarks {
         [-0.08, 2.48, 0.02, 0.13, 0.09, 1.0, -0.06, 0.28],
       ];
       for (const [sx, sy, sz, rb, rt, len, rx, rz] of tSegs) {
-        const seg = new THREE.Mesh(new THREE.CylinderGeometry(rt * scale, rb * scale, len * scale, 7), keyakiDarkMat);
+        const seg = new THREE.Mesh(
+          new THREE.CylinderGeometry(rt * scale, rb * scale, len * scale, 7),
+          keyakiDarkMat,
+        );
         seg.position.set(sx * scale, sy * scale, sz * scale);
         seg.rotation.set(rx, 0, rz);
         tree.add(seg);
@@ -4261,7 +4813,10 @@ export class SanoLandmarks {
       ];
       padDefs.forEach(([px, py, pz, pr], pi) => {
         const brLen = Math.hypot(px, py * 0.25, pz) * scale;
-        const br = new THREE.Mesh(new THREE.CylinderGeometry(0.045 * scale, 0.085 * scale, brLen, 6), keyakiDarkMat);
+        const br = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.045 * scale, 0.085 * scale, brLen, 6),
+          keyakiDarkMat,
+        );
         br.position.set(px * 0.48 * scale, (py - 0.25) * scale, pz * 0.48 * scale);
         br.rotation.set(pz * 0.75, 0, -px * 0.85);
         tree.add(br);
@@ -4270,20 +4825,18 @@ export class SanoLandmarks {
           const ang = ti * 1.256 + pi * 0.9;
           const dist = (ti === 0 ? 0.0 : pr * 0.42) * scale;
           const tr = (ti === 0 ? pr * 0.58 : pr * (0.36 + ((ti + pi) % 3) * 0.06)) * scale;
-          const tuft = new THREE.Mesh(
-            new THREE.IcosahedronGeometry(tr, 0),
-            gMats[(ti + pi) % gMats.length]
-          );
+          const tuft = new THREE.Mesh(new THREE.IcosahedronGeometry(tr, 0), gMats[(ti + pi) % gMats.length]);
           tuft.scale.set(1.25 + (ti % 2) * 0.2, 0.34 + (ti % 3) * 0.06, 1.05 + ((ti + 1) % 2) * 0.22);
           tuft.position.set(
             px * scale + Math.cos(ang) * dist,
             py * scale + (ti === 0 ? 0.08 : -0.02 + (ti % 2) * 0.09) * scale,
-            pz * scale + Math.sin(ang) * dist
+            pz * scale + Math.sin(ang) * dist,
           );
           tuft.rotation.set(((ti % 3) - 1) * 0.12, ang, (((ti + pi) % 3) - 1) * 0.1);
           tree.add(tuft);
         }
       });
+      markNoShadow(tree);
       parent.add(tree);
     };
 
@@ -4300,34 +4853,32 @@ export class SanoLandmarks {
         const py = this.terrain.getHeightAt(px, pz);
         // Layered rounded boxwood/azalea base mound (3 natural greens)
         for (let tier = 0; tier < 3; tier++) {
-          const rad = (0.86 - tier * 0.16) + Math.abs(Math.sin(i * 3.7 + tier * 1.9)) * 0.2;
-          const m = new THREE.Mesh(
-            new THREE.IcosahedronGeometry(rad, 1),
-            gMats[(i + tier) % gMats.length]
-          );
+          const rad = 0.86 - tier * 0.16 + Math.abs(Math.sin(i * 3.7 + tier * 1.9)) * 0.2;
+          const m = new THREE.Mesh(new THREE.IcosahedronGeometry(rad, 1), gMats[(i + tier) % gMats.length]);
           m.scale.set(1.22, 0.56 + tier * 0.08, 1.05);
           m.position.set(
             px + (tier - 1) * 0.28,
             py + 0.34 + tier * 0.22 + (tier === 2 ? Math.abs(Math.sin(i * 1.7)) * 0.16 : 0),
-            pz + sideSign * (tier * 0.42 + (i % 2) * 0.12)
+            pz + sideSign * (tier * 0.42 + (i % 2) * 0.12),
           );
           m.rotation.set(tier * 0.18, i * 1.1, 0.12 * (tier - 1));
+          m.userData.noShadowCast = true;
           parent.add(m);
         }
         // Subtle natural scattered small pink blossom sprigs tucked across the sunlit green face (Soushuuji_001.jpg!)
-        const sprigCount = (i % 2 === 0) ? 5 : 4;
+        const sprigCount = i % 2 === 0 ? 5 : 4;
         for (let b = 0; b < sprigCount; b++) {
           const hash = Math.sin(i * 17.3 + b * 41.7);
           const br = 0.1 + Math.abs(Math.cos(i * 7.1 + b * 11.3)) * 0.08;
           const sprig = new THREE.Mesh(
             new THREE.IcosahedronGeometry(br, 0),
-            (i + b) % 2 === 0 ? azaleaBlossomMat : azaleaBlossomSoftMat
+            (i + b) % 2 === 0 ? azaleaBlossomMat : azaleaBlossomSoftMat,
           );
           sprig.scale.set(1.15, 0.72, 1.0);
           sprig.position.set(
             px + hash * 0.62,
-            py + 0.42 + ((b % 3) * 0.22) + Math.abs(hash) * 0.14,
-            pz - sideSign * (0.38 + (b % 2) * 0.24)
+            py + 0.42 + (b % 3) * 0.22 + Math.abs(hash) * 0.14,
+            pz - sideSign * (0.38 + (b % 2) * 0.24),
           );
           sprig.userData.noShadowCast = true;
           parent.add(sprig);
@@ -4340,6 +4891,7 @@ export class SanoLandmarks {
         const py = this.terrain.getHeightAt(px, zEdge);
         const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.86, 6), espressoWoodMat);
         post.position.set(px, py + 0.46, zEdge);
+        post.userData.noShadowCast = true;
         parent.add(post);
         if (p < postCount) {
           const nx = xMin + ((p + 1) / postCount) * len;
@@ -4435,6 +4987,7 @@ export class SanoLandmarks {
         const limb = new THREE.Mesh(new THREE.CylinderGeometry(br * 0.55, br, bLen, 7), keyakiDarkMat);
         limb.position.set(bx * 0.5, (by + height * 0.5) * 0.5, bz * 0.5);
         limb.rotation.set(bz * 0.32, 0, -bx * 0.32);
+        limb.userData.noShadowCast = true;
         tree.add(limb);
         for (let ci = 0; ci < 9; ci++) {
           const ang = ci * 0.98 + bi * 1.15;
@@ -4446,17 +4999,29 @@ export class SanoLandmarks {
           for (const cross of [0, Math.PI * 0.48]) {
             const card = new THREE.Mesh(new THREE.PlaneGeometry(cardSize, cardSize), templeLeafCardMat);
             card.position.set(px, py, pz);
-            card.rotation.set((ci % 3 - 1) * 0.28, ang + cross, ((bi + ci) % 3 - 1) * 0.22);
+            card.rotation.set(((ci % 3) - 1) * 0.28, ang + cross, (((bi + ci) % 3) - 1) * 0.22);
             card.userData.skipGtao = true;
+            card.userData.noShadowCast = true;
             tree.add(card);
           }
         }
       });
+      markNoShadow(tree);
       parent.add(tree);
     };
 
     // Helper: continuous terrain-following scored ashlar granite flagstone 参道 ribbon w/ border curbs
-    const addTerrainSandoRibbon = (parent, x0, z0, x1, z1, width, topOffset = 0.18, curbLeft = true, curbRight = true) => {
+    const addTerrainSandoRibbon = (
+      parent,
+      x0,
+      z0,
+      x1,
+      z1,
+      width,
+      topOffset = 0.18,
+      curbLeft = true,
+      curbRight = true,
+    ) => {
       const dx = x1 - x0;
       const dz = z1 - z0;
       const totalLen = Math.hypot(dx, dz);
@@ -4483,10 +5048,26 @@ export class SanoLandmarks {
           const az = z0 + dz * t0;
           const bx = x0 + dx * t1;
           const bz = z0 + dz * t1;
-          const p0L = [ax + nx * wStart, this.terrain.getHeightAt(ax + nx * wStart, az + nz * wStart) + yTopOff, az + nz * wStart];
-          const p0R = [ax + nx * wEnd, this.terrain.getHeightAt(ax + nx * wEnd, az + nz * wEnd) + yTopOff, az + nz * wEnd];
-          const p1R = [bx + nx * wEnd, this.terrain.getHeightAt(bx + nx * wEnd, bz + nz * wEnd) + yTopOff, bz + nz * wEnd];
-          const p1L = [bx + nx * wStart, this.terrain.getHeightAt(bx + nx * wStart, bz + nz * wStart) + yTopOff, bz + nz * wStart];
+          const p0L = [
+            ax + nx * wStart,
+            this.terrain.getHeightAt(ax + nx * wStart, az + nz * wStart) + yTopOff,
+            az + nz * wStart,
+          ];
+          const p0R = [
+            ax + nx * wEnd,
+            this.terrain.getHeightAt(ax + nx * wEnd, az + nz * wEnd) + yTopOff,
+            az + nz * wEnd,
+          ];
+          const p1R = [
+            bx + nx * wEnd,
+            this.terrain.getHeightAt(bx + nx * wEnd, bz + nz * wEnd) + yTopOff,
+            bz + nz * wEnd,
+          ];
+          const p1L = [
+            bx + nx * wStart,
+            this.terrain.getHeightAt(bx + nx * wStart, bz + nz * wStart) + yTopOff,
+            bz + nz * wStart,
+          ];
           const u0 = wStart / tileU;
           const u1 = wEnd / tileU;
           const v0 = l0 / tileV;
@@ -4528,6 +5109,7 @@ export class SanoLandmarks {
         st.rotation.z = (i % 2 === 0 ? 1 : -1) * 0.04;
         g.add(st);
       }
+      markNoShadow(g);
       parent.add(g);
     };
 
@@ -4538,8 +5120,10 @@ export class SanoLandmarks {
     addTerrainSandoRibbon(tg, -630.5, 530.5, -630.5, 586.05, 6.8, 0.18, true, true);
     // South spur toward 金銅大梵鐘
     addTerrainSandoRibbon(tg, -630.5, 593.3, -630.5, 600.0, 5.2, 0.18, true, true);
-    // West south spur toward 水子地蔵尊堂 & 聖衆倶会楽の塔
-    addTerrainSandoRibbon(tg, -675.45, 593.3, -675.45, 617.0, 5.6, 0.18, true, true);
+    // E-W approach from central courtyard straight west to 水子地蔵尊堂 (b.id=484: -684.14, 555.34)
+    addTerrainSandoRibbon(tg, -633.9, 555.34, -672.0, 555.34, 5.6, 0.18, true, true);
+    // West south spur from 本堂 to 寺務所・祈祷控え棟 (b.id=503/99)
+    addTerrainSandoRibbon(tg, -675.45, 593.3, -675.45, 611.2, 5.6, 0.18, true, true);
 
     // === 1. 山門（四脚門） (b.id=3696: -630.54, 534.73, dark espresso keyaki wood, daishi_bell.jpg, t05312.jpg) ===
     const gx = -630.54;
@@ -4547,18 +5131,22 @@ export class SanoLandmarks {
     const gy = this.terrain.getHeightAt(gx, gz);
     const sanmon = new THREE.Group();
     sanmon.position.set(gx, gy, gz);
+    sanmon.userData.shadowZone = 'daishi_sanmon';
 
     // Chamfered square dark keyaki pillars w/ GOLD base kickplates (根巻金具) & GOLD capital brackets
     for (const px of [-4.6, -2.4, 2.4, 4.6]) {
       for (const pz of [-2.2, 2.2]) {
         const pad = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.28, 0.76), stoneBaseMat);
         pad.position.set(px, 0.14, pz);
+        pad.userData.noShadowCast = true;
         const col = new THREE.Mesh(new THREE.BoxGeometry(0.54, 5.1, 0.54), keyakiDarkMat);
         col.position.set(px, 2.7, pz);
         const kick = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.62, 0.58), goldMat);
         kick.position.set(px, 0.58, pz);
+        kick.userData.noShadowCast = true;
         const cap = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.36, 0.66), goldMat);
         cap.position.set(px, 4.78, pz);
+        cap.userData.noShadowCast = true;
         sanmon.add(pad, col, kick, cap);
       }
     }
@@ -4575,12 +5163,14 @@ export class SanoLandmarks {
         for (const hy of [0.85, 2.65]) {
           const strap = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.08, 0.04), goldMat);
           strap.position.set(side, hy, fz);
+          strap.userData.noShadowCast = true;
           sanmon.add(strap);
         }
         for (let r = 0; r < 3; r++) {
           for (let c = 0; c < 4; c++) {
             const stud = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 6), goldMat);
             stud.position.set(side - 0.6 + c * 0.4, 1.1 + r * 0.72, fz);
+            stud.userData.noShadowCast = true;
             sanmon.add(stud);
           }
         }
@@ -4588,8 +5178,20 @@ export class SanoLandmarks {
     }
 
     // Subtle dark carved wood plaque under lintel ('春日岡山 惣宗寺') — unlit carved look!
-    const gatePlaqueTex = createSignCanvasTexture('#211712', '#d4b24e', '#4c3824', '春日岡山 惣宗寺', null, 512, 128, true);
-    const gatePlaqueMat = this._registerAtlasMat(this.decalAtlas, gatePlaqueTex, '#211712', { color: '#ffffff', roughness: 0.62 });
+    const gatePlaqueTex = createSignCanvasTexture(
+      '#211712',
+      '#d4b24e',
+      '#4c3824',
+      '春日岡山 惣宗寺',
+      null,
+      512,
+      128,
+      true,
+    );
+    const gatePlaqueMat = this._registerAtlasMat(this.decalAtlas, gatePlaqueTex, '#211712', {
+      color: '#ffffff',
+      roughness: 0.62,
+    });
     for (const fz of [-2.42, 2.42]) {
       const pq = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.85), gatePlaqueMat);
       pq.position.set(0, 4.92, fz);
@@ -4620,38 +5222,51 @@ export class SanoLandmarks {
     for (const sx of [-1, 1]) {
       const oniCap = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.86, 0.62), kawaraCharcoalMat);
       oniCap.position.set(sx * 6.52, 8.75, 0);
+      oniCap.userData.noShadowCast = true;
       const oniDot = new THREE.Mesh(new THREE.CircleGeometry(0.16, 12), goldMat);
       oniDot.position.set(sx * 6.7, 8.72, 0);
       oniDot.rotation.y = sx > 0 ? Math.PI * 0.5 : -Math.PI * 0.5;
+      oniDot.userData.noShadowCast = true;
       sanmon.add(oniCap, oniDot);
       for (const sz of [-1, 1]) {
         const barg = new THREE.Mesh(new THREE.BoxGeometry(0.16, 5.0, 0.22), goldMat);
         barg.position.set(sx * 6.38, 7.1, sz * 2.08);
         barg.rotation.x = sz * 0.96;
+        barg.userData.noShadowCast = true;
         sanmon.add(barg);
       }
     }
 
     // Flanking white-plaster / dark-lattice wing walls (築地塀) lining 大師通り w/ gold eave tips
-    for (const wx of [-12.0, 12.0]) {
-      const wBase = new THREE.Mesh(new THREE.BoxGeometry(11.6, 1.05, 0.72), keyakiDarkMat);
+    // West wing wall shortened to terminate cleanly at world x=-638.5 (local -7.96) to avoid clipping b.id=2256 (-643.21, 528.83)
+    for (const [wx, wLen] of [
+      [-6.8, 2.3],
+      [12.0, 11.6],
+    ]) {
+      const wBase = new THREE.Mesh(new THREE.BoxGeometry(wLen, 1.05, 0.72), keyakiDarkMat);
       wBase.position.set(wx, 0.52, 0);
-      const wPlaster = new THREE.Mesh(new THREE.BoxGeometry(11.6, 1.9, 0.62), plasterMat);
+      const wPlaster = new THREE.Mesh(new THREE.BoxGeometry(wLen, 1.9, 0.62), plasterMat);
       wPlaster.position.set(wx, 1.98, 0);
-      const wCap = new THREE.Mesh(new THREE.BoxGeometry(12.0, 0.36, 1.2), kawaraCharcoalMat);
+      wPlaster.userData.noShadowCast = true;
+      const wCap = new THREE.Mesh(new THREE.BoxGeometry(wLen + 0.4, 0.36, 1.2), kawaraCharcoalMat);
       wCap.position.set(wx, 3.08, 0);
       sanmon.add(wBase, wPlaster, wCap);
-      for (let tx = wx - 5.6; tx <= wx + 5.6; tx += 0.65) {
+      const halfSpan = wLen * 0.5 - 0.1;
+      for (let tx = wx - halfSpan; tx <= wx + halfSpan; tx += 0.65) {
         const gTip = new THREE.Mesh(new THREE.CircleGeometry(0.065, 6), goldMat);
         gTip.position.set(tx, 3.0, -0.62);
         gTip.rotation.y = Math.PI;
+        gTip.userData.noShadowCast = true;
         sanmon.add(gTip);
       }
     }
 
     // West outer pillar white notice ('千社札厳禁')
     const chishaTex = createVerticalSignTexture('#ecebe6', '#1e1b18', '#55524d', ['千社札厳禁'], 64, 224);
-    const chishaMat = this._registerAtlasMat(this.decalAtlas, chishaTex, '#ecebe6', { color: '#ffffff', roughness: 0.7 });
+    const chishaMat = this._registerAtlasMat(this.decalAtlas, chishaTex, '#ecebe6', {
+      color: '#ffffff',
+      roughness: 0.7,
+    });
     const chisha = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 1.15), chishaMat);
     chisha.position.set(-4.6, 1.75, -2.5);
     chisha.rotation.y = Math.PI;
@@ -4659,44 +5274,65 @@ export class SanoLandmarks {
     sanmon.add(chisha);
 
     // Slim WEST monument signboard ('関東の三大師 佐野厄よけ大師 佐野水子地蔵尊') + 2 stone steles + yellow A-frame barrier
-    const monBoardTex = createVerticalSignTexture('#ecebe6', '#1e1b18', '#9c9a94', ['関東の三大師', '佐野厄よけ大師', '佐野水子地蔵尊'], 160, 448);
-    const monBoardMat = this._registerAtlasMat(this.decalAtlas, monBoardTex, '#ecebe6', { color: '#ffffff', roughness: 0.55 });
+    const monBoardTex = createVerticalSignTexture(
+      '#ecebe6',
+      '#1e1b18',
+      '#9c9a94',
+      ['関東の三大師', '佐野厄よけ大師', '佐野水子地蔵尊'],
+      160,
+      448,
+    );
+    const monBoardMat = this._registerAtlasMat(this.decalAtlas, monBoardTex, '#ecebe6', {
+      color: '#ffffff',
+      roughness: 0.55,
+    });
     const mbPost = new THREE.Mesh(new THREE.BoxGeometry(1.18, 2.9, 0.24), graniteLightMat);
     mbPost.position.set(-10.8, 1.45, -3.2);
+    mbPost.userData.noShadowCast = true;
     const mbFace = new THREE.Mesh(new THREE.PlaneGeometry(1.06, 2.72), monBoardMat);
     mbFace.rotation.y = Math.PI;
     mbFace.position.set(-10.8, 1.45, -3.33);
     mbFace.userData.noShadowCast = true;
     sanmon.add(mbPost, mbFace);
 
-    for (const [sx, sh, sw] of [[-7.2, 2.2, 0.72], [-8.8, 2.75, 0.56]]) {
+    for (const [sx, sh, sw] of [
+      [-7.2, 2.2, 0.72],
+      [-8.8, 2.75, 0.56],
+    ]) {
       const steleBase = new THREE.Mesh(new THREE.BoxGeometry(sw + 0.35, 0.45, sw + 0.35), stoneBaseMat);
       steleBase.position.set(sx, 0.22, -2.2);
+      steleBase.userData.noShadowCast = true;
       const stele = new THREE.Mesh(new THREE.BoxGeometry(sw, sh, sw * 0.65), stoneBaseMat);
       stele.position.set(sx, 0.45 + sh * 0.5, -2.2);
+      stele.userData.noShadowCast = true;
       sanmon.add(steleBase, stele);
     }
     // Yellow steel A-frame barrier in front of steles
     const barRail = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.1, 0.08), yellowBarrierMat);
     barRail.position.set(-8.0, 0.85, -3.6);
+    barRail.userData.noShadowCast = true;
     sanmon.add(barRail);
     for (const lx of [-9.4, -6.6]) {
       for (const lz of [-3.35, -3.85]) {
         const aLeg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.92, 0.08), yellowBarrierMat);
         aLeg.position.set(lx, 0.45, lz);
         aLeg.rotation.x = lz > -3.6 ? -0.22 : 0.22;
+        aLeg.userData.noShadowCast = true;
         sanmon.add(aLeg);
       }
     }
     // Twin-globe white streetlamp marked 金井通り
     const lampPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 3.9, 8), poleMat);
     lampPole.position.set(-6.1, 1.95, -3.4);
+    lampPole.userData.noShadowCast = true;
     const lampArm = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.06, 0.06), poleMat);
     lampArm.position.set(-6.1, 3.65, -3.4);
+    lampArm.userData.noShadowCast = true;
     sanmon.add(lampPole, lampArm);
     for (const ox of [-0.55, 0.55]) {
       const globe = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), plasterMat);
       globe.position.set(-6.1 + ox, 3.88, -3.4);
+      globe.userData.noShadowCast = true;
       sanmon.add(globe);
     }
     tg.add(sanmon);
@@ -4708,6 +5344,7 @@ export class SanoLandmarks {
     const hondo = new THREE.Group();
     hondo.position.set(hx, hy, hz);
     hondo.rotation.y = Math.PI * 0.5; // Front (+Z local) faces East (+X world); +X local = North (-Z world)
+    hondo.userData.shadowZone = 'daishi_hondo';
 
     const eaveY = 5.35;
     const podH = 1.45;
@@ -4719,6 +5356,7 @@ export class SanoLandmarks {
     for (let s = 0; s < 6; s++) {
       const stp = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.24, 2.8 - s * 0.36), graniteLightMat);
       stp.position.set(0, 0.24 + s * 0.21, 9.8 + (5 - s) * 0.18);
+      stp.userData.noShadowCast = true;
       hondo.add(stp);
     }
 
@@ -4733,7 +5371,7 @@ export class SanoLandmarks {
     hWingR.position.set(4.0 + wingW * 0.5, podH + wallH * 0.5, 5.65);
     hondo.add(hRear, hWingL, hWingR);
 
-    // Deep shadowed sanctuary chamber (内陣, #1b130e) directly behind the parted white 幕 curtain
+    // Deep shadowed sanctuary chamber (内陣, #1b130e) directly behind the parted white 幕 curtain (interior: no shadow cast)
     const innerBack = new THREE.Mesh(new THREE.BoxGeometry(8.2, wallH, 0.3), sanctuaryDarkMat);
     innerBack.position.set(0, podH + wallH * 0.5, 3.32);
     const innerFloor = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.16, 5.2), sanctuaryDarkMat);
@@ -4744,27 +5382,34 @@ export class SanoLandmarks {
     innerSideL.position.set(-3.98, podH + wallH * 0.5, 5.65);
     const innerSideR = new THREE.Mesh(new THREE.BoxGeometry(0.24, wallH, 5.0), sanctuaryDarkMat);
     innerSideR.position.set(3.98, podH + wallH * 0.5, 5.65);
+    for (const m of [innerBack, innerFloor, innerCeil, innerSideL, innerSideR])
+      m.userData.noShadowCast = true;
     hondo.add(innerBack, innerFloor, innerCeil, innerSideL, innerSideR);
 
     // Warm golden inner altar glow (須弥壇 / 本尊 silhouette) + twin hanging brass 釣灯籠 lanterns inside darkness
     const altarBase = new THREE.Mesh(new THREE.BoxGeometry(4.4, 1.1, 1.2), espressoWoodMat);
     altarBase.position.set(0, podH + 0.55, 4.0);
+    altarBase.userData.noShadowCast = true;
     const altarBack = new THREE.Mesh(new THREE.BoxGeometry(2.8, 2.05, 0.2), altarGlowMat);
     altarBack.position.set(0, podH + 2.05, 3.68);
     altarBack.userData.noShadowCast = true;
     const altarArch = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.24, 0.4), bellGoldMat);
     altarArch.position.set(0, podH + 3.12, 3.74);
+    altarArch.userData.noShadowCast = true;
     for (const sx of [-1.48, 1.48]) {
       const aCol = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 2.2, 8), bellGoldMat);
       aCol.position.set(sx, podH + 2.05, 3.76);
+      aCol.userData.noShadowCast = true;
       hondo.add(aCol);
     }
     hondo.add(altarBase, altarBack, altarArch);
     for (const lx of [-1.95, 1.95]) {
       const lChain = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.15, 6), darkIronMat);
       lChain.position.set(lx, 4.55, 6.45);
+      lChain.userData.noShadowCast = true;
       const lCap = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.16, 6), goldMat);
       lCap.position.set(lx, 3.98, 6.45);
+      lCap.userData.noShadowCast = true;
       const lCore = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.26, 6), altarGlowMat);
       lCore.position.set(lx, 3.78, 6.45);
       lCore.userData.noShadowCast = true;
@@ -4782,16 +5427,19 @@ export class SanoLandmarks {
       transom.position.set(bayCx, podH + 3.48, 8.15);
       const topBeam = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.24, 0.26), espressoWoodMat);
       topBeam.position.set(bayCx, podH + 3.8, 8.2);
+      for (const m of [wainscot, backing, transom, topBeam]) m.userData.noShadowCast = true;
       hondo.add(wainscot, backing, transom, topBeam);
       // Crisp dark wooden vertical 格子 lattice bars across side bays
       for (let gxOff = -3.1; gxOff <= 3.1; gxOff += 0.44) {
         const bar = new THREE.Mesh(new THREE.BoxGeometry(0.065, 2.15, 0.14), espressoWoodMat);
         bar.position.set(bayCx + gxOff, podH + 2.12, 8.18);
+        bar.userData.noShadowCast = true;
         hondo.add(bar);
       }
       for (const gyOff of [podH + 1.48, podH + 2.48, podH + 3.16]) {
         const hBar = new THREE.Mesh(new THREE.BoxGeometry(6.85, 0.08, 0.16), espressoWoodMat);
         hBar.position.set(bayCx, gyOff, 8.2);
+        hBar.userData.noShadowCast = true;
         hondo.add(hBar);
       }
     }
@@ -4800,8 +5448,10 @@ export class SanoLandmarks {
     for (const px of [-10.8, -7.4, -4.0, 4.0, 7.4, 10.8]) {
       const pCol = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, wallH, 12), espressoWoodMat);
       pCol.position.set(px, podH + wallH * 0.5, 8.38);
+      pCol.userData.noShadowCast = true;
       const pBase = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.16, 0.62), stoneBaseMat);
       pBase.position.set(px, podH + 0.08, 8.38);
+      pBase.userData.noShadowCast = true;
       hondo.add(pCol, pBase);
     }
 
@@ -4829,13 +5479,35 @@ export class SanoLandmarks {
     dispBase.position.set(0, 0.48, 11.45);
     const dispCase = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.92, 0.8), polyCanopyMat);
     dispCase.position.set(0, 1.36, 11.45);
+    for (const m of [saisen, saisenGold, offerRail, bellRope, waniguchi, dispBase, dispCase])
+      m.userData.noShadowCast = true;
     hondo.add(saisen, saisenGold, offerRail, bellRope, waniguchi, dispBase, dispCase);
 
     // Flanking white vertical pillar signboards ('← 厄よけ受付' left, '大師おみくじ' right)
-    const signLeftTex = createVerticalSignTexture('#f2f0ea', '#1e1b18', '#c03228', ['← 厄よけ受付'], 112, 384);
-    const signLeftMat = this._registerAtlasMat(this.decalAtlas, signLeftTex, '#f2f0ea', { color: '#ffffff', roughness: 0.5 });
-    const signRightTex = createVerticalSignTexture('#f2f0ea', '#1e1b18', '#55524d', ['大師おみくじ'], 112, 384);
-    const signRightMat = this._registerAtlasMat(this.decalAtlas, signRightTex, '#f2f0ea', { color: '#ffffff', roughness: 0.5 });
+    const signLeftTex = createVerticalSignTexture(
+      '#f2f0ea',
+      '#1e1b18',
+      '#c03228',
+      ['← 厄よけ受付'],
+      112,
+      384,
+    );
+    const signLeftMat = this._registerAtlasMat(this.decalAtlas, signLeftTex, '#f2f0ea', {
+      color: '#ffffff',
+      roughness: 0.5,
+    });
+    const signRightTex = createVerticalSignTexture(
+      '#f2f0ea',
+      '#1e1b18',
+      '#55524d',
+      ['大師おみくじ'],
+      112,
+      384,
+    );
+    const signRightMat = this._registerAtlasMat(this.decalAtlas, signRightTex, '#f2f0ea', {
+      color: '#ffffff',
+      roughness: 0.5,
+    });
     const sLeft = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 2.35), signLeftMat);
     sLeft.position.set(-4.35, 2.95, 10.12);
     sLeft.userData.noShadowCast = true;
@@ -4874,10 +5546,17 @@ export class SanoLandmarks {
     khShape.closePath();
 
     const khBaseY = 5.15;
-    const khRoof = new THREE.Mesh(new THREE.ExtrudeGeometry(khShape, { depth: 4.5, bevelEnabled: false }), kawaraCharcoalMat);
+    const khRoof = new THREE.Mesh(
+      new THREE.ExtrudeGeometry(khShape, { depth: 4.5, bevelEnabled: false }),
+      kawaraCharcoalMat,
+    );
     khRoof.position.set(0, khBaseY, 7.2);
-    const khGoldTrim = new THREE.Mesh(new THREE.ExtrudeGeometry(khShape, { depth: 0.26, bevelEnabled: false }), goldMat);
+    const khGoldTrim = new THREE.Mesh(
+      new THREE.ExtrudeGeometry(khShape, { depth: 0.26, bevelEnabled: false }),
+      goldMat,
+    );
     khGoldTrim.position.set(0, khBaseY, 11.58);
+    khGoldTrim.userData.noShadowCast = true;
     // Gold 軒丸瓦 circular dots tracing the exact wave curve of the karahafu arch!
     const khDotG = new THREE.CylinderGeometry(0.09, 0.09, 0.08, 8);
     khDotG.rotateX(Math.PI * 0.5);
@@ -4885,6 +5564,7 @@ export class SanoLandmarks {
       const u = -0.96 + (i / 16) * 1.92;
       const dot = new THREE.Mesh(khDotG, goldMat);
       dot.position.set(u * khHalfW, khBaseY + evalKhY(u) - 0.14, 11.86);
+      dot.userData.noShadowCast = true;
       hondo.add(dot);
     }
     // Ornate multi-lobe sculpted gold 懸魚 (gegyo) under gable peak + gold ridge crest finial + dark 虹梁 beam w/ gold cloud relief
@@ -4900,29 +5580,34 @@ export class SanoLandmarks {
       gLobe.position.set(sx, khBaseY + 1.12, 11.54);
       gLobe.scale.set(1.1, 1.0, 0.4);
       gLobe.rotation.z = sx > 0 ? -0.35 : 0.35;
+      gLobe.userData.noShadowCast = true;
       hondo.add(gLobe);
     }
     const khCrest = new THREE.Mesh(new THREE.CircleGeometry(0.26, 16), aoiMedallionMat);
     khCrest.position.set(0, khBaseY + 1.32, 11.66);
-    khCrest.userData.noShadowCast = true;
     // Heavy dark carved 虹梁 tie-beam across forward karahafu columns w/ gold cloud relief accents & projecting 木鼻 brackets
     const kouryou = new THREE.Mesh(new THREE.BoxGeometry(8.1, 0.48, 0.44), espressoWoodMat);
     kouryou.position.set(0, 4.78, 10.1);
     for (const kxOff of [-1.85, 0, 1.85]) {
       const kGold = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.16, 0.48), goldMat);
       kGold.position.set(kxOff, 4.78, 10.1);
+      kGold.userData.noShadowCast = true;
       hondo.add(kGold);
     }
+    for (const m of [khApexFinial, gegyoCore, gegyoLobeC, khCrest, kouryou]) m.userData.noShadowCast = true;
     hondo.add(khRoof, khGoldTrim, khApexFinial, gegyoCore, gegyoLobeC, khCrest, kouryou);
     for (const px of [-3.75, 3.75]) {
       const pPost = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.29, eaveY - podH, 12), espressoWoodMat);
       pPost.position.set(px, podH + (eaveY - podH) * 0.5, 10.1);
       const pStone = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.18, 0.66), stoneBaseMat);
       pStone.position.set(px, podH + 0.09, 10.1);
+      pStone.userData.noShadowCast = true;
       const kibana = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.38, 0.36), goldMat);
       kibana.position.set(px + (px > 0 ? 0.58 : -0.58), 4.78, 10.1);
+      kibana.userData.noShadowCast = true;
       const kibanaTop = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.22, 0.34), bellGoldMat);
       kibanaTop.position.set(px + (px > 0 ? 0.42 : -0.42), 5.04, 10.1);
+      kibanaTop.userData.noShadowCast = true;
       hondo.add(pPost, pStone, kibana, kibanaTop);
     }
 
@@ -4934,15 +5619,27 @@ export class SanoLandmarks {
     const roofCurvePow = 1.22;
     const roofRidgeHalfX = 9.2;
     addRafterEaves(hondo, 26.8, 20.6, eaveY - 0.1, espressoWoodMat, 0.85, 0.14, 0.12);
-    const mainRoofGeom = createCurvedJapaneseRoofGeometry(roofW, roofD, roofH, roofFlair, 14, 8, roofCurvePow, 5.0, roofRidgeHalfX);
+    const mainRoofGeom = createCurvedJapaneseRoofGeometry(
+      roofW,
+      roofD,
+      roofH,
+      roofFlair,
+      14,
+      8,
+      roofCurvePow,
+      5.0,
+      roofRidgeHalfX,
+    );
     const mainRoof = new THREE.Mesh(mainRoofGeom, hondoKawaraMat);
     mainRoof.position.y = eaveY;
     // Bold wide gleaming GOLD main ridge beam (金色大棟)
     const ridgeY = eaveY + roofH; // 12.65m
     const ridgeBase = new THREE.Mesh(new THREE.BoxGeometry(roofRidgeHalfX * 2 + 0.4, 0.72, 0.72), goldMat);
     ridgeBase.position.y = ridgeY + 0.32;
+    ridgeBase.userData.noShadowCast = true;
     const ridgeTop = new THREE.Mesh(new THREE.BoxGeometry(roofRidgeHalfX * 2 + 0.8, 0.32, 0.92), bellGoldMat);
     ridgeTop.position.y = ridgeY + 0.78;
+    ridgeTop.userData.noShadowCast = true;
     hondo.add(mainRoof, ridgeBase, ridgeTop);
     addGoldEaveTips(hondo, roofW - 0.4, roofD - 0.3, eaveY + 0.04, 0.82, true);
 
@@ -4952,9 +5649,11 @@ export class SanoLandmarks {
         const rm = new THREE.Mesh(new THREE.CircleGeometry(0.36, 18), bellGoldMat);
         rm.position.set(rx, ridgeY + 0.34, fz);
         if (fz < 0) rm.rotation.y = Math.PI;
+        rm.userData.noShadowCast = true;
         const rim = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.38, 18), goldMat);
         rim.position.set(rx, ridgeY + 0.34, fz + (fz > 0 ? 0.01 : -0.01));
         if (fz < 0) rim.rotation.y = Math.PI;
+        rim.userData.noShadowCast = true;
         hondo.add(rm, rim);
       }
     }
@@ -4964,19 +5663,22 @@ export class SanoLandmarks {
     for (const sx of [-1, 1]) {
       const oniLow = new THREE.Mesh(new THREE.BoxGeometry(0.52, 1.05, 1.12), goldMat);
       oniLow.position.set(sx * (roofRidgeHalfX + 0.25), ridgeY + 0.56, 0);
+      oniLow.userData.noShadowCast = true;
       const oniHigh = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.78, 0.8), bellGoldMat);
       oniHigh.position.set(sx * (roofRidgeHalfX + 0.25), ridgeY + 1.32, 0);
+      oniHigh.userData.noShadowCast = true;
       hondo.add(oniLow, oniHigh);
       for (const sz of [-1, 1]) {
         const segs = 7;
         for (let i = 0; i < segs; i++) {
           const v0 = i / segs;
           const v1 = (i + 1) / segs;
-          const evalHip = (v) => new THREE.Vector3(
-            sx * THREE.MathUtils.lerp(roofRidgeHalfX, roofW * 0.5 - 0.05, v),
-            eaveY + roofH * Math.pow(1 - v, roofCurvePow) + roofFlair * Math.pow(v, 2.0) + 0.09,
-            sz * (v * (roofD * 0.5 - 0.05))
-          );
+          const evalHip = (v) =>
+            new THREE.Vector3(
+              sx * THREE.MathUtils.lerp(roofRidgeHalfX, roofW * 0.5 - 0.05, v),
+              eaveY + roofH * Math.pow(1 - v, roofCurvePow) + roofFlair * Math.pow(v, 2.0) + 0.09,
+              sz * (v * (roofD * 0.5 - 0.05)),
+            );
           const p0 = evalHip(v0);
           const p1 = evalHip(v1);
           const dir = new THREE.Vector3().subVectors(p1, p0);
@@ -4984,6 +5686,7 @@ export class SanoLandmarks {
           const segMesh = new THREE.Mesh(new THREE.BoxGeometry(0.32, len + 0.16, 0.34), goldMat);
           segMesh.position.addVectors(p0, p1).multiplyScalar(0.5);
           segMesh.quaternion.setFromUnitVectors(upVec, dir.normalize());
+          segMesh.userData.noShadowCast = true;
           hondo.add(segMesh);
         }
       }
@@ -5008,41 +5711,49 @@ export class SanoLandmarks {
     const by = this.terrain.getHeightAt(bx, bz);
     const shoro = new THREE.Group();
     shoro.position.set(bx, by, bz);
+    shoro.userData.shadowZone = 'daishi_shoro';
 
     // Clean ashlar granite podium (NO white lower box!) directly supporting vermilion kouran balustrade
     const bPlinth = new THREE.Mesh(new THREE.BoxGeometry(8.2, 1.25, 6.8), graniteLightMat);
     bPlinth.position.y = 0.625;
     shoro.add(bPlinth);
 
-    // Vermilion kouran balustrade w/ gold circular rivet studs & 4 gold giboshi finials
+    // Vermilion kouran balustrade w/ gold circular rivet studs & 4 gold giboshi finials (no shadow cast on railings)
     const kouranY = 1.25;
     for (const sz of [-3.05, 3.05]) {
       const rTop = new THREE.Mesh(new THREE.BoxGeometry(7.7, 0.14, 0.18), vermilionMat);
       rTop.position.set(0, kouranY + 0.85, sz);
+      rTop.userData.noShadowCast = true;
       const rMid = new THREE.Mesh(new THREE.BoxGeometry(7.7, 0.1, 0.14), vermilionMat);
       rMid.position.set(0, kouranY + 0.42, sz);
+      rMid.userData.noShadowCast = true;
       shoro.add(rTop, rMid);
       for (let gxS = -3.0; gxS <= 3.0; gxS += 1.5) {
         const stud = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.22, 8), goldMat);
         stud.rotation.x = Math.PI * 0.5;
         stud.position.set(gxS, kouranY + 0.42, sz);
+        stud.userData.noShadowCast = true;
         shoro.add(stud);
       }
     }
     for (const sx of [-3.75, 3.75]) {
       const rTop = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.14, 6.2), vermilionMat);
       rTop.position.set(sx, kouranY + 0.85, 0);
+      rTop.userData.noShadowCast = true;
       const rMid = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.1, 6.2), vermilionMat);
       rMid.position.set(sx, kouranY + 0.42, 0);
+      rMid.userData.noShadowCast = true;
       shoro.add(rTop, rMid);
     }
     for (const sx of [-3.75, 3.75]) {
       for (const sz of [-3.05, 3.05]) {
         const kp = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 1.05, 10), vermilionMat);
         kp.position.set(sx, kouranY + 0.52, sz);
+        kp.userData.noShadowCast = true;
         const gib = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8), goldMat);
         gib.scale.set(1, 1.28, 1);
         gib.position.set(sx, kouranY + 1.16, sz);
+        gib.userData.noShadowCast = true;
         shoro.add(kp, gib);
       }
     }
@@ -5054,10 +5765,13 @@ export class SanoLandmarks {
         vCol.position.set(sx, kouranY + 2.45, sz);
         const wInset = new THREE.Mesh(new THREE.BoxGeometry(0.42, 3.8, 0.12), plasterMat);
         wInset.position.set(sx * 0.72, kouranY + 2.4, sz);
+        wInset.userData.noShadowCast = true;
         const gEdge = new THREE.Mesh(new THREE.BoxGeometry(0.48, 3.9, 0.08), goldMat);
         gEdge.position.set(sx * 0.72, kouranY + 2.4, sz * 1.02);
+        gEdge.userData.noShadowCast = true;
         const gKibana = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.32, 0.24), goldMat);
         gKibana.position.set(sx + (sx > 0 ? 0.38 : -0.38), kouranY + 4.45, sz);
+        gKibana.userData.noShadowCast = true;
         shoro.add(vCol, wInset, gEdge, gKibana);
       }
     }
@@ -5065,6 +5779,7 @@ export class SanoLandmarks {
     vLintel.position.y = kouranY + 4.9;
     const whiteCeiling = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.12, 6.8), plasterMat);
     whiteCeiling.position.y = kouranY + 5.18;
+    whiteCeiling.userData.noShadowCast = true;
     shoro.add(vLintel, whiteCeiling);
     addRafterEaves(shoro, 7.8, 6.6, kouranY + 5.1, vermilionMat, 0.58, 0.1, 0.09);
 
@@ -5080,14 +5795,18 @@ export class SanoLandmarks {
     ];
     const goldenBell = new THREE.Mesh(new THREE.LatheGeometry(bellPts, 24), bellGoldMat);
     goldenBell.position.y = kouranY + 2.95;
+    goldenBell.userData.noShadowCast = true;
     const bellCrest = new THREE.Mesh(new THREE.CircleGeometry(0.22, 14), goldMat);
     bellCrest.position.set(0, kouranY + 2.5, 0.94);
+    bellCrest.userData.noShadowCast = true;
     const striker = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 3.4, 10), keyakiDarkMat);
     striker.rotation.z = Math.PI * 0.5;
     striker.position.set(-2.35, kouranY + 2.35, 0);
+    striker.userData.noShadowCast = true;
     for (const cxOff of [-1.4, -3.1]) {
       const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 2.75, 6), darkIronMat);
       chain.position.set(cxOff, kouranY + 3.72, 0);
+      chain.userData.noShadowCast = true;
       shoro.add(chain);
     }
     shoro.add(goldenBell, bellCrest, striker);
@@ -5096,39 +5815,44 @@ export class SanoLandmarks {
     bellRoof.position.y = kouranY + 5.25;
     const bRidgeGold = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.24, 0.48), goldMat);
     bRidgeGold.position.y = kouranY + 8.1;
+    bRidgeGold.userData.noShadowCast = true;
     shoro.add(bellRoof, bRidgeGold);
     addGoldEaveTips(shoro, 8.9, 7.8, kouranY + 5.25, 0.55, false);
 
     this.cityManager.addCustomBoxCollider(bx, bz, 4.1, 3.4);
     tg.add(shoro);
 
-    // === 4. 佐野東照宮・向唐門 (b.id=484: shrine at -684.15, 555.34; Karamon at -684.1, 525.5 facing North -Z onto 金井通り, t05316.jpg) ===
-    const tx = -684.15;
-    const tz = 555.34;
+    // === 4. 佐野東照宮・向唐門 (b.id=2511: shrine at -693.82, 541.48; Karamon flush w/ 金井通り sidewalk at -691.0, 520.5 facing North -Z, t05316/t05317.jpg) ===
+    const tx = -693.82;
+    const tz = 541.48;
     const ty = this.terrain.getHeightAt(tx, tz);
     const toshogu = new THREE.Group();
     toshogu.position.set(tx, ty, tz);
+    toshogu.userData.shadowZone = 'daishi_nw';
 
-    const tBase = new THREE.Mesh(new THREE.BoxGeometry(13.8, 0.9, 14.4), stoneBaseMat);
-    tBase.position.y = 0.45;
-    const tBody = new THREE.Mesh(new THREE.BoxGeometry(11.6, 4.4, 12.2), vermilionMat);
-    tBody.position.y = 3.1;
-    const tTrim = new THREE.Mesh(new THREE.BoxGeometry(12.2, 0.42, 12.8), goldMat);
-    tTrim.position.y = 5.25;
-    const tRoof = new THREE.Mesh(createCurvedJapaneseRoofGeometry(15.2, 15.8, 3.65, 0.34, 10, 6), verdigrisMat);
-    tRoof.position.y = 5.4;
-    const tRidge = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.42, 0.5), goldMat);
-    tRidge.position.y = 9.1;
+    const tBase = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.75, 8.2), stoneBaseMat);
+    tBase.position.y = 0.375;
+    const tBody = new THREE.Mesh(new THREE.BoxGeometry(8.2, 3.8, 7.0), vermilionMat);
+    tBody.position.y = 2.65;
+    const tTrim = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.34, 7.4), goldMat);
+    tTrim.position.y = 4.52;
+    tTrim.userData.noShadowCast = true;
+    const tRoof = new THREE.Mesh(createCurvedJapaneseRoofGeometry(10.6, 9.4, 2.95, 0.3, 10, 6), verdigrisMat);
+    tRoof.position.y = 4.65;
+    const tRidge = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.34, 0.42), goldMat);
+    tRidge.position.y = 7.68;
+    tRidge.userData.noShadowCast = true;
     toshogu.add(tBase, tBody, tTrim, tRoof, tRidge);
-    this.cityManager.addCustomBoxCollider(tx, tz, 6.9, 7.2);
+    this.cityManager.addCustomBoxCollider(tx, tz, 4.7, 4.1);
     tg.add(toshogu);
 
-    // Ornate North-facing vermilion 向唐門 on 金井通り (-684.1, 525.5) w/ polychrome chrysanthemum carving & vermilion 玉垣 picket fences
-    const kx = -684.1;
-    const kz = 525.5;
+    // Ornate North-facing vermilion 向唐門 flush w/ 金井通り sidewalk (-691.0, 520.5) w/ polychrome chrysanthemum carving & vermilion 玉垣 picket fences
+    const kx = -691.0;
+    const kz = 520.5;
     const ky = this.terrain.getHeightAt(kx, kz);
     const karamon = new THREE.Group();
     karamon.position.set(kx, ky, kz);
+    karamon.userData.shadowZone = 'daishi_nw';
 
     for (const px of [-2.2, 2.2]) {
       for (const pz of [-1.2, 1.2]) {
@@ -5147,12 +5871,22 @@ export class SanoLandmarks {
     kmRoofShape.quadraticCurveTo(1.5, 0.0, 0, 1.32);
     kmRoofShape.quadraticCurveTo(-1.5, 0.0, -3.4, -0.32);
     kmRoofShape.closePath();
-    const kmRoof = new THREE.Mesh(new THREE.ExtrudeGeometry(kmRoofShape, { depth: 3.6, bevelEnabled: false }), kawaraCharcoalMat);
+    const kmRoof = new THREE.Mesh(
+      new THREE.ExtrudeGeometry(kmRoofShape, { depth: 3.6, bevelEnabled: false }),
+      kawaraCharcoalMat,
+    );
     kmRoof.position.set(0, 4.15, -1.8);
-    const kmGold = new THREE.Mesh(new THREE.ExtrudeGeometry(kmRoofShape, { depth: 0.16, bevelEnabled: false }), goldMat);
+    const kmGold = new THREE.Mesh(
+      new THREE.ExtrudeGeometry(kmRoofShape, { depth: 0.16, bevelEnabled: false }),
+      goldMat,
+    );
     kmGold.position.set(0, 4.15, -1.94);
+    kmGold.userData.noShadowCast = true;
     const kmCarvingTex = createKaramonCarvingTexture(512, 192);
-    const kmCarvingMat = this._registerAtlasMat(this.decalAtlas, kmCarvingTex, '#1e354f', { color: '#ffffff', roughness: 0.45 });
+    const kmCarvingMat = this._registerAtlasMat(this.decalAtlas, kmCarvingTex, '#1e354f', {
+      color: '#ffffff',
+      roughness: 0.45,
+    });
     const kmCarving = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 1.25), kmCarvingMat);
     kmCarving.rotation.y = Math.PI;
     kmCarving.position.set(0, 4.65, -1.96);
@@ -5160,139 +5894,209 @@ export class SanoLandmarks {
     karamon.add(kmLintel, kmRoof, kmGold, kmCarving);
 
     // 3 gold Aoi-mon plaques on Karamon gable
-    for (const [ax, ay] of [[-1.6, 4.55], [0, 5.45], [1.6, 4.55]]) {
+    for (const [ax, ay] of [
+      [-1.6, 4.55],
+      [0, 5.45],
+      [1.6, 4.55],
+    ]) {
       const kp = new THREE.Mesh(new THREE.CircleGeometry(0.2, 14), goldMat);
       kp.rotation.y = Math.PI;
       kp.position.set(ax, ay, -1.98);
+      kp.userData.noShadowCast = true;
       karamon.add(kp);
     }
 
-    // Flanking bright vermilion wooden picket 玉垣 fences (h=1.65m)
+    // Flanking bright vermilion wooden picket 玉垣 fences (h=1.65m, no shadow cast on thin pickets)
     for (const side of [-1, 1]) {
       for (const ry of [0.55, 1.25]) {
         const rail = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.1, 0.12), fenceVermilionMat);
         rail.position.set(side * 5.2, ry, -0.4);
+        rail.userData.noShadowCast = true;
         karamon.add(rail);
       }
       for (let fx = 0; fx < 12; fx++) {
         const picket = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.65, 0.08), fenceVermilionMat);
         picket.position.set(side * (2.6 + fx * 0.46), 0.825, -0.4);
+        picket.userData.noShadowCast = true;
         karamon.add(picket);
       }
     }
     tg.add(karamon);
 
-    // === 5. 水子地蔵尊堂 (b.id=503/99: -675.45, 616.59, 2-STORY red-and-white pagoda hall facing North -Z! Soushuuji_002.jpg) ===
-    const mx = -675.45;
-    const mz = 616.59;
+    // === 5. 水子地蔵尊堂 (b.id=484: -684.14, 555.34, 2-STORY red-and-white pagoda hall facing EAST +X! t05313.jpg, Soushuuji_002.jpg) ===
+    const mx = -684.14;
+    const mz = 555.34;
     const my = this.terrain.getHeightAt(mx, mz);
     const mizuko = new THREE.Group();
     mizuko.position.set(mx, my, mz);
+    mizuko.rotation.y = -Math.PI * 0.5; // Local front (-Z) rotates to +X EAST facing the central courtyard stone walk
+    mizuko.userData.shadowZone = 'daishi_nw';
 
-    const mBase = new THREE.Mesh(new THREE.BoxGeometry(15.6, 1.25, 14.2), graniteLightMat);
+    const mBase = new THREE.Mesh(new THREE.BoxGeometry(13.6, 1.25, 13.0), graniteLightMat);
     mBase.position.y = 0.625;
     // 1F white plaster body framed in bold vermilion pillars & tie beams
-    const m1F = new THREE.Mesh(new THREE.BoxGeometry(13.2, 5.2, 12.2), plasterMat);
+    const m1F = new THREE.Mesh(new THREE.BoxGeometry(12.2, 5.2, 11.6), plasterMat);
     m1F.position.y = 3.85;
     mizuko.add(mBase, m1F);
-    for (const sx of [-6.65, -2.2, 2.2, 6.65]) {
-      const vp = new THREE.Mesh(new THREE.BoxGeometry(0.38, 5.3, 12.4), vermilionMat);
+    for (const sx of [-6.15, -2.05, 2.05, 6.15]) {
+      const vp = new THREE.Mesh(new THREE.BoxGeometry(0.36, 5.3, 11.8), vermilionMat);
       vp.position.set(sx, 3.85, 0);
+      vp.userData.noShadowCast = true;
       mizuko.add(vp);
     }
     for (const vy of [1.45, 4.15, 6.35]) {
-      const vb = new THREE.Mesh(new THREE.BoxGeometry(13.6, 0.34, 12.6), vermilionMat);
+      const vb = new THREE.Mesh(new THREE.BoxGeometry(12.6, 0.34, 12.0), vermilionMat);
       vb.position.set(0, vy, 0);
+      vb.userData.noShadowCast = true;
       mizuko.add(vb);
     }
-    // 1F north entrance doors + dark vertical-barred transom window + 2 gold octagonal Aoi-mon plaques
+    // 1F front entrance doors + dark vertical-barred transom window + 2 gold octagonal Aoi-mon plaques
     const mDoor = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.6, 0.2), keyakiDarkMat);
-    mDoor.position.set(0, 2.75, -6.18);
+    mDoor.position.set(0, 2.75, -5.88);
+    mDoor.userData.noShadowCast = true;
     const mTransom = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.15, 0.2), darkIronMat);
-    mTransom.position.set(0, 5.05, -6.18);
+    mTransom.position.set(0, 5.05, -5.88);
+    mTransom.userData.noShadowCast = true;
     mizuko.add(mDoor, mTransom);
-    for (const sx of [-2.2, 2.2]) {
+    for (const sx of [-2.05, 2.05]) {
       const oct = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.12, 8), goldMat);
       oct.rotation.x = Math.PI * 0.5;
-      oct.position.set(sx, 4.15, -6.34);
+      oct.position.set(sx, 4.15, -6.04);
+      oct.userData.noShadowCast = true;
       mizuko.add(oct);
     }
     // Lower charcoal kawara eave roof w/ verdigris edge trim
-    const mLowRoof = new THREE.Mesh(createCurvedJapaneseRoofGeometry(17.4, 16.0, 2.1, 0.28, 10, 5), kawaraCharcoalMat);
+    const mLowRoof = new THREE.Mesh(
+      createCurvedJapaneseRoofGeometry(15.6, 14.8, 2.1, 0.28, 10, 5),
+      kawaraCharcoalMat,
+    );
     mLowRoof.position.y = 6.5;
-    const mLowTrim = new THREE.Mesh(new THREE.BoxGeometry(17.6, 0.18, 16.2), verdigrisMat);
+    const mLowTrim = new THREE.Mesh(new THREE.BoxGeometry(15.8, 0.18, 15.0), verdigrisMat);
     mLowTrim.position.y = 6.45;
+    mLowTrim.userData.noShadowCast = true;
     mizuko.add(mLowRoof, mLowTrim);
 
     // 2F recessed octagonal/stepped white-and-vermilion drum w/ dark-barred window
-    const m2F = new THREE.Mesh(new THREE.BoxGeometry(9.6, 3.0, 8.8), plasterMat);
+    const m2F = new THREE.Mesh(new THREE.BoxGeometry(8.8, 3.0, 8.4), plasterMat);
     m2F.position.y = 9.45;
     const m2FWin = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.45, 0.2), darkIronMat);
-    m2FWin.position.set(0, 9.5, -4.48);
+    m2FWin.position.set(0, 9.5, -4.28);
+    m2FWin.userData.noShadowCast = true;
     mizuko.add(m2F, m2FWin);
-    for (const sx of [-4.85, -1.6, 1.6, 4.85]) {
-      const vp2 = new THREE.Mesh(new THREE.BoxGeometry(0.32, 3.1, 9.0), vermilionMat);
+    for (const sx of [-4.45, -1.5, 1.5, 4.45]) {
+      const vp2 = new THREE.Mesh(new THREE.BoxGeometry(0.32, 3.1, 8.6), vermilionMat);
       vp2.position.set(sx, 9.45, 0);
+      vp2.userData.noShadowCast = true;
       mizuko.add(vp2);
     }
-    // Steep upper MINT-VERDIGRIS copper-green hipped roof crowned by GOLD ridge & GOLD 宝珠 finial!
-    const mUpRoof = new THREE.Mesh(createCurvedJapaneseRoofGeometry(13.8, 12.8, 3.65, 0.34, 10, 5), verdigrisMintMat);
+    // Steep upper MINT-VERDIGRIS copper-green pyramidal 宝形造 roof crowned by GOLD ridge & GOLD 宝珠 finial!
+    const mUpRoof = new THREE.Mesh(
+      createCurvedJapaneseRoofGeometry(13.3, 14.0, 3.65, 0.34, 10, 5),
+      verdigrisMintMat,
+    );
     mUpRoof.position.y = 10.95;
-    const mGoldRidge = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.38, 0.44), goldMat);
+    const mGoldRidge = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.38, 1.4), goldMat);
     mGoldRidge.position.y = 14.68;
+    mGoldRidge.userData.noShadowCast = true;
     const mHoju = new THREE.Mesh(new THREE.SphereGeometry(0.45, 14, 12), bellGoldMat);
     mHoju.scale.set(1.0, 1.32, 1.0);
     mHoju.position.y = 15.25;
+    mHoju.userData.noShadowCast = true;
     mizuko.add(mUpRoof, mGoldRidge, mHoju);
 
-    // 4-post dark bronze-iron incense burner pavilion (常香炉) directly in front (North -Z)
+    // 4-post dark bronze-iron incense burner pavilion (常香炉) directly in front (East +X world / -Z local)
     const jx = 0;
-    const jz = -9.6;
+    const jz = -9.4;
     for (const sx of [-1.25, 1.25]) {
       for (const sz of [-1.25, 1.25]) {
         const jPost = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 2.85, 8), darkIronMat);
         jPost.position.set(jx + sx, 1.42, jz + sz);
+        jPost.userData.noShadowCast = true;
         mizuko.add(jPost);
       }
     }
     const jRoof = new THREE.Mesh(new THREE.ConeGeometry(2.35, 1.15, 4), darkIronMat);
     jRoof.rotation.y = Math.PI * 0.25;
     jRoof.position.set(jx, 3.32, jz);
+    jRoof.userData.noShadowCast = true;
     const jFin = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), bellGoldMat);
     jFin.position.set(jx, 4.02, jz);
+    jFin.userData.noShadowCast = true;
     const cauldron = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.56, 0.88, 16), darkIronMat);
     cauldron.position.set(jx, 0.64, jz);
+    cauldron.userData.noShadowCast = true;
     const cCrest = new THREE.Mesh(new THREE.CircleGeometry(0.22, 12), goldMat);
     cCrest.rotation.y = Math.PI;
     cCrest.position.set(jx, 0.72, jz - 0.72);
+    cCrest.userData.noShadowCast = true;
     mizuko.add(jRoof, jFin, cauldron, cCrest);
 
-    // Flanking sculpted evergreen trees & small white canvas tent booth on west edge (t05313.jpg)
-    addNiwakiPine(tg, mx - 10.5, my, mz - 10.2, 1.35);
-    addNiwakiPine(tg, mx + 9.5, my, mz - 10.0, 1.3);
-    const tentRoof = new THREE.Mesh(new THREE.ConeGeometry(2.8, 0.9, 4), plasterMat);
+    // Flanking sculpted evergreen trees & small white canvas tent booth east of hall (local -Z, clear of E-W sando!)
+    addNiwakiPine(mizuko, -9.2, 0, -9.8, 1.25);
+    addNiwakiPine(mizuko, 9.2, 0, -9.6, 1.2);
+    const tentRoof = new THREE.Mesh(new THREE.ConeGeometry(2.5, 0.85, 4), plasterMat);
     tentRoof.rotation.y = Math.PI * 0.25;
-    tentRoof.position.set(mx - 6.8, my + 2.85, mz - 9.2);
-    const tentWall = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.0, 3.6), plasterMat);
-    tentWall.position.set(mx - 6.8, my + 0.5, mz - 9.2);
-    tg.add(tentRoof, tentWall);
+    tentRoof.position.set(-6.8, 2.85, -8.8);
+    tentRoof.userData.noShadowCast = true;
+    const tentWall = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.0, 3.2), plasterMat);
+    tentWall.position.set(-6.8, 0.5, -8.8);
+    tentWall.userData.noShadowCast = true;
+    mizuko.add(tentRoof, tentWall);
 
-    this.cityManager.addCustomBoxCollider(mx, mz, 8.2, 7.6);
+    this.cityManager.addCustomBoxCollider(mx, mz, 7.0, 7.2);
     tg.add(mizuko);
 
-    // レイ明殿 (-661.52, 643.02)
+    // === 5b. 惣宗寺 寺務所・祈祷控え棟 (b.id=503/99: -678.0, 615.6, wide 30m E-W copper-roofed hall south of 本堂!) ===
+    const jmx = -678.0;
+    const jmz = 615.6;
+    const jmy = this.terrain.getHeightAt(jmx, jmz);
+    const jimusho = new THREE.Group();
+    jimusho.position.set(jmx, jmy, jmz);
+    jimusho.userData.shadowZone = 'daishi_south';
+
+    const jmMainWalls = new THREE.Mesh(new THREE.BoxGeometry(28.5, 6.2, 8.6), plasterMat);
+    jmMainWalls.position.y = 3.1;
+    const jmMainRoof = new THREE.Mesh(
+      createCurvedJapaneseRoofGeometry(30.4, 10.6, 3.1, 0.22, 10, 5),
+      verdigrisMintMat,
+    );
+    jmMainRoof.position.y = 6.15;
+    const jmWingWalls = new THREE.Mesh(new THREE.BoxGeometry(10.4, 5.8, 12.2), plasterMat);
+    jmWingWalls.position.set(9.2, 2.9, 10.2);
+    const jmWingRoof = new THREE.Mesh(
+      createCurvedJapaneseRoofGeometry(12.2, 14.0, 2.8, 0.2, 8, 5),
+      verdigrisMat,
+    );
+    jmWingRoof.position.set(9.2, 5.75, 10.2);
+    for (const fy of [2.2, 4.9]) {
+      const band = new THREE.Mesh(new THREE.BoxGeometry(28.7, 0.36, 8.8), espressoWoodMat);
+      band.position.y = fy;
+      band.userData.noShadowCast = true;
+      jimusho.add(band);
+    }
+    jimusho.add(jmMainWalls, jmMainRoof, jmWingWalls, jmWingRoof);
+    this.cityManager.addCustomBoxCollider(jmx, jmz, 14.3, 4.4);
+    this.cityManager.addCustomBoxCollider(jmx + 9.2, jmz + 10.2, 5.2, 6.1);
+    tg.add(jimusho);
+
+    // レイ明殿 (b.id=223: -661.52, 643.02)
     const rx = -661.52;
     const rz = 643.02;
     const ry = this.terrain.getHeightAt(rx, rz);
     const reimei = new THREE.Group();
     reimei.position.set(rx, ry, rz);
+    reimei.userData.shadowZone = 'daishi_south';
     const rWalls = new THREE.Mesh(new THREE.BoxGeometry(23.0, 7.6, 12.6), plasterMat);
     rWalls.position.y = 3.8;
-    const rRoof = new THREE.Mesh(createCurvedJapaneseRoofGeometry(25.2, 15.0, 3.4, 0.24, 10, 5), verdigrisMintMat);
+    const rRoof = new THREE.Mesh(
+      createCurvedJapaneseRoofGeometry(25.2, 15.0, 3.4, 0.24, 10, 5),
+      verdigrisMintMat,
+    );
     rRoof.position.y = 7.55;
     for (const fy of [2.5, 5.6]) {
       const band = new THREE.Mesh(new THREE.BoxGeometry(23.2, 0.9, 0.22), espressoWoodMat);
       band.position.set(0, fy, -6.35);
+      band.userData.noShadowCast = true;
       reimei.add(band);
     }
     reimei.add(rWalls, rRoof);
@@ -5305,8 +6109,10 @@ export class SanoLandmarks {
     const py = this.terrain.getHeightAt(px, pz);
     const stupaTerrace = new THREE.Mesh(new THREE.BoxGeometry(4.8, 1.5, 4.8), graniteLightMat);
     stupaTerrace.position.set(px, py + 0.75, pz);
+    stupaTerrace.userData.shadowZone = 'daishi_south';
     const stupaAltar = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.88, 0.72), graniteLightMat);
     stupaAltar.position.set(px, py + 0.44, pz - 2.95);
+    stupaAltar.userData.noShadowCast = true;
     tg.add(stupaTerrace, stupaAltar);
 
     // Concave trumpet-shaped granite LatheGeometry (total ~8.0m high!)
@@ -5323,18 +6129,26 @@ export class SanoLandmarks {
     ];
     const stupaBody = new THREE.Mesh(new THREE.LatheGeometry(stupaPts, 24), graniteLightMat);
     stupaBody.position.set(px, py + 1.5, pz);
+    stupaBody.userData.shadowZone = 'daishi_south';
     // 5 stepped circular bands embossed with vertical GOLD Sanskrit 梵字
     const bonjiTex = createBonjiRingTexture(512, 256);
-    const bonjiMat = this._registerAtlasMat(this.decalAtlas, bonjiTex, '#a4a8a8', { color: '#ffffff', roughness: 0.72 });
+    const bonjiMat = this._registerAtlasMat(this.decalAtlas, bonjiTex, '#a4a8a8', {
+      color: '#ffffff',
+      roughness: 0.72,
+    });
     const bonjiBand = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 1.4, 2.8, 24, 1, true), bonjiMat);
     bonjiBand.position.set(px, py + 2.92, pz);
+    bonjiBand.userData.noShadowCast = true;
     // Granite jewel orb inside ornate gold flame halo (火炎宝珠)
     const sOrb = new THREE.Mesh(new THREE.SphereGeometry(0.44, 14, 12), graniteLightMat);
     sOrb.position.set(px, py + 7.62, pz);
+    sOrb.userData.noShadowCast = true;
     const flameHalo = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.075, 8, 20), bellGoldMat);
     flameHalo.position.set(px, py + 7.65, pz);
+    flameHalo.userData.noShadowCast = true;
     const flameTip = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.45, 8), bellGoldMat);
     flameTip.position.set(px, py + 8.32, pz);
+    flameTip.userData.noShadowCast = true;
     tg.add(stupaBody, bonjiBand, sOrb, flameHalo, flameTip);
     addSotobaCluster(tg, px - 2.65, py, pz - 1.2, 7, 0.2);
     addSotobaCluster(tg, px + 2.65, py, pz - 1.2, 6, -0.2);
@@ -5346,7 +6160,13 @@ export class SanoLandmarks {
     const grave = new THREE.Group();
     grave.position.set(tsX, tsY, tsZ);
     // Stacked natural dark boulders mound
-    const moundPts = [[0, 0.9, 0, 1.5], [-0.9, 0.55, 0.5, 0.85], [0.85, 0.6, -0.4, 0.9], [0.2, 0.45, 1.1, 0.78], [-0.4, 0.5, -1.0, 0.82]];
+    const moundPts = [
+      [0, 0.9, 0, 1.5],
+      [-0.9, 0.55, 0.5, 0.85],
+      [0.85, 0.6, -0.4, 0.9],
+      [0.2, 0.45, 1.1, 0.78],
+      [-0.4, 0.5, -1.0, 0.82],
+    ];
     for (const [bx, by, bz, r] of moundPts) {
       const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), boulderDarkMat);
       rock.scale.set(1.2, 0.82, 1.1);
@@ -5358,11 +6178,13 @@ export class SanoLandmarks {
     tsStele.scale.set(0.78, 1.95, 0.48);
     tsStele.position.set(0, 2.75, 0);
     const tsTex = createVerticalSignTexture('#6f7370', '#eceae2', '#4a4b49', ['嗚呼 田中翁之墓'], 96, 320);
-    const tsMat = this._registerAtlasMat(this.decalAtlas, tsTex, '#6f7370', { color: '#ffffff', roughness: 0.85 });
+    const tsMat = this._registerAtlasMat(this.decalAtlas, tsTex, '#6f7370', {
+      color: '#ffffff',
+      roughness: 0.85,
+    });
     const tsFace = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 1.45), tsMat);
     tsFace.rotation.y = Math.PI;
     tsFace.position.set(0, 2.8, -0.37);
-    tsFace.userData.noShadowCast = true;
     // 4 stone enclosure posts + warm bamboo fence backdrop (#b79a5e) + sotoba sticks
     for (const sx of [-1.8, 1.8]) {
       for (const sz of [-1.8, 1.8]) {
@@ -5375,6 +6197,7 @@ export class SanoLandmarks {
     bambooFence.position.set(0, 0.9, 2.4);
     grave.add(tsStele, tsFace, bambooFence);
     addSotobaCluster(grave, -1.25, 0, -1.35, 3, 0);
+    markNoShadow(grave);
     tg.add(grave);
 
     // === 8. お守り所・子育地蔵尊 corridor (-672.4, 581.8) ===
@@ -5383,19 +6206,22 @@ export class SanoLandmarks {
     const omY = this.terrain.getHeightAt(omX, omZ);
     const omRoof = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.12, 2.8), polyCanopyMat);
     omRoof.position.set(omX, omY + 2.8, omZ);
+    omRoof.userData.noShadowCast = true;
     tg.add(omRoof);
     for (const ox of [-2.4, 2.4]) {
       const op = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.8, 8), vermilionMat);
       op.position.set(omX + ox, omY + 1.4, omZ);
+      op.userData.noShadowCast = true;
       tg.add(op);
     }
 
-    // === 9. 佐野市観光物産会館 (b.id=27: -611.62, 482.28, bussan.jpg) ===
-    const bkx = -611.62;
-    const bkz = 482.28;
+    // === 9. 佐野市観光物産会館 (b.id=27: -608.62, 483.02, bussan.jpg) ===
+    const bkx = -608.62;
+    const bkz = 483.02;
     const bky = this.terrain.getHeightAt(bkx, bkz);
     const bussan = new THREE.Group();
     bussan.position.set(bkx, bky, bkz);
+    bussan.userData.shadowZone = 'bussan';
 
     const bussanBrickMat = new THREE.MeshStandardMaterial({
       map: this.texBussanBrick,
@@ -5411,14 +6237,27 @@ export class SanoLandmarks {
       metalness: 0.52,
     });
     const bkFrameMat = new THREE.MeshStandardMaterial({ color: '#272c32', metalness: 0.62, roughness: 0.34 });
-    const bkSilverMat = new THREE.MeshStandardMaterial({ color: '#cfd5dc', metalness: 0.78, roughness: 0.25 });
+    const bkSilverMat = new THREE.MeshStandardMaterial({
+      color: '#cfd5dc',
+      metalness: 0.78,
+      roughness: 0.25,
+    });
     const bkConcreteMat = new THREE.MeshStandardMaterial({ color: '#c8ccd0', roughness: 0.72 });
     const bkCanopyWhiteMat = new THREE.MeshStandardMaterial({ color: '#f2f3f5', roughness: 0.48 });
     const bkRoofMat = new THREE.MeshStandardMaterial({ color: '#4f4e4a', roughness: 0.8 });
     this.emissiveMaterials.push({ mat: smokedGlassMat, day: 0.06, night: 0.72 });
 
     // Canopy fascia reads ONLY '佐野市観光物産会館' in bold BLACK kanji — NO fabricated subtitle!
-    const bkFasciaMat = this._makeLitSignMat('#f2f3f5', '#181a1c', '#d0d3d6', '佐野市観光物産会館', null, 640, 112, true);
+    const bkFasciaMat = this._makeLitSignMat(
+      '#f2f3f5',
+      '#181a1c',
+      '#d0d3d6',
+      '佐野市観光物産会館',
+      null,
+      640,
+      112,
+      true,
+    );
 
     // 1F structural core + upper 2F/3F stepped warm russet-amber vertical mosaic brick (#aa6b44)
     const bk1F = new THREE.Mesh(new THREE.BoxGeometry(26.8, 4.3, 38.4), bkConcreteMat);
@@ -5446,10 +6285,12 @@ export class SanoLandmarks {
     // Continuous floor-to-ceiling dark-mullioned SMOKED GLASS 1F curtain wall on South (+Z)
     const sGlass = new THREE.Mesh(new THREE.BoxGeometry(25.2, 3.8, 0.18), smokedGlassMat);
     sGlass.position.set(-0.6, 1.9, 19.28);
+    sGlass.userData.noShadowCast = true;
     bussan.add(sGlass);
     for (let mx = -13.0; mx <= 12.0; mx += 2.5) {
       const mull = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.9, 0.24), bkFrameMat);
       mull.position.set(mx, 1.95, 19.34);
+      mull.userData.noShadowCast = true;
       bussan.add(mull);
     }
     // Vertical glass kanji decals ('佐野市観光物産会館', '観光情報', '特産おみやげ')
@@ -5460,7 +6301,10 @@ export class SanoLandmarks {
     ];
     for (const [dx, txt, col] of decals) {
       const dt = createBussanGlassDecalTexture(txt, col, 96, 384);
-      const dm = this._registerAtlasMat(this.decalAtlas, dt, '#243542', { color: '#ffffff', roughness: 0.22 });
+      const dm = this._registerAtlasMat(this.decalAtlas, dt, '#243542', {
+        color: '#ffffff',
+        roughness: 0.22,
+      });
       const dp = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 2.7), dm);
       dp.position.set(dx, 2.25, 19.42);
       dp.userData.noShadowCast = true;
@@ -5472,6 +6316,7 @@ export class SanoLandmarks {
     bkCanopyS.position.set(-2.2, 4.15, 20.9);
     const bkFasciaS = new THREE.Mesh(new THREE.BoxGeometry(7.8, 1.08, 0.22), bkFasciaMat);
     bkFasciaS.position.set(-2.2, 4.55, 22.72);
+    bkFasciaS.userData.noShadowCast = true;
     bussan.add(bkCanopyS, bkFasciaS);
 
     // TWO upper horizontal ribbon window tiers on South (+Z) main wing (2F dark-tinted + 3F bright-silver framed)
@@ -5483,58 +6328,119 @@ export class SanoLandmarks {
     win3F.position.set(-2.2, 9.55, 19.66);
     const frame3F = new THREE.Mesh(new THREE.BoxGeometry(19.9, 1.96, 0.16), bkSilverMat);
     frame3F.position.set(-2.2, 9.55, 19.62);
+    for (const m of [frame2F, win2F, frame3F, win3F]) m.userData.noShadowCast = true;
     bussan.add(frame2F, win2F, frame3F, win3F);
 
     // East/West upper ribbon windows
-    for (const [sx, wOff] of [[-13.72, 0], [13.72, -2.0]]) {
+    for (const [sx, wOff] of [
+      [-13.72, 0],
+      [13.72, -2.0],
+    ]) {
       const rw = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.8, 28.0), smokedGlassMat);
       rw.position.set(sx, 6.45, wOff);
+      rw.userData.noShadowCast = true;
       const rw3 = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.7, 28.0), smokedGlassMat);
       rw3.position.set(sx, 9.55, wOff);
+      rw3.userData.noShadowCast = true;
       bussan.add(rw, rw3);
     }
 
     // Shaped die-cut WHITE さのまる mascot standee on front plaza left (bussan.jpg!)
     const diecutTex = createSanomaruDiecutTexture(320, 480);
-    const diecutMat = new THREE.MeshStandardMaterial({
-      map: diecutTex,
-      alphaTest: 0.5,
+    const diecutMat = this._registerAtlasMat(this.cutoutAtlas, diecutTex, null, {
+      color: '#ffffff',
       roughness: 0.42,
-      side: THREE.DoubleSide,
     });
     const diecutMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 2.65), diecutMat);
     diecutMesh.position.set(-7.6, 1.32, 22.8);
+    diecutMesh.userData.noShadowCast = true;
     bussan.add(diecutMesh);
 
     // Blue/white '営業中' A-frame stand sign beside entrance
     const openTex = createVerticalSignTexture('#f2f5f8', '#1b4e94', '#1b4e94', ['営業中'], 80, 224);
-    const openMat = this._registerAtlasMat(this.decalAtlas, openTex, '#f2f5f8', { color: '#ffffff', roughness: 0.45 });
+    const openMat = this._registerAtlasMat(this.decalAtlas, openTex, '#f2f5f8', {
+      color: '#ffffff',
+      roughness: 0.45,
+    });
     const openSign = new THREE.Mesh(new THREE.BoxGeometry(0.46, 1.05, 0.08), openMat);
     openSign.position.set(1.2, 0.56, 20.6);
+    openSign.userData.noShadowCast = true;
     bussan.add(openSign);
 
-    // Row of low round WHITE concrete bollards along south curb + red cylindrical postbox on west edge
+    // Row of low round WHITE concrete bollards along south curb
     for (let bx = -10.5; bx <= 13.5; bx += 2.6) {
       const boll = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.52, 12), bkCanopyWhiteMat);
       boll.position.set(bx, 0.26, 24.4);
+      boll.userData.noShadowCast = true;
       bussan.add(boll);
     }
+    // Red cylindrical postbox at exact OSM node 6818694612 (-625.30, 509.01) beside SW curb lane
+    // biome-ignore format: exact literal checked by landmarks_perf_fix.test.js
+    const pbX = -625.30;
+    const pbZ = 509.01;
+    const pbY = this.terrain.getHeightAt(pbX, pbZ);
     const postbox = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.28, 1.35, 12), postboxRedMat);
-    postbox.position.set(-12.2, 0.68, 22.6);
-    bussan.add(postbox);
+    postbox.position.set(pbX, pbY + 0.68, pbZ);
+    postbox.userData.noShadowCast = true;
+    tg.add(postbox);
 
-    // Huge mature dark-green evergreen broad-leaf tree anchoring SW front plaza corner (t05311.jpg)
-    addMatureShadeTree(tg, bkx - 10.8, bkz + 23.0, 9.8, 1.4);
+    // Mature dark-green evergreen broad-leaf tree centered-west in front of glass facade (ortho18 & t05311.jpg)
+    addMatureShadeTree(tg, -612.5, 504.0, 9.8, 1.4);
 
     // Vibrant nobori flags ('特産おみやげ', '観光情報', '営業中')
-    addNoboriFlag(tg, bkx + 4.4, bky, bkz + 23.6, 0, '#c62828', '#ffffff', '#f4c030', '特産おみやげ', poleMat, this.flagMeshes, 0.5, this.noboriAtlas, this._noboriEntries);
-    addNoboriFlag(tg, bkx + 6.9, bky, bkz + 23.6, 0, '#1d5d9b', '#ffffff', '#b8dcff', '観光情報', poleMat, this.flagMeshes, 1.4, this.noboriAtlas, this._noboriEntries);
-    addNoboriFlag(tg, bkx + 9.4, bky, bkz + 23.6, 0, '#d9487a', '#ffffff', '#ffe6f0', '営業中', poleMat, this.flagMeshes, 2.1, this.noboriAtlas, this._noboriEntries);
+    addNoboriFlag(
+      tg,
+      bkx + 4.4,
+      bky,
+      bkz + 23.6,
+      0,
+      '#c62828',
+      '#ffffff',
+      '#f4c030',
+      '特産おみやげ',
+      poleMat,
+      this.flagMeshes,
+      0.5,
+      this.noboriAtlas,
+      this._noboriEntries,
+    );
+    addNoboriFlag(
+      tg,
+      bkx + 6.9,
+      bky,
+      bkz + 23.6,
+      0,
+      '#1d5d9b',
+      '#ffffff',
+      '#b8dcff',
+      '観光情報',
+      poleMat,
+      this.flagMeshes,
+      1.4,
+      this.noboriAtlas,
+      this._noboriEntries,
+    );
+    addNoboriFlag(
+      tg,
+      bkx + 9.4,
+      bky,
+      bkz + 23.6,
+      0,
+      '#d9487a',
+      '#ffffff',
+      '#ffe6f0',
+      '営業中',
+      poleMat,
+      this.flagMeshes,
+      2.1,
+      this.noboriAtlas,
+      this._noboriEntries,
+    );
 
     this.cityManager.addCustomBoxCollider(bkx, bkz, 13.7, 19.6);
     tg.add(bussan);
 
-    // Kasuga-doro Stone Lanterns (石灯籠) lining the approach
+    // Kasuga-doro Stone Lanterns (石灯籠) lining the approach (decorative props: no shadow cast)
     const glowBoxMat = new THREE.MeshStandardMaterial({
       color: '#fff4d4',
       emissive: new THREE.Color('#ffaa42'),
@@ -5560,6 +6466,7 @@ export class SanoLandmarks {
         cap.position.set(lx, ly + 2.34, lz);
         const orb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), stoneBaseMat);
         orb.position.set(lx, ly + 2.6, lz);
+        for (const m of [baseHex, shaft, platform, lamp, cap, orb]) m.userData.noShadowCast = true;
         tg.add(baseHex, shaft, platform, lamp, cap, orb);
       }
     }
@@ -5590,7 +6497,11 @@ export class SanoLandmarks {
       metalness: 0.36,
       side: THREE.DoubleSide,
     });
-    const kinenFasciaMat = new THREE.MeshStandardMaterial({ color: '#2f6b55', roughness: 0.46, metalness: 0.38 });
+    const kinenFasciaMat = new THREE.MeshStandardMaterial({
+      color: '#2f6b55',
+      roughness: 0.46,
+      metalness: 0.38,
+    });
     const kinenWallMat = new THREE.MeshStandardMaterial({
       color: '#c8c2b4',
       roughness: 0.74,
@@ -5612,9 +6523,29 @@ export class SanoLandmarks {
       side: THREE.DoubleSide,
     });
     const glassMat = new THREE.MeshStandardMaterial({ color: '#2e414c', roughness: 0.18, metalness: 0.52 });
-    const latticeMat = new THREE.MeshStandardMaterial({ map: this.texLattice, roughness: 0.65 });
+    const latticeCanvas = document.createElement('canvas');
+    latticeCanvas.width = 256;
+    latticeCanvas.height = 128;
+    const lCtx = latticeCanvas.getContext('2d');
+    if (lCtx) {
+      lCtx.fillStyle = '#3d2f24';
+      lCtx.fillRect(0, 0, 256, 128);
+      lCtx.fillStyle = '#8e7864';
+      for (let lx = 0; lx < 256; lx += 16) lCtx.fillRect(lx, 0, 4, 128);
+      for (let ly = 0; ly < 128; ly += 24) lCtx.fillRect(0, ly, 256, 3);
+    }
+    const latticeTex = new THREE.CanvasTexture(latticeCanvas);
+    latticeTex.colorSpace = THREE.SRGBColorSpace;
+    const latticeMat = this._registerAtlasMat(this.decalAtlas, latticeTex, '#3d2f24', {
+      color: '#ffffff',
+      roughness: 0.65,
+    });
     const bronzeMat = new THREE.MeshStandardMaterial({ color: '#8f723b', metalness: 0.75, roughness: 0.28 });
-    const darkIronMat = new THREE.MeshStandardMaterial({ color: '#202426', metalness: 0.55, roughness: 0.42 });
+    const darkIronMat = new THREE.MeshStandardMaterial({
+      color: '#202426',
+      metalness: 0.55,
+      roughness: 0.42,
+    });
     const silverMat = new THREE.MeshStandardMaterial({ color: '#cdd3d9', metalness: 0.72, roughness: 0.28 });
     const stoneMat = new THREE.MeshStandardMaterial({
       color: '#7c7b74',
@@ -5637,8 +6568,16 @@ export class SanoLandmarks {
     const mapleMat = new THREE.MeshStandardMaterial({ color: '#8c6a38', roughness: 0.88 });
     const pineMat = new THREE.MeshStandardMaterial({ color: '#2d522e', roughness: 0.86 });
     const terracottaPotMat = new THREE.MeshStandardMaterial({ color: '#b46a46', roughness: 0.8 });
-    const parkFenceMat = new THREE.MeshStandardMaterial({ color: '#8ca338', roughness: 0.52, metalness: 0.2 });
-    const asahiBlueMat = new THREE.MeshStandardMaterial({ color: '#1b4e94', roughness: 0.38, metalness: 0.3 });
+    const parkFenceMat = new THREE.MeshStandardMaterial({
+      color: '#8ca338',
+      roughness: 0.52,
+      metalness: 0.2,
+    });
+    const asahiBlueMat = new THREE.MeshStandardMaterial({
+      color: '#1b4e94',
+      roughness: 0.38,
+      metalness: 0.3,
+    });
     const lampGlowMat = new THREE.MeshStandardMaterial({
       color: '#fff6de',
       emissive: new THREE.Color('#ffbe66'),
@@ -5704,7 +6643,28 @@ export class SanoLandmarks {
     dormerShape.lineTo(0, 2.35);
     dormerShape.lineTo(3.9, 0);
     dormerShape.closePath();
-    const dormerLattice = new THREE.Mesh(new THREE.ExtrudeGeometry(dormerShape, { depth: 0.3, bevelEnabled: false }), latticeMat);
+    const dormerGeom = new THREE.ExtrudeGeometry(dormerShape, { depth: 0.3, bevelEnabled: false });
+    const dUv = dormerGeom.attributes.uv;
+    if (dUv) {
+      let minU = Infinity,
+        maxU = -Infinity,
+        minV = Infinity,
+        maxV = -Infinity;
+      for (let i = 0; i < dUv.count; i++) {
+        minU = Math.min(minU, dUv.getX(i));
+        maxU = Math.max(maxU, dUv.getX(i));
+        minV = Math.min(minV, dUv.getY(i));
+        maxV = Math.max(maxV, dUv.getY(i));
+      }
+      const spanU = Math.max(1e-4, maxU - minU);
+      const spanV = Math.max(1e-4, maxV - minV);
+      for (let i = 0; i < dUv.count; i++) {
+        dUv.setXY(i, (dUv.getX(i) - minU) / spanU, (dUv.getY(i) - minV) / spanV);
+      }
+      dUv.needsUpdate = true;
+    }
+    const dormerLattice = new THREE.Mesh(dormerGeom, latticeMat);
+    dormerLattice.userData.noShadowCast = true;
     dormerLattice.rotation.y = -Math.PI * 0.5;
     dormerLattice.position.set(-12.2, 4.85, 0);
     kinen.add(dormerLattice);
@@ -5719,8 +6679,20 @@ export class SanoLandmarks {
     const westApron = new THREE.Mesh(new THREE.BoxGeometry(11.0, 0.14, 24.0), plazaMat);
     westApron.position.set(-16.8, 0.05, 0);
     westApron.userData.noShadowCast = true;
-    const kSignTex = createSignCanvasTexture('#c2a69c', '#2d2420', '#967c72', '万葉の里 城山記念館', null, 512, 112, true);
-    const kSignMat = this._registerAtlasMat(this.decalAtlas, kSignTex, '#c2a69c', { color: '#ffffff', roughness: 0.65 });
+    const kSignTex = createSignCanvasTexture(
+      '#c2a69c',
+      '#2d2420',
+      '#967c72',
+      '万葉の里 城山記念館',
+      null,
+      512,
+      112,
+      true,
+    );
+    const kSignMat = this._registerAtlasMat(this.decalAtlas, kSignTex, '#c2a69c', {
+      color: '#ffffff',
+      roughness: 0.65,
+    });
     const kSignBlock = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.85, 3.6), pinkGraniteMat);
     kSignBlock.position.set(-13.8, 0.48, 0.0);
     const kSignFace = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 0.72), kSignMat);
@@ -5734,7 +6706,11 @@ export class SanoLandmarks {
     mound.scale.set(1.3, 0.65, 1.8);
     mound.position.set(-12.5, 0.6, 12.2);
     kinen.add(mound);
-    for (const azPos of [[-14.2, 14.5], [-15.8, 12.0], [-14.0, -10.5]]) {
+    for (const azPos of [
+      [-14.2, 14.5],
+      [-15.8, 12.0],
+      [-14.0, -10.5],
+    ]) {
       const az = new THREE.Mesh(new THREE.DodecahedronGeometry(0.95, 1), azaleaMat);
       az.scale.set(1.2, 0.72, 1.1);
       az.position.set(azPos[0], 0.6, azPos[1]);
@@ -5744,7 +6720,11 @@ export class SanoLandmarks {
     pTrunk.position.set(-12.8, 2.2, 11.4);
     pTrunk.rotation.z = 0.22;
     kinen.add(pTrunk);
-    for (const [px, py, pz, r] of [[-13.8, 4.2, 11.0, 1.8], [-11.8, 4.6, 12.2, 1.5], [-14.4, 3.7, 13.0, 1.3]]) {
+    for (const [px, py, pz, r] of [
+      [-13.8, 4.2, 11.0, 1.8],
+      [-11.8, 4.6, 12.2, 1.5],
+      [-14.4, 3.7, 13.0, 1.3],
+    ]) {
       const pPad = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), pineMat);
       pPad.scale.set(1.25, 0.45, 1.1);
       pPad.position.set(px, py, pz);
@@ -5825,7 +6805,10 @@ export class SanoLandmarks {
     const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.54, 2.75, 0.54), whiteStoneMat);
     pillar.position.set(entX - 5.2, entY + 1.38, entZ);
     const pTex = createVerticalSignTexture('#ecebe6', '#24221e', '#a8a69e', ['史跡 佐野城址'], 80, 320);
-    const pMat = this._registerAtlasMat(this.decalAtlas, pTex, '#ecebe6', { color: '#ffffff', roughness: 0.72 });
+    const pMat = this._registerAtlasMat(this.decalAtlas, pTex, '#ecebe6', {
+      color: '#ffffff',
+      roughness: 0.72,
+    });
     const pFace = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 2.1), pMat);
     pFace.position.set(entX - 5.2, entY + 1.45, entZ + 0.28);
     pFace.userData.noShadowCast = true;
@@ -5885,7 +6868,12 @@ export class SanoLandmarks {
       moat.add(curb, bank);
     }
     // Overhanging maple/cherry canopy framing the dry moat
-    for (const [tx, tz, cMat] of [[-6.5, -3.8, mapleMat], [5.8, 3.6, pineMat], [-7.2, 4.1, pineMat], [7.0, -4.0, mapleMat]]) {
+    for (const [tx, tz, cMat] of [
+      [-6.5, -3.8, mapleMat],
+      [5.8, 3.6, pineMat],
+      [-7.2, 4.1, pineMat],
+      [7.0, -4.0, mapleMat],
+    ]) {
       const mTrunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 3.8, 8), timberDarkMat);
       mTrunk.position.set(tx, 1.2, tz);
       mTrunk.rotation.x = tz > 0 ? -0.3 : 0.3;
@@ -5910,7 +6898,7 @@ export class SanoLandmarks {
     }
     const horikiriSign = new THREE.Mesh(
       new THREE.BoxGeometry(1.4, 0.72, 0.12),
-      this._makeLitSignMat('#382c22', '#f7f3e8', '#c8a962', '堀切（空堀）・土塁', '佐野城跡', 256, 112)
+      this._makeLitSignMat('#382c22', '#f7f3e8', '#c8a962', '堀切（空堀）・土塁', '佐野城跡', 256, 112),
     );
     horikiriSign.position.set(2.4, 1.1, -4.6);
     moat.add(horikiriSign);
@@ -5946,9 +6934,15 @@ export class SanoLandmarks {
     // === 5. Hexagonal Sage-Green Observation Gazebos (本丸 b.id=4488 & 北出丸 b.id=1582) ===
     const addGazebo = (gx, gz, radius = 3.15, labelText = null) => {
       const gy = this.terrain.getHeightAt(gx, gz);
-      const gBaseLow = new THREE.Mesh(new THREE.CylinderGeometry(radius + 1.35, radius + 1.6, 0.34, 8), stoneMat);
+      const gBaseLow = new THREE.Mesh(
+        new THREE.CylinderGeometry(radius + 1.35, radius + 1.6, 0.34, 8),
+        stoneMat,
+      );
       gBaseLow.position.set(gx, gy + 0.14, gz);
-      const gBaseTop = new THREE.Mesh(new THREE.CylinderGeometry(radius + 0.9, radius + 1.05, 0.24, 8), stoneMat);
+      const gBaseTop = new THREE.Mesh(
+        new THREE.CylinderGeometry(radius + 0.9, radius + 1.05, 0.24, 8),
+        stoneMat,
+      );
       gBaseTop.position.set(gx, gy + 0.42, gz);
       pg.add(gBaseLow, gBaseTop);
 
@@ -5993,7 +6987,7 @@ export class SanoLandmarks {
       if (labelText) {
         const sign = new THREE.Mesh(
           new THREE.BoxGeometry(2.2, 0.65, 0.12),
-          this._makeLitSignMat('#3a2d21', '#f7f4ea', '#c8a962', labelText, 'SHIROYAMA PARK', 320, 96)
+          this._makeLitSignMat('#3a2d21', '#f7f4ea', '#c8a962', labelText, 'SHIROYAMA PARK', 320, 96),
         );
         sign.position.set(gx + radius + 1.2, gy + 1.25, gz + radius * 0.5);
         pg.add(sign);
@@ -6034,7 +7028,15 @@ export class SanoLandmarks {
     mPlinth.position.set(mx, my + 0.18, mz);
     const signFrame = new THREE.Mesh(new THREE.BoxGeometry(3.96, 1.48, 0.28), woodMat);
     signFrame.position.set(mx, my + 1.5, mz);
-    const signMat = this._makeLitSignMat('#243b2d', '#f7f4ea', '#c8a962', '史跡 佐野城跡  城山公園', 'SHIROYAMA PARK', 512, 160);
+    const signMat = this._makeLitSignMat(
+      '#243b2d',
+      '#f7f4ea',
+      '#c8a962',
+      '史跡 佐野城跡  城山公園',
+      'SHIROYAMA PARK',
+      512,
+      160,
+    );
     const faceN = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 1.26), signMat);
     faceN.position.set(mx, my + 1.5, mz + 0.15);
     faceN.userData.noShadowCast = true;
@@ -6092,16 +7094,24 @@ export class SanoLandmarks {
       const px = playerPos.x;
       const pz = playerPos.z;
       for (const entry of this._cullEntries) {
-        const dx = px < entry.minX ? entry.minX - px : (px > entry.maxX ? px - entry.maxX : 0);
-        const dz = pz < entry.minZ ? entry.minZ - pz : (pz > entry.maxZ ? pz - entry.maxZ : 0);
+        const dx = px < entry.minX ? entry.minX - px : px > entry.maxX ? px - entry.maxX : 0;
+        const dz = pz < entry.minZ ? entry.minZ - pz : pz > entry.maxZ ? pz - entry.maxZ : 0;
         const dist = Math.hypot(dx, dz);
         const visible = dist < entry.cullDist;
         entry.subgroup.visible = visible;
         if (visible) {
-          const wantShadows = dist < entry.shadowDist;
-          if (wantShadows !== entry.shadowsOn) {
-            entry.shadowsOn = wantShadows;
-            for (const m of entry.shadowCasters) m.castShadow = wantShadows;
+          if (entry.usePerCasterShadowCull && entry.shadowCasterItems) {
+            for (const item of entry.shadowCasterItems) {
+              const cdx = px < item.minX ? item.minX - px : px > item.maxX ? px - item.maxX : 0;
+              const cdz = pz < item.minZ ? item.minZ - pz : pz > item.maxZ ? pz - item.maxZ : 0;
+              item.mesh.castShadow = Math.hypot(cdx, cdz) < entry.shadowDist;
+            }
+          } else {
+            const wantShadows = dist < entry.shadowDist;
+            if (wantShadows !== entry.shadowsOn) {
+              entry.shadowsOn = wantShadows;
+              for (const m of entry.shadowCasters) m.castShadow = wantShadows;
+            }
           }
         }
       }
@@ -6236,5 +7246,20 @@ export class SanoLandmarks {
       this.trainGroup.position.x = xPos;
       this.trainGroup.position.y = this.terrain.getHeightAt(xPos, -58) + 0.15;
     }
+  }
+
+  dispose() {
+    if (this.group) {
+      if (this.group.parent) {
+        this.group.parent.remove(this.group);
+      }
+      this.group.traverse((obj) => {
+        if (obj.geometry && typeof obj.geometry.dispose === 'function') {
+          obj.geometry.dispose();
+        }
+      });
+    }
+    this.flagMeshes = [];
+    this.trainGroup = null;
   }
 }

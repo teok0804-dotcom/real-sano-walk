@@ -1,0 +1,632 @@
+{
+  "schema_version": "1.0",
+  "audit_id": "loc_fix_10_oiwai_kanaya",
+  "corridor": "Corridor 10: 大祝町通り（江戸街道）〜金屋仲町（金仲通り）・金吹町",
+  "source_page": "sano2.html (cross-checked with sano3.html t05301.jpg, t05303.jpg)",
+  "auditor": "h16-loc-audit-oiwai",
+  "date": "2026-12-31",
+  "origin_ref": {
+    "lat": 36.3162,
+    "lon": 139.57895,
+    "meters_per_lat": 111319.49,
+    "world_bounds": {
+      "xMin": -820.7,
+      "xMax": 470.9,
+      "zMin": -510.4,
+      "zMax": 821.1
+    },
+    "note": "久保町 (GSI centroid 36.317657, 139.584442 -> XZ 492.62, -162.19) lies east of xMax=470.9; zero POIs in sano_pois.json belong to 久保町."
+  },
+  "yaw_convention": {
+    "0": "South (+Z)",
+    "pi_over_2": "East (+X)",
+    "pi": "North (-Z)",
+    "-pi_over_2": "West (-X)"
+  },
+  "photos_inspected": {
+    "sano2_html_unique_count": 17,
+    "note": "photo_index.json reports count=18 only because t05202.jpg is duplicated in the HTML header/og:image entry; t05218.jpg does not exist on disk or in photo_index.json (live curl returned empty).",
+    "files": [
+      "t05201.jpg",
+      "t05202.jpg",
+      "t05203.jpg",
+      "t05204.jpg",
+      "t05205.jpg",
+      "t05206.jpg",
+      "t05207.jpg",
+      "t05208.jpg",
+      "t05209.jpg",
+      "t05210.jpg",
+      "t05211.jpg",
+      "t05212.jpg",
+      "t05213.jpg",
+      "t05214.jpg",
+      "t05215.jpg",
+      "t05216.jpg",
+      "t05217.jpg"
+    ],
+    "cross_check_files": [
+      "t05301.jpg",
+      "t05303.jpg"
+    ]
+  },
+  "geocoding_verification": [
+    {
+      "name": "宝龍寺（呑竜幼稚園）",
+      "address": "栃木県佐野市大祝町2312",
+      "gsi_latlon": [36.309242, 139.575882],
+      "gsi_xz": [-275.19, 774.56],
+      "navitime_latlon": [36.309244, 139.575845],
+      "navitime_xz": [-278.51, 774.34],
+      "matched_building_ids": [80, 132, 65],
+      "precision": "sub-5m (exact building match on ortho18)"
+    },
+    {
+      "name": "さのらーめん しんざん",
+      "address": "栃木県佐野市大祝町2278",
+      "gsi_latlon": [36.310028, 139.574356],
+      "gsi_xz": [-412.07, 687.06],
+      "note": "GSI places 2278 on block centroid 30m west of road; ortho18 + t05204.jpg confirm b=2494 at (-382.07, 687.12) directly west of 大祝町通り and opposite 海渡(b=906)/上岡酒店(b=1638).",
+      "matched_building_ids": [2494]
+    },
+    {
+      "name": "レトロ和家 なごみや",
+      "address": "栃木県佐野市大祝町2272",
+      "gsi_latlon": [36.310558, 139.574371],
+      "gsi_xz": [-410.72, 628.06],
+      "note": "GSI places 2272 on block centroid ~25m west of corner; ortho18 + t05207/t05209 confirm b=608 at (-385.44, 632.15) on NW corner of 大祝町通り 4-way intersection (-369.97, 642.33).",
+      "matched_building_ids": [608]
+    },
+    {
+      "name": "上岡酒店（大祝町）",
+      "address": "栃木県佐野市大祝町2319",
+      "mapion_latlon": [36.309748, 139.574957],
+      "mapion_xz": [-358.19, 718.24],
+      "note": "Distinct from 上岡酒店 (相生町21, 0283-22-0895); t05204.jpg shows 花春 上岡酒店 (0283-22-0976) on east side of 大祝町通り right across from しんざん at b=1638 (-360.11, 693.18).",
+      "matched_building_ids": [1638]
+    },
+    {
+      "name": "湯本歯科医院",
+      "address": "栃木県佐野市大祝町2324",
+      "mapion_latlon": [36.31024, 139.575157],
+      "mapion_xz": [-340.25, 663.51],
+      "note": "Pole sign visible in t05206.jpg on east side north of 中内屋本店; building sits just east/north of 大祝町通り SE/NE block.",
+      "matched_building_ids": []
+    },
+    {
+      "name": "カトリック佐野教会",
+      "address": "栃木県佐野市大祝町2393",
+      "gsi_latlon": [36.309593, 139.575363],
+      "gsi_xz": [-321.74, 735.49],
+      "note": "GSI 大祝町2393 falls back to 大祝町 centroid; ortho18 clearly shows the large cross-shaped green standing-seam roof church at b=396 (-190.95, 612.59) with canopy b=4892 (-190.29, 601.65). Sightline from t05208.jpg (-368.0, 642.5 looking east) hits b=396 at 9.6° north of east — exact match to the green spire in the photo.",
+      "matched_building_ids": [396, 4892]
+    },
+    {
+      "name": "八坂神社（大祝町・金井上町・金屋仲町）",
+      "address": "栃木県佐野市大祝町2405",
+      "gsi_latlon": [36.310604, 139.57605],
+      "gsi_xz": [-260.12, 622.94],
+      "note": "GSI returns block centroid; pole sign appears on east side of 大祝町通り north of 海渡 in t05205.jpg. Compound (t05211.jpg) is gravel lot with white Myojin torii, stone hokora, cream hip-roofed 神輿庫, and small black-tiled 拝殿. Exact parcel needs streetview confirmation before placing 3D shrine.",
+      "matched_building_ids": []
+    },
+    {
+      "name": "日本キリスト教団 佐野教会",
+      "address": "栃木県佐野市金屋仲町2431",
+      "gsi_latlon": [36.311039, 139.577789],
+      "gsi_xz": [-104.14, 574.52],
+      "mapion_latlon": [36.311187, 139.577817],
+      "mapion_xz": [-101.58, 558.07],
+      "matched_building_ids": [466, 4621],
+      "erroneous_poi_bldg_id": 465,
+      "precision": "sub-5m on b=466/4621; b=465 is 16.4m east on wrong parcel"
+    },
+    {
+      "name": "勝本歯科医院",
+      "address": "栃木県佐野市金吹町2385",
+      "gsi_latlon": [36.310528, 139.577759],
+      "gsi_xz": [-106.83, 631.4],
+      "osm_way": "w734091958",
+      "osm_xz": [-73.13, 640.02],
+      "matched_building_ids": [130],
+      "note": "GSI 金吹町2385 hits the parking lot west of the block; OSM w734091958 confirms the actual clinic footprint is b=130 at (-74.65, 638.59). Keep b=130."
+    },
+    {
+      "name": "天明歯科医院",
+      "address": "栃木県佐野市金屋仲町2417",
+      "gsi_latlon": [36.311111, 139.57608],
+      "gsi_xz": [-257.43, 566.5],
+      "note": "Blue parking pole sign 天明歯科駐車場 visible on north side of 金仲通り in t05217.jpg (around x=-280..-275, z=525..530)."
+    },
+    {
+      "name": "青竹打ち さのラーメン 秀吉",
+      "address": "栃木県佐野市金井上町2265",
+      "gsi_latlon": [36.311127, 139.574066],
+      "gsi_xz": [-438.08, 564.72],
+      "note": "Cross-check against t05301.jpg & t05303.jpg confirms real shop IS b=1898 (-390.87, 514.04) on the NORTH side of 金井通り immediately west of b=2801! The red 秀吉 sign on 大祝町通り in t05212.jpg is a roadside directional/parking signboard south of the intersection, NOT the shop building itself.",
+      "matched_building_ids": [1898]
+    },
+    {
+      "name": "安藤美容院",
+      "address": "栃木県佐野市金屋下町・大祝町周辺",
+      "osm_way": "w541803107",
+      "osm_xz": [-245.81, 695.02],
+      "matched_building_ids": [2148],
+      "note": "Footprint position matches OSM exactly; only frontEdge in chunks_rest.json (7 -> W) disagrees with sano_pois.json (n -> N)."
+    },
+    {
+      "name": "太田酒店（参考：金吹町）",
+      "address": "栃木県佐野市金吹町2345-1",
+      "note": "Confirmed existing historic liquor shop in 金吹町; not visible in sano2.html."
+    }
+  ],
+  "misplaced_or_wrong_buildings": [
+    {
+      "severity": "critical",
+      "id": "kobayashi_shoten_swap",
+      "current_bldg_id": 1293,
+      "current_pos": [-335.45, 544.54],
+      "correct_bldg_id": 826,
+      "correct_pos": [-351.53, 566.51],
+      "offset_m": 27.3,
+      "issue": "小林商店（家具・冷 介 小林商店） is assigned to b=1293 with frontEdge=0 (facing N onto 金仲通り), which is 20m EAST behind the No.12 visitor parking lot. In t05215.jpg, b=1293's north face is a blank white warehouse wall behind the No.12 sign. In t05212.jpg, the actual corner mortar 2F shop 小林商店 sits flush on the EAST side of 大祝町通り immediately south of the SE-corner parking lot — exact match to b=826 (west edge x=-360.2, frontEdge=5 facing W).",
+      "evidence": ["t05212.jpg", "t05213.jpg", "t05215.jpg", "ortho18"]
+    },
+    {
+      "severity": "critical",
+      "id": "sano_church_bldg_id_mismatch",
+      "poi_id": "sano_church",
+      "current_poi_bldg_id": 465,
+      "current_poi_pos": [-104.14, 572.68],
+      "bldg_465_pos": [-88.69, 567.28],
+      "correct_bldg_ids": [466, 4621],
+      "correct_pos": [-105.36, 573.04],
+      "offset_m": 16.4,
+      "issue": "sano_pois.json sets bldgId=465 while its coordinates (-104.14, 572.68) and landmarks.js (_buildSanoChurch at -105.36, 573.04) sit on b=4621/b=466 (sanctuary & bell tower). Meanwhile b=465 at (-88.69, 567.28) is a separate building 16.4m EAST, wrongly tagged '日本キリスト教団 佐野教会' in chunks_rest.json and given rose-pink wall_hex while b=466/4621 hold the real church!",
+      "evidence": ["ortho18", "src/world/landmarks.js#L3979-L4050", "scripts/build_sano_data.py#L826-L827"]
+    },
+    {
+      "severity": "high",
+      "id": "catholic_sano_church_missing",
+      "bldg_id": 396,
+      "annex_bldg_id": 4892,
+      "pos": [-190.95, 612.59],
+      "issue": "カトリック佐野教会 (大祝町2393) is completely missing from sano_pois.json and unnamed in chunks_rest.json, yet its tall green standing-seam church roof and pointed spire visually dominate the eastern vista in t05208.jpg (azimuth 9.6° N of E from -368.0, 642.5). Currently renders as generic beige wall / gray-green low gable (h=6.9m) with no steeple.",
+      "evidence": ["t05208.jpg", "ortho18"]
+    },
+    {
+      "severity": "high",
+      "id": "retoro_waya_wrong_front_edge",
+      "bldg_id": 608,
+      "current_front_edge": 1,
+      "current_facing": "E (+X, 大祝町通り)",
+      "correct_front_edge": 4,
+      "correct_facing": "S (+Z, E-W cross-street)",
+      "issue": "t05209.jpg proves the iconic storefront of レトロ和家 なごみや — dark wood doorway, 9+ vintage enamel tin signs (琺瑯看板), beer crates, pink plum tree, and red cylindrical postbox — faces SOUTH (+Z) onto the E-W cross-street, whereas the plain white plaster / black namako-kabe gable faces EAST (+X) onto 大祝町通り. Both corner faces must be modeled explicitly in custom 3D hero geometry.",
+      "evidence": ["t05207.jpg", "t05209.jpg"]
+    },
+    {
+      "severity": "high",
+      "id": "se_vs_ne_corner_mislabel_1758_3193",
+      "current_bldg_id": 1758,
+      "current_pos": [-353.23, 633.87],
+      "correct_bldg_id": 3193,
+      "correct_pos": [-361.01, 653.66],
+      "offset_m": 21.3,
+      "issue": "b=1758 (z=633.87, NORTH of z=642.33 intersection = NE corner) is wrongly labeled '大祝町通り NE角 タイル2F（緑庇）' and painted #7f3c32 mansard/green awning. In t05207.jpg, the brick-tile 2F building with reddish mansard edge and green fabric awning (and くい道楽支店 pole sign) is in the RIGHT FOREGROUND = SOUTH of the crosswalk (SE corner) -> b=3193 (-361.01, 653.66), which actually has a red roof on ortho18! Meanwhile b=1758 behind it is a modest light-colored building behind a block wall.",
+      "evidence": ["t05207.jpg", "ortho18"]
+    },
+    {
+      "severity": "high",
+      "id": "kanai_sw_corner_2202_wrong_front_edge",
+      "bldg_id": 2202,
+      "current_front_edge": 0,
+      "current_facing": "E (+X, 大祝町通り)",
+      "correct_front_edge": 7,
+      "correct_facing": "N (-Z, 金井通り)",
+      "issue": "t05303.jpg proves the main entrance, white curved awning, and DyDo vending machine of the dark granite-brown 2F shop (Jamaican Food) face NORTH (-Z) onto 金井通り (edge 7), not east onto 大祝町通り.",
+      "evidence": ["t05303.jpg", "t05301.jpg"]
+    },
+    {
+      "severity": "medium",
+      "id": "sharp_vs_white_kura_3122_3329",
+      "bldg_ids": [3122, 3329],
+      "issue": "Visual swap between b=3122 (z=678.02, bright white roof on ortho18) and b=3329 (z=671.70, darker pitched roof on ortho18). t05204.jpg and t05205.jpg place SHARP (white fluted-metal 2F) immediately south of メガネのシマダ (b=2176, z=660.47) with the white plastered 土蔵 (kura, t05206.jpg) directly beside Shimada's south side, NOT next to しんざん (b=2494). Swap/assign: b=3122 -> SHARP電器店（横塚電器） & north annex, b=3329 -> 白漆喰蔵（土蔵・黒瓦切妻）, and confirm b=2494's north gap is rendered as しんざん P gravel parking.",
+      "evidence": ["t05204.jpg", "t05205.jpg", "t05206.jpg", "ortho18"]
+    },
+    {
+      "severity": "medium",
+      "id": "ando_beauty_kanai_front_edge_conflict",
+      "poi_id": "ando_beauty_kanai",
+      "bldg_id": 2148,
+      "current_front_edge": 7,
+      "current_facing": "W (-X)",
+      "poi_normal": [0.054, -0.999],
+      "correct_front_edge": 0,
+      "correct_facing": "N (-Z)",
+      "issue": "sano_pois.json orients ando_beauty_kanai NORTH onto the road (wall=-243.72, 686.88), matching edge 0, while chunks_rest.json has frontEdge=7 (facing WEST into an adjacent lot).",
+      "evidence": ["public/data/sano_pois.json", "public/data/chunks_rest.json"]
+    },
+    {
+      "severity": "medium",
+      "id": "nakauchiya_honten_missing_label",
+      "bldg_id": 4884,
+      "adjacent_bldg_id": 3193,
+      "issue": "中内屋本店（佐野厄除最中, gray mortar 2F w/ black-framed glass doors and fascia text '中内屋本店' visible on the RIGHT foreground of t05206.jpg directly across from メガネのシマダ） is missing from both chunks_rest.json labels and sano_pois.json. Represent at b=4884 / south storefront annex of b=3193 (x≈-360, z≈660..666, facing W).",
+      "evidence": ["t05205.jpg", "t05206.jpg", "ortho18"]
+    },
+    {
+      "severity": "medium",
+      "id": "missing_landmarks_horyuji_and_yasaka",
+      "items": [
+        {
+          "name": "宝龍寺・呑竜幼稚園（大祝町2312）",
+          "bldg_ids": [80, 132, 65],
+          "pos": [-278.51, 774.34],
+          "issue": "Prominent temple + kindergarten featured in 2 photos (t05202.jpg, t05203.jpg) is absent from sano_pois.json and has no custom 門柱 (granite gate pillars '寶龍寺'/'浄土宗') at the z=733.6 approach entrance off 大祝町通り."
+        },
+        {
+          "name": "八坂神社（大祝町2405）",
+          "bldg_ids": [],
+          "pos_estimate": [-345, 598],
+          "gsi_block_centroid": [-260.12, 622.94],
+          "issue": "Featured in t05211.jpg (and pole sign visible on east side of 大祝町通り in t05205.jpg); absent from sano_pois.json and chunks_rest.json. Verify exact parcel before adding 3D torii/神輿庫/拝殿."
+        }
+      ]
+    },
+    {
+      "severity": "low",
+      "id": "hideyoshi_sign_vs_shop_clarification",
+      "bldg_id": 1898,
+      "pos": [-390.87, 514.04],
+      "issue": "KEEP b=1898 as さのラーメン 秀吉 (verified by t05301.jpg & t05303.jpg on NORTH side of 金井通り). Add the iconic standalone red/white roadside pole sign '青竹打ち さのラーメン 秀吉' (seen in t05212.jpg) on the west side of 大祝町通り around (-372.5, 558.0) so players see the photo landmark approaching the intersection.",
+      "evidence": ["t05210.jpg", "t05212.jpg", "t05301.jpg", "t05303.jpg"]
+    }
+  ],
+  "exact_b_id_patches": [
+    {
+      "bldg_id": 826,
+      "action": "set_name_and_style",
+      "name": "小林商店（家具・冷）",
+      "frontEdge": 5,
+      "levels": 2,
+      "roof": "flat",
+      "roofHex": "#6c6d6a",
+      "wallHex": "#dad8d2",
+      "archetype": "kanban_mortar",
+      "notes": "Real SE-side 大祝町通り shop immediately south of No.12 visitor parking lot (t05212.jpg). Deep recessed 1F overhang w/ raised blue letters '家具・冷 介 小林商店' facing W (-X)."
+    },
+    {
+      "bldg_id": 1293,
+      "action": "clear_mislabel",
+      "name": "",
+      "frontEdge": 3,
+      "levels": 2,
+      "roof": "gabled",
+      "roofHex": "#8a8c89",
+      "wallHex": "#e6e6e2",
+      "archetype": "warehouse_plain",
+      "notes": "NOT 小林商店. Blank white-walled 2F warehouse behind the No.12 parking lot on south side of 金仲通り (t05213.jpg, t05215.jpg)."
+    },
+    {
+      "bldg_id": 465,
+      "action": "clear_mislabel_and_restyle",
+      "name": "",
+      "poiId": null,
+      "wallHex": "#d8d5cc",
+      "roofHex": "#6c7072",
+      "archetype": "residential",
+      "notes": "Remove erroneous '日本キリスト教団 佐野教会' label & rose-pink siding; parcel is 16.4m east of the actual church (b=466/4621)."
+    },
+    {
+      "bldg_id": 466,
+      "action": "bind_poi",
+      "name": "日本キリスト教団 佐野教会（礼拝堂）",
+      "poiId": "sano_church",
+      "frontEdge": 0,
+      "notes": "Bind sano_church POI to actual sanctuary b=466 + bell tower b=4621 matching landmarks.js _buildSanoChurch (-105.36, 573.04)."
+    },
+    {
+      "bldg_id": 4621,
+      "action": "confirm_poi_pair",
+      "name": "日本キリスト教団 佐野教会（鐘塔棟）",
+      "poiId": "sano_church",
+      "frontEdge": 0
+    },
+    {
+      "bldg_id": 396,
+      "action": "set_name_and_hero",
+      "name": "カトリック佐野教会",
+      "frontEdge": 0,
+      "levels": 2,
+      "h": 11.5,
+      "roof": "gabled",
+      "roofHex": "#4d7c68",
+      "wallHex": "#e4e0d6",
+      "archetype": "church_catholic",
+      "notes": "大祝町2393 green copper-patina standing-seam roof & pointed spire visible looking east down 大祝町通り in t05208.jpg."
+    },
+    {
+      "bldg_id": 608,
+      "action": "fix_front_edge",
+      "name": "レトロ和家 なごみや",
+      "frontEdge": 4,
+      "levels": 2,
+      "roof": "gabled",
+      "roofHex": "#3b4045",
+      "wallHex": "#ebe8e0",
+      "notes": "Primary shopfront & enamel signs face SOUTH (edge 4) onto E-W street (t05209.jpg); plain white plaster + namako-kabe gable faces EAST onto 大祝町通り (t05207.jpg)."
+    },
+    {
+      "bldg_id": 3193,
+      "action": "set_name_and_style",
+      "name": "大祝町通り SE角 タイル2F（緑庇・くい道楽）",
+      "frontEdge": 3,
+      "levels": 2,
+      "roof": "hipped",
+      "roofHex": "#7f3c32",
+      "wallHex": "#dfe0dd",
+      "awning": "#536f3e",
+      "archetype": "kanban_tile",
+      "notes": "Real SE corner shop in t05207.jpg right foreground (brick-tile 2F, reddish mansard edge, green fabric awning, くい道楽支店 pole sign)."
+    },
+    {
+      "bldg_id": 1758,
+      "action": "relabel_ne_corner",
+      "name": "大祝町通り NE角 2F住宅",
+      "frontEdge": 5,
+      "levels": 2,
+      "roof": "hipped",
+      "roofHex": "#666b69",
+      "wallHex": "#dfdcd4",
+      "awning": null,
+      "archetype": "residential",
+      "notes": "Actual NE corner behind the concrete block wall in t05207.jpg (not the brick-tile green-awning building)."
+    },
+    {
+      "bldg_id": 3122,
+      "action": "swap_label",
+      "name": "SHARP電器店（大祝町通り西）",
+      "frontEdge": 1,
+      "levels": 2,
+      "roof": "flat",
+      "roofHex": "#828582",
+      "wallHex": "#eaebe8",
+      "archetype": "kanban_corrugated",
+      "notes": "White-roofed building north of しんざん (b=2494) on ortho18; matches white fluted-metal SHARP shop in t05204/t05205."
+    },
+    {
+      "bldg_id": 3329,
+      "action": "swap_label",
+      "name": "白漆喰蔵（大祝町通り西）",
+      "frontEdge": 3,
+      "levels": 2,
+      "roof": "gabled",
+      "roofHex": "#3c4146",
+      "wallHex": "#f0eee8",
+      "archetype": "kura",
+      "notes": "Gabled white-plaster kura with black kawara roof & dark shutters immediately south of メガネのシマダ (b=2176) in t05206.jpg."
+    },
+    {
+      "bldg_id": 2202,
+      "action": "fix_front_edge",
+      "name": "金井通り×大祝町 SW角 暗茶看板建築",
+      "frontEdge": 7,
+      "notes": "Entrance, white curved awning, and DyDo machine face NORTH (-Z, 金井通り) in t05303.jpg."
+    },
+    {
+      "bldg_id": 2148,
+      "action": "fix_front_edge",
+      "name": "安藤美容院",
+      "frontEdge": 0,
+      "notes": "Align chunks_rest.json frontEdge with sano_pois.json normal (0.054, -0.999, facing N onto road)."
+    },
+    {
+      "bldg_id": 4884,
+      "action": "label_nakauchiya",
+      "name": "中内屋本店（佐野厄除最中）",
+      "frontEdge": 3,
+      "levels": 2,
+      "roof": "flat",
+      "roofHex": "#7a7b78",
+      "wallHex": "#c2c0ba",
+      "archetype": "kanban_mortar",
+      "notes": "Gray mortar 2F shopfront w/ sliding glass doors & poster '佐野名物 佐野厄除最中' across from メガネのシマダ (t05206.jpg)."
+    },
+    {
+      "bldg_id": 80,
+      "action": "set_name",
+      "name": "宝龍寺 本堂",
+      "archetype": "temple",
+      "roof": "temple",
+      "roofHex": "#3e4246",
+      "wallHex": "#d8d3c8",
+      "notes": "大祝町2312 (Navitime exact match)."
+    },
+    {
+      "bldg_id": 65,
+      "action": "set_name",
+      "name": "呑竜幼稚園（宝龍寺）",
+      "frontEdge": 14,
+      "roofHex": "#5a6e60",
+      "wallHex": "#ece8dc",
+      "notes": "Green-roofed kindergarten hall NW of 宝龍寺 本堂 (t05203.jpg)."
+    }
+  ],
+  "sano_pois_json_patches": [
+    {
+      "poi_id": "sano_church",
+      "field": "bldgId",
+      "old_value": 465,
+      "new_value": 466,
+      "note": "Keep existing x=-104.14, z=572.68 (matches b=466/4621 & landmarks.js _buildSanoChurch at -105.36, 573.04); fix bldgId from 465 (16.4m east) to 466."
+    },
+    {
+      "poi_id": "catholic_sano_church",
+      "action": "add_new_poi",
+      "name": "カトリック佐野教会",
+      "address": "栃木県佐野市大祝町2393",
+      "category": "shrine_temple",
+      "bldgId": 396,
+      "x": -190.95,
+      "z": 612.59,
+      "wx": -190.31,
+      "wz": 603.42,
+      "nx": 0.05,
+      "nz": -1.0,
+      "levels": 2,
+      "roof_shape": "gabled",
+      "roof_hex": "#4d7c68",
+      "wall_hex": "#e4e0d6",
+      "note": "Iconic green standing-seam church spire visible looking east down 大祝町通り (t05208.jpg)."
+    },
+    {
+      "poi_id": "horyuji_temple",
+      "action": "add_new_poi",
+      "name": "宝龍寺・呑竜幼稚園",
+      "address": "栃木県佐野市大祝町2312",
+      "category": "shrine_temple",
+      "bldgId": 80,
+      "x": -278.51,
+      "z": 774.34,
+      "note": "Approach entrance on 大祝町通り at z=733.6 (t05202.jpg, t05203.jpg)."
+    },
+    {
+      "poi_id": "katsumoto_dental",
+      "action": "keep_verified",
+      "bldgId": 130,
+      "x": -73.1,
+      "z": 637.93,
+      "note": "Verified against OSM w734091958 (-73.13, 640.02); GSI 金吹町2385 centroid landed in adjacent parking lot."
+    },
+    {
+      "poi_id": "ando_beauty_kanai",
+      "action": "keep_position_align_front_edge",
+      "bldgId": 2148,
+      "x": -245.77,
+      "z": 692.75,
+      "note": "Position verified against OSM w541803107; fix chunks_rest.json frontEdge 7->0."
+    }
+  ],
+  "custom_hero_candidates": [
+    {
+      "id": "retoro_waya_nagomiya",
+      "bldg_id": 608,
+      "pos": [-385.44, 632.15],
+      "priority": 1,
+      "sources": ["t05207.jpg", "t05209.jpg"],
+      "spec": "L-corner 2F machiya: SOUTH facade (edge 4) = dark timber lattice w/ 9+ vintage enamel tin signs (琺瑯看板), wooden 'レトロ和家' sign, beer crates, sliding glass entry; EAST gable (edge 1) = white plaster + black/white namako-kabe base + charcoal kawara roof; corner props = blooming pink plum tree + classic round red cylindrical 〒 postbox + wooden '大祝町通り' banner."
+    },
+    {
+      "id": "catholic_sano_church",
+      "bldg_id": 396,
+      "pos": [-190.95, 612.59],
+      "priority": 1,
+      "sources": ["t05208.jpg", "ortho18"],
+      "spec": "Cross-shaped nave w/ bright verdigris-green standing-seam steep pitched roof (#4d7c68), pale cream stucco walls, tall square tower w/ steep octagonal/pyramidal verdigris spire (~19m peak) + cross finial visible above rooftops from 大祝町通り (-368, 642.5)."
+    },
+    {
+      "id": "ramen_shinzan",
+      "bldg_id": 2494,
+      "pos": [-382.07, 687.12],
+      "priority": 1,
+      "sources": ["t05204.jpg"],
+      "spec": "2F dark-charcoal timber machiya w/ pale cream upper plaster, wooden balcony railing, heavy black kawara gable + lower tiled 下屋 eave, dark wood signboard 'しんざん', sliding wood-grid doors, open parking apron on north side."
+    },
+    {
+      "id": "horyuji_gate_approach",
+      "bldg_id": 80,
+      "pos": [-355.0, 735.0],
+      "priority": 2,
+      "sources": ["t05202.jpg", "t05203.jpg"],
+      "spec": "Twin tall carved granite gate pillars ('寶龍寺' left / '浄土宗' right) at z=733.6 approach off 大祝町通り, concrete block side wall, row of cherry trees lining asphalt lane leading east to 呑竜幼稚園 (b=65) & 宝龍寺 本堂 (b=80)."
+    },
+    {
+      "id": "kawamura_en_tea_shop",
+      "bldg_id": 757,
+      "pos": [-394.55, 808.73],
+      "priority": 2,
+      "sources": ["t05201.jpg"],
+      "spec": "Terracotta-red scalloped tile mansard awning roof (#a8412f), tall white vertical projecting sign '茶 セトモノ 川村園', red vertical 'たばこ' sign, beverage vending machine."
+    },
+    {
+      "id": "megane_no_shimada_and_kura",
+      "bldg_id": 2176,
+      "adjacent_bldg_id": 3329,
+      "pos": [-381.52, 660.47],
+      "priority": 2,
+      "sources": ["t05205.jpg", "t05206.jpg"],
+      "spec": "b=2176: white vertical-ribbed 2F kanban-kenchiku, red/blue vertical sign 'メガネのシマダ', brick corner pilasters, brown awning & red sale banners; b=3329 immediately south: white plastered gabled 土蔵 (kura) w/ black kawara roof, upper barred shutter, ground-floor rolling shutter."
+    },
+    {
+      "id": "kobayashi_shoten",
+      "bldg_id": 826,
+      "pos": [-351.53, 566.51],
+      "priority": 2,
+      "sources": ["t05212.jpg"],
+      "spec": "Weathered off-white mortar 2F corner shop w/ deep recessed ground-floor glass bay, raised dark-blue metallic letters '家具・冷 介 小林商店', twin-globe pole sign '小林商店', adjacent concrete-block parking lot w/ tall blue/white '佐野厄よけ大師 P 無料 No.12' pylon."
+    },
+    {
+      "id": "hatori_kimono_machiya_row",
+      "bldg_id": 850,
+      "adjacent_bldg_ids": [415, 526],
+      "pos": [-329.13, 514.99],
+      "priority": 2,
+      "sources": ["t05215.jpg", "t05216.jpg"],
+      "spec": "Continuous dark-timber 2F machiya row on north side of 金仲通り w/ heavy black kawara roofs & lower eaves, stone/concrete pillar '羽鳥和服裁縫教授所', wooden '金仲通り' flags on twin white-globe streetlights, interlocking brick sidewalks."
+    },
+    {
+      "id": "kamioka_en_and_barber",
+      "bldg_id": 2551,
+      "adjacent_bldg_id": 1101,
+      "pos": [-377.87, 609.13],
+      "priority": 3,
+      "sources": ["t05210.jpg"],
+      "spec": "b=2551: 1F square light-gray ceramic tile storefront w/ raised metal fascia '上岡園'; b=1101: 2F vertical-ribbed gray metal barbershop w/ dark brick 1F base, red-white-blue striped awning, rotating barber pole."
+    },
+    {
+      "id": "iida_masahiro_rust_shop",
+      "bldg_id": 592,
+      "pos": [-383.7, 649.22],
+      "priority": 3,
+      "sources": ["t05209.jpg"],
+      "spec": "Weathered rusted dark-brown corrugated iron 2F Showa corner shop on SW corner of 大祝町通り intersection w/ vertical wood/dark sign 'いいだ昌弘'."
+    }
+  ],
+  "streetscape_spec": {
+    "oiwai_dori": {
+      "range": "x≈-378..-363, z=530..815",
+      "centerline": "solid yellow (#e0a832)",
+      "streetlights": "twin white spherical globes per pole (signature 大祝町通り motif) with cream vertical banner '大祝町通り' (t05201..t05212)",
+      "overhead_wires": "dense wood/concrete utility poles on both sides with cross-street service drops"
+    },
+    "kanachudori": {
+      "range": "x=-360..-240, z≈530..538",
+      "centerline": "white dashed (NOT solid yellow)",
+      "sidewalks": "interlocking gray/buff concrete block pavers on BOTH sides (t05215..t05217)",
+      "streetlights": "twin white spherical globes with hanging wooden banner '金仲通り'",
+      "landmarks": ["佐野厄よけ大師 参拝者駐車場 No.12 pylon (SE corner)", "ホワイト急便 red projecting sign (b=1371)", "天明歯科駐車場 blue vertical sign (t05217)"]
+    },
+    "yamatocho_transition": {
+      "range": "z < 529 north of 金仲通り intersection",
+      "streetlights": "DISTINCT CHANGE to square cube-lantern streetlights (t05214.jpg)!"
+    }
+  },
+  "verified_camera_checkpoints": [
+    {"photo": "t05201.jpg", "label": "川村園前 (N)", "x": -378.4, "z": 808.0, "yaw_deg": 177.0, "pitch_deg": 2.0, "collision_free": true},
+    {"photo": "t05202.jpg", "label": "宝龍寺前 (N)", "x": -376.0, "z": 773.0, "yaw_deg": 177.0, "pitch_deg": 2.0, "collision_free": true},
+    {"photo": "t05203.jpg", "label": "宝龍寺参道 (E)", "x": -355.0, "z": 735.0, "yaw_deg": 90.0, "pitch_deg": 2.0, "collision_free": true},
+    {"photo": "t05204.jpg", "label": "しんざん・上岡酒店 (N)", "x": -372.2, "z": 691.0, "yaw_deg": 177.0, "pitch_deg": 2.0, "collision_free": true},
+    {"photo": "t05205.jpg", "label": "海渡・SHARP (N)", "x": -371.4, "z": 678.0, "yaw_deg": 177.0, "pitch_deg": 2.0, "collision_free": true},
+    {"photo": "t05206.jpg", "label": "白漆喰蔵・シマダ・中内屋 (N)", "x": -370.8, "z": 666.0, "yaw_deg": 177.0, "pitch_deg": 2.0, "collision_free": true},
+    {"photo": "t05207.jpg", "label": "レトロ和家交差点 (N)", "x": -370.2, "z": 648.0, "yaw_deg": 177.0, "pitch_deg": 3.0, "collision_free": true},
+    {"photo": "t05208.jpg", "label": "大祝町東通り・教会尖塔 (E)", "x": -368.0, "z": 642.5, "yaw_deg": 90.0, "pitch_deg": 4.0, "collision_free": true},
+    {"photo": "t05209.jpg", "label": "レトロ和家正面 (W)", "x": -367.0, "z": 642.2, "yaw_deg": -88.0, "pitch_deg": 2.0, "collision_free": true},
+    {"photo": "t05210.jpg", "label": "上岡園・理髪店 (N)", "x": -368.0, "z": 622.0, "yaw_deg": 177.0, "pitch_deg": 2.0, "collision_free": true},
+    {"photo": "t05212.jpg", "label": "小林商店・秀吉看板 (N)", "x": -365.0, "z": 560.0, "yaw_deg": 177.0, "pitch_deg": 2.0, "collision_free": true},
+    {"photo": "t05213.jpg", "label": "金仲通り交差点 (N)", "x": -363.8, "z": 535.0, "yaw_deg": 177.0, "pitch_deg": 2.0, "collision_free": true},
+    {"photo": "t05214.jpg", "label": "大和町方面 (N)", "x": -362.5, "z": 515.0, "yaw_deg": 177.0, "pitch_deg": 2.0, "collision_free": true},
+    {"photo": "t05215.jpg", "label": "金仲通り入口 (E)", "x": -358.0, "z": 530.0, "yaw_deg": 93.0, "pitch_deg": 2.0, "collision_free": true},
+    {"photo": "t05216.jpg", "label": "羽鳥和服・ホワイト急便 (E)", "x": -334.0, "z": 531.2, "yaw_deg": 93.0, "pitch_deg": 2.0, "collision_free": true},
+    {"photo": "t05217.jpg", "label": "金仲通り東 (E)", "x": -314.0, "z": 532.2, "yaw_deg": 93.0, "pitch_deg": 2.0, "collision_free": true}
+  ]
+}

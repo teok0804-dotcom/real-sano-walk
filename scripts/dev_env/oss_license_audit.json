@@ -1,0 +1,540 @@
+{
+  "auditDate": "2026-12-31T03:34:00.206Z",
+  "project": "real-sano-walk",
+  "policy": "100% FREE permissive open-source licenses only (MIT, ISC, BSD-*, Apache-2.0, 0BSD, CC0-1.0, Unlicense, MPL-2.0, BlueOak-1.0.0); zero commercial, proprietary, AGPL, GPL, or paid SaaS packages.",
+  "summary": {
+    "directDependencies": 23,
+    "directDevDependencies": 13,
+    "totalDirectPackages": 36,
+    "totalLockedPackages": 825,
+    "directNonPermissiveCount": 0,
+    "flaggedTransitiveCount": 26,
+    "compliant": false,
+    "directCompliant": true,
+    "bundledRuntimeCompliant": true
+  },
+  "notes": [
+    "@agargaro/instanced-mesh returned HTTP 404 on npm; installed its official published package @three.ez/instanced-mesh (MIT, peer three >= 0.159.0).",
+    "three kept at ^0.172.0 (installed 0.172.0) for full compatibility with existing scene code and all peer deps.",
+    "Installed full @turf/turf@^7.5.1 (MIT, 610 KB unpacked, tree-shakeable) covering boolean-point-in-polygon, nearest-point-on-line, distance, area, centroid, bbox, and all Turf helpers.",
+    "vite-plugin-compression and rollup-plugin-visualizer are wired conditionally via COMPRESS=true / ANALYZE=true env flags so GitHub Pages artifacts stay lean by default.",
+    "Transitive audit notes: 0 commercial, proprietary, GPL, or AGPL packages exist anywhere in the tree. The 14 @img/sharp-* entries flagged with LGPL-3.0-or-later are optional native/wasm libvips binaries pulled in as optional deps of dev-only tooling (not bundled into dist/ or shipped in the browser app). @turf/jsts & jsts are dual-licensed (EDL-1.0 OR EPL-1.0; EDL-1.0 is BSD-3-Clause equivalent). caniuse-lite is CC-BY-4.0 data. optimist is MIT/X11. splaytree-ts has a typo \"BDS-3-Clause\" in its package.json license field. The 6 UNDECLARED transitive packages (arc, domhandler, domutils, exif-parser, JSONStream, webgl-constants) are legacy open-source MIT/BSD packages predating modern SPDX package.json fields."
+  ],
+  "directPackages": [
+    {
+      "name": "@dgreenheck/ez-tree",
+      "category": "dependencies",
+      "versionRange": "^1.1.0",
+      "installedVersion": "1.1.0",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://dgreenheck.github.io/ez-tree/",
+      "repository": "git+https://github.com/dgreenheck/ez-tree.git"
+    },
+    {
+      "name": "@mapbox/tilebelt",
+      "category": "dependencies",
+      "versionRange": "^2.0.3",
+      "installedVersion": "2.0.3",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://github.com/mapbox/tilebelt",
+      "repository": "https://github.com/mapbox/tilebelt.git"
+    },
+    {
+      "name": "@three.ez/instanced-mesh",
+      "category": "dependencies",
+      "versionRange": "^0.3.16",
+      "installedVersion": "0.3.16",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://agargaro.github.io/instanced-mesh",
+      "repository": "https://github.com/three-ez/instanced-mesh"
+    },
+    {
+      "name": "@turf/turf",
+      "category": "dependencies",
+      "versionRange": "^7.5.1",
+      "installedVersion": "7.5.1",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://github.com/Turfjs/turf",
+      "repository": "git://github.com/Turfjs/turf.git"
+    },
+    {
+      "name": "astronomy-engine",
+      "category": "dependencies",
+      "versionRange": "^2.1.19",
+      "installedVersion": "2.1.19",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://github.com/cosinekitty/astronomy#readme",
+      "repository": "git+https://github.com/cosinekitty/astronomy.git"
+    },
+    {
+      "name": "detect-gpu",
+      "category": "dependencies",
+      "versionRange": "^5.0.70",
+      "installedVersion": "5.0.70",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://github.com/pmndrs/detect-gpu#readme",
+      "repository": "https://github.com/pmndrs/detect-gpu.git"
+    },
+    {
+      "name": "fflate",
+      "category": "dependencies",
+      "versionRange": "^0.8.4",
+      "installedVersion": "0.8.4",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://101arrowz.github.io/fflate",
+      "repository": "https://github.com/101arrowz/fflate"
+    },
+    {
+      "name": "howler",
+      "category": "dependencies",
+      "versionRange": "^2.2.4",
+      "installedVersion": "2.2.4",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://howlerjs.com",
+      "repository": "git://github.com/goldfire/howler.js.git"
+    },
+    {
+      "name": "lil-gui",
+      "category": "dependencies",
+      "versionRange": "^0.21.0",
+      "installedVersion": "0.21.0",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://lil-gui.georgealways.com",
+      "repository": "https://github.com/georgealways/lil-gui"
+    },
+    {
+      "name": "mitt",
+      "category": "dependencies",
+      "versionRange": "^3.0.1",
+      "installedVersion": "3.0.1",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://github.com/developit/mitt",
+      "repository": "developit/mitt"
+    },
+    {
+      "name": "msgpackr",
+      "category": "dependencies",
+      "versionRange": "^2.1.6",
+      "installedVersion": "2.1.6",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": null,
+      "repository": "http://github.com/kriszyp/msgpackr"
+    },
+    {
+      "name": "nanostores",
+      "category": "dependencies",
+      "versionRange": "^1.5.5",
+      "installedVersion": "1.5.5",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": null,
+      "repository": "nanostores/nanostores"
+    },
+    {
+      "name": "osmtogeojson",
+      "category": "dependencies",
+      "versionRange": "^3.0.0-beta.5",
+      "installedVersion": "3.0.0-beta.5",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": null,
+      "repository": "https://github.com/tyrasd/osmtogeojson.git"
+    },
+    {
+      "name": "polygon-clipping",
+      "category": "dependencies",
+      "versionRange": "^0.15.7",
+      "installedVersion": "0.15.7",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": null,
+      "repository": "github:mfogel/polygon-clipping"
+    },
+    {
+      "name": "proj4",
+      "category": "dependencies",
+      "versionRange": "^2.23.1",
+      "installedVersion": "2.23.1",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://proj4js.github.io/proj4js/",
+      "repository": "git+https://github.com/proj4js/proj4js.git"
+    },
+    {
+      "name": "rbush",
+      "category": "dependencies",
+      "versionRange": "^4.0.1",
+      "installedVersion": "4.0.1",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://github.com/mourner/rbush",
+      "repository": "git://github.com/mourner/rbush.git"
+    },
+    {
+      "name": "stats-gl",
+      "category": "dependencies",
+      "versionRange": "^4.2.3",
+      "installedVersion": "4.2.3",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://github.com/RenaudRohlinger/stats-gl",
+      "repository": "https://github.com/RenaudRohlinger/stats-gl"
+    },
+    {
+      "name": "three",
+      "category": "dependencies",
+      "versionRange": "^0.172.0",
+      "installedVersion": "0.172.0",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://threejs.org/",
+      "repository": "https://github.com/mrdoob/three.js"
+    },
+    {
+      "name": "three-custom-shader-material",
+      "category": "dependencies",
+      "versionRange": "^6.4.0",
+      "installedVersion": "6.4.0",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://github.com/FarazzShaikh/THREE-CustomShaderMaterial",
+      "repository": null
+    },
+    {
+      "name": "three-mesh-bvh",
+      "category": "dependencies",
+      "versionRange": "^0.10.1",
+      "installedVersion": "0.10.1",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://github.com/gkjohnson/three-mesh-bvh#readme",
+      "repository": "git+https://github.com/gkjohnson/three-mesh-bvh.git"
+    },
+    {
+      "name": "three-stdlib",
+      "category": "dependencies",
+      "versionRange": "^2.36.1",
+      "installedVersion": "2.36.1",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://github.com/pmndrs/three-stdlib",
+      "repository": "https://github.com/pmndrs/three-stdlib"
+    },
+    {
+      "name": "yuka",
+      "category": "dependencies",
+      "versionRange": "^0.7.8",
+      "installedVersion": "0.7.8",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://mugen87.github.io/yuka",
+      "repository": "Mugen87/yuka"
+    },
+    {
+      "name": "zzfx",
+      "category": "dependencies",
+      "versionRange": "^1.4.0",
+      "installedVersion": "1.4.0",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://github.com/KilledByAPixel/ZzFX#readme",
+      "repository": "git+https://github.com/KilledByAPixel/ZzFX.git"
+    },
+    {
+      "name": "@biomejs/biome",
+      "category": "devDependencies",
+      "versionRange": "^2.6.12",
+      "installedVersion": "2.6.12",
+      "license": "MIT OR Apache-2.0",
+      "permissive": true,
+      "homepage": "https://biomejs.dev",
+      "repository": "git+https://github.com/biomejs/biome.git"
+    },
+    {
+      "name": "@gltf-transform/core",
+      "category": "devDependencies",
+      "versionRange": "^4.5.1",
+      "installedVersion": "4.5.1",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://gltf-transform.dev/",
+      "repository": "github:donmccurdy/glTF-Transform"
+    },
+    {
+      "name": "@gltf-transform/functions",
+      "category": "devDependencies",
+      "versionRange": "^4.5.1",
+      "installedVersion": "4.5.1",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://gltf-transform.dev/functions.html",
+      "repository": "github:donmccurdy/glTF-Transform"
+    },
+    {
+      "name": "happy-dom",
+      "category": "devDependencies",
+      "versionRange": "^21.0.4",
+      "installedVersion": "21.0.4",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://github.com/capricorn86/happy-dom",
+      "repository": "https://github.com/capricorn86/happy-dom"
+    },
+    {
+      "name": "jimp",
+      "category": "devDependencies",
+      "versionRange": "^2.4.0",
+      "installedVersion": "2.4.0",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": null,
+      "repository": "jimp-dev/jimp"
+    },
+    {
+      "name": "meshoptimizer",
+      "category": "devDependencies",
+      "versionRange": "^1.3.0",
+      "installedVersion": "1.3.0",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://github.com/zeux/meshoptimizer",
+      "repository": "https://github.com/zeux/meshoptimizer"
+    },
+    {
+      "name": "rollup-plugin-visualizer",
+      "category": "devDependencies",
+      "versionRange": "^7.3.0",
+      "installedVersion": "7.3.0",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://github.com/btd/rollup-plugin-visualizer",
+      "repository": "git@github.com:btd/rollup-plugin-visualizer.git"
+    },
+    {
+      "name": "tsx",
+      "category": "devDependencies",
+      "versionRange": "^4.23.18",
+      "installedVersion": "4.23.18",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://tsx.hirok.io",
+      "repository": "privatenumber/tsx"
+    },
+    {
+      "name": "vite",
+      "category": "devDependencies",
+      "versionRange": "^6.0.0",
+      "installedVersion": "6.4.6",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://vite.dev",
+      "repository": "git+https://github.com/vitejs/vite.git"
+    },
+    {
+      "name": "vite-plugin-compression",
+      "category": "devDependencies",
+      "versionRange": "^0.5.1",
+      "installedVersion": "0.5.1",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://github.com/anncwb/vite-plugin-compression/tree/master/#readme",
+      "repository": "https://github.com/anncwb/vite-plugin-compression"
+    },
+    {
+      "name": "vite-plugin-glsl",
+      "category": "devDependencies",
+      "versionRange": "^1.6.4",
+      "installedVersion": "1.6.4",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://github.com/UstymUkhman/vite-plugin-glsl#readme",
+      "repository": "git+https://github.com/UstymUkhman/vite-plugin-glsl.git"
+    },
+    {
+      "name": "vite-plugin-pwa",
+      "category": "devDependencies",
+      "versionRange": "^2.0.0",
+      "installedVersion": "2.0.0",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://github.com/vite-pwa/vite-plugin-pwa#readme",
+      "repository": "git+https://github.com/vite-pwa/vite-plugin-pwa.git"
+    },
+    {
+      "name": "vitest",
+      "category": "devDependencies",
+      "versionRange": "^5.1.2",
+      "installedVersion": "5.1.2",
+      "license": "MIT",
+      "permissive": true,
+      "homepage": "https://vitest.dev",
+      "repository": "git+https://github.com/vitest-dev/vitest.git"
+    }
+  ],
+  "transitiveLicenseDistribution": {
+    "MIT": 695,
+    "ISC": 40,
+    "MIT OR Apache-2.0": 11,
+    "Apache-2.0": 21,
+    "LGPL-3.0-or-later": 10,
+    "Apache-2.0 AND LGPL-3.0-or-later AND MIT": 1,
+    "Apache-2.0 AND LGPL-3.0-or-later": 3,
+    "BlueOak-1.0.0": 9,
+    "BSD-3-Clause AND Apache-2.0 AND IJG": 1,
+    "(EDL-1.0 OR EPL-1.0)": 2,
+    "UNDECLARED": 6,
+    "CC-BY-4.0": 1,
+    "BSD-3-Clause": 10,
+    "BSD-2-Clause": 6,
+    "MIT/X11": 1,
+    "CC0-1.0": 1,
+    "(MIT AND Zlib)": 1,
+    "Unlicense": 3,
+    "BDS-3-Clause": 1,
+    "0BSD": 1,
+    "(MIT OR CC0-1.0)": 1
+  },
+  "flaggedTransitivePackages": [
+    {
+      "path": "node_modules/@img/sharp-libvips-darwin-arm64",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later"
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-darwin-x64",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later"
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-linux-arm",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later"
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-linux-arm64",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later"
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-linux-ppc64",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later"
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-linux-riscv64",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later"
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-linux-s390x",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later"
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-linux-x64",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later"
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-linuxmusl-arm64",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later"
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-linuxmusl-x64",
+      "version": "1.3.5",
+      "license": "LGPL-3.0-or-later"
+    },
+    {
+      "path": "node_modules/@img/sharp-wasm32",
+      "version": "0.35.6",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later AND MIT"
+    },
+    {
+      "path": "node_modules/@img/sharp-win32-arm64",
+      "version": "0.35.6",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later"
+    },
+    {
+      "path": "node_modules/@img/sharp-win32-ia32",
+      "version": "0.35.6",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later"
+    },
+    {
+      "path": "node_modules/@img/sharp-win32-x64",
+      "version": "0.35.6",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later"
+    },
+    {
+      "path": "node_modules/@jimp/jpeg-js",
+      "version": "2.4.0",
+      "license": "BSD-3-Clause AND Apache-2.0 AND IJG"
+    },
+    {
+      "path": "node_modules/@turf/jsts",
+      "version": "2.7.2",
+      "license": "(EDL-1.0 OR EPL-1.0)"
+    },
+    {
+      "path": "node_modules/arc",
+      "version": "0.2.0",
+      "license": "UNDECLARED"
+    },
+    {
+      "path": "node_modules/caniuse-lite",
+      "version": "1.0.30001835",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "node_modules/domhandler",
+      "version": "2.2.1",
+      "license": "UNDECLARED"
+    },
+    {
+      "path": "node_modules/domutils",
+      "version": "1.3.0",
+      "license": "UNDECLARED"
+    },
+    {
+      "path": "node_modules/exif-parser",
+      "version": "0.1.12",
+      "license": "UNDECLARED"
+    },
+    {
+      "path": "node_modules/JSONStream",
+      "version": "0.8.0",
+      "license": "UNDECLARED"
+    },
+    {
+      "path": "node_modules/jsts",
+      "version": "2.7.1",
+      "license": "(EDL-1.0 OR EPL-1.0)"
+    },
+    {
+      "path": "node_modules/optimist",
+      "version": "0.3.7",
+      "license": "MIT/X11"
+    },
+    {
+      "path": "node_modules/splaytree-ts",
+      "version": "1.0.2",
+      "license": "BDS-3-Clause"
+    },
+    {
+      "path": "node_modules/webgl-constants",
+      "version": "1.1.1",
+      "license": "UNDECLARED"
+    }
+  ]
+}

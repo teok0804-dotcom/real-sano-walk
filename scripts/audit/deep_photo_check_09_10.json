@@ -1,0 +1,151 @@
+{
+  "audit_id": "deep_photo_check_09_10",
+  "auditor": "w06-audit-c09-10",
+  "areas": [
+    "09_佐野厄除け大師_金井上町",
+    "10_大祝町_金屋仲町"
+  ],
+  "sources_checked": {
+    "townphoto_sano2": [
+      "t05201.jpg",
+      "t05206.jpg",
+      "t05210.jpg",
+      "t05213.jpg",
+      "t05216.jpg"
+    ],
+    "townphoto_sano3": [
+      "t05311.jpg",
+      "t05312.jpg",
+      "t05313.jpg",
+      "t05314.jpg",
+      "t05315.jpg",
+      "t05316.jpg"
+    ],
+    "wikimedia": [
+      "Soshu-ji_Temple.JPG",
+      "Soushuuji_001.jpg",
+      "Soushuuji_002.jpg",
+      "Soushuuji_003.jpg"
+    ],
+    "code_files": [
+      "src/world/landmarks.js",
+      "src/world/corridorSouthAndTaisho.js"
+    ]
+  },
+  "overall_status": "PASS",
+  "findings": [
+    {
+      "id": 3696,
+      "name": "山門（四脚門）",
+      "file": "src/world/landmarks.js",
+      "coords": { "x": -630.54, "z": 534.73 },
+      "orientation": "N-S axis facing north (-Z) onto 大師通り; south looks straight down N-S 参道 to 金銅大梵鐘",
+      "photos": ["t05312.jpg"],
+      "status": "MATCH",
+      "notes": "濃色けやき柱・金根巻金具・乳金具・黒瓦に金の軒丸瓦・棟上3つの葵紋円形メダル・西側外柱の『千社札厳禁』白札まで写真一致。西側築地塀は b.id=2256 との干渉回避のため短縮済み。"
+    },
+    {
+      "id": 90,
+      "name": "本堂（惣宗寺）",
+      "file": "src/world/landmarks.js",
+      "coords": { "x": -684.15, "z": 589.67 },
+      "orientation": "rotation.y = +Math.PI/2 (local +Z front faces East +X toward main E-W 参道)",
+      "photos": ["Soshu-ji_Temple.JPG", "Soushuuji_001.jpg", "t05314.jpg"],
+      "status": "MATCH",
+      "notes": "東向き配置・6段石段・黒瓦大屋根と金棟・唐破風向拝・内陣の深い陰影表現とも実写と整合。"
+    },
+    {
+      "id": 4274,
+      "name": "金銅大梵鐘（鐘楼堂）",
+      "file": "src/world/landmarks.js",
+      "coords": { "x": -631.31, "z": 603.24 },
+      "orientation": "Aligned with N-S 参道 south spur directly opposite 山門",
+      "photos": ["Soushuuji_003.jpg", "t05312.jpg"],
+      "status": "MATCH",
+      "notes": "花崗岩基壇上に朱塗りの高欄・金スタッド・擬宝珠を配置し、山門から南へ覗いた際に鐘楼堂が正面に見える実写構図と一致。"
+    },
+    {
+      "id": 484,
+      "name": "水子地蔵尊堂",
+      "file": "src/world/landmarks.js",
+      "coords": { "x": -684.14, "z": 555.34 },
+      "orientation": "rotation.y = -Math.PI/2 (local -Z front faces East +X toward courtyard stone walk)",
+      "photos": ["t05313.jpg", "Soushuuji_002.jpg"],
+      "status": "MATCH",
+      "notes": "2層朱白の堂宇、花崗岩基壇、黒格子欄間、金色の八角葵紋プレート、東向き配置が実写と一致。"
+    },
+    {
+      "id": 27,
+      "name": "佐野市観光物産会館",
+      "file": "src/world/landmarks.js",
+      "coords": { "x": -608.62, "z": 483.02 },
+      "orientation": "South (+Z) curtain wall & entrance canopy facing 大師通り",
+      "photos": ["t05311.jpg"],
+      "status": "MATCH",
+      "notes": "赤茶系レンガタイル外壁・1Fスモークガラスカーテンウォールと縦デカール（佐野市観光物産会館/観光情報/特産おみやげ）・白い庇・2F/3F連窓リボンが実写と一致。庇看板は『佐野市観光物産会館』のみ。"
+    },
+    {
+      "id": 715,
+      "name": "佐野ラーメン 大師庵（+4624）",
+      "file": "src/world/corridorSouthAndTaisho.js",
+      "coords": { "x": -636.69, "z": 502.05 },
+      "orientation": "South (+Z) fascia + West (-X) yellow wall sign facing parking",
+      "photos": ["t05311.jpg"],
+      "status": "MATCH",
+      "notes": "物産会館の西隣に位置する実写（t05311.jpg）の通り 815 から 715 へ移設済み。黄看板『佐野ラーメン 手打ち 大師庵』・西面『有料駐車場』・南面自販機3台・東側赤ポストを整合確認。"
+    },
+    {
+      "id": 2397,
+      "name": "麺家 らっかせい（旧店舗・+4504）",
+      "file": "src/world/corridorSouthAndTaisho.js",
+      "coords": { "x": -580.33, "z": 499.95 },
+      "orientation": "South (+Z) facing 金井通り",
+      "photos": ["t05309.jpg"],
+      "status": "MATCH",
+      "notes": "1675 から 2397 へ移設済み。白い陸屋根1Fボックス・庇・暖簾・南側パティオ（4504）の整合を確認。"
+    },
+    {
+      "id": 466,
+      "name": "日本キリスト教団 佐野教会（+4621）",
+      "file": "src/world/landmarks.js",
+      "coords": { "x": -102.56, "z": 559.77 },
+      "orientation": "yaw = -0.0526; entrance northward (-Z) facing 金屋仲町通り",
+      "photos": [],
+      "status": "MATCH",
+      "notes": "登録有形文化財（昭和9年建築）。淡ピンク下見板・急勾配スレート屋根・北側非対称尖塔十字架・看板『日本キリスト教団 佐野教会』で、カトリック佐野教会(396)と明確に分離されている。"
+    },
+    {
+      "id": 396,
+      "name": "カトリック佐野教会（+4892）",
+      "file": "src/world/corridorSouthAndTaisho.js",
+      "coords": { "x": -190.95, "z": 612.59 },
+      "orientation": "rotation.y = Math.PI (north entrance canopy facing north)",
+      "photos": [],
+      "status": "MATCH",
+      "notes": "大祝町2393。十字型会堂・緑青立ちハゼ屋根・高い尖塔十字架・看板『カトリック佐野教会』を確認。466 と別座標・別デザインで正しく区別。"
+    },
+    {
+      "id": 826,
+      "name": "小林商店（家具・冷）",
+      "file": "src/world/corridorSouthAndTaisho.js",
+      "coords": { "x": -351.53, "z": 566.51 },
+      "orientation": "rotation.y = -Math.PI/2 (facing West -X onto 大祝町通り)",
+      "photos": ["t05206.jpg"],
+      "status": "MATCH",
+      "notes": "1293 から 826 へ移設済み。紺色看板『家具・冷 小林商店』・西向き大祝町通り正面・北西脇『大師駐車場 無料No12』ポールを確認。"
+    },
+    {
+      "id": 608,
+      "name": "レトロ和家 なごみや",
+      "file": "src/world/corridorSouthAndTaisho.js",
+      "coords": { "x": -385.44, "z": 632.15 },
+      "orientation": "Dual corner facade: S (+Z) enamel signs, E (+X) namako-kabe gable",
+      "photos": ["t05210.jpg"],
+      "status": "MATCH",
+      "notes": "南面の琺瑯看板コラージュ・『レトロ和家 なごみや 大祝町2272』看板、東面のなまこ壁妻側、角の梅の木・赤ポスト配置を確認。"
+    }
+  ],
+  "notes": [
+    "全11対象で位置・向き・看板表記の重大な不一致・誤配置は検出されませんでした（src/ の編集不要）。"
+  ]
+}

@@ -1,0 +1,2231 @@
+{
+  "version": "2.0.0",
+  "generated_by": "q-camera-stops",
+  "updated_at": "2026-12-31T04:30:00Z",
+  "yaw_convention": "yaw=0 South (+Z), yaw=3.14159 North (-Z), yaw=1.5708 East (+X), yaw=-1.5708 West (-X); pitch>0 looks UP in mode=first; default vFOV=56deg (~86.8deg hFOV at 16:9)",
+  "corridor_count": 12,
+  "corridors_covered": [
+    "01_station",
+    "02_ekimae_east",
+    "03_ekimae_west",
+    "04_cityhall_takasago",
+    "05_aisatsu_mikazuki",
+    "06_yorozucho_tono",
+    "07_honcho",
+    "08_oomachi",
+    "09_daishi_kanai",
+    "10_oiwai_kanaya",
+    "11_tenmyo",
+    "12_taisho_shiroyama"
+  ],
+  "stop_count": 49,
+  "pending_audit_notes": [
+    "scripts/audit/loc_fix_08_oomachi.json was not yet created during this audit pass; c08_* stops verified against public/data/ and scripts/.cache/townphoto/t0512*.jpg.",
+    "Requested Honcho West URL (?x=-415&z=296&yaw=-1.52) is walkable and included verbatim as c07_03_honcho_west_requested_exact, paired with c07_02_honcho_shinkin_pylon_optimal_west (-385, 295, yaw=-1.89) which centers the Sano Shinkin blue pylon (-420.2, 285.2)."
+  ],
+  "curated_showcase_urls": [
+    {
+      "group": "station_plaza",
+      "id": "c01_01_station_south_plaza_fountain",
+      "name_ja": "佐野駅南口広場（おしどり噴水越しに駅舎・ぱるぽーと）",
+      "url": "http://localhost:5173/?x=-9.2&z=17.5&yaw=2.94&pitch=0.11&mode=first"
+    },
+    {
+      "group": "showcase_stop_a",
+      "id": "c01_02_stop_a_rotary_signal_wires",
+      "name_ja": "【Stop A】駅前ロータリー入口交差点（5灯信号・架線・二重リング・駅舎）",
+      "url": "http://localhost:5173/?x=-8.4&z=34&yaw=3.1416&pitch=0.08&mode=first"
+    },
+    {
+      "group": "showcase_stop_a",
+      "id": "c01_03_stop_a_koban_front",
+      "name_ja": "【Stop A】佐野駅前交番・大正通り西角（交番建具・標札・赤色灯）",
+      "url": "http://localhost:5173/?x=58&z=24.5&yaw=0.56&pitch=0.06&mode=first"
+    },
+    {
+      "group": "showcase_mikazuki",
+      "id": "c05_03_mikazuki_dori_separation_south",
+      "name_ja": "【Showcase】三日月通り分離確認（南向き・ナカダのパン491×山田屋酒店843）",
+      "url": "http://localhost:5173/?x=-186.4&z=305.5&yaw=0.015&pitch=0.04&mode=first"
+    },
+    {
+      "group": "showcase_mikazuki",
+      "id": "c05_04_aisatsu_mikazuki_east_angle",
+      "name_ja": "あいさつ通り〜三日月通り入口斜め望（西向き・ナカダのパン角）",
+      "url": "http://localhost:5173/?x=-172&z=302.5&yaw=-0.68&pitch=0.05&mode=first"
+    },
+    {
+      "group": "showcase_honcho_west",
+      "id": "c07_02_honcho_shinkin_pylon_optimal_west",
+      "name_ja": "【Showcase】本町 西向き最適角（佐野信用金庫 本店 青パイロン看板・細川金物店・新井屋）",
+      "url": "http://localhost:5173/?x=-385&z=295&yaw=-1.89&pitch=0.07&mode=first"
+    },
+    {
+      "group": "showcase_honcho_west",
+      "id": "c07_03_honcho_west_requested_exact",
+      "name_ja": "【Showcase指定URL】本町 西向き（x=-415, z=296, yaw=-1.52）",
+      "url": "http://localhost:5173/?x=-415&z=296&yaw=-1.52&pitch=0.05&mode=first"
+    },
+    {
+      "group": "showcase_stop_b_daishi",
+      "id": "c09_01_stop_b_daishi_sanmon_south",
+      "name_ja": "【Stop B】佐野厄除け大師 山門 正面（南向き・金井通り）",
+      "url": "http://localhost:5173/?x=-630.5&z=516.5&yaw=0&pitch=0.09&mode=first"
+    },
+    {
+      "group": "showcase_stop_b_daishi",
+      "id": "c09_02_stop_b_daishi_hondo_front",
+      "name_ja": "【Stop B】佐野厄除け大師 境内・本堂正面（西向き）",
+      "url": "http://localhost:5173/?x=-656&z=589.7&yaw=-1.5708&pitch=0.08&mode=first"
+    },
+    {
+      "group": "showcase_stop_b_daishi",
+      "id": "c09_03_stop_b_daishi_gold_bell",
+      "name_ja": "【Stop B】佐野厄除け大師 境内・金銅大梵鐘（鐘楼堂）",
+      "url": "http://localhost:5173/?x=-631.3&z=591.5&yaw=0&pitch=0.1&mode=first"
+    },
+    {
+      "group": "showcase_tenmyo_jizo",
+      "id": "c11_01_tenmyo_higiri_jizoson_west_side",
+      "name_ja": "【Showcase】天明町 日限地蔵尊（道路西側・東+X向きの地蔵堂と奉納のぼり）",
+      "url": "http://localhost:5173/?x=-734.5&z=482.5&yaw=-1.5708&pitch=0.06&mode=first"
+    },
+    {
+      "group": "showcase_tenmyo_jizo",
+      "id": "c11_02_tenmyo_ra_ramen_east",
+      "name_ja": "青竹手打ち佐野ラーメンの店 ラー（Ra）正面（東道路から西向き）",
+      "url": "http://localhost:5173/?x=-739.5&z=454.1&yaw=-1.5708&pitch=0.06&mode=first"
+    }
+  ],
+  "stops": [
+    {
+      "index": 1,
+      "id": "c01_01_station_south_plaza_fountain",
+      "corridor": "01_station",
+      "corridor_name": "佐野駅（南口・北口・ぱるぽーと・駅前広場）",
+      "name_ja": "佐野駅南口広場（おしどり噴水越しに駅舎・ぱるぽーと）",
+      "x": -9.2,
+      "z": 17.5,
+      "yaw": 2.94,
+      "pitch": 0.11,
+      "mode": "first",
+      "surface": "plaza",
+      "showcase_group": "station_plaza",
+      "target_b_ids": [
+        6,
+        135
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05501.jpg",
+        "scripts/.cache/townphoto/t05503.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 24.1,
+        "nearest_bldg_id": 555,
+        "min_road_edge_dist_m": 0.58,
+        "min_road_center_dist_m": 10.54,
+        "target_bearings": {
+          "6": {
+            "dist_m": 80,
+            "bearing_diff_deg": 7,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "135": {
+            "dist_m": 53.9,
+            "bearing_diff_deg": -12.2,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-9.2&z=17.5&yaw=2.94&pitch=0.11&mode=first",
+      "notes": "MOVED OUT OF WATER: previous (-10.5, 6.5) sat inside Oshidori fountain polygon water[9] (x=[-12.5,-3.3], z=[5.2,14.3]). Now on dry south plaza apron between fountain (z=14.3) and double ring (z=19.8), framing South Exit & Palport."
+    },
+    {
+      "index": 2,
+      "id": "c01_02_stop_a_rotary_signal_wires",
+      "corridor": "01_station",
+      "corridor_name": "佐野駅（南口・北口・ぱるぽーと・駅前広場）",
+      "name_ja": "【Stop A】駅前ロータリー入口交差点（5灯信号・架線・二重リング・駅舎）",
+      "x": -8.4,
+      "z": 34,
+      "yaw": 3.1416,
+      "pitch": 0.08,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": "showcase_stop_a",
+      "target_b_ids": [
+        6,
+        135
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05701.jpg",
+        "scripts/.cache/townphoto/t05501.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 13.62,
+        "nearest_bldg_id": 555,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.68,
+        "target_bearings": {
+          "6": {
+            "dist_m": 96.5,
+            "bearing_diff_deg": -3.3,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "135": {
+            "dist_m": 69,
+            "bearing_diff_deg": -17.6,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-8.4&z=34&yaw=3.1416&pitch=0.08&mode=first",
+      "notes": "Live Playtest Stop A: looks straight North through intersection (-8.09, 25.34) to inspect 5-section colored signal lenses, rotary overhead wires, Double Ring monument, Oshidori fountain, and station facade."
+    },
+    {
+      "index": 3,
+      "id": "c01_03_stop_a_koban_front",
+      "corridor": "01_station",
+      "corridor_name": "佐野駅（南口・北口・ぱるぽーと・駅前広場）",
+      "name_ja": "【Stop A】佐野駅前交番・大正通り西角（交番建具・標札・赤色灯）",
+      "x": 58,
+      "z": 24.5,
+      "yaw": 0.56,
+      "pitch": 0.06,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": "showcase_stop_a",
+      "target_b_ids": [
+        1492
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05601.jpg",
+        "scripts/.cache/townphoto/t05602.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 7.62,
+        "nearest_bldg_id": 3171,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 1.06,
+        "target_bearings": {
+          "1492": {
+            "dist_m": 17,
+            "bearing_diff_deg": -4.3,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=58&z=24.5&yaw=0.56&pitch=0.06&mode=first",
+      "notes": "Live Playtest Stop A (Koban close-up): verifies 佐野駅前交番 (b.id=1492, north facade z=32.84) doors, sign, windows, and red globe lamp are detailed (not a blank white box)."
+    },
+    {
+      "index": 4,
+      "id": "c01_04_station_east_rotary_taxi",
+      "corridor": "01_station",
+      "corridor_name": "佐野駅（南口・北口・ぱるぽーと・駅前広場）",
+      "name_ja": "佐野駅東口ロータリー・タクシー乗場（ぱるぽーと方向）",
+      "x": 31,
+      "z": -8,
+      "yaw": -2.35,
+      "pitch": 0.1,
+      "mode": "first",
+      "surface": "plaza",
+      "showcase_group": null,
+      "target_b_ids": [
+        6,
+        135
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05507.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 8.66,
+        "nearest_bldg_id": 6234,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 3.06,
+        "target_bearings": {
+          "6": {
+            "dist_m": 63.9,
+            "bearing_diff_deg": -13.5,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "135": {
+            "dist_m": 30.2,
+            "bearing_diff_deg": -7.4,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=31&z=-8&yaw=-2.35&pitch=0.1&mode=first",
+      "notes": "East rotary taxi apron looking NW past curved taxi shelter and area map board toward Palport & South Exit."
+    },
+    {
+      "index": 5,
+      "id": "c01_05_station_palport_clock",
+      "corridor": "01_station",
+      "corridor_name": "佐野駅（南口・北口・ぱるぽーと・駅前広場）",
+      "name_ja": "佐野駅南口 連絡階段・ぱるぽーと・花時計",
+      "x": -3.5,
+      "z": -4.5,
+      "yaw": 2.9474,
+      "pitch": 0.11,
+      "mode": "first",
+      "surface": "plaza",
+      "showcase_group": null,
+      "target_b_ids": [
+        6,
+        135
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05504.jpg",
+        "scripts/.cache/townphoto/t05505.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 16.2,
+        "nearest_bldg_id": 6,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 5.33,
+        "target_bearings": {
+          "6": {
+            "dist_m": 57.8,
+            "bearing_diff_deg": 10.4,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "135": {
+            "dist_m": 31.6,
+            "bearing_diff_deg": -19.2,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-3.5&z=-4.5&yaw=2.9474&pitch=0.11&mode=first",
+      "notes": "Closer plaza walkway facing South Exit stair canopy, Palport atrium (clock removed per loc_fix_01), and Katakuri flower clock."
+    },
+    {
+      "index": 6,
+      "id": "c01_06_station_north_exit",
+      "corridor": "01_station",
+      "corridor_name": "佐野駅（南口・北口・ぱるぽーと・駅前広場）",
+      "name_ja": "佐野駅 北口（城山公園口）自由通路入口",
+      "x": -2.5,
+      "z": -112,
+      "yaw": 0,
+      "pitch": 0.05,
+      "mode": "first",
+      "surface": "plaza",
+      "showcase_group": null,
+      "target_b_ids": [
+        6
+      ],
+      "photo_refs": [
+        "scripts/.cache/wikimedia/JR_East_Tobu_Railway_Sano_Station_Shiroyama_Park_Exit.jpg",
+        "scripts/.cache/wikimedia/_JR_20260314-P1080989.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 7.48,
+        "nearest_bldg_id": 6,
+        "min_road_edge_dist_m": 15.2,
+        "min_road_center_dist_m": 18.46,
+        "target_bearings": {
+          "6": {
+            "dist_m": 49.7,
+            "bearing_diff_deg": -0.3,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-2.5&z=-112&yaw=0&pitch=0.05&mode=first",
+      "notes": "North side looking South at curved free-passage exit canopy (城山公園口)."
+    },
+    {
+      "index": 7,
+      "id": "c02_01_ekimae_double_ring_south",
+      "corridor": "02_ekimae_east",
+      "corridor_name": "駅前通り 東側",
+      "name_ja": "二重リング下から駅前通りを南望",
+      "x": -8.4,
+      "z": 24.5,
+      "yaw": 0,
+      "pitch": 0.04,
+      "mode": "first",
+      "surface": "plaza_road",
+      "showcase_group": null,
+      "target_b_ids": [
+        1862,
+        2676,
+        1804
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05701.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 19.3,
+        "nearest_bldg_id": 555,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 3.53,
+        "target_bearings": {
+          "1804": {
+            "dist_m": 30,
+            "bearing_diff_deg": -33.4,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "1862": {
+            "dist_m": 30.4,
+            "bearing_diff_deg": 39.3,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "2676": {
+            "dist_m": 36.4,
+            "bearing_diff_deg": 32.2,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-8.4&z=24.5&yaw=0&pitch=0.04&mode=first",
+      "notes": "Iconic Double Ring view looking straight South down Ekimae-dori (b.id=555 sits 54deg off-axis at right edge; framed targets are 1862, 2676, 1804)."
+    },
+    {
+      "index": 8,
+      "id": "c02_02_ekimae_east_kurita_north",
+      "corridor": "02_ekimae_east",
+      "corridor_name": "駅前通り 東側",
+      "name_ja": "駅前通り東側（くりた・Ki-re-i前から北・佐野駅方向）",
+      "x": -2,
+      "z": 62,
+      "yaw": 2.95,
+      "pitch": 0.05,
+      "mode": "first",
+      "surface": "sidewalk_road",
+      "showcase_group": null,
+      "target_b_ids": [
+        6,
+        135
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05705.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 6.97,
+        "nearest_bldg_id": 2676,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.19,
+        "target_bearings": {
+          "6": {
+            "dist_m": 124.3,
+            "bearing_diff_deg": 11.3,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "135": {
+            "dist_m": 94.9,
+            "bearing_diff_deg": 2.2,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-2&z=62&yaw=2.95&pitch=0.05&mode=first",
+      "notes": "East edge of Ekimae-dori looking North-Northwest back toward station; Ki-re-i (2676) & Kurita (1862) pass close on right."
+    },
+    {
+      "index": 9,
+      "id": "c02_03_ekimae_east_waseda_south",
+      "corridor": "02_ekimae_east",
+      "corridor_name": "駅前通り 東側",
+      "name_ja": "駅前通り東側（W早稲田ゼミ・松葉食堂・ベリーカフェを南望）",
+      "x": -5.5,
+      "z": 66,
+      "yaw": 0.42,
+      "pitch": 0.05,
+      "mode": "first",
+      "surface": "sidewalk_road",
+      "showcase_group": null,
+      "target_b_ids": [
+        160,
+        3394
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05703.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 10.89,
+        "nearest_bldg_id": 160,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 2.27,
+        "target_bearings": {
+          "160": {
+            "dist_m": 22.5,
+            "bearing_diff_deg": 31.9,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "3394": {
+            "dist_m": 33.5,
+            "bearing_diff_deg": 3.6,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-5.5&z=66&yaw=0.42&pitch=0.05&mode=first",
+      "notes": "Looking SSE along east storefronts: W早稲田ゼミ (160) & 松葉食堂 (3394)."
+    },
+    {
+      "index": 10,
+      "id": "c02_04_ekimae_east_matsuba_north",
+      "corridor": "02_ekimae_east",
+      "corridor_name": "駅前通り 東側",
+      "name_ja": "駅前通り東側歩道（松葉食堂・W早稲田ゼミ前）",
+      "x": -2.2,
+      "z": 103.5,
+      "yaw": 2.8,
+      "pitch": 0.05,
+      "mode": "first",
+      "surface": "sidewalk_road",
+      "showcase_group": null,
+      "target_b_ids": [
+        160,
+        2676
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05706.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 5.1,
+        "nearest_bldg_id": 1236,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 6.68,
+        "target_bearings": {
+          "160": {
+            "dist_m": 29.3,
+            "bearing_diff_deg": -12,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "2676": {
+            "dist_m": 50,
+            "bearing_diff_deg": 4.3,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-2.2&z=103.5&yaw=2.8&pitch=0.05&mode=first",
+      "notes": "East sidewalk south of Matsuba Shokudo looking NNW toward W-Waseda Semi & Kurita."
+    },
+    {
+      "index": 11,
+      "id": "c03_01_ichibangai_gate_west",
+      "corridor": "03_ekimae_west",
+      "corridor_name": "駅前通り 西側・駅前一番街・ギオン通り",
+      "name_ja": "駅前一番街ゲート正面（西向き・ホルモン魂と魚菜）",
+      "x": -7.5,
+      "z": 80.5,
+      "yaw": -1.5708,
+      "pitch": 0.06,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [
+        2696,
+        4908
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05704.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 11.39,
+        "nearest_bldg_id": 4292,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.73,
+        "target_bearings": {
+          "2696": {
+            "dist_m": 19.5,
+            "bearing_diff_deg": 18.2,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "4908": {
+            "dist_m": 16.6,
+            "bearing_diff_deg": -15.1,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-7.5&z=80.5&yaw=-1.5708&pitch=0.06&mode=first",
+      "notes": "Looking straight West into Ekimae Ichibangai gate framed by Horumon-damashii (2696, left) and Gyosai (4908, right)."
+    },
+    {
+      "index": 12,
+      "id": "c03_02_tokyodo_sanomaru_west",
+      "corridor": "03_ekimae_west",
+      "corridor_name": "駅前通り 西側・駅前一番街・ギオン通り",
+      "name_ja": "TOKYODO・旧さのまるの家 正面（西向き・街路樹クリア確認）",
+      "x": -6.5,
+      "z": 118.5,
+      "yaw": -1.5708,
+      "pitch": 0.07,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [
+        1314,
+        1400
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05709.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 9.03,
+        "nearest_bldg_id": 1236,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 2.8,
+        "target_bearings": {
+          "1314": {
+            "dist_m": 25.3,
+            "bearing_diff_deg": 12,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "1400": {
+            "dist_m": 24.1,
+            "bearing_diff_deg": -12.9,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-6.5&z=118.5&yaw=-1.5708&pitch=0.07&mode=first",
+      "notes": "Looking straight West across Ekimae-dori at TOKYODO arched gable facade (1314, left) and Sanomaru House (1400, right); verifies no tree trunk blocks TOKYODO signboard."
+    },
+    {
+      "index": 13,
+      "id": "c03_03_gion_dori_east",
+      "corridor": "03_ekimae_west",
+      "corridor_name": "駅前通り 西側・駅前一番街・ギオン通り",
+      "name_ja": "ギオン通り東方向（養老乃瀧前）",
+      "x": 16,
+      "z": 170,
+      "yaw": 1.4877,
+      "pitch": 0.04,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [
+        2097
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05715.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 5.76,
+        "nearest_bldg_id": 2153,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 3.13,
+        "target_bearings": {
+          "2097": {
+            "dist_m": 26.6,
+            "bearing_diff_deg": -19.3,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=16&z=170&yaw=1.4877&pitch=0.04&mode=first",
+      "notes": "Inside Gion-dori east of Ekimae-dori looking East with Yoronotaki (2097) on the right (South)."
+    },
+    {
+      "index": 14,
+      "id": "c04_01_city_hall_front",
+      "corridor": "04_cityhall_takasago",
+      "corridor_name": "佐野市役所・高砂町中央通り",
+      "name_ja": "佐野市役所 新庁舎 正面（東向き）",
+      "x": -91.8,
+      "z": 198.5,
+      "yaw": 1.57,
+      "pitch": 0.14,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [
+        1
+      ],
+      "photo_refs": [
+        "scripts/.cache/wikimedia/Sano_City_Hall_1.jpg",
+        "scripts/.cache/wikimedia/SanoCityHall2.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 4.61,
+        "nearest_bldg_id": 2629,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.82,
+        "target_bearings": {
+          "1": {
+            "dist_m": 39.7,
+            "bearing_diff_deg": -8.6,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-91.8&z=198.5&yaw=1.57&pitch=0.14&mode=first",
+      "notes": "From west approach road facing East up at Sano City Hall 7F terracotta facade (b.id=1)."
+    },
+    {
+      "index": 15,
+      "id": "c04_02_sano_eki_iriguchi_south",
+      "corridor": "04_cityhall_takasago",
+      "corridor_name": "佐野市役所・高砂町中央通り",
+      "name_ja": "佐野駅入口交差点（南向き・佐野未来館・相沢電機商会）",
+      "x": -44,
+      "z": 306,
+      "yaw": 0,
+      "pitch": 0.05,
+      "mode": "first",
+      "surface": "intersection",
+      "showcase_group": null,
+      "target_b_ids": [
+        166,
+        1674,
+        62
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05803.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 12.52,
+        "nearest_bldg_id": 1674,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 3.67,
+        "target_bearings": {
+          "62": {
+            "dist_m": 44.7,
+            "bearing_diff_deg": -29,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "166": {
+            "dist_m": 32.9,
+            "bearing_diff_deg": 27.1,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "1674": {
+            "dist_m": 20.3,
+            "bearing_diff_deg": -28.6,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-44&z=306&yaw=0&pitch=0.05&mode=first",
+      "notes": "Sano-eki Iriguchi intersection looking South down Takasago-cho Chuo-dori (Miraikan left, Aizawa Denki & Kashimaya right)."
+    },
+    {
+      "index": 16,
+      "id": "c04_03_sano_eki_iriguchi_east",
+      "corridor": "04_cityhall_takasago",
+      "corridor_name": "佐野市役所・高砂町中央通り",
+      "name_ja": "佐野駅入口交差点（東向き・MARUMIYA Axis・小菅薬局）",
+      "x": -43,
+      "z": 310,
+      "yaw": 1.6255,
+      "pitch": 0.05,
+      "mode": "first",
+      "surface": "intersection",
+      "showcase_group": null,
+      "target_b_ids": [
+        174
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05811.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 9.67,
+        "nearest_bldg_id": 1674,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.27,
+        "target_bearings": {
+          "174": {
+            "dist_m": 62.8,
+            "bearing_diff_deg": 15.3,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-43&z=310&yaw=1.6255&pitch=0.05&mode=first",
+      "notes": "Looking East across Sano-eki Iriguchi intersection toward MARUMIYA Build (Axis, 174)."
+    },
+    {
+      "index": 17,
+      "id": "c05_01_aisatsu_gunma_bank_west",
+      "corridor": "05_aisatsu_mikazuki",
+      "corridor_name": "あいさつ通り・三日月通り",
+      "name_ja": "あいさつ通り（西向き・群馬銀行佐野支店・ナカダのパン）",
+      "x": -135,
+      "z": 304.2,
+      "yaw": -1.9119,
+      "pitch": 0.05,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [
+        67,
+        491
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05901.jpg",
+        "scripts/.cache/wikimedia/gunma_bank_sano.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 8.16,
+        "nearest_bldg_id": 2030,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.48,
+        "target_bearings": {
+          "67": {
+            "dist_m": 31.2,
+            "bearing_diff_deg": -34.7,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "491": {
+            "dist_m": 58.4,
+            "bearing_diff_deg": 39.2,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-135&z=304.2&yaw=-1.9119&pitch=0.05&mode=first",
+      "notes": "Looking West along Aisatsu-dori toward Gunma Bank Sano Branch (67, right/North) and Nakada-no-Pan corner (491, left/South)."
+    },
+    {
+      "index": 18,
+      "id": "c05_02_aisatsu_gunma_rabbit_east",
+      "corridor": "05_aisatsu_mikazuki",
+      "corridor_name": "あいさつ通り・三日月通り",
+      "name_ja": "群馬銀行前からあいさつ通り東望（QUALIER・加嶋屋方向）",
+      "x": -158,
+      "z": 303.6,
+      "yaw": 1.5486,
+      "pitch": 0.04,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [
+        1645,
+        62
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05903.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 10.64,
+        "nearest_bldg_id": 67,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.04,
+        "target_bearings": {
+          "62": {
+            "dist_m": 101.2,
+            "bearing_diff_deg": -23,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "1645": {
+            "dist_m": 47.7,
+            "bearing_diff_deg": 17.1,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-158&z=303.6&yaw=1.5486&pitch=0.04&mode=first",
+      "notes": "Eastward view along Aisatsu-dori from Gunma Bank toward QUALIER (1645) and Kashimaya Bldg (62)."
+    },
+    {
+      "index": 19,
+      "id": "c05_03_mikazuki_dori_separation_south",
+      "corridor": "05_aisatsu_mikazuki",
+      "corridor_name": "あいさつ通り・三日月通り",
+      "name_ja": "【Showcase】三日月通り分離確認（南向き・ナカダのパン491×山田屋酒店843）",
+      "x": -186.4,
+      "z": 305.5,
+      "yaw": 0.015,
+      "pitch": 0.04,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": "showcase_mikazuki",
+      "target_b_ids": [
+        843,
+        491
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05906.jpg",
+        "scripts/.cache/townphoto/t05908.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 5.04,
+        "nearest_bldg_id": 843,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.03,
+        "target_bearings": {
+          "491": {
+            "dist_m": 18.7,
+            "bearing_diff_deg": -11.9,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "843": {
+            "dist_m": 15.8,
+            "bearing_diff_deg": 18,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-186.4&z=305.5&yaw=0.015&pitch=0.04&mode=first",
+      "notes": "Pulled slightly north to z=305.5 on Aisatsu-dori crosswalk for full clearance & sightline straight South into the separated Mikazuki-dori alley between Nakada-no-Pan (491, right/West) and Yamadaya Saketen (843, left/East)."
+    },
+    {
+      "index": 20,
+      "id": "c05_04_aisatsu_mikazuki_east_angle",
+      "corridor": "05_aisatsu_mikazuki",
+      "corridor_name": "あいさつ通り・三日月通り",
+      "name_ja": "あいさつ通り〜三日月通り入口斜め望（西向き・ナカダのパン角）",
+      "x": -172,
+      "z": 302.5,
+      "yaw": -0.68,
+      "pitch": 0.05,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": "showcase_mikazuki",
+      "target_b_ids": [
+        491,
+        843
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05906.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 10.46,
+        "nearest_bldg_id": 843,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.54,
+        "target_bearings": {
+          "491": {
+            "dist_m": 27.9,
+            "bearing_diff_deg": -1.2,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "843": {
+            "dist_m": 20.2,
+            "bearing_diff_deg": 11.6,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-172&z=302.5&yaw=-0.68&pitch=0.05&mode=first",
+      "notes": "Oblique SW view from Aisatsu-dori confirming clear gap between 491 and 843 and proper east-facing Nakada-no-Pan corner."
+    },
+    {
+      "index": 21,
+      "id": "c06_01_gion_koji_entrance_west",
+      "corridor": "06_yorozucho_tono",
+      "corridor_name": "ギオン小路・殿町通り・万町",
+      "name_ja": "ギオン小路角（西向き・リオネットセンター・不二せんべい・支柱位置確認）",
+      "x": -165,
+      "z": 303.3,
+      "yaw": -1.7029,
+      "pitch": 0.05,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [
+        462
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t051001.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 10.65,
+        "nearest_bldg_id": 67,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.03,
+        "target_bearings": {
+          "462": {
+            "dist_m": 61.3,
+            "bearing_diff_deg": -11.2,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-165&z=303.3&yaw=-1.7029&pitch=0.05&mode=first",
+      "notes": "At Gion-koji T-junction looking West along Reiheishi-kaido; verifies twin Gion-koji pillars stay out of carriageway (b.id=2469 passes right side)."
+    },
+    {
+      "index": 22,
+      "id": "c06_02_gion_koji_north",
+      "corridor": "06_yorozucho_tono",
+      "corridor_name": "ギオン小路・殿町通り・万町",
+      "name_ja": "ギオン小路内（北向き・味菜亭付近）",
+      "x": -166.5,
+      "z": 265,
+      "yaw": 3.1416,
+      "pitch": 0.05,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [
+        4102
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t051004.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 4.18,
+        "nearest_bldg_id": 4316,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 1.42,
+        "target_bearings": {
+          "4102": {
+            "dist_m": 25.5,
+            "bearing_diff_deg": 20.8,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-166.5&z=265&yaw=3.1416&pitch=0.05&mode=first",
+      "notes": "Inside Gion-koji looking North past Jisatei (味菜亭, 4102) toward Gion-dori."
+    },
+    {
+      "index": 23,
+      "id": "c06_03_tosekibijutsukan_west",
+      "corridor": "06_yorozucho_tono",
+      "corridor_name": "ギオン小路・殿町通り・万町",
+      "name_ja": "殿町通り交差点（西向き・佐野東石美術館）",
+      "x": -232,
+      "z": 300.5,
+      "yaw": -2.0497,
+      "pitch": 0.08,
+      "mode": "first",
+      "surface": "intersection",
+      "showcase_group": null,
+      "target_b_ids": [
+        409
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t051007.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 10.64,
+        "nearest_bldg_id": 799,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.43,
+        "target_bearings": {
+          "409": {
+            "dist_m": 25.3,
+            "bearing_diff_deg": -23.7,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-232&z=300.5&yaw=-2.0497&pitch=0.08&mode=first",
+      "notes": "Across Tonmachi-dori intersection looking WNW at Sano Toseki Art Museum clock facade (409)."
+    },
+    {
+      "index": 24,
+      "id": "c07_01_honcho_osakaya_ashigin_west",
+      "corridor": "07_honcho",
+      "corridor_name": "本町・日光例幣使街道",
+      "name_ja": "本町 例幣使街道（西向き・大坂屋本店・足利銀行）",
+      "x": -292,
+      "z": 296,
+      "yaw": -1.62,
+      "pitch": 0.05,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [
+        721,
+        45
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t051101.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 4.5,
+        "nearest_bldg_id": 1260,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 2.49,
+        "target_bearings": {
+          "45": {
+            "dist_m": 43.1,
+            "bearing_diff_deg": -35.2,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "721": {
+            "dist_m": 31.6,
+            "bearing_diff_deg": 37.8,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-292&z=296&yaw=-1.62&pitch=0.05&mode=first",
+      "notes": "Pulled 10m east to x=-292 so both Osakaya Honten (721, left/South) and Ashikaga Bank (45, right/North) fit inside the 86.8deg horizontal FOV."
+    },
+    {
+      "index": 25,
+      "id": "c07_02_honcho_shinkin_pylon_optimal_west",
+      "corridor": "07_honcho",
+      "corridor_name": "本町・日光例幣使街道",
+      "name_ja": "【Showcase】本町 西向き最適角（佐野信用金庫 本店 青パイロン看板・細川金物店・新井屋）",
+      "x": -385,
+      "z": 295,
+      "yaw": -1.89,
+      "pitch": 0.07,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": "showcase_honcho_west",
+      "target_b_ids": [
+        60,
+        227,
+        3080
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t051113.jpg",
+        "scripts/.cache/townphoto/t051114.jpg",
+        "scripts/.cache/wikimedia/Sano_Shinkin_Bank_Head_Office.JPG"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 6.17,
+        "nearest_bldg_id": 4374,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.98,
+        "target_bearings": {
+          "60": {
+            "dist_m": 53.2,
+            "bearing_diff_deg": -41.9,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "227": {
+            "dist_m": 28.3,
+            "bearing_diff_deg": -42,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "3080": {
+            "dist_m": 53.7,
+            "bearing_diff_deg": 4.9,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-385&z=295&yaw=-1.89&pitch=0.07&mode=first",
+      "notes": "Optimal Honcho West framing: Sano Shinkin blue pylon (-420.2, 285.2) is +3.8deg near center, Hosokawa Kanamono (227) & Shinkin Bank tower (60) sit cleanly on the right, and Araiya (3080) lies straight ahead down the street."
+    },
+    {
+      "index": 26,
+      "id": "c07_03_honcho_west_requested_exact",
+      "corridor": "07_honcho",
+      "corridor_name": "本町・日光例幣使街道",
+      "name_ja": "【Showcase指定URL】本町 西向き（x=-415, z=296, yaw=-1.52）",
+      "x": -415,
+      "z": 296,
+      "yaw": -1.52,
+      "pitch": 0.05,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": "showcase_honcho_west",
+      "target_b_ids": [
+        3080
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t051114.jpg",
+        "scripts/.cache/townphoto/t051115.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 3.53,
+        "nearest_bldg_id": 1848,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 2.99,
+        "target_bearings": {
+          "3080": {
+            "dist_m": 26,
+            "bearing_diff_deg": -34,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-415&z=296&yaw=-1.52&pitch=0.05&mode=first",
+      "notes": "EXACT requested URL (?x=-415&z=296&yaw=-1.52): VERIFIED walkable (minB=3.53m, road surface). GEOMETRY NOTE: Sano Shinkin blue pylon (-420.2, 285.2) lies -67.2deg right (outside +/-43.4deg hFOV at fov=56) from this exact point; Araiya (3080) IS visible ahead (-33.9deg right). Use c07_02 (-385, 295, yaw=-1.89) or rotate to yaw=-2.65 here to center the blue pylon."
+    },
+    {
+      "index": 27,
+      "id": "c07_04_honcho_araiya_west",
+      "corridor": "07_honcho",
+      "corridor_name": "本町・日光例幣使街道",
+      "name_ja": "本町 味噌まんじゅう新井屋前（西向き）",
+      "x": -424,
+      "z": 294,
+      "yaw": -1.7359,
+      "pitch": 0.06,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [
+        3080
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t051115.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 5.72,
+        "nearest_bldg_id": 1848,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 1.3,
+        "target_bearings": {
+          "3080": {
+            "dist_m": 17.5,
+            "bearing_diff_deg": -31.2,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-424&z=294&yaw=-1.7359&pitch=0.06&mode=first",
+      "notes": "Directly before Araiya Honcho shop (3080, right/North) with double-orange line and terracotta-maroon shoulder."
+    },
+    {
+      "index": 28,
+      "id": "c08_01_oomachi_library_approach",
+      "corridor": "08_oomachi",
+      "corridor_name": "大町・秋山川大橋",
+      "name_ja": "佐野市立図書館（佐野館）アプローチ",
+      "x": -578,
+      "z": 222,
+      "yaw": -2.5968,
+      "pitch": 0.08,
+      "mode": "first",
+      "surface": "plaza_road",
+      "showcase_group": null,
+      "target_b_ids": [
+        5
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t051204.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 2.08,
+        "nearest_bldg_id": 337,
+        "min_road_edge_dist_m": 14.92,
+        "min_road_center_dist_m": 18.18,
+        "target_bearings": {
+          "5": {
+            "dist_m": 27.6,
+            "bearing_diff_deg": 0,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-578&z=222&yaw=-2.5968&pitch=0.08&mode=first",
+      "notes": "Facing Sano Municipal Library (佐野館, b.id=5) brick facade from southeast approach."
+    },
+    {
+      "index": 29,
+      "id": "c08_02_oomachi_yajima_west",
+      "corridor": "08_oomachi",
+      "corridor_name": "大町・秋山川大橋",
+      "name_ja": "大町 例幣使街道（西向き・矢島薬品・大橋方向）",
+      "x": -690,
+      "z": 282,
+      "yaw": -1.6646,
+      "pitch": 0.05,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [
+        177
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t051212.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 9.66,
+        "nearest_bldg_id": 824,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.87,
+        "target_bearings": {
+          "177": {
+            "dist_m": 83.8,
+            "bearing_diff_deg": -10.8,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-690&z=282&yaw=-1.6646&pitch=0.05&mode=first",
+      "notes": "Looking West along Oomachi toward Ohashi bridge past Yajima Pharmacy (177)."
+    },
+    {
+      "index": 30,
+      "id": "c08_03_oomachi_ohashi_west",
+      "corridor": "08_oomachi",
+      "corridor_name": "大町・秋山川大橋",
+      "name_ja": "秋山川 大橋 東詰（西向き・橋梁欄干）",
+      "x": -782,
+      "z": 273,
+      "yaw": -1.6739,
+      "pitch": 0.04,
+      "mode": "first",
+      "surface": "bridge_approach",
+      "showcase_group": null,
+      "target_b_ids": [],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t051216.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 7.69,
+        "nearest_bldg_id": 177,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.54,
+        "target_bearings": {},
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-782&z=273&yaw=-1.6739&pitch=0.04&mode=first",
+      "notes": "East abutment of Ohashi bridge over Akiyama River looking West across stone parapet & teal lamps (removed off-axis b.id=177 which lies behind camera)."
+    },
+    {
+      "index": 31,
+      "id": "c09_01_stop_b_daishi_sanmon_south",
+      "corridor": "09_daishi_kanai",
+      "corridor_name": "佐野厄除け大師・観光物産会館・金井上町",
+      "name_ja": "【Stop B】佐野厄除け大師 山門 正面（南向き・金井通り）",
+      "x": -630.5,
+      "z": 516.5,
+      "yaw": 0,
+      "pitch": 0.09,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": "showcase_stop_b_daishi",
+      "target_b_ids": [
+        3696,
+        4274
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05312.jpg",
+        "scripts/.cache/wikimedia/Soshu-ji_Temple.JPG"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 6.71,
+        "nearest_bldg_id": 715,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.09,
+        "target_bearings": {
+          "3696": {
+            "dist_m": 18.2,
+            "bearing_diff_deg": -0.1,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "4274": {
+            "dist_m": 86.7,
+            "bearing_diff_deg": -0.5,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-630.5&z=516.5&yaw=0&pitch=0.09&mode=first",
+      "notes": "Live Playtest Stop B (Sanmon Gate): standing on Kanai-dori directly north of Yakuyoke Daishi Sanmon (3696) looking South toward the gold bell tower (4274)."
+    },
+    {
+      "index": 32,
+      "id": "c09_02_stop_b_daishi_hondo_front",
+      "corridor": "09_daishi_kanai",
+      "corridor_name": "佐野厄除け大師・観光物産会館・金井上町",
+      "name_ja": "【Stop B】佐野厄除け大師 境内・本堂正面（西向き）",
+      "x": -656,
+      "z": 589.7,
+      "yaw": -1.5708,
+      "pitch": 0.08,
+      "mode": "first",
+      "surface": "temple_precinct",
+      "showcase_group": "showcase_stop_b_daishi",
+      "target_b_ids": [
+        90
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05314.jpg",
+        "scripts/.cache/wikimedia/Soushuuji_001.jpg",
+        "scripts/.cache/wikimedia/Soushuuji_002.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 17.83,
+        "nearest_bldg_id": 90,
+        "min_road_edge_dist_m": 61.74,
+        "min_road_center_dist_m": 63.71,
+        "target_bearings": {
+          "90": {
+            "dist_m": 28.2,
+            "bearing_diff_deg": -0.1,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-656&z=589.7&yaw=-1.5708&pitch=0.08&mode=first",
+      "notes": "Live Playtest Stop B (Inner Precinct & SwiftShader stress check): facing West at Hondo (90) karahafu porch & white maku."
+    },
+    {
+      "index": 33,
+      "id": "c09_03_stop_b_daishi_gold_bell",
+      "corridor": "09_daishi_kanai",
+      "corridor_name": "佐野厄除け大師・観光物産会館・金井上町",
+      "name_ja": "【Stop B】佐野厄除け大師 境内・金銅大梵鐘（鐘楼堂）",
+      "x": -631.3,
+      "z": 591.5,
+      "yaw": 0,
+      "pitch": 0.1,
+      "mode": "first",
+      "surface": "temple_precinct",
+      "showcase_group": "showcase_stop_b_daishi",
+      "target_b_ids": [
+        4274
+      ],
+      "photo_refs": [
+        "scripts/.cache/wikimedia/Soushuuji_003.jpg",
+        "scripts/.cache/wikimedia/Soushuuji_004.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 8.83,
+        "nearest_bldg_id": 4274,
+        "min_road_edge_dist_m": 68.59,
+        "min_road_center_dist_m": 72.28,
+        "target_bearings": {
+          "4274": {
+            "dist_m": 11.7,
+            "bearing_diff_deg": 0,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-631.3&z=591.5&yaw=0&pitch=0.1&mode=first",
+      "notes": "Looking South at the gilded bronze bell tower (金銅大梵鐘, 4274)."
+    },
+    {
+      "index": 34,
+      "id": "c09_04_daishi_mizuko_jizo",
+      "corridor": "09_daishi_kanai",
+      "corridor_name": "佐野厄除け大師・観光物産会館・金井上町",
+      "name_ja": "佐野厄除け大師 境内・水子地蔵尊堂（西向き）",
+      "x": -655,
+      "z": 555.3,
+      "yaw": -1.5708,
+      "pitch": 0.06,
+      "mode": "first",
+      "surface": "temple_precinct",
+      "showcase_group": null,
+      "target_b_ids": [
+        484
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05313.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 20.37,
+        "nearest_bldg_id": 4781,
+        "min_road_edge_dist_m": 33.94,
+        "min_road_center_dist_m": 40.33,
+        "target_bearings": {
+          "484": {
+            "dist_m": 29.2,
+            "bearing_diff_deg": 0.1,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-655&z=555.3&yaw=-1.5708&pitch=0.06&mode=first",
+      "notes": "Looking West straight at Mizuko Jizoson Hall (484) with Hondo roof edge left (South)."
+    },
+    {
+      "index": 35,
+      "id": "c09_05_daishi_bussan_kaikan",
+      "corridor": "09_daishi_kanai",
+      "corridor_name": "佐野厄除け大師・観光物産会館・金井上町",
+      "name_ja": "佐野市観光物産会館 正面",
+      "x": -600,
+      "z": 515,
+      "yaw": -2.8007,
+      "pitch": 0.08,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [
+        27
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05311.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 6.83,
+        "nearest_bldg_id": 815,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 3.49,
+        "target_bearings": {
+          "27": {
+            "dist_m": 34.7,
+            "bearing_diff_deg": 0,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-600&z=515&yaw=-2.8007&pitch=0.08&mode=first",
+      "notes": "From Kanai-dori looking NNW at Sano Tourism & Products Hall (27) brick facade."
+    },
+    {
+      "index": 36,
+      "id": "c09_06_daishi_daishian_east",
+      "corridor": "09_daishi_kanai",
+      "corridor_name": "佐野厄除け大師・観光物産会館・金井上町",
+      "name_ja": "金井通り 佐野ラーメン大師庵（東向き・関東バス停前）",
+      "x": -667.9,
+      "z": 519.5,
+      "yaw": 1.62,
+      "pitch": 0.05,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [
+        715,
+        27
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05318.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 3.38,
+        "nearest_bldg_id": 5327,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 5.39,
+        "target_bearings": {
+          "27": {
+            "dist_m": 67.5,
+            "bearing_diff_deg": 30.7,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          },
+          "715": {
+            "dist_m": 35.8,
+            "bearing_diff_deg": 26.4,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-667.9&z=519.5&yaw=1.62&pitch=0.05&mode=first",
+      "notes": "FIXED target_b_ids: previous stop listed b.id=815 (kawara house) instead of Daishian (715). From Kanto Bus stop looking East at Daishian (715) with Bussan Kaikan (27) behind."
+    },
+    {
+      "index": 37,
+      "id": "c10_01_oiwai_shimada_north",
+      "corridor": "10_oiwai_kanaya",
+      "corridor_name": "大祝町通り（江戸街道）〜金屋仲町・金吹町",
+      "name_ja": "大祝町通り商店街（北向き・メガネのシマダ付近）",
+      "x": -366.5,
+      "z": 585,
+      "yaw": 3.0806,
+      "pitch": 0.04,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [
+        826
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05206.jpg",
+        "scripts/.cache/townphoto/t05212.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 9.43,
+        "nearest_bldg_id": 3250,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.08,
+        "target_bearings": {
+          "826": {
+            "dist_m": 23.8,
+            "bearing_diff_deg": -35.5,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-366.5&z=585&yaw=3.0806&pitch=0.04&mode=first",
+      "notes": "Walking North up Oiwai-cho dori (Edo-kaido) flanked by retro double-globe streetlamps toward Kobayashi Shoten (826)."
+    },
+    {
+      "index": 38,
+      "id": "c10_02_oiwai_retro_waka_west",
+      "corridor": "10_oiwai_kanaya",
+      "corridor_name": "大祝町通り（江戸街道）〜金屋仲町・金吹町",
+      "name_ja": "大祝町交差点（西向き・レトロ和家正面）",
+      "x": -367,
+      "z": 642.2,
+      "yaw": -1.5359,
+      "pitch": 0.06,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [
+        608
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05209.jpg",
+        "scripts/.cache/townphoto/t05207.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 6.57,
+        "nearest_bldg_id": 1758,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.27,
+        "target_bearings": {
+          "608": {
+            "dist_m": 21,
+            "bearing_diff_deg": -30.6,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-367&z=642.2&yaw=-1.5359&pitch=0.06&mode=first",
+      "notes": "From Oiwai-cho intersection looking West toward Retro Waka (608)."
+    },
+    {
+      "index": 39,
+      "id": "c10_03_oiwai_catholic_church_south",
+      "corridor": "10_oiwai_kanaya",
+      "corridor_name": "大祝町通り（江戸街道）〜金屋仲町・金吹町",
+      "name_ja": "カトリック佐野教会 正面アプローチ（南向き）",
+      "x": -190.95,
+      "z": 592,
+      "yaw": 0,
+      "pitch": 0.08,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [
+        396
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05208.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 2.18,
+        "nearest_bldg_id": 4970,
+        "min_road_edge_dist_m": 36.73,
+        "min_road_center_dist_m": 39.99,
+        "target_bearings": {
+          "396": {
+            "dist_m": 20.6,
+            "bearing_diff_deg": 0,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-190.95&z=592&yaw=0&pitch=0.08&mode=first",
+      "notes": "Facing South toward Catholic Sano Church (396)."
+    },
+    {
+      "index": 40,
+      "id": "c10_04_oiwai_kanaya_intersection",
+      "corridor": "10_oiwai_kanaya",
+      "corridor_name": "大祝町通り（江戸街道）〜金屋仲町・金吹町",
+      "name_ja": "大祝町・金屋仲町交差点（北向き・厄除け大師案内看板）",
+      "x": -363.6,
+      "z": 529.7,
+      "yaw": 3.0882,
+      "pitch": 0.04,
+      "mode": "first",
+      "surface": "intersection",
+      "showcase_group": null,
+      "target_b_ids": [],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05212.jpg",
+        "scripts/.cache/townphoto/t05213.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 15.93,
+        "nearest_bldg_id": 6469,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0,
+        "target_bearings": {},
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-363.6&z=529.7&yaw=3.0882&pitch=0.04&mode=first",
+      "notes": "Oiwai/Kanai intersection looking North with Yakuyoke Daishi turn sign & Hideyoshi ramen sign."
+    },
+    {
+      "index": 41,
+      "id": "c10_05_kananaka_hatori_north",
+      "corridor": "10_oiwai_kanaya",
+      "corridor_name": "大祝町通り（江戸街道）〜金屋仲町・金吹町",
+      "name_ja": "大祝町通り・金仲通り入口（北向き・羽鳥和服裁縫教授所）",
+      "x": -356,
+      "z": 380,
+      "yaw": 3.0955,
+      "pitch": 0.04,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05216.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 5.03,
+        "nearest_bldg_id": 2638,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.08,
+        "target_bearings": {},
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-356&z=380&yaw=3.0955&pitch=0.04&mode=first",
+      "notes": "Heading North toward Honcho past traditional tiled machiya on left (West)."
+    },
+    {
+      "index": 42,
+      "id": "c11_01_tenmyo_higiri_jizoson_west_side",
+      "corridor": "11_tenmyo",
+      "corridor_name": "天明町・仲町通り・中橋付近",
+      "name_ja": "【Showcase】天明町 日限地蔵尊（道路西側・東+X向きの地蔵堂と奉納のぼり）",
+      "x": -734.5,
+      "z": 482.5,
+      "yaw": -1.5708,
+      "pitch": 0.06,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": "showcase_tenmyo_jizo",
+      "target_b_ids": [
+        244
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05409.jpg",
+        "scripts/.cache/townphoto/t05410.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 4.16,
+        "nearest_bldg_id": 244,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.31,
+        "target_bearings": {
+          "244": {
+            "dist_m": 16,
+            "bearing_diff_deg": 8.5,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-734.5&z=482.5&yaw=-1.5708&pitch=0.06&mode=first",
+      "notes": "Standing on Tenmyo N-S road looking West (-X) directly at Higiri Jizoson (日限地蔵尊) relocated to the WEST side east-wing of Nehan-ji (b.id=244, cx=-746.0, cz=482.5) facing EAST (+X) with 7 red nobori flags north along white plaster wall."
+    },
+    {
+      "index": 43,
+      "id": "c11_02_tenmyo_ra_ramen_east",
+      "corridor": "11_tenmyo",
+      "corridor_name": "天明町・仲町通り・中橋付近",
+      "name_ja": "青竹手打ち佐野ラーメンの店 ラー（Ra）正面（東道路から西向き）",
+      "x": -739.5,
+      "z": 454.1,
+      "yaw": -1.5708,
+      "pitch": 0.06,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": "showcase_tenmyo_jizo",
+      "target_b_ids": [
+        1172
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05411.jpg",
+        "scripts/.cache/townphoto/t05409.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 6.27,
+        "nearest_bldg_id": 3348,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 1.01,
+        "target_bearings": {
+          "1172": {
+            "dist_m": 23.1,
+            "bearing_diff_deg": 0.1,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-739.5&z=454.1&yaw=-1.5708&pitch=0.06&mode=first",
+      "notes": "FIXED orientation: previous stop stood north (-760.5, 441) facing South. Per loc_fix_11_tenmyo.json, Ra (1172) faces EAST (+X) onto its parking apron fronting the Tenmyo N-S road (canopy ghost b.id=4704 suppressed)."
+    },
+    {
+      "index": 44,
+      "id": "c11_03_tenmyo_jusanya_north",
+      "corridor": "11_tenmyo",
+      "corridor_name": "天明町・仲町通り・中橋付近",
+      "name_ja": "十三屋角交差点（北向き）",
+      "x": -737.5,
+      "z": 397.1,
+      "yaw": -2.577,
+      "pitch": 0.08,
+      "mode": "first",
+      "surface": "intersection",
+      "showcase_group": null,
+      "target_b_ids": [
+        1835
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05412.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 6.32,
+        "nearest_bldg_id": 3004,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.01,
+        "target_bearings": {
+          "1835": {
+            "dist_m": 14.3,
+            "bearing_diff_deg": -0.1,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-737.5&z=397.1&yaw=-2.577&pitch=0.08&mode=first",
+      "notes": "Nakacho-dori west corner looking NNW at Jusanya (十三屋, 1835) traditional corner wagashi shop."
+    },
+    {
+      "index": 45,
+      "id": "c11_04_nakacho_dori_east",
+      "corridor": "11_tenmyo",
+      "corridor_name": "天明町・仲町通り・中橋付近",
+      "name_ja": "仲町通り（東向き・自転車青レーン）",
+      "x": -710,
+      "z": 398.5,
+      "yaw": 1.5264,
+      "pitch": 0.04,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05414.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 6.15,
+        "nearest_bldg_id": 5558,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.14,
+        "target_bearings": {},
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-710&z=398.5&yaw=1.5264&pitch=0.04&mode=first",
+      "notes": "Looking East along Nakacho-dori showing blue bike-lane shoulder markings."
+    },
+    {
+      "index": 46,
+      "id": "c12_01_taisho_dori_east",
+      "corridor": "12_taisho_shiroyama",
+      "corridor_name": "大正通り・二条通り・上台町・城山公園",
+      "name_ja": "大正通り（東向き・交番東〜アマゾンカバン店・小暮食堂・安西）",
+      "x": 82,
+      "z": 24.4,
+      "yaw": 1.6089,
+      "pitch": 0.05,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [
+        532
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05603.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 2.47,
+        "nearest_bldg_id": 422,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.01,
+        "target_bearings": {
+          "532": {
+            "dist_m": 31.3,
+            "bearing_diff_deg": -18.9,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=82&z=24.4&yaw=1.6089&pitch=0.05&mode=first",
+      "notes": "East of Station Koban looking East down Taisho-dori retro shopping street toward Anzai (532)."
+    },
+    {
+      "index": 47,
+      "id": "c12_02_taisho_kogure_kairin_west",
+      "corridor": "12_taisho_shiroyama",
+      "corridor_name": "大正通り・二条通り・上台町・城山公園",
+      "name_ja": "大正通り（西向き・小暮食堂・KAIRIN予備校）",
+      "x": 78,
+      "z": 24.5,
+      "yaw": -1.15,
+      "pitch": 0.06,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [
+        1009
+      ],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05602.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 2.34,
+        "nearest_bldg_id": 422,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.07,
+        "target_bearings": {
+          "1009": {
+            "dist_m": 58.3,
+            "bearing_diff_deg": 3.3,
+            "in_fov_87deg": true,
+            "is_ghost": false
+          }
+        },
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=78&z=24.5&yaw=-1.15&pitch=0.06&mode=first",
+      "notes": "Looking WSW from Taisho-dori toward KAIRIN Yobiko (1009, 4F) and rotary."
+    },
+    {
+      "index": 48,
+      "id": "c12_03_nijo_dori_east",
+      "corridor": "12_taisho_shiroyama",
+      "corridor_name": "大正通り・二条通り・上台町・城山公園",
+      "name_ja": "二条通り（東向き・居酒屋パブあいりん）",
+      "x": 78,
+      "z": 57.1,
+      "yaw": 1.5287,
+      "pitch": 0.05,
+      "mode": "first",
+      "surface": "road",
+      "showcase_group": null,
+      "target_b_ids": [],
+      "photo_refs": [
+        "scripts/.cache/townphoto/t05613.jpg"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 3.71,
+        "nearest_bldg_id": 4030,
+        "min_road_edge_dist_m": 0,
+        "min_road_center_dist_m": 0.07,
+        "target_bearings": {},
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=78&z=57.1&yaw=1.5287&pitch=0.05&mode=first",
+      "notes": "Parallel street one block south of Taisho-dori looking East past izakaya Airin."
+    },
+    {
+      "index": 49,
+      "id": "c12_04_shiroyama_park_entrance",
+      "corridor": "12_taisho_shiroyama",
+      "corridor_name": "大正通り・二条通り・上台町・城山公園",
+      "name_ja": "城山公園（佐野城跡）園路・城址碑",
+      "x": -1.5,
+      "z": -270,
+      "yaw": -2.8208,
+      "pitch": 0.06,
+      "mode": "first",
+      "surface": "park_path",
+      "showcase_group": null,
+      "target_b_ids": [],
+      "photo_refs": [
+        "scripts/.cache/wikimedia/Sano_Shiroyama_Park.JPG"
+      ],
+      "walkable_check": {
+        "walkable": true,
+        "inside_building_ids": [],
+        "in_water": false,
+        "in_world_bounds": true,
+        "min_bldg_clearance_m": 12.7,
+        "nearest_bldg_id": 4388,
+        "min_road_edge_dist_m": 4.42,
+        "min_road_center_dist_m": 6.42,
+        "target_bearings": {},
+        "missing_photos": []
+      },
+      "url": "http://localhost:5173/?x=-1.5&z=-270&yaw=-2.8208&pitch=0.06&mode=first",
+      "notes": "On Shiroyama Park hilltop trail looking NNW toward Honmaru embankment & trees."
+    }
+  ]
+}

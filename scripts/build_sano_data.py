@@ -811,8 +811,24 @@ PHOTO_SPEC_ORDER = (
     "photo_spec_honcho_oomachi.json",
 )
 
-# Confirmed duplicate/erroneous overlapping OSM polygons & station stair shards
-BASE_SUPPRESSED_BLDG_IDS = {2912, 334, 5246, 6183, 6381, 6427, 6460, 6195}
+# Confirmed duplicate/erroneous overlapping OSM polygons, ghost buildings & station stair shards
+BASE_SUPPRESSED_BLDG_IDS = {
+    # Pre-existing station / duplicate shards
+    2912, 334, 5246, 6183, 6381, 6427, 6460, 6195,
+    # All 8 cross-audit ghost buildings (loc_fix_01..06, loc_fix_11)
+    3305, 3929, 4074, 6131, 6234, 4704, 4213, 4628,
+    # loc_fix_08_oomachi.json duplicates/absorbed canopies/slivers (#240)
+    752, 1913, 3865, 5191, 6426,
+    # loc_fix_09..11 / corridorSouthAndTaisho.js absorbed canopy stubs
+    4504, 4892, 5558,
+    # Hero/POI duplicate overlapping footprint partners (sano_spatial_engine.mjs --audit)
+    71,    # unnamed duplicate inside b.id=2 カワチ薬品 佐野朝日店 (503.34m2)
+    99,    # 水子地蔵尊堂（南翼） duplicate overlapping b.id=503 (182.36m2)
+    1772,  # 優華 南側ウィング（重複整理対象） overlapping b.id=3539 (64.55m2)
+    4247,  # unnamed duplicate inside b.id=1172 青竹手打ち佐野ラーメン Ra (44.17m2)
+    3082,  # unnamed duplicate overlapping b.id=4849 栃木県立 佐野東高等学校 (27.26m2)
+    4077,  # unnamed canopy stub overlapping synthesized b.id=9002 足利銀行 佐野支店 (23.4m2)
+}
 
 # Exact hero exclusion map (landmarks rendered by src/world/landmarks.js)
 HERO_BY_ID = {
@@ -837,18 +853,233 @@ HERO_BY_ID = {
     4488: "shiroyama_kitademaru",
 }
 
-# Photo-verified displaced POI -> exact real building ID overrides
+# Photo-verified displaced POI -> exact real building ID overrides (supports synthetic IDs >= 9001)
 POI_FORCED_BLDG_ID = {
-    "ekimae_ashikaga_bank": 45,   # 足利銀行 佐野支店（本町旧店舗）
-    "araiya_honcho": 3080,        # 味噌まんじゅう 新井屋 佐野本町店
-    "sano_library": 5,            # 佐野市立図書館（佐野館）
-    "cherry_cake_omachi": 2273,   # ケーキの店 チェリー
-    "donguri_omachi": 219,        # Café どんぐり
-    "wagashi_jusanya": 1835,      # 十三屋
-    "ramen_ra_tenmyo": 1172,      # 青竹手打ち佐野ラーメンの店 Ra（ラー）
-    "konuma_gofuku": 1260,        # 小沼呉服店
-    "myoonji_temple": 145,        # 天満山 妙音寺
+    "ekimae_ashikaga_bank": 9002,  # 足利銀行 佐野支店（高砂町2808）(loc_fix_04)
+    "ekimae_super_hotel": 9001,    # 天然温泉 秀郷の湯 スーパーホテル佐野藤岡 (corridorSouthAndTaisho / loc_fix_04)
+    "araiya_honcho": 3080,         # 味噌まんじゅう 新井屋 佐野本町店
+    "sano_library": 5,             # 佐野市立図書館（佐野館）
+    "cherry_cake_omachi": 2273,    # ケーキの店 チェリー
+    "donguri_omachi": 58,          # Café どんぐり（北棟・社会福祉法人 とちのみ会）(loc_fix_08)
+    "wagashi_jusanya": 1835,       # 十三屋
+    "ramen_daishian": 715,         # 佐野ラーメン 大師庵 (loc_fix_09; was mislinked to 815)
+    "imofry_daishidori": 535,      # 佐野名物 いもフライ（厄除け大師通り）(loc_fix_09)
+    "ramen_ra_tenmyo": 1172,       # 青竹手打ち佐野ラーメンの店 Ra（ラー）
+    "konuma_gofuku": 1260,         # 小沼呉服店
+    "myoonji_temple": 145,         # 天満山 妙音寺
 }
+
+# Open parks / plazas / roadside monuments detached from unrelated nearby buildings
+POI_DETACH_BLDG_IDS = {
+    "sano_road_milestone",       # 佐野町道路元標 (detached from 1674 相沢電機商会)
+    "daishi_tanaka_shozo_grave", # 田中正造墓所 (detached from 4274 鐘楼堂)
+    "ekimae_ekinan_park",        # 駅南公園 (detached from 3900)
+    "shiroyama_sannomaru",       # 城山公園 三の丸広場 (detached from 5727)
+    "shiroyama_horikiri_bridge", # 本丸・二の丸間の堀切と木橋 (detached from 4388)
+    "shiroyama_honmaru",         # 佐野城跡 本丸 (detached from 4488)
+}
+
+# Authoritative post-photo_spec attribute overrides from loc_fix_01..12 (#222, #228, #229, #240)
+LOC_FIX_BLDG_OVERRIDES = {
+    # Critical swap verified by loc_fix_04 photos t05801/t05811 (overrides loc_fix_02)
+    336:  {"name": "鈴木〇〇店", "levels": 2, "h": 7.0, "roof": "gabled", "style": "shophouse"},
+    1605: {"name": "くすり 小菅薬局", "levels": 2, "h": 7.2, "roof": "flat", "style": "shophouse"},
+    # loc_fix_04 northern building attributes
+    166:  {"name": "まちなか活性化ビル 佐野未来館", "levels": 4, "h": 14.8, "roof": "flat"},
+    3764: {"levels": 2, "h": 6.8},
+    2318: {"name": "アコム / 佐野プラザ", "archId": 5, "wallHex": "#6d9bc3"},
+    1009: {"name": "KAIRIN予備校 佐野校（1F 飯野商店）", "levels": 4, "h": 14.2, "wallHex": "#b88fa0", "roof": "flat"},
+    3171: {"roof": "gabled", "roofYaw": 0.0, "roofH": 2.15, "levels": 2, "h": 6.9},
+    555:  {"roof": "flat", "wallHex": "#9e826c", "roofHex": "#b4ada6"},
+    266:  {"roof": "gabled", "wallHex": "#e2ded5", "roofHex": "#4d5155"},
+    348:  {"roof": "gabled", "wallHex": "#5a3b2e", "roofHex": "#45484c"},
+    2657: {"roof": "gabled", "roofYaw": 1.57},
+    42:   {"levels": 8, "h": 25.5},
+    441:  {"roof": "hipped", "wallHex": "#dbd0a6"},
+    1134: {"name": "永楽屋書店（東棟）"},
+    4292: {"roof": "gabled"},
+    3259: {"levels": 3, "h": 9.8},
+    4315: {"levels": 3, "h": 10.2, "roof": "shed"},
+    4191: {"levels": 3, "h": 9.6, "roof": "flat"},
+    962:  {"levels": 3, "h": 10.2},
+    682:  {"name": "マルダイビル（明光義塾 佐野教室）"},
+    2097: {"name": "養老乃瀧 佐野市役所前店"},
+    956:  {"levels": 3, "h": 9.2},
+    2900: {"name": "高砂・相生町 2F町家（スーパーホテル西隣）", "levels": 2, "h": 7.0, "roof": "gabled"},
+    # loc_fix_06
+    1541: {"name": "万町南側 モルタル看板建築（大坂屋東隣）"},
+    # loc_fix_08_oomachi.json (#240)
+    58:   {"name": "Café どんぐり（社会福祉法人 とちのみ会）"},
+    219:  {"name": "大町南側 2F木造バルコニー店舗（どんぐり西隣）"},
+    2909: {"name": "若菜美容室 西隣・白漆喰2F町家"},
+    923:  {"name": "日野政酒店（松乃梅）", "levels": 2, "h": 7.2, "roof": "gabled"},
+    3035: {"name": "金子折箱店（金子結納店・喜久屋）"},
+    549:  {"name": "備長炭焼 鶏屋（やきとり 80円）"},
+    145:  {"name": "天満山 妙音寺 本堂"},
+    89:   {"name": "妙音寺学園 育成館幼稚園"},
+    674:  {"name": "栃木情報センター・みちのく研修センター"},
+    177:  {"name": "アカサカ釣具（FISHING TACKLE AKASAKA）"},
+    # loc_fix_09_daishi_kanai.json
+    715:  {"name": "佐野ラーメン 大師庵"},
+    535:  {"name": "佐野名物 いもフライ（厄除け大師通り）"},
+    # Protect synthesized missing buildings from stale POI height/level overwrites
+    9001: {"name": "天然温泉 秀郷の湯 スーパーホテル佐野藤岡", "levels": 7, "h": 23.0, "roof": "flat", "style": "hotel", "archId": 7},
+    9002: {"name": "足利銀行 佐野支店（高砂町2808）", "levels": 4, "h": 16.0, "roof": "flat", "style": "office", "archId": 6},
+}
+
+# Verified explicit frontEdge overrides (loc_fix_04, #222, #228, sano_spatial_engine.mjs --audit)
+LOC_FIX_FRONT_EDGE_OVERRIDES = {
+    555:  12,
+    2153: 4,
+    5279: 1,
+    5029: 2,
+    4379: 0,
+    4639: 2,
+    4389: 2,
+    3565: 0,
+    1420: 0,
+    # Spatial audit facing-away fixes (#217)
+    3900: 2,
+    2227: 2,
+    4274: 2,
+    503:  2,
+    223:  2,
+    1172: 1,
+}
+
+# Missing OSM/GSI buildings synthesized with explicit IDs >= 9001 (zero shifting of existing IDs)
+SYNTHETIC_BUILDINGS = [
+    {
+        "id": 9001,
+        "name": "天然温泉 秀郷の湯 スーパーホテル佐野藤岡",
+        # Aligned with corridorSouthAndTaisho.js (cx=347.0, cz=354.5, w=13.0, d=43.0, 7F h=23.0m)
+        "pts": [[340.5, 333.0], [353.5, 333.0], [353.5, 376.0], [340.5, 376.0]],
+        "h": 23.0,
+        "levels": 7,
+        "style": "hotel",
+        "roof": "flat",
+        "wallHex": "#e4ded2",
+        "roofHex": "#6b7075",
+        "archId": 7,
+        "frontEdgeDir": "north",
+    },
+    {
+        "id": 9002,
+        "name": "足利銀行 佐野支店（高砂町2808）",
+        # loc_fix_04 / #222: core:0_1, cx=150.0, cz=360.5, 34x28m, 4F h=16.0m, archId=6
+        "pts": [[133.0, 346.5], [167.0, 346.5], [167.0, 374.5], [133.0, 374.5]],
+        "h": 16.0,
+        "levels": 4,
+        "style": "office",
+        "roof": "flat",
+        "wallHex": "#d9d8d2",
+        "roofHex": "#62686e",
+        "archId": 6,
+        "frontEdgeDir": "north",
+    },
+    {
+        "id": 9003,
+        "name": "駅前東側 2F店舗（way/737395259）",
+        # loc_fix_04 / #222: core:0_-1, x=[46.8,55.4], z=[0.2,11.2], 2F h=7.0m
+        "pts": [[46.8, 0.2], [55.4, 0.2], [55.4, 11.2], [46.8, 11.2]],
+        "h": 7.0,
+        "levels": 2,
+        "style": "shophouse",
+        "roof": "hipped",
+        "wallHex": "#d8d1c2",
+        "roofHex": "#585552",
+        "archId": 3,
+        "frontEdgeDir": "west",
+    },
+    {
+        "id": 9004,
+        "name": "駅前北側店舗・駐車場棟",
+        # loc_fix_04 / #222: core:-1_0, x=[-37.0,-21.5], z=[99.0,108.2]
+        "pts": [[-37.0, 99.0], [-21.5, 99.0], [-21.5, 108.2], [-37.0, 108.2]],
+        "h": 6.8,
+        "levels": 2,
+        "style": "commercial",
+        "roof": "flat",
+        "wallHex": "#d8d3c9",
+        "roofHex": "#5e6266",
+        "archId": 5,
+        "frontEdgeDir": "east",
+    },
+]
+
+# Post-snap exact POI patches (loc_fix_04, loc_fix_08, loc_fix_09, #222)
+LOC_FIX_POI_PATCHES = {
+    "ekimae_sano_city_hall": {
+        "wx": -50.5, "wz": 232.0, "nx": 0.03, "nz": 1.0,
+    },
+    "sano_road_milestone": {
+        "bldgId": None, "x": -53.73, "z": 296.38, "wx": -53.73, "wz": 296.38, "nx": 0.0, "nz": 1.0,
+    },
+    "ekimae_super_hotel": {
+        "wx": 349.5, "wz": 327.0, "nx": 0.0, "nz": -1.0,
+    },
+    "ekimae_qualier": {
+        "address": "栃木県佐野市高砂町22",
+    },
+    "ekimae_sano_godo_taxi": {
+        "address": "栃木県佐野市若松町145",
+    },
+    "ekimae_iino_shoten": {
+        "name": "KAIRIN予備校 佐野校（1F 飯野商店）",
+        "levels": 4,
+    },
+    "ekimae_teraoka_realestate": {
+        "roof_shape": "gabled",
+    },
+    "ekimae_7eleven_station": {
+        "roof_shape": "flat", "wall_hex": "#9e826c", "roof_hex": "#b4ada6",
+    },
+    "ekimae_emma_tapioca": {
+        "levels": 3,
+    },
+    "ekimae_hotel_select_inn": {
+        "sign_bg_hex": "#2e8b46", "sign_fg_hex": "#f8e04b",
+    },
+    "daishi_tanaka_shozo_grave": {
+        "bldgId": None, "x": -609.9, "z": 619.2, "wx": -609.9, "wz": 619.2,
+    },
+    "sano_library": {
+        "sign_bg_hex": "#c9a28d",
+    },
+    "cherry_cake_omachi": {
+        "sign_bg_hex": "#f3efe4", "sign_fg_hex": "#8e3824",
+    },
+    "donguri_omachi": {
+        "name": "Café どんぐり（社会福祉法人 とちのみ会）",
+        "bldgId": 58,
+    },
+    "izakaya_tsumugi": {
+        "promo_desc": "2013年撮影時は『ms.you cafe』（大町バス停前）、現在は『紬 tsumugi』。",
+    },
+    "osm_way_321399617": {
+        "snap_to_bldg_centroid": True,
+    },
+    "osm_way_345643334": {
+        "snap_to_bldg_centroid": True,
+    },
+}
+
+# Verified missing POIs from loc_fix_08_oomachi.json & loc_fix_04_cityhall_takasago.json
+LOC_FIX_EXTRA_POIS = [
+    {"id": "ashikaga_bank_honcho_former", "name": "足利銀行 旧佐野支店（本町旧店舗）", "bldgId": 45, "category": "retail_bank", "address": "栃木県佐野市本町", "sign_bg_hex": "#1f3c68", "sign_fg_hex": "#fff9ee"},
+    {"id": "kosuge_yakkyoku", "name": "くすり 小菅薬局", "bldgId": 1605, "category": "retail_bank", "address": "栃木県佐野市高砂町", "sign_bg_hex": "#1f6c53", "sign_fg_hex": "#fff9ee"},
+    {"id": "suzuki_shoten_ekimae", "name": "鈴木〇〇店", "bldgId": 336, "category": "retail_bank", "address": "栃木県佐野市高砂町", "sign_bg_hex": "#2e353c", "sign_fg_hex": "#fff9ee"},
+    {"id": "aizawa_denki", "name": "相沢電機商会", "bldgId": 1674, "category": "retail_bank", "address": "栃木県佐野市高砂町", "sign_bg_hex": "#1f3c68", "sign_fg_hex": "#fff9ee"},
+    {"id": "ikuseikan_kindergarten", "name": "妙音寺学園 育成館幼稚園（認定こども園）", "bldgId": 89, "category": "civic_hotel", "address": "栃木県佐野市大町2989", "sign_bg_hex": "#4a6fa5", "sign_fg_hex": "#fff9ee"},
+    {"id": "wakana_beauty", "name": "若菜美容室", "bldgId": 1391, "category": "retail_bank", "address": "栃木県佐野市大町", "sign_bg_hex": "#6a4c60", "sign_fg_hex": "#fff9ee"},
+    {"id": "hagino_sekizai", "name": "萩野石材店", "bldgId": 1409, "category": "retail_bank", "address": "栃木県佐野市大町", "sign_bg_hex": "#3d4248", "sign_fg_hex": "#fff9ee"},
+    {"id": "hinomasa_saketen", "name": "日野政酒店（松乃梅）", "bldgId": 923, "category": "retail_bank", "address": "栃木県佐野市大町", "sign_bg_hex": "#283a4a", "sign_fg_hex": "#fff9ee"},
+    {"id": "yajima_yakuhin", "name": "矢島薬品（くすり）", "bldgId": 824, "category": "retail_bank", "address": "栃木県佐野市大町", "sign_bg_hex": "#1f6c53", "sign_fg_hex": "#fff9ee"},
+    {"id": "silver_barber_katsura", "name": "シルバー理容室（理容かつら）", "bldgId": 2324, "category": "retail_bank", "address": "栃木県佐野市大町", "sign_bg_hex": "#2e353c", "sign_fg_hex": "#fff9ee"},
+    {"id": "kaneko_oribako", "name": "金子折箱店（金子結納店・喜久屋）", "bldgId": 3035, "category": "retail_bank", "address": "栃木県佐野市大町", "sign_bg_hex": "#5c3428", "sign_fg_hex": "#fff9ee"},
+    {"id": "tochigi_info_center", "name": "栃木情報センター・みちのく研修センター", "bldgId": 674, "category": "civic_hotel", "address": "栃木県佐野市大町", "sign_bg_hex": "#1e4b85", "sign_fg_hex": "#fff9ee"},
+    {"id": "toriyasan_ohashi", "name": "備長炭焼 鶏屋（やきとり 80円）", "bldgId": 549, "category": "cafe_food", "address": "栃木県佐野市大町", "sign_bg_hex": "#d9a621", "sign_fg_hex": "#1f1d1a"},
+]
 
 HISTORIC_STREETS = ("例幣使", "本町", "万町", "大祝町", "殿町", "金屋", "天明", "仲町")
 SHOPPING_STREETS = ("駅前通り", "ギオン", "大正通り", "二条通り", "あいさつ", "三日月", "大町", "高砂")
@@ -2259,6 +2490,21 @@ def main():
         "pts": [[-186.5, 303.2], [-184.12, 384.39]],
     })
 
+    # Trim 19.3m duplicate overlapping 例幣使街道 segment in chunk -4_1 (loc_fix_08_oomachi.json)
+    trimmed_reiheishi = 0
+    for r in roads:
+        pts = r.get("pts", [])
+        if (
+            len(pts) == 3
+            and "例幣使" in r.get("name", "")
+            and abs(pts[0][0] - (-794.97)) < 1.0
+            and abs(pts[-1][0] - (-765.13)) < 1.0
+        ):
+            r["pts"] = [pts[0], [-784.38, 272.16]]
+            trimmed_reiheishi += 1
+    if trimmed_reiheishi:
+        print(f"  Trimmed {trimmed_reiheishi} overlapping 例幣使街道 road segment(s) (-4_1 19.3m dedup)")
+
     # Build intersections early so roads can mark yellow_solid near major junctions
     wide_road_segs = []
     all_road_segs = []
@@ -2834,15 +3080,173 @@ def main():
         photo_applied_count += 1
     print(f"  Applied {photo_applied_count} authoritative photo_spec overrides to enriched buildings")
 
+    # Apply authoritative post-photo_spec overrides from loc_fix_01..12 (#222, #228, #229, #240)
+    loc_ov_applied = 0
+    for idx, b in enumerate(enriched_buildings):
+        lov = LOC_FIX_BLDG_OVERRIDES.get(b["id"])
+        if not lov or b["id"] in suppressed_bldg_ids:
+            continue
+        bm = bldg_meta[idx]
+        obb_W = bm["obb"][2]
+        for k in ("name", "levels", "h", "style", "wallHex", "roofHex", "accentHex", "roofYaw", "roofH", "archId"):
+            if k in lov:
+                b[k] = lov[k]
+        if "roof" in lov:
+            b["roof"] = lov["roof"]
+            if b["roof"] == "flat":
+                b["roofH"] = 0.0
+                b["eave"] = 0.0
+            elif b["roof"] == "canopy":
+                b["roofH"] = 0.22
+                b["eave"] = 0.22
+            elif b["roof"] == "shed":
+                b["roofH"] = float(lov.get("roofH", round(min(0.95, max(0.38, obb_W * 0.12)), 2)))
+                b["eave"] = 0.28
+            elif b["roof"] == "temple":
+                b["roofH"] = float(lov.get("roofH", round(min(3.5, max(2.1, obb_W * 0.28)), 2)))
+                b["eave"] = 0.95
+            else:
+                b["roofH"] = float(lov.get("roofH", round(min(2.8, max(1.3, obb_W * 0.23)), 2)))
+                b["eave"] = round(0.48 + b["seed"] * 0.16, 2)
+        if "roofH" in lov:
+            b["roofH"] = round(float(lov["roofH"]), 2)
+        if "h" in lov:
+            b["h"] = round(float(lov["h"]), 2)
+        if "levels" in lov:
+            b["levels"] = int(lov["levels"])
+        loc_ov_applied += 1
+    print(f"  Applied {loc_ov_applied} authoritative loc_fix_01..12 building overrides")
+
+    # Synthesize missing OSM/GSI buildings with explicit IDs >= 9001 (zero shifting of existing IDs)
+    existing_ids = {b["id"] for b in enriched_buildings}
+    synth_added = 0
+    for sb in SYNTHETIC_BUILDINGS:
+        sid = int(sb["id"])
+        if sid in existing_ids:
+            continue
+        ring = [(float(p[0]), float(p[1])) for p in sb["pts"]]
+        area, cx, cz = poly_area_and_centroid(ring)
+        obb = compute_obb(ring)
+        roof_yaw, obb_L, obb_W = obb[0], obb[1], obb[2]
+        near_d, near_rn, near_qx, near_qz = 999.0, "", cx, cz
+        for ax, az, bx, bz, rw, rnm in wide_road_segs:
+            d, qx, qz = dist_point_to_seg(cx, cz, ax, az, bx, bz)
+            ed = max(0.0, d - rw * 0.5)
+            if ed < near_d:
+                near_d, near_rn, near_qx, near_qz = ed, rnm, qx, qz
+        if near_d >= 999.0:
+            for ax, az, bx, bz, rw, rnm, _rcat in all_road_segs:
+                d, qx, qz = dist_point_to_seg(cx, cz, ax, az, bx, bz)
+                ed = max(0.0, d - rw * 0.5)
+                if ed < near_d:
+                    near_d, near_rn, near_qx, near_qz = ed, rnm, qx, qz
+        h_seed = abs(math.sin(cx * 12.9898 + cz * 78.233) * 43758.5453) % 1.0
+        roof = sb.get("roof", "flat")
+        roof_h = 0.0 if roof == "flat" else round(min(2.8, max(1.3, obb_W * 0.23)), 2)
+        eave = 0.0 if roof == "flat" else 0.48
+        enriched_buildings.append({
+            "id": sid,
+            "name": sb["name"],
+            "cx": round(cx, 2),
+            "cz": round(cz, 2),
+            "y": round(sample_y(cx, cz), 2),
+            "h": round(float(sb["h"]), 2),
+            "levels": int(sb["levels"]),
+            "style": sb.get("style", "commercial"),
+            "roof": roof,
+            "roofYaw": round(roof_yaw, 4),
+            "roofH": roof_h,
+            "eave": eave,
+            "roofHex": sb.get("roofHex", "#62686e"),
+            "wallHex": sb.get("wallHex", "#ded9ce"),
+            "roofVar": 0.12,
+            "ao": 0.78,
+            "seed": round(h_seed, 4),
+            "pts": [[round(p[0], 2), round(p[1], 2)] for p in ring],
+            "archId": int(sb.get("archId", 6)),
+        })
+        bldg_meta.append({
+            "area": area,
+            "min_road_d": near_d,
+            "near_road_name": near_rn,
+            "near_qx": near_qx,
+            "near_qz": near_qz,
+            "zone": "ekimae",
+            "obb": obb,
+            "ring": ring,
+            "vt_code": 3102,
+            "ortho_hex": sb.get("roofHex", "#62686e"),
+            "roof_var": 0.12,
+            "ortho_lum": 110.0,
+            "ortho_sat": 0.06,
+            "btag": sb.get("style", "commercial"),
+            "amenity": "",
+            "shop": "",
+            "tourism": "",
+            "synth_front_dir": sb.get("frontEdgeDir"),
+            "synth_arch_id": sb.get("archId"),
+        })
+        synth_added += 1
+    if synth_added:
+        print(f"  Synthesized {synth_added} missing OSM/GSI buildings: {[s['id'] for s in SYNTHETIC_BUILDINGS]}")
+
     # Re-index enriched buildings spatially for fast POI snapping (skipping suppressed polygons)
     eb_grid = defaultdict(list)
+    id_to_idx: dict[int, int] = {}
     for idx, b in enumerate(enriched_buildings):
         if b["id"] in suppressed_bldg_ids:
             continue
+        id_to_idx[b["id"]] = idx
         eb_grid[(int(b["cx"] // 32), int(b["cz"] // 32))].append(idx)
 
     print("[5/6] Deduplicating & snapping verified Sano POIs onto building facades...")
     merged_pois = load_and_merge_verified_pois(x_min, x_max, z_min, z_max)
+
+    # Inject verified missing POIs from loc_fix_04 & loc_fix_08 (#222, #240)
+    existing_poi_ids = {p["id"] for p in merged_pois}
+    extra_pois_added = 0
+    for ep in LOC_FIX_EXTRA_POIS:
+        if ep["id"] in existing_poi_ids:
+            continue
+        t_idx = id_to_idx.get(ep["bldgId"])
+        if t_idx is None:
+            continue
+        tb = enriched_buildings[t_idx]
+        lat_e, lon_e = xz_to_latlon(tb["cx"], tb["cz"])
+        merged_pois.append({
+            "id": ep["id"],
+            "name": ep["name"],
+            "address": ep.get("address", ""),
+            "category": ep.get("category", "retail_bank"),
+            "raw_category": ep.get("category", "retail_bank"),
+            "x": tb["cx"],
+            "z": tb["cz"],
+            "lat": lat_e,
+            "lon": lon_e,
+            "levels": tb["levels"],
+            "height_m": tb["h"],
+            "roof_shape": tb["roof"],
+            "roof_raw": tb["roof"],
+            "roof_hex": tb["roofHex"],
+            "wall_hex": tb["wallHex"],
+            "sign_style": "fascia",
+            "sign_bg_hex": ep.get("sign_bg_hex", "#1f3c68"),
+            "sign_fg_hex": ep.get("sign_fg_hex", "#fff9ee"),
+            "sign_text": ep["name"][:20],
+            "sign_sub": "",
+            "storefront_type": "modern_shop",
+            "promo_desc": f"佐野市の実在施設「{ep['name']}」（現地写真監査追加）。",
+            "secondary_sign": "",
+            "src": "reiheishi",
+            "match_key": _clean_poi_match_name(ep["name"]),
+            "is_park_or_monument": False,
+            "is_custom_hero_struct": False,
+            "forced_bldg_id": ep["bldgId"],
+        })
+        existing_poi_ids.add(ep["id"])
+        extra_pois_added += 1
+    if extra_pois_added:
+        print(f"  Added {extra_pois_added} verified missing POIs from loc_fix_04/08")
 
     sano_pois_out = []
     poi_override_owner = {}  # b_idx -> (dist, src_prio, poi_id)
@@ -2854,13 +3258,16 @@ def main():
         gx, gz = int(px // 32), int(pz // 32)
         src_prio = {"ekimae": 0, "reiheishi": 1, "daishi_castle": 2, "osm_extra": 3}.get(poi["src"], 3)
 
-        # Force-snap photo-verified displaced POIs to their exact real building polygon
-        forced_bid = POI_FORCED_BLDG_ID.get(poi["id"])
+        # Force-snap photo-verified displaced POIs (or detach open parks/monuments)
+        forced_bid = poi.get("forced_bldg_id") if poi.get("forced_bldg_id") is not None else POI_FORCED_BLDG_ID.get(poi["id"])
+        forced_idx = id_to_idx.get(forced_bid) if forced_bid is not None else None
         best_idx = None
         best_score = 1e9
         best_inside = False
-        if forced_bid is not None and 0 <= forced_bid < len(enriched_buildings) and forced_bid not in suppressed_bldg_ids:
-            best_idx = forced_bid
+        if poi["id"] in POI_DETACH_BLDG_IDS:
+            best_idx = None
+        elif forced_idx is not None:
+            best_idx = forced_idx
             best_inside = True
             px = enriched_buildings[best_idx]["cx"]
             pz = enriched_buildings[best_idx]["cz"]
@@ -2954,20 +3361,21 @@ def main():
             if can_override:
                 prev_own = poi_override_owner.get(best_idx)
                 own_key = (0 if forced_bid is not None else (0 if best_inside else 1), src_prio, math.hypot(b["cx"] - px, b["cz"] - pz))
+                loc_ov = LOC_FIX_BLDG_OVERRIDES.get(b["id"], {})
                 if prev_own is None or own_key < prev_own[0]:
                     poi_override_owner[best_idx] = (own_key, poi["id"])
-                    if "name" not in photo_ov:
+                    if "name" not in photo_ov and "name" not in loc_ov:
                         b["name"] = poi["name"]
                     b["poiId"] = poi["id"]
-                    if "levels" not in photo_ov and poi["levels"] is not None and poi["levels"] >= 1:
+                    if "levels" not in photo_ov and "levels" not in loc_ov and poi["levels"] is not None and poi["levels"] >= 1:
                         b["levels"] = int(poi["levels"])
-                    if "h" not in photo_ov:
+                    if "h" not in photo_ov and "h" not in loc_ov:
                         if poi["height_m"] is not None and poi["height_m"] >= 2.5:
                             b["h"] = round(float(poi["height_m"]), 2)
-                        elif "levels" not in photo_ov and poi["levels"] is not None and poi["levels"] >= 1:
+                        elif "levels" not in photo_ov and "levels" not in loc_ov and poi["levels"] is not None and poi["levels"] >= 1:
                             mult = 3.55 if poi["category"] in ("civic_hotel", "retail_bank") else 3.40
                             b["h"] = round(float(poi["levels"]) * mult, 2)
-                    if "roof" not in photo_ov and poi["roof_shape"] and not b.get("hero"):
+                    if "roof" not in photo_ov and "roof" not in loc_ov and poi["roof_shape"] and not b.get("hero"):
                         b["roof"] = poi["roof_shape"]
                         obb_W = bm["obb"][2]
                         if b["roof"] == "flat":
@@ -2982,12 +3390,12 @@ def main():
                         else:
                             b["roofH"] = round(min(2.8, max(1.3, obb_W * 0.23)), 2)
                             b["eave"] = 0.48
-                    if "roofHex" not in photo_ov and poi["roof_hex"]:
+                    if "roofHex" not in photo_ov and "roofHex" not in loc_ov and poi["roof_hex"]:
                         b["roofHex"] = poi["roof_hex"]
-                    if "wallHex" not in photo_ov and poi["wall_hex"]:
+                    if "wallHex" not in photo_ov and "wallHex" not in loc_ov and poi["wall_hex"]:
                         b["wallHex"] = poi["wall_hex"]
                     # Update style if POI gives stronger semantic hint
-                    if not b.get("hero") and b["style"] in ("residential", "canopy"):
+                    if not b.get("hero") and "style" not in loc_ov and b["style"] in ("residential", "canopy"):
                         if poi["category"] in ("ramen", "imofry", "sweets", "cafe_food"):
                             b["style"] = "shophouse"
                         elif poi["category"] == "retail_bank":
@@ -3022,6 +3430,90 @@ def main():
             vl = math.hypot(vx, vz) + 1e-6
             nx, nz = vx / vl, vz / vl
             wx, wz = px, pz
+
+        # Apply exact post-snap patches from loc_fix_01..12 before sign/nearest-road validation
+        ppatch = LOC_FIX_POI_PATCHES.get(poi["id"])
+        if ppatch:
+            if ppatch.get("snap_to_bldg_centroid") and best_idx is not None:
+                b = enriched_buildings[best_idx]
+                px, pz = b["cx"], b["cz"]
+            if "bldgId" in ppatch:
+                bldg_id = ppatch["bldgId"]
+                if bldg_id is None:
+                    best_idx = None
+                elif bldg_id in id_to_idx:
+                    best_idx = id_to_idx[bldg_id]
+                    b = enriched_buildings[best_idx]
+                    px, pz = b["cx"], b["cz"]
+            if "x" in ppatch:
+                px = float(ppatch["x"])
+            if "z" in ppatch:
+                pz = float(ppatch["z"])
+            if "wx" in ppatch:
+                wx = float(ppatch["wx"])
+            if "wz" in ppatch:
+                wz = float(ppatch["wz"])
+            if "nx" in ppatch:
+                nx = float(ppatch["nx"])
+            if "nz" in ppatch:
+                nz = float(ppatch["nz"])
+            for pk in ("name", "address", "levels", "roof_shape", "roof_hex", "wall_hex", "sign_bg_hex", "sign_fg_hex", "promo_desc"):
+                if pk in ppatch:
+                    poi[pk] = ppatch[pk]
+            if "levels" in ppatch:
+                b_levels = int(ppatch["levels"])
+            if "roof_shape" in ppatch:
+                b_roof = ppatch["roof_shape"]
+            if "roof_hex" in ppatch:
+                b_rhex = ppatch["roof_hex"]
+            if "wall_hex" in ppatch:
+                b_whex = ppatch["wall_hex"]
+
+        # Ensure sign normal (nx, nz) does not face away from the actual nearest road (eliminates poi_sign_facing_away)
+        nr_d, nr_qx, nr_qz = 1e9, wx, wz
+        for ax, az, bx, bz, _rw, _rnm, _rcat in all_road_segs:
+            if abs(wx - 0.5 * (ax + bx)) > 70 or abs(wz - 0.5 * (az + bz)) > 70:
+                continue
+            d_s, qx_s, qz_s = dist_point_to_seg(wx, wz, ax, az, bx, bz)
+            if d_s < nr_d:
+                nr_d, nr_qx, nr_qz = d_s, qx_s, qz_s
+        if nr_d < 60.0:
+            vx_n, vz_n = nr_qx - wx, nr_qz - wz
+            vl_n = math.hypot(vx_n, vz_n)
+            if vl_n > 1e-3:
+                n_len = math.hypot(nx, nz) or 1.0
+                dot_n = (nx / n_len) * (vx_n / vl_n) + (nz / n_len) * (vz_n / vl_n)
+                if dot_n < -0.15:
+                    if best_idx is not None:
+                        b = enriched_buildings[best_idx]
+                        bm = bldg_meta[best_idx]
+                        wall2 = find_street_facing_wall(
+                            b["cx"], b["cz"], bm["ring"], nr_qx, nr_qz,
+                            self_bldg_id=b["id"], bldg_grid=eb_grid, all_buildings=enriched_buildings,
+                        )
+                        if wall2 is not None:
+                            w2x, w2z, w2nx, w2nz, w2span = wall2
+                            d2, q2x, q2z = 1e9, w2x, w2z
+                            for ax, az, bx, bz, _rw, _rnm, _rcat in all_road_segs:
+                                if abs(w2x - 0.5 * (ax + bx)) > 70 or abs(w2z - 0.5 * (az + bz)) > 70:
+                                    continue
+                                d_t, qx_t, qz_t = dist_point_to_seg(w2x, w2z, ax, az, bx, bz)
+                                if d_t < d2:
+                                    d2, q2x, q2z = d_t, qx_t, qz_t
+                            vx2, vz2 = q2x - w2x, q2z - w2z
+                            vl2 = math.hypot(vx2, vz2)
+                            dot2 = ((w2nx * vx2 + w2nz * vz2) / vl2) if vl2 > 1e-3 else 1.0
+                            if dot2 >= -0.15:
+                                wx, wz, nx, nz, wall_span = w2x, w2z, w2nx, w2nz, w2span
+                            else:
+                                # Fall back to nearest-road direction from the building's road-facing side
+                                nx, nz = vx_n / vl_n, vz_n / vl_n
+                                wx, wz = b["cx"] + nx * 3.0, b["cz"] + nz * 3.0
+                        else:
+                            nx, nz = vx_n / vl_n, vz_n / vl_n
+                            wx, wz = b["cx"] + nx * 3.0, b["cz"] + nz * 3.0
+                    else:
+                        nx, nz = vx_n / vl_n, vz_n / vl_n
 
         ground_y = round(sample_y(wx, wz), 2)
         sign_style, attach = build_poi_attachments(poi, b_h, wall_span)
@@ -3116,29 +3608,38 @@ def main():
             h_seed=b["seed"],
             photo_ov=ov,
         )
+        if bm.get("synth_arch_id") is not None:
+            arch_id = int(bm["synth_arch_id"])
+        elif b["id"] in LOC_FIX_BLDG_OVERRIDES and "archId" in LOC_FIX_BLDG_OVERRIDES[b["id"]]:
+            arch_id = int(LOC_FIX_BLDG_OVERRIDES[b["id"]]["archId"])
         front_edge = compute_front_edge_idx(
             b["pts"], bm["near_qx"], bm["near_qz"],
-            front_edge_dir=ov.get("frontEdgeDir") if ov else None,
+            front_edge_dir=bm.get("synth_front_dir") or (ov.get("frontEdgeDir") if ov else None),
         )
+        if b["id"] in LOC_FIX_FRONT_EDGE_OVERRIDES:
+            fe_ov = int(LOC_FIX_FRONT_EDGE_OVERRIDES[b["id"]])
+            if 0 <= fe_ov < len(b["pts"]):
+                front_edge = fe_ov
         b["archId"] = int(arch_id)
         b["frontEdge"] = int(front_edge)
         arch_dist[arch_id] += 1
 
-        # Step D consistency (never overwrite explicit photo_spec roof/style or hero flags)
-        if not b.get("hero"):
+        # Step D consistency (never overwrite explicit photo_spec / loc_fix roof/style or hero flags)
+        loc_ov_d = LOC_FIX_BLDG_OVERRIDES.get(b["id"], {})
+        if not b.get("hero") and "style" not in loc_ov_d and bm.get("synth_arch_id") is None:
             if arch_id in (0, 1, 9, 11) and b["style"] != "canopy":
                 b["style"] = "residential"
             elif arch_id == 10:
                 b["style"] = "temple"
-            elif arch_id == 4 and (not ov or "roof" not in ov):
+            elif arch_id == 4 and (not ov or "roof" not in ov) and "roof" not in loc_ov_d:
                 b["roof"] = "gabled"
                 b["roofH"] = round(min(2.8, max(1.3, obb_W * 0.23)), 2)
                 b["eave"] = max(0.65, b["eave"])
-            elif arch_id in (5, 6, 7, 11) and (not ov or "roof" not in ov) and (b["levels"] >= 3 or b["roof"] == "flat"):
+            elif arch_id in (5, 6, 7, 11) and (not ov or "roof" not in ov) and "roof" not in loc_ov_d and (b["levels"] >= 3 or b["roof"] == "flat"):
                 b["roof"] = "flat"
                 b["roofH"] = 0.0
                 b["eave"] = 0.0
-            elif arch_id == 3 and (not ov or "roof" not in ov) and b["roof"] == "flat":
+            elif arch_id == 3 and (not ov or "roof" not in ov) and "roof" not in loc_ov_d and b["roof"] == "flat":
                 b["roof"] = "gabled"
                 b["roofH"] = round(min(2.4, max(1.1, obb_W * 0.20)), 2)
                 b["eave"] = max(0.42, b["eave"])
@@ -3428,41 +3929,41 @@ def main():
             "id": "ekimae_dori",
             "name": "駅前通り（佐野駅入口）",
             "subtitle": "佐野駅南口へ一直線に伸びる2車線のメインストリート",
-            "x": -10.5,
-            "z": 160.0,
-            "yaw": 3.10,
+            "x": -15.5,
+            "z": 132.0,
+            "yaw": 3.06,
         },
         {
             "id": "city_hall",
             "name": "佐野市役所・高砂町",
             "subtitle": "2015年竣工の7階建て新庁舎と高砂町中央通り",
-            "x": -11.5,
-            "z": 180.0,
-            "yaw": -0.95,
+            "x": -18.0,
+            "z": 182.5,
+            "yaw": -1.21,
         },
         {
             "id": "yorozucho_tono",
             "name": "万町・殿町通り",
             "subtitle": "看板建築が連なる殿町通りとあいさつ通りの街角",
-            "x": -238.0,
-            "z": 298.0,
-            "yaw": 3.10,
+            "x": -233.5,
+            "z": 296.5,
+            "yaw": -1.62,
         },
         {
             "id": "ramen_street",
             "name": "本町・日光例幣使街道",
             "subtitle": "新井屋の味噌まんじゅう・佐野信用金庫と伝統的な町家が並ぶ歴史街道",
-            "x": -428.0,
-            "z": 293.0,
-            "yaw": -2.41,
+            "x": -432.0,
+            "z": 297.5,
+            "yaw": -1.60,
         },
         {
             "id": "yakuyoke_daishi",
             "name": "佐野厄除け大師・観光物産会館",
             "subtitle": "欅造りの山門と金棟の本堂・黄金の鐘楼・観光物産会館",
-            "x": -598.0,
-            "z": 525.0,
-            "yaw": -1.28,
+            "x": -599.5,
+            "z": 523.5,
+            "yaw": -1.55,
         },
         {
             "id": "shiroyama_park",

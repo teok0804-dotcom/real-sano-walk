@@ -1,0 +1,888 @@
+{
+  "meta": {
+    "agent": "h09-loc-audit-ekimae-w",
+    "corridor": "03_ekimae_west_ichibangai_gion",
+    "corridor_ja": "駅前通り 西側（右車線側）＋駅前一番街＋ギオン通り",
+    "source_html": "sano7.html",
+    "photos_inspected": [
+      "t05701.jpg", "t05702.jpg", "t05703.jpg", "t05704.jpg", "t05705.jpg",
+      "t05706.jpg", "t05707.jpg", "t05708.jpg", "t05709.jpg", "t05710.jpg",
+      "t05711.jpg", "t05712.jpg", "t05713.jpg", "t05714.jpg", "t05715.jpg",
+      "t05716.jpg", "t05717.jpg", "t05718.jpg", "t05719.jpg",
+      "t05801.jpg", "t05802.jpg", "t05508.jpg"
+    ],
+    "non_corridor_photos_checked": {
+      "t05720.jpg..t05724.jpg": "Tohoku Expressway Sano SA (not Ekimae-dori)"
+    },
+    "origin": { "lat": 36.3162, "lon": 139.57895 },
+    "verification_sources": [
+      "GSI AddressSearch API (https://msearch.gsi.go.jp/address-search/AddressSearch)",
+      "GSI ortho18 aerial mosaic (tiles 232709..232711 x 102655..102656)",
+      "public/data/chunks_core.json (chunks -1_0 and 0_0)",
+      "public/data/sano_pois.json",
+      "src/world/corridorEkimae.js (lines 1-2253)",
+      "google_search address & tenant verification"
+    ],
+    "summary_severity_counts": {
+      "critical": 6,
+      "major": 7,
+      "minor": 6,
+      "missing_data_flags": 3
+    },
+    "top_findings": [
+      "CRITICAL: b.id=555 (セブン-イレブン 佐野駅前店) in corridorEkimae.js puts 7-ELEVEN fascia & glass storefront ONLY on West (-X) wall, ignoring the North (-Z) main storefront clearly visible from Sano Station South Exit in t05508.jpg and the NE chamfer corner.",
+      "CRITICAL: b.id=1400 (旧さのまるの家, 若松町24) is an L-shaped footprint (north wing x=-21.12, south alcove recessed 4.6m to x=-25.81) in both ortho18 and t05709.jpg, but corridorEkimae.js builds a flat box ending at x=-23.3 — erasing the recessed alcove, clipping the north wing, and floating the orange vending machine 2.6m in front of the door.",
+      "CRITICAL: b.id=356 (AIセミナー, 若松町23) in corridorEkimae.js lines 2006-2007 adds a FAKE banner & awning on its BLANK East wall (x=-21.82), contradicting t05712.jpg, t05713.jpg, and t05719.jpg; also its south facade windows ignore the ~1.9deg wall tilt and omit the SE corner triangular window.",
+      "CRITICAL: 駅前一番街 alley blades in corridorEkimae.js lines 1850-1854 float in mid-air: 若葉 blade at x=-35.8 sits in an empty 4.2m gap (real building b.id=4389 is x=-54.68..-48.55, 若松町63); せつ子 blade wallZ=78.4 floats 0.5m south of b.id=5029 (z=77.9); 居酒屋 一龍 blade wallZ=82.9 sits 0.4m inside b.id=1420 (z=82.46).",
+      "CRITICAL: Row-attached buildings on both sides of 駅前一番街 (5029, 4379, 4639, 4389 on North; 3565, 1420 on South) ALL have frontEdge facing East (+X) directly into their neighbor's party wall in chunks_core.json! Must face South (+Z) / North (-Z) onto 駅前一番街 (or North for 4379 if matching its north entry in sano_pois.json).",
+      "CRITICAL: b.id=4069 (ホルモン魂 南側棟, z=90.97..95.77) is NOT in EKIMAE_CORRIDOR_HERO_IDS, so cityManager extrudes a generic 10m gabled building directly colliding with the white cylindrical stair tower at (-21.6, 90.4).",
+      "MAJOR: b.id=2097 (養老乃瀧) is officially 養老乃瀧 佐野市役所前店 (高砂町69), NOT 佐野駅前店. Its east neighbor 餃子太郎分店 (b.id=3337, visible in t05715.jpg) and north-side 明光義塾 佐野教室 (b.id=682, 若松町212 マルダイビル1F, lat/lon 36.314801,139.57964 -> game x=61.9, z=155.2) are missing custom signage/hero treatment, and b.id=962 is under-tall (6.9m vs ~9.8m 3F in t05715.jpg)."
+    ]
+  },
+  "ordered_buildings": [
+    {
+      "order": 1,
+      "segment": "ekimae_west_north_to_south",
+      "b_id": 555,
+      "chunk": "-1_0",
+      "name": "セブン-イレブン 佐野駅前店",
+      "real_address": "栃木県佐野市若松町47",
+      "gsi_block_xz": [-35.7, 54.6],
+      "bbox_xz": [-38.20, -19.68, 34.61, 50.32],
+      "center_xz": [-30.62, 40.77],
+      "height_chunk_m": 4.2,
+      "levels_chunk": 1,
+      "roof_chunk": "hipped",
+      "roof_hex_chunk": "#3b6852",
+      "current_front_edge": "12 -> N(-Z)",
+      "required_front_edge": "12 -> N(-Z) primary + 0 -> NE chamfer + 10 -> W(-X) wraparound (East face behind 1804 stays plain tan brick)",
+      "facing_status": "CHUNK_OK_HERO_WRONG",
+      "hero_status": "in_corridorEkimae_js_NEEDS_FIX",
+      "photos": ["t05701.jpg", "t05702.jpg", "t05508.jpg"],
+      "issues": [
+        "corridorEkimae.js line 1678 puts 7-ELEVEN fascia & glass storefront ONLY on West (-X) wall (x=-38.26), omitting the primary North (-Z) storefront clearly visible in t05508.jpg!",
+        "Uses plain rectangular box (-32.6, 41.2, 11.2x10.4) instead of actual L/NE-chamfered polygon pts.",
+        "chunks_core.json and sano_pois.json have wrong green roofHex (#3b6852) and roof=hipped; should be flat tan/grey parapet (#b4ada6 / #9e826c).",
+        "7&i pole sign position (-25.8, 43.0, h=13.8m) matches t05701.jpg and t05508.jpg; stale comment on line 1174 still reads (-21.8, 44.6)."
+      ]
+    },
+    {
+      "order": 2,
+      "segment": "ekimae_west_north_to_south",
+      "b_id": 1804,
+      "chunk": "-1_0",
+      "name": "佐野市営 佐野駅前レンタサイクル",
+      "real_address": "栃木県佐野市若松町49（南口レンタサイクル店舗; 市営自転車駐車場事務所登記は若松町485-17）",
+      "gsi_block_xz": [-35.7, 54.6],
+      "bbox_xz": [-30.99, -18.96, 44.93, 54.28],
+      "center_xz": [-24.96, 49.57],
+      "height_chunk_m": 7.2,
+      "levels_chunk": 2,
+      "roof_chunk": "flat",
+      "roof_hex_chunk": "#727679",
+      "current_front_edge": "1 -> E(+X)",
+      "required_front_edge": "1 -> E(+X) (with north 2F painted text 'レンタサイクル')",
+      "facing_status": "OK",
+      "hero_status": "in_corridorEkimae_js_MINOR_POLISH",
+      "photos": ["t05701.jpg", "t05705.jpg", "t05508.jpg"],
+      "issues": [
+        "Overall massing, open 1F garage bay, white vertical-ribbed siding, and blue north-wall 'レンタサイクル' lettering match t05701.jpg & t05508.jpg well.",
+        "Minor: In t05701.jpg the red postbox ('〒') sits slightly east/near the NE corner of the utility wall (move from x=-22.8 to x=-20.8, z=43.05) and bicycles cluster tightly on the north apron."
+      ]
+    },
+    {
+      "order": 3,
+      "segment": "ekimae_west_north_to_south",
+      "b_id": 5279,
+      "chunk": "-1_0",
+      "name": "車庫・物置（魚菜北側）",
+      "real_address": "栃木県佐野市若松町650付近",
+      "bbox_xz": [-30.4, -23.5, 68.3, 71.4],
+      "center_xz": [-26.97, 69.82],
+      "height_chunk_m": 3.5,
+      "levels_chunk": 1,
+      "roof_chunk": "shed",
+      "current_front_edge": "2 -> S(+Z)",
+      "required_front_edge": "1 -> E(+X) (faces 駅前通り gap/parking)",
+      "facing_status": "MINOR_MISALIGN",
+      "hero_status": "generic",
+      "photos": ["t05703.jpg"],
+      "issues": [
+        "t05703.jpg shows a low dark/tan utility structure & street-edge signboard ('川田不動産' + red 'やきそば' nobori flag + grey stone monument) north of 魚菜; Kawada Fudosan main office is Kamei-cho 2646, so this is an ad board on the vacant corner lot."
+      ]
+    },
+    {
+      "order": 4,
+      "segment": "ekimae_west_north_to_south",
+      "b_id": 4908,
+      "chunk": "-1_0",
+      "name": "魚菜（駅前一番街 北角）",
+      "real_address": "栃木県佐野市若松町650",
+      "bbox_xz": [-26.66, -20.28, 73.94, 78.38],
+      "center_xz": [-23.48, 76.19],
+      "height_chunk_m": 7.4,
+      "levels_chunk": 2,
+      "roof_chunk": "gabled",
+      "roof_hex_chunk": "#4e463e",
+      "current_front_edge": "1 -> E(+X)",
+      "required_front_edge": "1 -> E(+X) (dual frontage E onto 駅前通り, S onto 駅前一番街)",
+      "facing_status": "OK",
+      "hero_status": "in_corridorEkimae_js_OK",
+      "photos": ["t05703.jpg", "t05704.jpg"],
+      "issues": [
+        "Mustard-tan 2F mortar, charcoal 1F waist wall, E-W gable ridge, vertical grey-wood grilles above/below white framed '魚 菜' sign, bamboo 四つ目垣 fence, and AC condenser match t05704.jpg accurately.",
+        "Minor: Add '川田不動産' roadside signboard + red 'やきそば' nobori flag + grey stone monument on NE open apron (visible in t05703.jpg right side).",
+        "CRITICAL (in _buildGyosai helper): fix the attached 駅前一番街 alley blades on lines 1850-1854 (see corridor_ekimae_js_fixes)."
+      ]
+    },
+    {
+      "order": 5,
+      "segment": "ekimae_ichibangai_north_east_to_west",
+      "b_id": 5029,
+      "chunk": "-1_0",
+      "name": "魚菜 西側棟 / 酒の店 せつ子（推定）",
+      "real_address": "栃木県佐野市若松町650西隣",
+      "bbox_xz": [-33.27, -26.90, 73.82, 77.90],
+      "center_xz": [-30.08, 75.86],
+      "height_chunk_m": 7.2,
+      "levels_chunk": 2,
+      "roof_chunk": "hipped",
+      "current_front_edge": "1 -> E(+X)",
+      "required_front_edge": "2 -> S(+Z) onto 駅前一番街",
+      "facing_status": "WRONG_FACING_INTO_BACK_WALL",
+      "hero_status": "generic_with_blade",
+      "photos": ["t05704.jpg"],
+      "issues": [
+        "frontEdge=1 faces East directly into back wall of 魚菜 (4908). Must change to edge 2 (S, +Z) facing 駅前一番街.",
+        "酒の店 せつ子 vertical white/red blade sign currently has wallZ=78.4 in corridorEkimae.js line 1850, floating 0.5-0.7m south of 5029's south wall (z=77.66..77.90)."
+      ]
+    },
+    {
+      "order": 6,
+      "segment": "ekimae_ichibangai_north_east_to_west",
+      "b_id": 4379,
+      "chunk": "-1_0",
+      "name": "おでん居酒屋 ホームラン",
+      "real_address": "栃木県佐野市若松町59",
+      "bbox_xz": [-43.50, -37.48, 70.83, 78.14],
+      "center_xz": [-40.52, 74.34],
+      "height_chunk_m": 6.6,
+      "levels_chunk": 2,
+      "roof_chunk": "flat",
+      "current_front_edge": "1 -> E(+X)",
+      "required_front_edge": "0 -> N(-Z) (matches sano_pois.json wz=70.89) OR 4 -> S(+Z) if dual-entry onto 駅前一番街 — never East into gap/4639",
+      "facing_status": "WRONG_FACING_CONFLICT_WITH_POI",
+      "hero_status": "generic_poi",
+      "photos": ["t05704.jpg"],
+      "issues": [
+        "chunks_core.json has frontEdge=1 -> E(+X), whereas sano_pois.json places its entrance on N(-Z) (wx=-40.37, wz=70.89, nx=0.021, nz=-1.0) facing the north parking lot. Align chunks_core.json frontEdge=0 -> N(-Z)."
+      ]
+    },
+    {
+      "order": 7,
+      "segment": "ekimae_ichibangai_north_east_to_west",
+      "b_id": 4639,
+      "chunk": "-1_0",
+      "name": "駅前一番街 北側2F店舗/住居",
+      "real_address": "栃木県佐野市若松町60-62付近",
+      "bbox_xz": [-48.43, -43.50, 70.71, 77.78],
+      "center_xz": [-45.97, 74.27],
+      "height_chunk_m": 7.04,
+      "levels_chunk": 2,
+      "roof_chunk": "hipped",
+      "current_front_edge": "1 -> E(+X)",
+      "required_front_edge": "2 -> S(+Z) onto 駅前一番街",
+      "facing_status": "WRONG_FACING_INTO_PARTY_WALL",
+      "hero_status": "generic",
+      "photos": ["t05704.jpg"],
+      "issues": [
+        "Row-attached between 4379 (East) and 4389 (West). frontEdge=1 -> E(+X) faces directly into 4379's wall; must face S(+Z) onto 駅前一番街."
+      ]
+    },
+    {
+      "order": 8,
+      "segment": "ekimae_ichibangai_north_east_to_west",
+      "b_id": 4389,
+      "chunk": "-1_0",
+      "name": "若葉（居酒屋・割烹）",
+      "real_address": "栃木県佐野市若松町63",
+      "bbox_xz": [-54.68, -48.55, 70.71, 77.54],
+      "center_xz": [-51.62, 74.12],
+      "height_chunk_m": 6.6,
+      "levels_chunk": 2,
+      "roof_chunk": "flat",
+      "current_front_edge": "1 -> E(+X)",
+      "required_front_edge": "2 -> S(+Z) onto 駅前一番街 (matches sano_pois.json wz=77.48, nx=-0.02, nz=1.0 AND t05704.jpg)",
+      "facing_status": "WRONG_FACING_INTO_PARTY_WALL",
+      "hero_status": "generic_poi_PLUS_FLOATING_BLADE",
+      "photos": ["t05704.jpg"],
+      "issues": [
+        "chunks_core.json frontEdge=1 -> E(+X) faces directly into 4639's party wall! Must be edge 2 (S, +Z) to match sano_pois.json & t05704.jpg.",
+        "corridorEkimae.js line 1851 hangs the '若葉' blade sign at x=-35.8, z=79.22 — completely floating in the empty 4.2m gap between 5029 (-33.27) and 4379 (-37.48), 13m east of the real 若葉 building (4389)!"
+      ]
+    },
+    {
+      "order": 9,
+      "segment": "ekimae_ichibangai_north_east_to_west",
+      "b_id": 4815,
+      "chunk": "-1_0",
+      "name": "駅前一番街 西端2F住宅",
+      "real_address": "栃木県佐野市若松町64付近",
+      "bbox_xz": [-59.50, -54.68, 70.59, 77.30],
+      "center_xz": [-56.98, 73.73],
+      "height_chunk_m": 6.94,
+      "levels_chunk": 2,
+      "roof_chunk": "gabled",
+      "current_front_edge": "0 -> N(-Z)",
+      "required_front_edge": "2 -> S(+Z) (or keep N(-Z) / W(-X) onto west lot)",
+      "facing_status": "OK_OR_DUAL",
+      "hero_status": "generic",
+      "photos": ["t05704.jpg"],
+      "issues": [
+        "Visible at the dead end/west side of 駅前一番街 north row; acceptable facing."
+      ]
+    },
+    {
+      "order": 10,
+      "segment": "ekimae_west_north_to_south",
+      "b_id": 2696,
+      "chunk": "-1_0",
+      "name": "ホルモン魂（現・若松町餃子酒場 若松町18）",
+      "real_address": "栃木県佐野市若松町18（旧記載: 若松町19）",
+      "bbox_xz": [-31.83, -20.28, 82.82, 90.37],
+      "center_xz": [-26.05, 86.59],
+      "height_chunk_m": 10.0,
+      "levels_chunk": 3,
+      "roof_chunk": "gabled",
+      "roof_hex_chunk": "#585654",
+      "current_front_edge": "1 -> E(+X)",
+      "required_front_edge": "1 -> E(+X) (dual frontage E onto 駅前通り, N onto 駅前一番街)",
+      "facing_status": "OK",
+      "hero_status": "in_corridorEkimae_js_MINOR_POLISH",
+      "photos": ["t05703.jpg", "t05704.jpg"],
+      "issues": [
+        "Rusted corrugated metal 1F, giant red 'ホルモン魂' lettering, 3 red gooseneck lamps, lattice glass doors, hanging red lantern, and '佐野ラーメン' door banner match t05704.jpg closely.",
+        "Historical note: current (2024-2026) tenant at 若松町18 is 若松町餃子酒場; keeping ホルモン魂 matches the t05703/t05704 reference photography.",
+        "Add missing small white stand sign '鉄板屋 BAR' visible under/west of the red '肉' sign in t05704.jpg left side.",
+        "White cylindrical stair tower at (-21.6, 90.4) overlaps generic un-suppressed neighbor 4069!"
+      ]
+    },
+    {
+      "order": 11,
+      "segment": "ekimae_west_north_to_south",
+      "b_id": 4069,
+      "chunk": "-1_0",
+      "name": "ホルモン魂 南側棟（円筒階段塔隣接）",
+      "real_address": "栃木県佐野市若松町18-19南隣",
+      "bbox_xz": [-31.83, -20.76, 90.97, 95.77],
+      "center_xz": [-26.56, 93.31],
+      "height_chunk_m": 10.0,
+      "levels_chunk": 3,
+      "roof_chunk": "gabled",
+      "current_front_edge": "1 -> E(+X)",
+      "required_front_edge": "1 -> E(+X)",
+      "facing_status": "OK",
+      "hero_status": "MISSING_FROM_SUPPRESS_LIST_CRITICAL",
+      "photos": ["t05703.jpg"],
+      "issues": [
+        "CRITICAL: Not included in EKIMAE_CORRIDOR_HERO_IDS! cityManager extrudes a generic 10m beige gabled box directly intersecting the white cylindrical stair tower at (-21.6, 90.4, r=1.55m -> z=88.85..91.95). Add 4069 to EKIMAE_CORRIDOR_HERO_IDS and model it cleanly inside _buildHorumonDamashii."
+      ]
+    },
+    {
+      "order": 12,
+      "segment": "ekimae_ichibangai_south_east_to_west",
+      "b_id": 3565,
+      "chunk": "-1_0",
+      "name": "駅前一番街 南側2F建物（ホルモン魂西隣）",
+      "real_address": "栃木県佐野市若松町17付近",
+      "bbox_xz": [-37.48, -32.19, 82.94, 95.65],
+      "center_xz": [-34.84, 89.29],
+      "height_chunk_m": 6.99,
+      "levels_chunk": 2,
+      "roof_chunk": "gabled",
+      "current_front_edge": "1 -> E(+X)",
+      "required_front_edge": "0 -> N(-Z) onto 駅前一番街",
+      "facing_status": "WRONG_FACING_INTO_BACK_WALL",
+      "hero_status": "generic",
+      "photos": ["t05704.jpg"],
+      "issues": [
+        "frontEdge=1 -> E(+X) faces directly into the rear west wall of ホルモン魂 (2696/4069). Must face N(-Z) onto 駅前一番街."
+      ]
+    },
+    {
+      "order": 13,
+      "segment": "ekimae_ichibangai_south_east_to_west",
+      "b_id": 1420,
+      "chunk": "-1_0",
+      "name": "駅前一番街 南側店舗棟（居酒屋 一龍 推定位置）",
+      "real_address": "栃木県佐野市若松町14",
+      "bbox_xz": [-50.95, -37.84, 82.46, 91.81],
+      "center_xz": [-44.41, 87.10],
+      "height_chunk_m": 7.15,
+      "levels_chunk": 2,
+      "roof_chunk": "hipped",
+      "current_front_edge": "1 -> E(+X)",
+      "required_front_edge": "0 -> N(-Z) onto 駅前一番街",
+      "facing_status": "WRONG_FACING_INTO_PARTY_WALL",
+      "hero_status": "generic_with_blade",
+      "photos": ["t05704.jpg"],
+      "issues": [
+        "frontEdge=1 -> E(+X) faces directly into 3565's west wall! Must face N(-Z) onto 駅前一番街.",
+        "居酒屋 一龍 blade sign in corridorEkimae.js line 1854 has wallZ=82.9, embedded 0.44m inside 1420's north wall (z=82.46). Update wallZ to 82.48."
+      ]
+    },
+    {
+      "order": 14,
+      "segment": "ekimae_west_north_to_south",
+      "b_id": null,
+      "chunk": "-1_0",
+      "name": "MISSING POLYGON: 駐車場南・旧さのまるの家北側の白3F/2F切妻建物",
+      "real_address": "栃木県佐野市若松町20-23付近",
+      "bbox_xz": [-37.0, -21.5, 99.0, 108.2],
+      "center_xz": [-29.0, 103.5],
+      "height_chunk_m": null,
+      "facing_status": "MISSING_BUILDING_FOOTPRINT",
+      "hero_status": "missing",
+      "photos": ["t05703.jpg"],
+      "issues": [
+        "Clearly visible on ortho_west_zoom.png (bright white rectangular roof between z=99..108, x=-37..-21) AND visible in t05703.jpg south of the parking gap. OSM omitted this footprint from chunks_core.json."
+      ]
+    },
+    {
+      "order": 15,
+      "segment": "ekimae_west_north_to_south",
+      "b_id": 1400,
+      "chunk": "-1_0",
+      "name": "旧さのまるの家・白サイディング2階建（L字建物）",
+      "real_address": "栃木県佐野市若松町24（現・さのまるの家は高砂町1 佐野市役所1Fへ移転）",
+      "bbox_xz": [-36.52, -21.12, 108.60, 118.43],
+      "center_xz": [-29.95, 113.15],
+      "height_chunk_m": 6.8,
+      "levels_chunk": 2,
+      "roof_chunk": "shed",
+      "roof_hex_chunk": "#606468",
+      "current_front_edge": "1 -> E(+X)",
+      "required_front_edge": "1 -> E(+X) (L-shaped: north wing at x=-21.12, south alcove recessed 4.6m to x=-25.81)",
+      "facing_status": "OK_POLYGON_WRONG_HERO_GEOM",
+      "hero_status": "in_corridorEkimae_js_CRITICAL_FIX",
+      "photos": ["t05703.jpg", "t05707.jpg", "t05709.jpg"],
+      "issues": [
+        "CRITICAL: corridorEkimae.js line 1930 builds a FLAT box (-29.8, 113.5, 13.0 x 6.8 x 9.4) ending at x=-23.3, ignoring the real L-shape pts=[[-36.28,108.6],[-21.12,109.08],[-21.24,113.03],[-25.81,112.91],[-25.93,118.43],[-36.52,118.19]]!",
+        "This erases the 4.6m recessed tiled alcove of さのまるの家 (z=113..118.4, x=-25.81) AND cuts off 2.2m of the protruding white vertical-siding north wing (z=108.6..113.0, x=-21.12) clearly visible on the far right of t05709.jpg!",
+        "Orange vending machine (line 1938) at x=-22.85 floats ~2.9m in front of the real さのまるの家 doorway (move to x=-25.35, z=116.85).",
+        "Yellow banner in t05709.jpg reads 'さのまるの家' with mascot heads left/right (currently replaced by generic '駅前商店 / 旧さのまるの家跡')."
+      ]
+    },
+    {
+      "order": 16,
+      "segment": "ekimae_west_north_to_south",
+      "b_id": 1314,
+      "chunk": "-1_0",
+      "name": "TOKYODO（東京堂 宝石・メガネ・時計）",
+      "real_address": "栃木県佐野市若松町25",
+      "bbox_xz": [-38.08, -24.49, 118.91, 128.62],
+      "center_xz": [-31.25, 123.77],
+      "height_chunk_m": 12.6,
+      "levels_chunk": 3,
+      "roof_chunk": "gabled",
+      "roof_hex_chunk": "#6a6e72",
+      "current_front_edge": "1 -> E(+X)",
+      "required_front_edge": "1 -> E(+X)",
+      "facing_status": "OK",
+      "hero_status": "in_corridorEkimae_js_VISUAL_FIX",
+      "photos": ["t05703.jpg", "t05707.jpg", "t05709.jpg", "t05712.jpg"],
+      "issues": [
+        "Footprint & height (12.6m ridge) match t05709.jpg and ortho18 accurately.",
+        "Line 1968: 1F portico fascia is a flat rectangular box instead of the curved blush-beige arch pediment clearly seen in t05709.jpg ('TOKYODO OO 宝石 メガネ 時計').",
+        "Add horizontal mullions dividing the tall center blue-glass bay into 3 stacked panes + semicircular top arch (t05709.jpg).",
+        "Add missing vertical blue 'SEIKO' blade/pole sign in the narrow lane gap between 1314 (z=118.9) and 1400 (z=118.4), and dark-green sidewalk transformer box."
+      ]
+    },
+    {
+      "order": 17,
+      "segment": "ekimae_west_north_to_south",
+      "b_id": 2362,
+      "chunk": "-1_0",
+      "name": "駐車場奥の2階建住宅",
+      "real_address": "栃木県佐野市若松町25南隣",
+      "bbox_xz": [-44.70, -30.14, 128.50, 135.70],
+      "center_xz": [-37.63, 132.00],
+      "height_chunk_m": 7.0,
+      "levels_chunk": 2,
+      "roof_chunk": "hipped",
+      "current_front_edge": "1 -> E(+X)",
+      "required_front_edge": "1 -> E(+X)",
+      "facing_status": "OK",
+      "hero_status": "generic",
+      "photos": ["t05709.jpg"],
+      "issues": [
+        "Matches the beige 2F house set back on the far left of t05709.jpg behind the small car-parking strip."
+      ]
+    },
+    {
+      "order": 18,
+      "segment": "ekimae_west_north_to_south",
+      "b_id": 356,
+      "chunk": "-1_0",
+      "name": "AIセミナー（旧佐野駅前校ビル / エイジェックグループ / Total Treat Realize）",
+      "real_address": "栃木県佐野市若松町23（現・AIセミナー佐野駅前校は若松町31 マメゲンプラザ2F）",
+      "bbox_xz": [-46.02, -21.84, 147.09, 157.64],
+      "center_xz": [-34.57, 152.06],
+      "height_chunk_m": 11.4,
+      "levels_chunk": 3,
+      "roof_chunk": "flat",
+      "roof_hex_chunk": "#767b80",
+      "current_front_edge": "3 -> S(+Z)",
+      "required_front_edge": "3 -> S(+Z) (tilted ~1.9deg; East wall blank concrete!)",
+      "facing_status": "CHUNK_OK_HERO_CRITICAL_BUG",
+      "hero_status": "in_corridorEkimae_js_CRITICAL_FIX",
+      "photos": ["t05707.jpg", "t05711.jpg", "t05712.jpg", "t05713.jpg", "t05716.jpg", "t05719.jpg"],
+      "issues": [
+        "CRITICAL: Lines 2006-2007 place a fake 'AIセミナー' banner & awning on the East wall (x=-21.82, z=149.7). Photos t05712.jpg, t05713.jpg, and t05719.jpg prove the East wall is a completely BLANK smooth grey concrete slab!",
+        "South wall runs from [-43.38, 157.16] to [-28.94, 157.64] (~1.9deg tilt); windows & glass-block balustrades at constant z=157.42 skew slightly across the wall face. Align/rotate to match edge 3.",
+        "Barrel-vault skylight monitor (line 1987) protrudes too high (r=2.4 -> top 14.1m); reduce to subtle shallow curved monitor (r~1.8, apex ~12.8m) matching t05712.jpg.",
+        "Missing distinctive dark triangular stained-glass/corner window near the top-right SE corner concrete face (clearly visible in t05712.jpg).",
+        "1F right bay spelling: 'Total Treat Realiz' -> 'Total Treat Realize' (partially occluded by pole in t05711.jpg).",
+        "Building is missing from public/data/sano_pois.json."
+      ]
+    },
+    {
+      "order": 19,
+      "segment": "ekimae_west_side_street_west_of_356",
+      "b_id": 956,
+      "chunk": "-1_0",
+      "name": "市役所北側・AIセミナー西隣店舗住宅（茶店・ダーク3F住宅）",
+      "real_address": "栃木県佐野市若松町22-21付近",
+      "bbox_xz": [-61.2, -49.4, 142.1, 157.3],
+      "center_xz": [-55.03, 149.21],
+      "height_chunk_m": 6.8,
+      "levels_chunk": 2,
+      "roof_chunk": "gabled",
+      "current_front_edge": "4 -> S(+Z)",
+      "required_front_edge": "4 -> S(+Z)",
+      "facing_status": "OK",
+      "hero_status": "generic",
+      "photos": ["t05711.jpg"],
+      "issues": [
+        "t05711.jpg shows a beige 2F gabled house with small shop ('茶') + red Coca-Cola vending machine immediately west of AIセミナー (gap x=-49.4..-46.0), followed by a dark grey/purple-brown 3F gabled house (~9.5m). Raise height estimate slightly or split if desired."
+      ]
+    }
+  ],
+  "gion_dori_buildings": [
+    {
+      "side": "intersection_nw",
+      "b_id": 356,
+      "name": "AIセミナー",
+      "real_address": "栃木県佐野市若松町23",
+      "bbox_xz": [-46.02, -21.84, 147.09, 157.64],
+      "front_edge": "3 -> S(+Z)",
+      "status": "See ordered_buildings #18 (remove fake East-wall banner)"
+    },
+    {
+      "side": "intersection_ne",
+      "b_id": 1228,
+      "name": "Fruits & Wine 岩上酒店",
+      "real_address": "栃木県佐野市若松町（駅前通り×ギオン通り 北東角）",
+      "bbox_xz": [0.7, 15.2, 148.1, 157.9],
+      "front_edge": "2 -> S(+Z)",
+      "photos": ["t05712.jpg", "t05713.jpg", "t05714.jpg"],
+      "status": "OK (cross-reference only; east side hero in corridorEkimae.js)"
+    },
+    {
+      "side": "intersection_se",
+      "b_id": 2153,
+      "name": "タニ薬局",
+      "real_address": "栃木県佐野市高砂町54",
+      "bbox_xz": [-0.1, 11.6, 173.6, 184.7],
+      "front_edge": "0 -> N(-Z) / NW chamfer",
+      "photos": ["t05710.jpg", "t05714.jpg"],
+      "status": "OK (cross-reference only; east side hero in corridorEkimae.js)"
+    },
+    {
+      "side": "north_of_gion_dori",
+      "b_id": 1808,
+      "chunk": "0_0",
+      "name": "ギオン通り北側3階白ビル（黄色ファサード看板）",
+      "real_address": "栃木県佐野市若松町211-212西隣付近",
+      "bbox_xz": [36.62, 47.57, 152.24, 162.56],
+      "center_xz": [42.09, 157.40],
+      "height_chunk_m": 10.0,
+      "front_edge": "2 -> S(+Z)",
+      "photos": ["t05715.jpg"],
+      "issues": [
+        "Visible on far left of t05715.jpg directly opposite 養老乃瀧 (2097). White 3F concrete facade with narrow horizontal yellow top-corner fascia & vertical pipework; facing S(+Z) onto ギオン通り is correct."
+      ]
+    },
+    {
+      "side": "north_of_gion_dori",
+      "b_id": 4306,
+      "chunk": "0_0",
+      "name": "ギオン通り北側2F建物（1808東隣）",
+      "real_address": "栃木県佐野市若松町212西隣付近",
+      "bbox_xz": [47.69, 52.86, 152.72, 161.96],
+      "center_xz": [50.27, 157.34],
+      "height_chunk_m": 6.9,
+      "front_edge": "2 -> S(+Z)",
+      "photos": ["t05715.jpg"],
+      "issues": ["Facing OK."]
+    },
+    {
+      "side": "north_of_gion_dori",
+      "b_id": 682,
+      "chunk": "0_0",
+      "name": "マルダイビル（1F 明光義塾 佐野教室）",
+      "real_address": "栃木県佐野市若松町212 マルダイビル1F",
+      "verified_latlon": [36.314801, 139.57964],
+      "verified_game_xz": [61.9, 155.2],
+      "bbox_xz": [53.58, 69.58, 152.36, 163.16],
+      "center_xz": [61.58, 157.76],
+      "height_chunk_m": 6.9,
+      "front_edge": "2 -> S(+Z)",
+      "photos": ["t05715.jpg"],
+      "issues": [
+        "MAJOR: Unlabeled generic building! Real-world coordinates (36.314801, 139.57964 -> x=61.9, z=155.2) land squarely inside b.id=682. Yellow vertical blade sign '明光義塾' is clearly visible on the left side of t05715.jpg ahead of the green ホテルセレクトイン佐野駅前 sign.",
+        "Recommend adding yellow projecting sleeve sign '明光義塾' and naming b.id=682 in chunks_core.json & sano_pois.json."
+      ]
+    },
+    {
+      "side": "north_of_gion_dori_east_end",
+      "b_id": 109,
+      "chunk": "0_0",
+      "name": "ホテルセレクトイン佐野駅前",
+      "real_address": "栃木県佐野市若松町656-68",
+      "bbox_xz": [85.0, 106.0, 128.0, 156.0],
+      "center_xz": [98.13, 143.48],
+      "front_edge": "W(-X) onto N-S side street",
+      "photos": ["t05715.jpg"],
+      "issues": [
+        "Green vertical blade sign 'ホテルセレクトイン佐野駅前' clearly visible in background left of t05715.jpg. Note sano_pois.json uses sign_bg_hex '#1e3a6e' (navy blue) whereas real vertical sign in t05715.jpg is bright green ('#2e8b46' / '#3ea044' with yellow lettering)."
+      ]
+    },
+    {
+      "side": "south_of_gion_dori",
+      "b_id": 2097,
+      "chunk": "0_0",
+      "name": "養老乃瀧 佐野市役所前店（旧データ誤記: 佐野駅前店）",
+      "real_address": "栃木県佐野市高砂町69",
+      "gsi_block_xz": [50.6, 201.1],
+      "bbox_xz": [35.66, 44.92, 174.91, 186.66],
+      "center_xz": [40.31, 180.83],
+      "height_chunk_m": 10.4,
+      "front_edge": "0 -> N(-Z)",
+      "photos": ["t05715.jpg"],
+      "issues": [
+        "Branch name correction: Official Yoro no Taki name is '養老乃瀧 佐野市役所前店' (高砂町69), NOT '佐野駅前店'.",
+        "corridorEkimae.js lines 1609-1611 model the 3F recessed terrace with flat rectangular piers instead of the curved concrete arches clearly visible in t05715.jpg.",
+        "Cream 1F fascia (line 1621) should include the red gourd emblem on the LEFT (East) side of '養老乃瀧' and small '創業昭和三十一年' text on right.",
+        "Tall vertical blade sign position (x=35.85, z=174.15, rotY=PI/2) matches t05715.jpg accurately."
+      ]
+    },
+    {
+      "side": "south_of_gion_dori",
+      "b_id": 3337,
+      "chunk": "0_0",
+      "name": "餃子太郎分店",
+      "real_address": "栃木県佐野市高砂町69東隣付近（本店/別記載: 若松町640-18）",
+      "bbox_xz": [44.68, 51.29, 175.39, 187.26],
+      "center_xz": [47.98, 181.35],
+      "height_chunk_m": 7.0,
+      "front_edge": "0 -> N(-Z)",
+      "photos": ["t05715.jpg"],
+      "issues": [
+        "MAJOR: Directly east of 養老乃瀧 in t05715.jpg with distinctive black vertical sign '餃子太郎分店', dark wooden fence, and tiled 1F eave, yet NOT modeled as a hero building or POI!",
+        "Recommend adding custom storefront & blade sign inside corridorEkimae.js (suppressing 3337 in EKIMAE_CORRIDOR_HERO_IDS)."
+      ]
+    },
+    {
+      "side": "south_of_gion_dori",
+      "b_id": 962,
+      "chunk": "0_0",
+      "name": "ギオン通り南側・白タイル3Fビル（餃子太郎分店東隣）",
+      "real_address": "栃木県佐野市高砂町付近",
+      "bbox_xz": [51.17, 62.96, 175.63, 193.73],
+      "center_xz": [55.97, 185.98],
+      "height_chunk_m": 6.9,
+      "recommended_height_m": 10.2,
+      "front_edge": "0 -> N(-Z)",
+      "photos": ["t05715.jpg"],
+      "issues": [
+        "MAJOR: Height in chunks_core.json is 6.9m (2F), but t05715.jpg clearly shows a 3F light-grey/white tile building rising almost equal to 養老乃瀧 (10.4m) with a 3F white balcony railing & rooftop mechanical penthouse."
+      ]
+    },
+    {
+      "side": "south_of_gion_dori",
+      "b_id": 4385,
+      "chunk": "0_0",
+      "name": "ギオン通り南側2F建物",
+      "bbox_xz": [57.9, 62.4, 176.0, 185.9],
+      "center_xz": [60.11, 180.94],
+      "height_chunk_m": 6.9,
+      "front_edge": "0 -> N(-Z)",
+      "photos": ["t05715.jpg"],
+      "issues": ["Facing OK."]
+    },
+    {
+      "side": "south_of_gion_dori",
+      "b_id": 4224,
+      "chunk": "0_0",
+      "name": "ギオン通り南側2F建物",
+      "bbox_xz": [62.6, 68.1, 176.3, 185.3],
+      "center_xz": [65.34, 180.83],
+      "height_chunk_m": 6.9,
+      "front_edge": "0 -> N(-Z)",
+      "photos": ["t05715.jpg"],
+      "issues": ["Facing OK."]
+    },
+    {
+      "side": "south_of_gion_dori_east_corner",
+      "b_id": 768,
+      "chunk": "0_0",
+      "name": "ギオン通り突き当たり・白切妻建物",
+      "bbox_xz": [72.6, 85.0, 169.3, 182.3],
+      "center_xz": [78.81, 175.99],
+      "height_chunk_m": 6.8,
+      "front_edge": "N(-Z) / W(-X)",
+      "photos": ["t05715.jpg"],
+      "issues": ["Visible dead-ahead in center distance of t05715.jpg (white 2F gabled building with blue horizontal roof stripe & election posters on lower wall)."]
+    },
+    {
+      "side": "south_of_gion_dori_east_end",
+      "b_id": 251,
+      "chunk": "0_0",
+      "name": "新井歯科医院",
+      "real_address": "栃木県佐野市高砂町681",
+      "gsi_block_xz": [86.1, 203.2],
+      "bbox_xz": [84.4, 97.8, 173.5, 198.3],
+      "center_xz": [91.69, 184.43],
+      "height_chunk_m": 21.3,
+      "front_edge": "N(-Z) onto ギオン通り",
+      "photos": ["t05715.jpg"],
+      "issues": ["Check dark multi-story massing behind 768 in t05715.jpg; height 21.3m matches ortho shadow & towering background silhouette."]
+    }
+  ],
+  "corridor_ekimae_js_fixes": [
+    {
+      "id": "fix_hero_ids_list",
+      "lines": "11-44",
+      "severity": "CRITICAL",
+      "target": "EKIMAE_CORRIDOR_HERO_IDS",
+      "action": "Add 4069 (ホルモン魂 南側棟, collides with cylindrical stair tower) and optionally 3337 (餃子太郎分店) and 682 (マルダイビル / 明光義塾 佐野教室). Rename comment on line 27 from '佐野駅前店' to '佐野市役所前店（高砂町69）'."
+    },
+    {
+      "id": "fix_comment_7eleven_pole",
+      "lines": "1174",
+      "severity": "MINOR",
+      "target": "_buildAll comment",
+      "action": "Update stale comment '(-21.8, 44.6)' to '(-25.8, 43.0)' to match actual geometry."
+    },
+    {
+      "id": "fix_yoro_no_taki_2097",
+      "lines": "1599-1624",
+      "severity": "MAJOR",
+      "target": "_buildYoroNoTaki (2097)",
+      "action": "Update branch name comment to '養老乃瀧 佐野市役所前店 (高砂町69)'. Replace flat rectangular 3F terrace piers (lines 1609-1611) with curved concrete arch spandrels matching t05715.jpg. Update cream 1F fascia texture to include red gourd emblem on LEFT (East) side of '養老乃瀧' and small '創業昭和三十一年' sub-text on right."
+    },
+    {
+      "id": "add_gyoza_taro_bunten_3337",
+      "lines": "1624",
+      "severity": "MAJOR",
+      "target": "NEW _buildGyozaTaroBunten (3337)",
+      "action": "Add 2F cream/beige shophouse directly east of 2097 (x=44.68..51.29, z=175.39..187.26, h=7.0m, facing N -Z) with tiled 1F eave, low dark wood fence, 2F sliding aluminum window, and projecting vertical black sign '餃子太郎分店' matching t05715.jpg."
+    },
+    {
+      "id": "fix_rentacycle_1804_postbox",
+      "lines": "1653-1655",
+      "severity": "MINOR",
+      "target": "_buildRentacycle (1804)",
+      "action": "Shift red Japan Post mailbox ('〒') east from x=-22.8 to x=-20.6, z=43.05 to align with its actual corner placement visible in t05701.jpg right edge."
+    },
+    {
+      "id": "fix_seven_eleven_555_north_facade",
+      "lines": "1666-1682",
+      "severity": "CRITICAL",
+      "target": "_buildSevenEleven (555)",
+      "action": "Rebuild main 1F mass using the exact footprint polygon pts=[[-26.29,34.61],[-21.48,38.69],[-21.96,39.17],[-19.8,41.45],[-19.68,43.97],[-34.11,44.21],[-33.99,50.2],[-37.6,50.32],[-37.6,48.16],[-37.96,48.16],[-38.2,36.41],[-37.0,36.41],[-37.0,34.85]] with h=4.3m flat tan parapet. Add the PRIMARY orange-green-red 7-ELEVEN fascia & sliding glass entrance along the NORTH face (z=34.73, x=-37.0..-26.3, rotY=Math.PI) clearly visible from Sano Station South Exit in t05508.jpg! Wrap fascia around the NE chamfer edge ([-26.29,34.61] to [-21.48,38.69]) and West face (x=-38.26), keeping East wall behind 1804 plain tan brick (t05701.jpg)."
+    },
+    {
+      "id": "fix_ichibangai_alley_blades",
+      "lines": "1850-1854",
+      "severity": "CRITICAL",
+      "target": "_buildGyosai alley blade helper",
+      "action": "Fix floating/embedded blade attachments to exact building walls: (1) '酒の店 せつ子': x=-29.5, z=78.48, wallZ=77.82 (attached to 5029 south wall z=77.66..77.90); (2) '若葉': move from empty gap x=-35.8 to x=-49.2, z=78.20, wallZ=77.54 (attached to real 若葉 building b.id=4389!); (3) '居酒屋 一龍': x=-39.6, z=81.94, wallZ=82.48 (flush to 1420 north wall z=82.46); (4) Add '鉄板屋 BAR' white stand sign on south alley edge at x=-26.0, z=82.35 visible in t05704.jpg."
+    },
+    {
+      "id": "fix_horumon_4069_collision",
+      "lines": "1860-1923",
+      "severity": "CRITICAL",
+      "target": "_buildHorumonDamashii (2696 + 4069)",
+      "action": "Suppress b.id=4069 in EKIMAE_CORRIDOR_HERO_IDS and build its recessed beige 3F wing (x=-31.83..-20.76, z=90.97..95.77, h=10.0m, gable axis='x') cleanly behind/south of the white vertical-ribbed cylindrical stair tower at (-21.6, 90.4, r=1.55m, h=11.5m), eliminating the generic-box collision."
+    },
+    {
+      "id": "fix_old_sanomaru_1400_l_shape",
+      "lines": "1928-1939",
+      "severity": "CRITICAL",
+      "target": "_buildOldSanomaruShop (1400)",
+      "action": "Replace flat box (-29.8, 113.5, 13.0 x 6.8 x 9.4) with exact L-shaped two-part massing matching chunks_core.json & t05709.jpg: (1) North wing projecting to sidewalk (x=-36.4..-21.15, z=108.6..113.0, h=7.4m white vertical-ribbed siding + slight gable peak visible right edge of t05709.jpg); (2) South wing recessed 4.6m west (x=-36.5..-25.81, z=112.9..118.4, h=6.4m white horizontal siding + 2 small square 2F windows + recessed glass storefront). Place yellow banner 'さのまるの家' (or dual historical badge) across x=-25.75, y0+3.05, z=115.65, rotY=PI/2, and move orange vending machine from x=-22.85 back against recessed door wall to x=-25.35, z=116.85."
+    },
+    {
+      "id": "fix_tokyodo_1314_details",
+      "lines": "1944-1972",
+      "severity": "MAJOR",
+      "target": "_buildTokyodo (1314)",
+      "action": "Replace flat 1F fascia box (line 1968) with convex curved blush-beige arch pediment matching t05709.jpg ('TOKYODO OO 宝石 メガネ 時計'). Add horizontal mullions splitting center tall arched blue-glass bay into 3 stacked panes + semicircular arch head. Add vertical blue 'SEIKO' blade sign at (-24.6, y0+3.4, 118.65) in the gap north of 1314, plus green utility transformer box near curb (-19.2, y0, 118.5)."
+    },
+    {
+      "id": "fix_ai_seminar_356_east_wall_and_tilt",
+      "lines": "1977-2008",
+      "severity": "CRITICAL",
+      "target": "_buildAiSeminar (356)",
+      "action": "REMOVE lines 2006-2007 (fake 'AIセミナー' East-wall banner & awning at x=-21.82 — blank smooth concrete wall in t05712.jpg, t05713.jpg, t05719.jpg!). Rotate/interpolate South facade windows, glass-block balustrades, arched 3F balconies, and banner along the true tilted edge [-43.38,157.16] -> [-28.94,157.64] (yaw ≈ -0.033 rad). Lower barrel-vault skylight monitor from r=2.4 (apex 14.1m) to shallow curved monitor r=1.8 (apex ~12.8m) shifted west (x=-37.0). Add dark triangular corner window high on the SE chamfered wall (t05712.jpg). Fix 'Total Treat Realiz' -> 'Total Treat Realize'."
+    }
+  ],
+  "chunk_b_id_overrides": [
+    {
+      "chunk": "-1_0",
+      "b_id": 555,
+      "changes": { "roof": "flat", "roofHex": "#b4ada6", "wallHex": "#9e826c" },
+      "reason": "t05701.jpg, t05702.jpg, t05508.jpg confirm flat warm-tan parapet, not green hipped roof"
+    },
+    {
+      "chunk": "-1_0",
+      "b_id": 5279,
+      "changes": { "frontEdge": 1 },
+      "reason": "Face E(+X) toward 駅前通り open apron rather than S(+Z) into back of 魚菜"
+    },
+    {
+      "chunk": "-1_0",
+      "b_id": 5029,
+      "changes": { "frontEdge": 2 },
+      "reason": "Face S(+Z) onto 駅前一番街 instead of E(+X) into back wall of 魚菜 (4908)"
+    },
+    {
+      "chunk": "-1_0",
+      "b_id": 4379,
+      "changes": { "frontEdge": 0 },
+      "reason": "Align with sano_pois.json (ekimae_izakaya_homerun wz=70.89, N -Z); previously E(+X) into gap"
+    },
+    {
+      "chunk": "-1_0",
+      "b_id": 4639,
+      "changes": { "frontEdge": 2 },
+      "reason": "Row-attached terrace; face S(+Z) onto 駅前一番街 instead of E(+X) into 4379 party wall"
+    },
+    {
+      "chunk": "-1_0",
+      "b_id": 4389,
+      "changes": { "frontEdge": 2 },
+      "reason": "Matches sano_pois.json (若葉 wz=77.48, S +Z) and t05704.jpg; previously E(+X) into 4639 party wall"
+    },
+    {
+      "chunk": "-1_0",
+      "b_id": 3565,
+      "changes": { "frontEdge": 0 },
+      "reason": "Face N(-Z) onto 駅前一番街 instead of E(+X) into back wall of ホルモン魂 (2696/4069)"
+    },
+    {
+      "chunk": "-1_0",
+      "b_id": 1420,
+      "changes": { "frontEdge": 0 },
+      "reason": "Face N(-Z) onto 駅前一番街 instead of E(+X) into 3565 west wall"
+    },
+    {
+      "chunk": "-1_0",
+      "b_id": 956,
+      "changes": { "h": 9.2, "levels": 3 },
+      "reason": "t05711.jpg shows dark 3F gabled house rising west of beige 2F shop"
+    },
+    {
+      "chunk": "0_0",
+      "b_id": 2097,
+      "changes": { "name": "養老乃瀧 佐野市役所前店" },
+      "reason": "Official store name at 佐野市高砂町69"
+    },
+    {
+      "chunk": "0_0",
+      "b_id": 962,
+      "changes": { "h": 10.2, "levels": 3, "roof": "flat", "wallHex": "#e6e8ea" },
+      "reason": "t05715.jpg clearly shows 3F white/light-grey tiled building nearly matching 養老乃瀧 (10.4m) with rooftop box"
+    },
+    {
+      "chunk": "0_0",
+      "b_id": 682,
+      "changes": { "name": "マルダイビル（明光義塾 佐野教室）" },
+      "reason": "Verified via NAVITIME/official site (若松町212, 36.314801,139.57964 -> x=61.9, z=155.2) and yellow blade sign in t05715.jpg"
+    }
+  ],
+  "sano_pois_fixes": [
+    {
+      "poi_id": "ekimae_7eleven_station",
+      "action": "UPDATE",
+      "changes": {
+        "roof_shape": "flat",
+        "roof_hex": "#b4ada6",
+        "wall_hex": "#9e826c"
+      },
+      "reason": "Matches t05701.jpg, t05702.jpg, t05508.jpg (not green hipped roof)"
+    },
+    {
+      "poi_id": "ekimae_hotel_select_inn",
+      "action": "UPDATE",
+      "changes": {
+        "sign_bg_hex": "#2e8b46",
+        "sign_fg_hex": "#f8e04b"
+      },
+      "reason": "Vertical blade sign visible in t05715.jpg left background is bright green with yellow text"
+    },
+    {
+      "poi_id": "ekimae_yoro_no_taki",
+      "action": "ADD_RECOMMENDED",
+      "bldgId": 2097,
+      "name": "養老乃瀧 佐野市役所前店",
+      "address": "栃木県佐野市高砂町69",
+      "x": 40.31,
+      "z": 180.83,
+      "wx": 40.59,
+      "wz": 175.15,
+      "nx": 0.0,
+      "nz": -1.0
+    },
+    {
+      "poi_id": "ekimae_gyoza_taro_bunten",
+      "action": "ADD_RECOMMENDED",
+      "bldgId": 3337,
+      "name": "餃子太郎分店",
+      "address": "栃木県佐野市高砂町69東隣付近",
+      "x": 47.98,
+      "z": 181.35,
+      "wx": 48.28,
+      "wz": 175.57,
+      "nx": 0.0,
+      "nz": -1.0
+    },
+    {
+      "poi_id": "ekimae_meiko_gijuku_sano",
+      "action": "ADD_RECOMMENDED",
+      "bldgId": 682,
+      "name": "明光義塾 佐野教室",
+      "address": "栃木県佐野市若松町212 マルダイビル1F",
+      "x": 61.58,
+      "z": 157.76,
+      "wx": 61.40,
+      "wz": 162.86,
+      "nx": 0.0,
+      "nz": 1.0
+    },
+    {
+      "poi_id": "ekimae_missing_west_heroes",
+      "action": "ADD_RECOMMENDED_LIST",
+      "items": [
+        { "bldgId": 1804, "name": "佐野市営 佐野駅前レンタサイクル", "address": "栃木県佐野市若松町49" },
+        { "bldgId": 4908, "name": "魚菜", "address": "栃木県佐野市若松町650" },
+        { "bldgId": 2696, "name": "ホルモン魂", "address": "栃木県佐野市若松町18" },
+        { "bldgId": 1400, "name": "旧さのまるの家", "address": "栃木県佐野市若松町24" },
+        { "bldgId": 1314, "name": "TOKYODO（東京堂）", "address": "栃木県佐野市若松町25" },
+        { "bldgId": 356, "name": "AIセミナー 佐野駅前校（旧校舎ビル）", "address": "栃木県佐野市若松町23" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "auditor": "n-north-photo-audit",
+  "scope": [
+    "src/world/stationPlaza.js",
+    "src/world/corridorEkimae.js",
+    "scripts/audit/loc_fix_01_station.json",
+    "scripts/audit/loc_fix_02_ekimae_east.json",
+    "scripts/audit/loc_fix_03_ekimae_west.json",
+    "scripts/audit/loc_fix_04_cityhall_takasago.json"
+  ],
+  "photos_checked": [
+    "scripts/.cache/townphoto/t05501.jpg",
+    "scripts/.cache/townphoto/t05508.jpg",
+    "scripts/.cache/townphoto/t05701.jpg",
+    "scripts/.cache/townphoto/t05712.jpg",
+    "scripts/.cache/townphoto/t05801.jpg",
+    "scripts/.cache/townphoto/t05810.jpg"
+  ],
+  "verified_items": [
+    {
+      "id": "station_plaza_freedom_passage_sign",
+      "file": "src/world/stationPlaza.js",
+      "photo": "t05501.jpg",
+      "check": "看板文言「佐野駅自由通路」・緑/赤斜線デザイン・駅舎アーチ屋根・時計塔・噴水配置",
+      "result": "MATCH"
+    },
+    {
+      "id": "station_plaza_reverse_exit_sign",
+      "file": "src/world/stationPlaza.js",
+      "photo": "t05508.jpg",
+      "check": "南口階段上部逆向き看板「南口 South Exit / バス Bus / タクシー Taxi」・アンバー/白配色・エレベーター案内",
+      "result": "MATCH"
+    },
+    {
+      "id": "ekimae_north_gateway_east",
+      "file": "src/world/corridorEkimae.js",
+      "photo": "t05701.jpg",
+      "check": "駅前通り東側北端「手打ちそば くりた」(ID:1862)・「ライオン堂 Ki-re-i」(ID:2676) の階数・色味・向き",
+      "result": "MATCH"
+    },
+    {
+      "id": "ekimae_north_gateway_west",
+      "file": "src/world/corridorEkimae.js",
+      "photo": "t05701.jpg",
+      "check": "駅前通り西側北端「佐野市営 レンタサイクル」(ID:1804)・「セブン-イレブン 佐野駅前店」(ID:555) ポールサイン",
+      "result": "MATCH"
+    },
+    {
+      "id": "ekimae_mid_intersection",
+      "file": "src/world/corridorEkimae.js",
+      "photo": "t05712.jpg",
+      "check": "交差点東側「Fruits & Wine 岩上酒店」(ID:1228) 白外壁・緑ひさし・切妻屋根、西側「AIセミナー」(ID:356) 3F角切アールバルコニー・オレンジ帯看板",
+      "result": "MATCH"
+    },
+    {
+      "id": "misaki_plaza_and_takasago",
+      "file": "src/world/corridorEkimae.js",
+      "photo": "t05801.jpg",
+      "check": "岬広場正面「くすり 小菅薬局」(ID:1605)・高砂町「加嶋屋 Bldg」(ID:56,62) 赤茶色外壁と塔屋ロゴ・市役所前向き",
+      "result": "MATCH"
+    },
+    {
+      "id": "cityhall_new_building_ref",
+      "file": "src/world/corridorEkimae.js",
+      "photo": "t05810.jpg",
+      "check": "佐野市新庁舎周辺（loc_fix_04）の敷地整合性確認（2014年建築中完成予想図との対比）",
+      "result": "MATCH"
+    },
+    {
+      "id": "signage_text_coverage",
+      "file": "src/world/corridorEkimae.js",
+      "photo": "t05501..t05810",
+      "check": "主要23店舗・施設看板文言（くりた・Ki-re-i・W早稲田ゼミ・藤谷・岩上酒店・タニ薬局・小野屋・共和証券・開倫塾・EMMA・養老乃瀧・レンタサイクル・セブン・魚菜・ホルモン魂・TOKYODO・小菅薬局・加嶋屋・佐野未来館・栃木銀行・相沢電機・MARUMIYA・交番）の実装有無",
+      "result": "MATCH"
+    }
+  ],
+  "minor_observations": [
+    "t05501.jpgの時計塔脇の「祝 甲子園出場 佐野日大」横断幕は時期限定の催事装飾のため恒久モデルへの非搭載は妥当。",
+    "t05810.jpgは2014年新庁舎工事中の囲い・完成予想図であり、現行の完成庁舎周辺設定（loc_fix_04）と整合。"
+  ],
+  "critical_defects": []
+}

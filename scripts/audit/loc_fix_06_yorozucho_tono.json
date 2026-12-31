@@ -1,0 +1,811 @@
+{
+  "corridor": "06_yorozucho_tonomachi_gion",
+  "title": "ギオン小路・殿町通り・万町・三日月通り（例幣使街道）店舗位置・向き・写真照合監査レポート",
+  "source_page": "sano10.html",
+  "auditor": "h12-loc-audit-yorozu",
+  "date": "2026-12-31",
+  "evidence_sources": {
+    "townphoto_files_sano10": [
+      "scripts/.cache/townphoto/t051001.jpg",
+      "scripts/.cache/townphoto/t051002.jpg",
+      "scripts/.cache/townphoto/t051003.jpg",
+      "scripts/.cache/townphoto/t051004.jpg",
+      "scripts/.cache/townphoto/t051005.jpg",
+      "scripts/.cache/townphoto/t051006.jpg",
+      "scripts/.cache/townphoto/t051007.jpg",
+      "scripts/.cache/townphoto/t051008.jpg",
+      "scripts/.cache/townphoto/t051009.jpg",
+      "scripts/.cache/townphoto/t051010.jpg",
+      "scripts/.cache/townphoto/t051011.jpg",
+      "scripts/.cache/townphoto/t051012.jpg",
+      "scripts/.cache/townphoto/t051013.jpg",
+      "scripts/.cache/townphoto/t051014.jpg",
+      "scripts/.cache/townphoto/t051015.jpg",
+      "scripts/.cache/townphoto/t051103.jpg",
+      "scripts/.cache/townphoto/t051104.jpg"
+    ],
+    "cross_ref_townphoto_files": [
+      "scripts/.cache/townphoto/t051101.jpg",
+      "scripts/.cache/townphoto/t051102.jpg",
+      "scripts/.cache/townphoto/t05906.jpg",
+      "scripts/.cache/townphoto/t05907.jpg",
+      "scripts/.cache/townphoto/t05908.jpg",
+      "scripts/.cache/townphoto/t05909.jpg",
+      "scripts/.cache/townphoto/t05817.jpg"
+    ],
+    "note_on_photo_index": "All 17 cached sano10.html images (t051001..t051015, t051103, t051104) verified via view_file. Checked http://townphoto.net/tochigi/sano/t051016.jpg (HTTP 302 — does not exist). Also cross-referenced t051101/t051102, t05906..t05909, and t05817 because yorozuchoGroup in corridorReiheishi.js models those buildings.",
+    "ortho18_overlays_inspected": [
+      "scripts/.cache/ortho18/ tiles 232707..232709 x 102656..102658",
+      "scratch/yorozucho_ortho_clean.png",
+      "scratch/yorozucho_ortho_bldg_ids.png",
+      "scratch/zoom_west.png",
+      "scratch/zoom_east.png"
+    ],
+    "gsi_address_api_note": "GSI AddressSearch API (msearch.gsi.go.jp) queried for all addresses; because Sano old-town chiban (万町・高砂町・本町) are non-sequential block centroids in GSI (e.g. 高砂町2861 resolves to east block centroid x=+131.32), exact world (x, z) positions were cross-verified visually against ortho18 roofs, chunk BldA polygons, OSM road geometry, and street photos."
+  },
+  "road_geometry": {
+    "reiheishi_kaido_yorozucho": {
+      "cat": "都道府県道",
+      "width_m": 12.77,
+      "segments": [
+        { "from": [-352.53, 295.18], "to": [-305.49, 297.94] },
+        { "from": [-305.49, 297.94], "to": [-282.04, 298.90] },
+        { "from": [-282.04, 298.90], "to": [-238.61, 300.70] },
+        { "from": [-238.61, 300.70], "to": [-170.53, 303.09] },
+        { "from": [-170.53, 303.09], "to": [-137.81, 304.53] },
+        { "from": [-137.81, 304.53], "to": [-41.57, 309.81] }
+      ],
+      "north_side_facing": "SOUTH (+Z, yaw=0)",
+      "south_side_facing": "NORTH (-Z, yaw=Math.PI)"
+    },
+    "gion_koji": {
+      "cat": "市区町村道等",
+      "width_m": 6.52,
+      "segments": [
+        { "from": [-163.67, 199.97], "to": [-166.80, 248.65] },
+        { "from": [-166.80, 248.65], "to": [-170.53, 303.09] }
+      ],
+      "west_side_facing": "EAST (+X, yaw=Math.PI/2)",
+      "east_side_facing": "WEST (-X, yaw=-Math.PI/2)"
+    },
+    "tonomachi_dori": {
+      "cat": "市区町村道等",
+      "width_m": 12.77,
+      "segments": [
+        { "from": [-236.21, 197.57], "to": [-237.65, 246.14] },
+        { "from": [-237.65, 246.14], "to": [-238.61, 300.70] }
+      ],
+      "west_side_facing": "EAST (+X, yaw=Math.PI/2)",
+      "east_side_facing": "WEST (-X, yaw=-Math.PI/2)"
+    },
+    "mikazuki_dori": {
+      "cat": "市区町村道等",
+      "width_m": 4.10,
+      "segments": [
+        { "from": [-186.50, 303.20], "to": [-184.12, 384.39] }
+      ],
+      "west_side_facing": "EAST (+X, yaw=Math.PI/2)",
+      "east_side_facing": "WEST (-X, yaw=-Math.PI/2)"
+    }
+  },
+  "critical_findings_summary": [
+    "CRITICAL (Road Obstruction): Twin ギオン小路 wing-arch gateway pillars in corridorReiheishi.js L1097 sit at z=301.2 (px=[-171.0,-163.4]), placing BOTH pillars INSIDE the 例幣使街道 carriageway (north curb z=296.70)! Move north to z=294.5 centered on ギオン小路 (px=[-173.6,-166.2]).",
+    "CRITICAL (Alley Blocked + Hero-vs-Hero Collision): id=491 ナカダのパン 本店 (万町2785, NOT 2790!) and id=843 山田屋酒店 (高砂町2789) literally OVERLAP by 0.23m (bodies) and ~2.0m (awning vs blade sign) directly on top of 三日月通り (x=[-188.55,-184.45]), completely blocking the alley! Shift/narrow id=491 west (east wall <= -188.6) and id=843 east (west wall >= -183.8), and shorten id=843 depth so it stops swallowing id=5054 大橋商事.",
+    "CRITICAL (Displaced Hero by ~10m): id=602 ヤシカア (男子服・婦人服) is placed at cx=-202.41 (east face -196.99) inside a back-lot 9.7m west of 三日月通り! Photo t05908.jpg and t05907.jpg prove ヤシカア sits FLUSH against the south wall of ナカダのパン 本店 (id=491) facing EAST (+X) directly across 三日月通り from 大橋商事 (id=5054). Relocate to cx=-192.2, cz=344.2, w=8.4, d=15.0.",
+    "CRITICAL (Missing Iconic Streetfront): The 3 iconic shophouses directly across 例幣使街道 from ギオン小路 on the left of t051001.jpg — 不二せんべい, 魚良, and サントリーレッド (ids=598 & 1691, facing NORTH -Z) — have ZERO custom 3D hero models! Also missing: id=494 BEAUTY SALON/COSMETICS, id=511 ブルーシート古町家, id=5054 大橋商事, id=514 石井眼科, id=3446 フジヤ付近看板建築, and id=671 3Fレンガタイル金子.",
+    "HIGH (Buried Geometry Bug): In corridorReiheishi.js L1298 (id=409 佐野東石美術館), b.windowRow(...) on the east wall omits b.push/rotateY(Math.PI/2) and renders 3 overlapping windows buried inside the building center (0, 8.5, 0) facing +Z instead of the east face (+X) onto 殿町通り.",
+    "HIGH (Wrong Sign Side & Missing Blade Sign): id=2469 リオネットセンター佐野 (高砂町2861-1) erroneously places a duplicate blue fascia sign on its EAST (+X) wall onto ギオン小路 — t051002.jpg proves the east wall has grey horizontal tile, a 2F balcony, and a satellite dish with NO blue fascia sign. Also missing the tall freestanding vertical リオネットセンター佐野 blade sign at the SW lot corner (t051001.jpg).",
+    "HIGH (Wrong Facing Direction): id=4102 味菜亭 JISATEI (万町73) faces SOUTH (+Z, yaw=0) instead of EAST (+X, yaw=Math.PI/2) onto ギオン小路 (t051003.jpg, t051004.jpg, BldA fe=1 -> E).",
+    "HIGH (Wrong POI Normal): sano_pois.json ekimae_ashikaga_bank (id=45) has nx=-1.00, nz=-0.04 (facing WEST -X) instead of SOUTH (+Z) onto 例幣使街道 (t051101.jpg, t051102.jpg).",
+    "HIGH (Z-Fighting Overlaps): Duplicate sliver polygons id=4628 (overlapping id=1879 柴田みのる美容室 by 2.77m and id=1260 by 0.25m) and id=4213 (overlapping id=955 おもちゃの京屋 by 3.00m) must be suppressed in REIHEISHI_CORRIDOR_HERO_IDS. Also fix id=721 大坂屋 w=10.6->8.7 (overlaps id=1541 by 1.21m and id=601 by 0.24m), id=1879×1260 (0.26m overlap) and id=1879×212 (1.09m overlap), id=799×494 (0.96m overlap), and id=4338×2646 (0.73m overlap).",
+    "HIGH (Address Verification): Verified ナカダのパン 本店 exact address is 栃木県佐野市万町2785 (NOT 2790); sano_pois.json already has 万町2785. Verified 柴田みのる美容室 = 本町2900, 味菜亭 = 万町73, 至誠堂書店 = 万町96, 佐野東石美術館 = 本町2892, 小沼呉服店 = 本町2894, 大坂屋本店 = 万町2770, リオネットセンター佐野 = 高砂町2861-1, 群馬銀行佐野支店 = 高砂町5, 足利銀行佐野支店 = 高砂町2808 (historic 本町 site), 山田屋酒店 = 高砂町2789, スーパーオバナ = 高砂町9, 進学塾QUALIER = 高砂町22."
+  ],
+  "corridor_fixes": [
+    {
+      "id": null,
+      "name": "ギオン小路 ツイン・ウイングアーチゲート柱",
+      "address": "栃木県佐野市高砂町〜万町（ギオン小路南口・例幣使街道北側歩道）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1096-1113",
+      "position_verdict": "IN_ROAD_CARRIAGEWAY",
+      "severity": "CRITICAL",
+      "issues": [
+        "Both gateway pillars sit at z=301.2 (px=[-171.0, -163.4]), placing them 1.87m and 2.20m from road centerlines — INSIDE 例幣使街道 carriageway (north curb z=296.70)!",
+        "Not centered on ギオン小路 centerline (x=-169.9 at z=294.5, width 6.52m)."
+      ],
+      "fix": {
+        "pillars_px": [-173.6, -166.2],
+        "pillars_pz": 294.5,
+        "clear_opening_m": 7.4,
+        "wing_rotation_rule": "px < -169.9 ? 0 : Math.PI (wings curl inward over brick alley)",
+        "note": "Matches t051001.jpg north sidewalk apron completely outside carriageway."
+      },
+      "photos": ["t051001.jpg", "t051002.jpg"]
+    },
+    {
+      "id": 2469,
+      "name": "リオネットセンター佐野 補聴器",
+      "address": "栃木県佐野市高砂町2861-1",
+      "phone": "0283-24-3122",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1115-1133",
+      "blda_bbox": { "cx": -176.84, "cz": 285.28, "w": 9.50, "d": 10.43, "x": [-181.59, -172.09], "z": [280.07, 290.50], "h": 7.4, "fe": 4, "fe_out": "S(+Z)" },
+      "position_verdict": "ACCURATE_0M",
+      "severity": "HIGH",
+      "issues": [
+        "Line 1124 places a bogus duplicate cobalt-blue リオネットセンター佐野 fascia sign on the EAST (+X) face onto ギオン小路. Photo t051002.jpg shows NO blue fascia sign on the east wall — it has horizontal grey tile, a cantilevered 2F white-tiled balcony with dark metal railing, a satellite dish, and a 1F glass window with promotional flags.",
+        "Missing tall freestanding vertical white-blue blade sign 'リオネットセンター佐野' at the SW lot edge next to the block wall and pine tree (prominent in t051001.jpg).",
+        "Missing low concrete-block perimeter wall and pine/garden trees between id=2469 (x=-181.6) and id=462 (x=-216.2) seen in t051001.jpg.",
+        "Note: GSI AddressSearch API places 高砂町2861 at east block centroid (x=+131.32); photos t051001/t051002 confirm NW corner of 例幣使街道×ギオン小路 is TRUE location."
+      ],
+      "fix": {
+        "cx": -176.84,
+        "cz": 285.28,
+        "w": 9.5,
+        "d": 10.4,
+        "h": 6.9,
+        "yaw": 0,
+        "facing": "SOUTH (+Z) onto 例幣使街道",
+        "remove_east_blue_fascia": true,
+        "add_east_2f_balcony_and_sat_dish": true,
+        "add_freestanding_blade_sign": { "world_x": -182.2, "world_z": 291.5, "h": 5.8, "text": "リオネットセンター佐野" },
+        "add_west_lot_block_wall_and_pine": { "x_range": [-208.0, -182.0], "z": 293.0, "wall_h": 1.6 }
+      },
+      "photos": ["t051001.jpg", "t051002.jpg"]
+    },
+    {
+      "id": 721,
+      "name": "佐野御菓子司 大坂屋本店（創業弘化元年）",
+      "address": "栃木県佐野市万町2770",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1135-1188",
+      "blda_bbox": { "cx": -317.76, "cz": 314.31, "w": 8.66, "d": 20.51, "x": [-322.09, -313.43], "z": [304.05, 324.56], "h": 7.6, "fe": 0, "fe_out": "N(-Z)" },
+      "position_verdict": "ACCURATE_WIDTH_OVERLAP",
+      "severity": "CRITICAL",
+      "issues": [
+        "Hardcoded w=10.6 spans x=[-323.06, -312.46], overlapping east neighbor id=1541 (west edge -313.67) by 1.21m AND west neighbor id=601 (east edge -322.82) by 0.24m!",
+        "Hardcoded d=16.5 recesses north storefront 2.0m behind BldA edge (z=304.05) and t051101.jpg flush sidewalk line.",
+        "Chunk label typo on east neighbor id=1541: says '大坂屋西隣' when x=-310.51 is EAST of id=721 (-317.76)."
+      ],
+      "fix": {
+        "cx": -317.76,
+        "cz": 314.3,
+        "w": 8.7,
+        "d": 20.5,
+        "h": 7.6,
+        "yaw": 3.14159,
+        "yaw_precise": 3.0936,
+        "facing": "NORTH (-Z) onto 例幣使街道 across from 足利銀行 (id=45)",
+        "parking_sign_ok": "Local +X under yaw=PI maps to world -X (west corner), matching t051101.jpg"
+      },
+      "photos": ["t051101.jpg"]
+    },
+    {
+      "id": 45,
+      "name": "足利銀行 佐野支店（本町旧店舗）",
+      "address": "栃木県佐野市高砂町2808（2013年写真時点の旧本町店舗位置）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1190-1247",
+      "blda_bbox": { "cx": -325.22, "cz": 268.74, "w": 24.54, "d": 38.73, "x": [-337.49, -312.95], "z": [249.37, 288.10], "h": 9.2, "fe": 8, "fe_out": "S(+Z)" },
+      "position_verdict": "ACCURATE_MINOR_CLIP",
+      "severity": "MEDIUM",
+      "issues": [
+        "Bicycle shelter at local x=-13.15 (world -338.37) overlaps east edge of id=644 (-337.73) by 0.64m (matches loc_fix_07_honcho.json).",
+        "sano_pois.json ekimae_ashikaga_bank has WRONG normal nx=-1.00, nz=-0.04 (facing WEST -X) instead of SOUTH (+Z) onto 例幣使街道.",
+        "Blue pylon sign at z=284.94 can be nudged south closer to the street edge (z~291.0) matching t051101.jpg/t051102.jpg."
+      ],
+      "fix": {
+        "cx": -325.22,
+        "cz": 268.74,
+        "w": 23.2,
+        "d": 18.0,
+        "h": 8.8,
+        "yaw": 0,
+        "facing": "SOUTH (+Z) onto 例幣使街道 across from 大坂屋本店 (id=721)",
+        "bike_shelter_shift_x": "+1.1m (tuck inside x=-337.2)",
+        "pylon_world_z": 290.8
+      },
+      "photos": ["t051101.jpg", "t051102.jpg"]
+    },
+    {
+      "id": 67,
+      "name": "群馬銀行 佐野支店（田沼支店同居）",
+      "address": "栃木県佐野市高砂町5",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1249-1277",
+      "blda_bbox": { "cx": -153.50, "cz": 278.03, "w": 19.61, "d": 30.70, "x": [-163.31, -143.70], "z": [262.68, 293.38], "h": 9.2, "fe": 4, "fe_out": "S(+Z)" },
+      "position_verdict": "ACCURATE_0M",
+      "severity": "OK",
+      "issues": [
+        "Matches ortho18, BldA fe=4 -> S(+Z), t051002.jpg (west wall louvers/steps/bollards/bike racks), and t05817.jpg (emerald GB pylon)."
+      ],
+      "fix": {
+        "status": "VERIFIED_ACCURATE",
+        "optional_polish": "Add concrete entrance steps, white bollards, and 2 inverted-U bike racks along west wall (ギオン小路) visible on right of t051002.jpg."
+      },
+      "photos": ["t051002.jpg", "t05817.jpg"]
+    },
+    {
+      "id": 409,
+      "name": "佐野東石美術館（東京石灰工業株式会社）",
+      "address": "栃木県佐野市本町2892（2024年東石スカイテラスに建替済、2013年時計塔外観を復元）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1279-1305",
+      "blda_bbox": { "cx": -247.87, "cz": 280.85, "w": 8.90, "d": 25.54, "x": [-252.32, -243.42], "z": [268.08, 293.62], "h": 11.4, "fe": 5, "fe_out": "S(+Z)" },
+      "position_verdict": "ACCURATE_MINOR_ROAD_CLIP",
+      "severity": "HIGH",
+      "issues": [
+        "BUG L1298: Inside the east bay loop (for lz of [-6.0, 2.0, 7.5]), b.windowRow(1, 2.8, 1.6, 3.0, 8.5, 0, ...) is called WITHOUT b.push/rotateY(Math.PI/2)! All 3 windows render buried at building center (0, 8.5, 0) facing +Z instead of on the EAST wall (+X) onto 殿町通り.",
+        "East wall at x=-243.42 slightly encroaches (1.08m) into 殿町通り carriageway edge (center -238.1, w=12.77 -> west curb -244.49). Shift/narrow east face to <= -244.5."
+      ],
+      "fix": {
+        "cx": -248.4,
+        "cz": 280.85,
+        "w": 7.8,
+        "d": 24.5,
+        "h": 11.4,
+        "yaw": 0,
+        "facing": "SOUTH (+Z) onto 例幣使街道; recessed bronze mosaic east wall faces EAST (+X) onto 殿町通り",
+        "fix_line_1298": "Wrap b.windowRow in b.push(w*0.5+0.04, 0, lz, Math.PI*0.5); ... b.pop(); with zFace=0.06."
+      },
+      "photos": ["t051001.jpg", "t051006.jpg", "t051007.jpg"]
+    },
+    {
+      "id": 462,
+      "name": "4Fオレンジ帯ビル（東石美術館東向かい）",
+      "address": "栃木県佐野市万町（殿町通り×例幣使街道 北東角）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1307-1341",
+      "blda_bbox": { "cx": -223.57, "cz": 284.26, "w": 14.67, "d": 15.11, "x": [-230.91, -216.24], "z": [276.71, 291.82], "h": 14.6, "fe": 2, "fe_out": "S(+Z)" },
+      "position_verdict": "ACCURATE_SHAPE_AND_FACE_SWAP",
+      "severity": "MEDIUM",
+      "issues": [
+        "ortho18 & t051012.jpg show a dramatic quarter-circle swept SW corner footprint, NOT a sharp full rectangular box.",
+        "In t051012.jpg (looking EAST), the 1F dark salmon piers and 3 bays of cream double doors face WEST/SW onto 殿町通り + corner curve, NOT solely +Z south.",
+        "Grey vertical HVAC louver vent stacks exist on BOTH the EAST wall (+X, 2 columns per t051001.jpg) AND the SOUTH-EAST bay (+Z, 1 column per t051012.jpg)."
+      ],
+      "fix": {
+        "cx": -223.57,
+        "cz": 284.26,
+        "w": 14.7,
+        "d": 15.1,
+        "h": 14.6,
+        "yaw": 0,
+        "facing": "SW curved corner onto 殿町通り (-X) & 例幣使街道 (+Z)",
+        "geometry_upgrade": "Replace square BoxGeometry SW corner with extruded quarter-circle curved wedge matching ortho18 footprint; place 1F salmon piers + cream double doors around WEST/SW curved face; keep orange end-tabs + louver stacks on EAST (+X) and SE (+Z) walls."
+      },
+      "photos": ["t051001.jpg", "t051006.jpg", "t051012.jpg", "t051013.jpg"]
+    },
+    {
+      "id": 491,
+      "name": "ナカダのパン 本店",
+      "address": "栃木県佐野市万町2785（検証済：2790ではない！）",
+      "phone": "0283-22-0828",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1343-1364",
+      "blda_bbox": { "cx": -189.95, "cz": 324.02, "w": 9.02, "d": 26.50, "x": [-194.46, -185.44], "z": [310.77, 337.27], "h": 7.0, "fe": 0, "fe_out": "N(-Z)" },
+      "position_verdict": "BLOCKS_MIKAZUKI_DORI_AND_COLLIDES_843",
+      "severity": "CRITICAL",
+      "issues": [
+        "HERO-vs-HERO COLLISION: Code spans x=[-194.45, -185.45] (+silver awning to -184.50, +banner to -184.39), directly colliding with id=843 山田屋酒店 (west edge -185.68, balcony -186.10, blade -186.46) across 三日月通り (centerline x=-186.26, width 4.10m -> x=[-188.3, -184.2])! 三日月通り is 100% blocked!",
+        "Overlaps non-hero id=598 (1.31m west) and id=1902 (1.19m south).",
+        "Missing north-facing (+0/-Z) ground-floor showcase window with 'K' artwork visible on right of t05906.jpg and red vending machine on east wall south of blue shutters (t05908.jpg).",
+        "sano_pois.json address is already correctly 万町2785 (confirmed across 6+ sources, NOT 万町2790)."
+      ],
+      "fix": {
+        "cx": -192.6,
+        "cz": 323.2,
+        "w": 8.0,
+        "d": 24.4,
+        "east_wall_x": -188.6,
+        "west_wall_x": -196.6,
+        "h": 7.0,
+        "yaw": 0,
+        "facing": "NE rounded corner & EAST (+X) shopfront onto 三日月通り; NORTH (-Z) window onto 例幣使街道",
+        "add_north_showcase_window": true,
+        "add_east_red_vending_machine": true,
+        "note": "Leaves 4.8m clear walkable 三日月通り gap (x=[-188.6, -183.8]) between id=491 and id=843!"
+      },
+      "photos": ["t05906.jpg", "t05907.jpg", "t05908.jpg"]
+    },
+    {
+      "id": 843,
+      "name": "山田屋酒店",
+      "address": "栃木県佐野市高砂町2789",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1484-1499",
+      "blda_bbox": { "cx": -180.93, "cz": 321.44, "w": 9.50, "d": 22.78, "x": [-185.68, -176.18], "z": [310.05, 332.83], "h": 7.0, "fe": 7, "fe_out": "W(-X)" },
+      "position_verdict": "BLOCKS_MIKAZUKI_DORI_AND_SWALLOWS_5054",
+      "severity": "CRITICAL",
+      "issues": [
+        "HERO-vs-HERO COLLISION with id=491 ナカダのパン 本店: west edge -185.68 (+balcony to -186.10, +blade to -186.46) sits inside 三日月通り!",
+        "Swallows id=5054 大橋商事 (cx=-179.30, cz=330.17, z=[327.08, 333.31]) completely (overlap 4.33m x 5.76m)! Photos t05906.jpg and t05907.jpg clearly show 大橋商事 immediately SOUTH of 山田屋酒店.",
+        "Overlaps east neighbor id=1226 by 0.60m."
+      ],
+      "fix": {
+        "cx": -179.6,
+        "cz": 318.55,
+        "w": 8.4,
+        "d": 17.0,
+        "west_wall_x": -183.8,
+        "east_wall_x": -175.4,
+        "z_range": [310.05, 327.05],
+        "h": 7.0,
+        "yaw": -1.5708,
+        "facing": "WEST (-X) onto 三日月通り across from ナカダのパン 本店 (id=491); black 塩 enamel sign at NW corner",
+        "keep_blade_inside_x": -184.4
+      },
+      "photos": ["t05906.jpg", "t05907.jpg"]
+    },
+    {
+      "id": 602,
+      "name": "ヤシカア（男子服・婦人服）",
+      "address": "栃木県佐野市万町（三日月通り西側・ナカダのパン南隣）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1501-1518",
+      "blda_bbox": { "cx": -202.41, "cz": 346.92, "w": 10.83, "d": 20.50, "x": [-207.82, -196.99], "z": [336.67, 357.17], "h": 7.2, "fe": 1, "fe_out": "E(+X)" },
+      "position_verdict": "DISPLACED_10M_WEST_INTO_BACKLOT",
+      "severity": "CRITICAL",
+      "issues": [
+        "DISPLACED ~10m WEST of 三日月通り! Code places east wall at x=-196.99 — 9.7m behind the streetfront in a backyard lot, completely detached from ナカダのパン 本店 (id=491)!",
+        "Photos t05907.jpg and t05908.jpg prove ヤシカア's dark red-brown brick 2F building attaches DIRECTLY to the south wall of ナカダのパン 本店 (id=491), flush along 三日月通り's west edge, directly across from 大橋商事 (id=5054)!",
+        "Overlaps id=1282 on west edge by 0.47m."
+      ],
+      "fix": {
+        "cx": -192.2,
+        "cz": 343.0,
+        "w": 8.4,
+        "d": 15.2,
+        "east_wall_x": -188.0,
+        "z_range": [335.4, 350.6],
+        "h": 7.2,
+        "yaw": 1.5708,
+        "facing": "EAST (+X) flush onto 三日月通り directly south of ナカダのパン 本店 (id=491)",
+        "also_suppress_chunk_ids": [5104],
+        "note": "Check chunk id=602 box stays suppressed so original back-lot duplicate disappears."
+      },
+      "photos": ["t05907.jpg", "t05908.jpg"]
+    },
+    {
+      "id": 1949,
+      "name": "至誠堂書店",
+      "address": "栃木県佐野市万町96",
+      "phone": "0283-22-0638",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1366-1383",
+      "blda_bbox": { "cx": -224.95, "cz": 271.13, "w": 11.91, "d": 9.71, "x": [-230.91, -219.00], "z": [266.28, 275.99], "h": 7.1, "fe": 6, "fe_out": "W(-X)" },
+      "position_verdict": "ACCURATE_0M",
+      "severity": "OK",
+      "issues": [
+        "Exact match to ortho18, BldA fe=6 -> W(-X), t051008.jpg, and t051009.jpg."
+      ],
+      "fix": {
+        "status": "VERIFIED_ACCURATE",
+        "optional_polish": "Verify grooved cream/light-grey pier sits on the NORTH corner (left side of t051009.jpg = local -X -> world +Z? Check: under yaw=-PI/2, local +X maps to world +Z south, local -X maps to world -Z north — CORRECT!)."
+      },
+      "photos": ["t051008.jpg", "t051009.jpg"]
+    },
+    {
+      "id": 799,
+      "name": "山口果実店",
+      "address": "栃木県佐野市万町（殿町通り×例幣使街道 南東角）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1385-1405",
+      "blda_bbox": { "cx": -231.51, "cz": 324.20, "w": 7.21, "d": 26.38, "x": [-235.12, -227.91], "z": [311.01, 337.39], "h": 8.0, "fe": 0, "fe_out": "N(-Z)" },
+      "position_verdict": "ACCURATE_MINOR_OVERLAP",
+      "severity": "LOW",
+      "issues": [
+        "Overlaps east neighbor id=494 (west edge -228.87) by 0.96m due to BldA polygon overlap (799 x_max=-227.91 vs 494 x_min=-228.87).",
+        "Missing low tiled/concrete NW corner planter with conifer/pine tree visible in t051012.jpg & t051013.jpg.",
+        "Gable pediment in t051013.jpg has horizontal pale-blue & pale-grey stripes behind the giant glossy red apple."
+      ],
+      "fix": {
+        "cx": -232.0,
+        "cz": 323.5,
+        "w": 6.2,
+        "d": 23.0,
+        "h": 7.4,
+        "yaw": 3.14159,
+        "facing": "NORTH (-Z) onto 例幣使街道",
+        "add_nw_corner_planter_conifer": { "world_x": -236.2, "world_z": 310.8 }
+      },
+      "photos": ["t051006.jpg", "t051012.jpg", "t051013.jpg"]
+    },
+    {
+      "id": 4338,
+      "name": "正一位 地久稲荷神社",
+      "address": "栃木県佐野市万町（ギオン小路西側）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1407-1443",
+      "blda_bbox": { "cx": -182.80, "cz": 258.85, "w": 8.42, "d": 5.27, "x": [-187.01, -178.59], "z": [256.21, 261.48], "h": 5.8, "fe": 1, "fe_out": "E(+X)" },
+      "position_verdict": "ACCURATE_MINOR_OVERLAP",
+      "severity": "LOW",
+      "issues": [
+        "Gravel base box(7.2, 0.55, 8.5) rotated PI/2 extends to world z=[255.25, 262.45], overlapping south neighbor id=2646 (z_min=261.72) by 0.73m.",
+        "Missing two prominent sanctuary trees flanking the granite torii (tall deciduous tree on south/left and dense evergreen on north/right in t051003.jpg & t051005.jpg).",
+        "Torii tablet in t051005.jpg reads '正一位 地久稲荷神社', and a red triangular '止まれ' stop sign stands at the NE corner next to 味菜亭 (t051003.jpg)."
+      ],
+      "fix": {
+        "cx": -182.80,
+        "cz": 258.85,
+        "gravel_w_local_x": 5.2,
+        "gravel_d_local_z": 8.5,
+        "yaw": 1.5708,
+        "facing": "EAST (+X) onto ギオン小路",
+        "add_flanking_trees": true,
+        "update_tablet_text": "正一位 地久稲荷神社"
+      },
+      "photos": ["t051003.jpg", "t051005.jpg"]
+    },
+    {
+      "id": 4102,
+      "name": "味菜亭（JISATEI）",
+      "address": "栃木県佐野市万町73",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1445-1463",
+      "blda_bbox": { "cx": -175.34, "cz": 241.22, "w": 9.62, "d": 5.76, "x": [-180.15, -170.53], "z": [238.34, 244.10], "h": 9.6, "fe": 1, "fe_out": "E(+X)" },
+      "position_verdict": "WRONG_FACING_DIRECTION",
+      "severity": "HIGH",
+      "issues": [
+        "Oriented yaw=0 (facing SOUTH +Z), whereas BldA fe=1 faces EAST (+X) onto ギオン小路!",
+        "Photos t051003.jpg & t051004.jpg prove the iconic gable-framed 'JISATEI 味菜亭' sign sits on the EAST (+X) wall facing ギオン小路, with ochre-cream 1F / forest-green 2F / yellow 3F wrapping both SOUTH and EAST corner walls."
+      ],
+      "fix": {
+        "cx": -175.34,
+        "cz": 241.22,
+        "w": 9.6,
+        "d": 5.8,
+        "h": 9.6,
+        "yaw": 0,
+        "facing": "Corner building: wrap JISATEI sign onto EAST (+X) wall facing ギオン小路 (add signQuad at w*0.5+0.16, rotY=Math.PI/2) and keep windows on both SOUTH (+Z) and EAST (+X) faces!",
+        "add_stop_sign_sw_corner": { "world_x": -171.2, "world_z": 250.5, "facing": "SOUTH" }
+      },
+      "photos": ["t051002.jpg", "t051003.jpg", "t051004.jpg"]
+    },
+    {
+      "id": 1879,
+      "name": "柴田みのる美容室",
+      "address": "栃木県佐野市本町2900",
+      "phone": "0283-24-4885",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1465-1482",
+      "blda_bbox": { "cx": -292.98, "cz": 282.76, "w": 8.18, "d": 15.71, "x": [-297.07, -288.89], "z": [274.91, 290.62], "h": 10.6, "fe": 4, "fe_out": "S(+Z)" },
+      "position_verdict": "ACCURATE_OVERLAPS_SLIVER_AND_NEIGHBORS",
+      "severity": "HIGH",
+      "issues": [
+        "Duplicate sliver polygon id=4628 (x=[-291.66,-288.89], w=2.77m) overlaps INSIDE the east wall of id=1879 -> must suppress id=4628 in REIHEISHI_CORRIDOR_HERO_IDS!",
+        "Overlaps west neighbor id=212 (x_max=-295.99) by 1.09m and east neighbor id=1260 (x_min=-289.13) by 0.26m.",
+        "Note: missing from sano_pois.json!"
+      ],
+      "fix": {
+        "add_to_REIHEISHI_CORRIDOR_HERO_IDS_to_suppress": [4628],
+        "cx": -292.56,
+        "cz": 282.76,
+        "w": 6.8,
+        "d": 15.7,
+        "x_range": [-295.96, -289.16],
+        "h": 10.6,
+        "yaw": 0,
+        "facing": "SOUTH (+Z) onto 例幣使街道 across from おもちゃの京屋 (id=955)"
+      },
+      "photos": ["t051014.jpg", "t051104.jpg"]
+    },
+    {
+      "id": 1260,
+      "name": "小沼呉服店（明治21年建築・道路面）",
+      "address": "栃木県佐野市本町2894（2025年1月法人登記閉鎖、歴史的建造物を復元）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1729-1754",
+      "blda_bbox": { "cx": -284.44, "cz": 285.70, "w": 9.38, "d": 14.39, "x": [-289.13, -279.75], "z": [278.51, 292.90], "h": 7.4, "fe": 2, "fe_out": "S(+Z)" },
+      "position_verdict": "ACCURATE_MINOR_OVERLAP",
+      "severity": "LOW",
+      "issues": [
+        "Matches ortho18 & t051014.jpg; rear annex id=1841 (-283.60, 260.40) also matches accurately.",
+        "Overlaps id=1879 by 0.26m (resolved by id=1879 w=6.8 fix above), sliver id=4628 by 0.25m (suppressed), and slightly touches road edge (gap=-0.32m)."
+      ],
+      "fix": {
+        "cx": -284.44,
+        "cz": 285.3,
+        "w": 9.2,
+        "d": 13.9,
+        "h": 7.4,
+        "yaw": 0,
+        "facing": "SOUTH (+Z) onto 例幣使街道"
+      },
+      "photos": ["t051014.jpg"]
+    },
+    {
+      "id": 955,
+      "name": "おもちゃの京屋",
+      "address": "栃木県佐野市万町（柴田みのる美容室南向かい）",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1520-1532",
+      "blda_bbox": { "cx": -292.86, "cz": 314.54, "w": 8.42, "d": 19.07, "x": [-297.07, -288.65], "z": [305.01, 324.08], "h": 6.8, "fe": 0, "fe_out": "N(-Z)" },
+      "position_verdict": "ACCURATE_OVERLAPS_SLIVER_4213",
+      "severity": "HIGH",
+      "issues": [
+        "Duplicate sliver polygon id=4213 (x=[-291.66,-288.65], w=3.01m) overlaps INSIDE the east wall of id=955! Suppress id=4213 in REIHEISHI_CORRIDOR_HERO_IDS.",
+        "Overlaps east neighbor id=2496 (x_min=-289.62) by 0.96m."
+      ],
+      "fix": {
+        "add_to_REIHEISHI_CORRIDOR_HERO_IDS_to_suppress": [4213],
+        "cx": -293.35,
+        "cz": 314.54,
+        "w": 7.4,
+        "d": 19.0,
+        "h": 6.8,
+        "yaw": 3.14159,
+        "facing": "NORTH (-Z) onto 例幣使街道 across from 柴田みのる美容室 (id=1879)",
+        "optional_polish": "Add colorful inflatable toy stands & tricycles inside 1F alcove matching t051103.jpg."
+      },
+      "photos": ["t051103.jpg", "t051104.jpg"]
+    },
+    {
+      "id": 106,
+      "name": "スーパーオバナ",
+      "address": "栃木県佐野市高砂町9",
+      "phone": "0283-22-0221",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1534-1550",
+      "blda_bbox": { "cx": -93.30, "cz": 270.06, "w": 12.75, "d": 35.61, "x": [-99.67, -86.92], "z": [252.25, 287.86], "h": 7.6, "fe": 2, "fe_out": "S(+Z)" },
+      "position_verdict": "ACCURATE_0M",
+      "severity": "OK",
+      "issues": [
+        "Matches ortho18, BldA fe=2 -> S(+Z), and t05817.jpg (tall white/teal スーパーオバナ pylon + bright red vending machine on right foreground)."
+      ],
+      "fix": {
+        "status": "VERIFIED_ACCURATE",
+        "optional_polish": "Extend building depth from 24.0m to 31.0m (zOffset=-2.0) to match real footprint z=[252.25,287.86] while keeping pylon at streetfront."
+      },
+      "photos": ["t05817.jpg"]
+    },
+    {
+      "id": 1645,
+      "name": "進学塾QUALIER（佐野校）",
+      "address": "栃木県佐野市高砂町22",
+      "file": "src/world/corridorReiheishi.js",
+      "lines": "1552-1564",
+      "blda_bbox": { "cx": -112.12, "cz": 290.56, "w": 8.78, "d": 13.79, "x": [-116.51, -107.73], "z": [283.67, 297.46], "h": 7.4, "fe": 2, "fe_out": "S(+Z)" },
+      "position_verdict": "ACCURATE_0M",
+      "severity": "OK",
+      "issues": [
+        "Matches ortho18, BldA fe=2 -> S(+Z), and t05817.jpg. (Note: chunk polygon id=6022 is a tiny adjacent 1F canopy east of QUALIER.)"
+      ],
+      "fix": {
+        "status": "VERIFIED_ACCURATE",
+        "optional_polish": "Ensure bright blue vertical QUALIER blade sign faces EAST (+X) toward westbound traffic as in t05817.jpg (currently correct)."
+      },
+      "photos": ["t05817.jpg"]
+    }
+  ],
+  "custom_hero_specs": [
+    {
+      "id": 598,
+      "name": "不二せんべい（東側）＋ 魚良（西側）看板建築・町家連棟",
+      "address": "栃木県佐野市万町（ギオン小路・リオネットセンター佐野 南向かい）",
+      "priority": "CRITICAL",
+      "reason": "Iconic centerpiece on the LEFT side of t051001.jpg directly across 例幣使街道 from ギオン小路 — currently generic box with zero signage!",
+      "blda_bbox": { "cx": -199.18, "cz": 317.60, "w": 12.03, "d": 17.99, "x": [-205.17, -193.14], "z": [309.09, 327.08] },
+      "adjusted_footprint_to_clear_491": { "x_range": [-205.17, -196.70], "w": 8.47, "cx": -200.94, "cz": 317.60, "d": 16.5 },
+      "yaw": 3.14159,
+      "facing": "NORTH (-Z) onto 例幣使街道",
+      "parts": [
+        {
+          "sub": "不二せんべい (east half, x=[-200.8, -196.7])",
+          "style": "White plastered 2F 看板建築 stepped flat parapet backed by dark smoked-kawara gabled roof",
+          "details": ["Faded '不二せんべい' fascia sign", "Small green corrugated 1F eave awning", "White '花きち P' vertical parking board on east edge", "Light-blue/red 'ハーモニーホール' A-frame stand on sidewalk", "Dark wood sliding storefront doors"]
+        },
+        {
+          "sub": "魚良 (west half, x=[-205.2, -200.8])",
+          "style": "Traditional dark timber 2F machiya with heavy smoked いぶし瓦 gabled roof & lower 下屋 eave",
+          "details": ["Prominent bold white/black signboard '魚良' above lower eave", "Dark wood lattice 2F windows", "White/dark storefront trim"]
+        }
+      ],
+      "photos": ["t051001.jpg"]
+    },
+    {
+      "id": 1691,
+      "name": "サントリーレッド 看板建築町家（魚良西隣）",
+      "address": "栃木県佐野市万町（ギオン小路南向かい3軒連棟・西端）",
+      "priority": "CRITICAL",
+      "reason": "3rd building of the iconic 3-shophouse row on the LEFT side of t051001.jpg (and visible in t051013.jpg east of the blue-tarp machiya)!",
+      "blda_bbox": { "cx": -209.22, "cz": 322.42, "w": 7.70, "d": 17.62, "x": [-213.11, -205.41], "z": [313.77, 331.39] },
+      "yaw": 3.14159,
+      "facing": "NORTH (-Z) onto 例幣使街道",
+      "parts": [
+        {
+          "style": "Vertical ribbed corrugated grey-metal 2F 看板建築 parapet facade",
+          "details": ["Retro faded katakana lettering 'サントリーレッド' across upper metal facade", "Dark recessed 1F shutter/garage opening", "Lower flat projecting eave", "Dark timber rear pitched roof"]
+        }
+      ],
+      "photos": ["t051001.jpg", "t051013.jpg"]
+    },
+    {
+      "id": 511,
+      "name": "例幣使街道南側 古町家（ブルーシート補修）",
+      "address": "栃木県佐野市万町",
+      "priority": "HIGH",
+      "reason": "Very prominent foreground landmark in t051006.jpg and center of t051013.jpg immediately east of 山口果実店/BEAUTY SALON.",
+      "blda_bbox": { "cx": -216.49, "cz": 322.90, "w": 9.14, "d": 25.42, "x": [-221.05, -211.91], "z": [310.29, 335.71] },
+      "yaw": 3.14159,
+      "facing": "NORTH (-Z) onto 例幣使街道",
+      "parts": [
+        {
+          "style": "Weathered dark-brown timber 2F machiya with heavy smoked-kawara gable roof",
+          "details": ["Signature folded blue repair tarps draped across 1F north doorway & east roof slope (t051006.jpg, t051013.jpg)", "Corrugated rusty metal partial side awning"]
+        }
+      ],
+      "photos": ["t051006.jpg", "t051013.jpg"]
+    },
+    {
+      "id": 494,
+      "name": "山口果実店東隣 BEAUTY SALON / COSMETICS",
+      "address": "栃木県佐野市万町",
+      "priority": "MEDIUM",
+      "reason": "Prominent crisp white flat-roof 2F shopfront right beside 山口果実店 (id=799) in t051013.jpg.",
+      "blda_bbox": { "cx": -224.45, "cz": 324.15, "w": 8.78, "d": 26.86, "x": [-228.87, -220.09], "z": [310.65, 337.51] },
+      "adjusted_w_to_clear_799": 7.6,
+      "adjusted_cx": -224.9,
+      "yaw": 3.14159,
+      "facing": "NORTH (-Z) onto 例幣使街道",
+      "parts": [
+        {
+          "style": "Crisp white flat-roof 2F stucco commercial facade",
+          "details": ["Dark red/white band fascia 'BEAUTY SALON / COSMETICS'", "Tall recessed 1F parking/entry portal"]
+        }
+      ],
+      "photos": ["t051013.jpg"]
+    },
+    {
+      "id": 5054,
+      "name": "大橋商事（贈答品・物産・一般食品）",
+      "address": "栃木県佐野市高砂町（三日月通り東側・山田屋酒店南隣）",
+      "priority": "HIGH",
+      "reason": "Currently completely swallowed by id=843 山田屋酒店! Clearly visible in t05906.jpg, t05907.jpg, and t05908.jpg.",
+      "blda_bbox": { "cx": -179.30, "cz": 330.17, "w": 4.33, "d": 6.23, "x": [-181.47, -177.14], "z": [327.08, 333.31] },
+      "adjusted_cx": -181.5,
+      "yaw": -1.5708,
+      "facing": "WEST (-X) onto 三日月通り (flush with 山田屋酒店 west wall x=-183.8)",
+      "parts": [
+        {
+          "style": "Compact light-grey vertical corrugated-metal 2F shopfront",
+          "details": ["White vertical blade sign '贈答品・物産・一般食品 大橋商事'", "Dark sliding aluminum glass storefront"]
+        }
+      ],
+      "photos": ["t05906.jpg", "t05907.jpg", "t05908.jpg"]
+    },
+    {
+      "id": 514,
+      "name": "石井眼科",
+      "address": "栃木県佐野市高砂町（スーパーオバナ西隣・QUALIER東隣）",
+      "priority": "MEDIUM",
+      "reason": "Dominant large taupe-grey boxy building right between QUALIER and スーパーオバナ in t05817.jpg.",
+      "blda_bbox": { "cx": -107.20, "cz": 261.45, "w": 14.80, "d": 16.67 },
+      "yaw": 0,
+      "facing": "SOUTH (+Z) onto 例幣使街道",
+      "parts": [
+        {
+          "style": "Large pale taupe-grey boxy 2F clinic building with dark horizontal slit windows",
+          "details": ["Bright green vertical freestanding pylon sign '石井眼科' at street edge (x≈-103.5, z≈295.0)", "White curved bicycle shelter in front parking lot"]
+        }
+      ],
+      "photos": ["t05817.jpg"]
+    },
+    {
+      "id": 3446,
+      "name": "殿町通り東側 クリーム・水色看板建築（フジヤ付近）",
+      "address": "栃木県佐野市万町（殿町通り東側・至誠堂書店北隣）",
+      "priority": "MEDIUM",
+      "reason": "Featured in t051008.jpg & t051010.jpg immediately north of 至誠堂書店.",
+      "blda_bbox": { "cx": -224.70, "cz": 263.05, "w": 12.75, "d": 5.88, "fe": 5, "fe_out": "W(-X)" },
+      "yaw": -1.5708,
+      "facing": "WEST (-X) onto 殿町通り",
+      "photos": ["t051008.jpg", "t051010.jpg"]
+    },
+    {
+      "id": 671,
+      "name": "殿町通り東側 金子（3Fレンガタイル看板建築）",
+      "address": "栃木県佐野市万町（殿町通り東側）",
+      "priority": "MEDIUM",
+      "reason": "Featured tall narrow brown-brick 3F building with shutter & '金子' sign in t051008.jpg & t051010.jpg.",
+      "blda_bbox": { "cx": -222.37, "cz": 254.95, "w": 16.84, "d": 10.19, "fe": 3, "fe_out": "W(-X)" },
+      "yaw": -1.5708,
+      "facing": "WEST (-X) onto 殿町通り",
+      "photos": ["t051008.jpg", "t051010.jpg"]
+    }
+  ],
+  "sano_pois_fixes": [
+    {
+      "poi_id": "ekimae_ashikaga_bank",
+      "action": "UPDATE_NORMAL_AND_NOTE",
+      "current_nx": -1.00,
+      "current_nz": -0.04,
+      "new_nx": 0.0,
+      "new_nz": 1.0,
+      "reason": "Faces SOUTH (+Z) onto 例幣使街道 across from 大坂屋本店 (t051101.jpg, t051102.jpg), NOT west (-X). Clarify historic 本町 branch vs relocated Takasago-cho 2808."
+    },
+    {
+      "poi_id": "nakada_pan_honten",
+      "action": "UPDATE_CORNER_NORMAL_AND_WARP",
+      "current_address": "栃木県佐野市万町2785",
+      "verified_address": "栃木県佐野市万町2785",
+      "current_nx": 0.07,
+      "current_nz": -1.00,
+      "recommended_nx": 0.71,
+      "recommended_nz": -0.71,
+      "recommended_warp": { "warpX": -186.5, "warpZ": 306.5, "warpYaw": 0.0 },
+      "reason": "Address 万町2785 is CONFIRMED correct (not 2790!). Main storefront/silver fascia/桜あんぱん banner face EAST (+X) onto 三日月通り with NE chamfered corner window onto 例幣使街道 (t05906.jpg, t05907.jpg)."
+    },
+    {
+      "poi_id": "ekimae_gunma_bank",
+      "action": "NO_CHANGE",
+      "verified_address": "栃木県佐野市高砂町5",
+      "reason": "bldg=67, normal (-0.03, 1.00) faces SOUTH (+Z) accurately."
+    },
+    {
+      "poi_id": "ekimae_qualier",
+      "action": "UPDATE_ADDRESS",
+      "current_address": "栃木県佐野市高砂町（市役所南側）",
+      "new_address": "栃木県佐野市高砂町22",
+      "reason": "Exact street address verified via official juku listings."
+    },
+    {
+      "poi_id": "toseki_museum",
+      "action": "NO_CHANGE",
+      "verified_address": "栃木県佐野市本町2892",
+      "reason": "bldg=409, normal (-0.02, 1.00) faces SOUTH (+Z) accurately."
+    },
+    {
+      "poi_id": "osakaya_honten",
+      "action": "NO_CHANGE",
+      "verified_address": "栃木県佐野市万町2770",
+      "reason": "bldg=721, normal (0.02, -1.00) faces NORTH (-Z) accurately."
+    },
+    {
+      "poi_id": "shiseido_books",
+      "action": "NO_CHANGE",
+      "verified_address": "栃木県佐野市万町96",
+      "reason": "bldg=1949, normal (-1.00, 0.00) faces WEST (-X) accurately."
+    },
+    {
+      "poi_id": "konuma_gofuku",
+      "action": "NO_CHANGE",
+      "verified_address": "栃木県佐野市本町2894",
+      "reason": "bldg=1260, normal (-0.04, 1.00) faces SOUTH (+Z) accurately."
+    },
+    {
+      "poi_id": "missing_pois_to_add",
+      "action": "ADD",
+      "entries": [
+        { "id": "rionet_sano", "name": "リオネットセンター佐野", "address": "栃木県佐野市高砂町2861-1", "bldgId": 2469, "x": -176.84, "z": 285.28, "nx": 0.0, "nz": 1.0 },
+        { "id": "chikyu_inari", "name": "正一位 地久稲荷神社", "address": "栃木県佐野市万町", "bldgId": 4338, "x": -182.80, "z": 258.85, "nx": 1.0, "nz": 0.0 },
+        { "id": "jisatei", "name": "味菜亭（JISATEI）", "address": "栃木県佐野市万町73", "bldgId": 4102, "x": -175.34, "z": 241.22, "nx": 1.0, "nz": 0.0 },
+        { "id": "shibata_minoru_salon", "name": "柴田みのる美容室", "address": "栃木県佐野市本町2900", "bldgId": 1879, "x": -292.56, "z": 282.76, "nx": 0.0, "nz": 1.0 },
+        { "id": "yamadaya_liquor", "name": "山田屋酒店", "address": "栃木県佐野市高砂町2789", "bldgId": 843, "x": -179.6, "z": 318.55, "nx": -1.0, "nz": 0.0 },
+        { "id": "yashikaa", "name": "ヤシカア（男子服・婦人服）", "address": "栃木県佐野市万町", "bldgId": 602, "x": -192.2, "z": 343.0, "nx": 1.0, "nz": 0.0 },
+        { "id": "toys_kyoya", "name": "おもちゃの京屋", "address": "栃木県佐野市万町", "bldgId": 955, "x": -293.35, "z": 314.54, "nx": 0.0, "nz": -1.0 },
+        { "id": "yamaguchi_fruits", "name": "山口果実店", "address": "栃木県佐野市万町", "bldgId": 799, "x": -232.0, "z": 323.5, "nx": 0.0, "nz": -1.0 },
+        { "id": "super_obana", "name": "スーパーオバナ", "address": "栃木県佐野市高砂町9", "bldgId": 106, "x": -93.30, "z": 270.06, "nx": 0.0, "nz": 1.0 },
+        { "id": "ishii_eye_clinic", "name": "石井眼科", "address": "栃木県佐野市高砂町", "bldgId": 514, "x": -107.20, "z": 261.45, "nx": 0.0, "nz": 1.0 }
+      ]
+    }
+  ],
+  "chunk_data_fixes": [
+    { "id": 1541, "field": "name", "current": "万町南側 モルタル看板建築（大坂屋西隣）", "corrected": "万町南側 モルタル看板建築（大坂屋東隣）", "reason": "x=-310.51 is EAST of 大坂屋 (id=721, x=-317.76), not west." },
+    { "id": 4628, "action": "SUPPRESS_DUPLICATE_SLIVER", "reason": "2.77m sliver overlapping east 2.77m of id=1879 柴田みのる美容室 and west 0.25m of id=1260 小沼呉服店." },
+    { "id": 4213, "action": "SUPPRESS_DUPLICATE_SLIVER", "reason": "3.01m sliver overlapping east 3.00m of id=955 おもちゃの京屋." },
+    { "id": 491, "action": "SHIFT_WEST_CLEAR_ROAD", "reason": "Chunk polygon east edge (-185.44) overhangs 2.8m into 三日月通り (width 4.10m, x=[-188.3,-184.2]). Shift east edge to <= -188.6." },
+    { "id": 843, "action": "SHIFT_EAST_CLEAR_ROAD", "reason": "Chunk polygon west edge (-185.68) overhangs 1.5m into 三日月通り. Shift west edge to >= -183.8." }
+  ],
+  "verified_adjacent_no_change_needed": [
+    { "id": 67, "name": "群馬銀行 佐野支店", "cx": -153.50, "cz": 278.03 },
+    { "id": 1949, "name": "至誠堂書店", "cx": -224.95, "cz": 271.13 },
+    { "id": 106, "name": "スーパーオバナ", "cx": -93.30, "cz": 270.06 },
+    { "id": 1645, "name": "進学塾QUALIER", "cx": -112.12, "cz": 290.56 },
+    { "id": 1841, "name": "小沼呉服店（奥棟）", "cx": -283.60, "cz": 260.40 },
+    { "id": 2030, "name": "群馬銀行東隣 2F店舗（ハンコ等）", "cx": -135.23, "cz": 288.14 },
+    { "id": 3635, "name": "群馬銀行東隣 クリーニング・洋服のリフォーム", "cx": -128.30, "cz": 290.56 },
+    { "id": 212, "name": "本町北側 黒板塀町家（足利銀行東隣）", "cx": -300.24, "cz": 272.46 },
+    { "id": 3132, "name": "殿町通り西側 2Fオレンジスリット店舗", "cx": -256.91, "cz": 270.91 }
+  ]
+}
